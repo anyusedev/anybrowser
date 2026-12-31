@@ -46,7 +46,7 @@ The extension's toolbar icon turns green when your agent connects. Then ask it s
 - **Web pages.** Read page structure, take screenshots, click, type, scroll, navigate and call page-provided WebMCP tools, in the pages you are signed in to.
 - **A way to reach you.** A chat in Chrome's side panel, and a confirmation popover in the page before it submits, sends, buys or deletes something.
 
-Several agent sessions share one bridge, and each browser profile is addressed by name. Safari has the window and tab tools.
+Several agent sessions share one bridge, and each browser profile is addressed by name. Firefox has most of these tools, without page control and the chat. Safari has the window and tab tools.
 
 ## How it works
 

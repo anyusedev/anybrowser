@@ -8,18 +8,20 @@ import { AuditStore } from './auditStore.ts';
 import { BridgeClient, type ConnectionStatus } from './bridgeClient.ts';
 import { ChatPanel } from './chatPanel.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
-import { INSTANCE_NAME_KEY } from './browser.ts';
+import { detectBrowser, INSTANCE_NAME_KEY } from './browser.ts';
 import { listenForDetach, send } from './debugger.ts';
 import { refuseOwnPages } from './ownPages.ts';
 import { listenForPageToolEvents } from './pageTools.ts';
 import { applyUpdatesWhenIdle } from './update.ts';
 import { dispatch } from './handlers.ts';
+import { keepAwake, notificationOptions, usageAnalyticsKey } from './traits.ts';
 import { UsageTracker } from './usage.ts';
 
 const WELCOME_PAGE = 'src/welcome/index.html';
 const RECONNECT_ALARM = 'agent-browser-bridge-reconnect';
 const AUDIT_PRUNE_ALARM = 'agent-browser-bridge-audit-prune';
 const BRIDGE_PORT = Number(import.meta.env.VITE_BRIDGE_PORT || DEFAULT_PORT);
+const browser = detectBrowser(chrome.runtime.getURL(''));
 
 const statusTitle = ({ state, agents }: ConnectionStatus) => {
   if (state !== 'connected') return t('actionTitleDisconnected');
@@ -34,7 +36,7 @@ const showStatus = (status: ConnectionStatus) => {
 };
 
 const analytics = new Analytics({
-  apiKey: import.meta.env.VITE_POSTHOG_KEY,
+  apiKey: usageAnalyticsKey(browser, import.meta.env.VITE_POSTHOG_KEY),
   host: import.meta.env.VITE_POSTHOG_HOST ?? 'https://eu.i.posthog.com',
   version: chrome.runtime.getManifest().version,
   storage: chrome.storage.local,
@@ -67,7 +69,13 @@ const asks: AskManager = new AskManager({
   prompt: pagePrompt(),
   tabs: chrome.tabs,
   focusWindow: (windowId) => chrome.windows.update(windowId, { focused: true }),
-  ...(notifications && { notifier: chromeAskNotifier(notifications, (askId) => void asks.reveal(askId)) }),
+  ...(notifications && {
+    notifier: chromeAskNotifier(
+      notifications,
+      (askId) => void asks.reveal(askId),
+      (options) => notificationOptions(browser, options),
+    ),
+  }),
 });
 chrome.tabs.onRemoved.addListener((tabId) => asks.tabClosed(tabId));
 
@@ -81,7 +89,7 @@ const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo
   const started = Date.now();
   try {
     await refuseOwnPages(method, params, { origin: chrome.runtime.getURL(''), getTab: (tabId) => chrome.tabs.get(tabId) });
-    const result = await dispatch(method, params);
+    const result = await dispatch(method, params, browser);
     void usage.toolCalled({ method, params, agent, result, durationMs: Date.now() - started });
     return result;
   } catch (error) {
@@ -114,6 +122,7 @@ const client = new BridgeClient(
       /* no welcome page open */
     });
   },
+  { keepAwake: keepAwake(browser, chrome.runtime) },
 );
 
 const syncUninstallSurvey = async () => {

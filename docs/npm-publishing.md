@@ -8,7 +8,7 @@ npm shows `packages/server/README.md` on the package page, and searches the `des
 
 ## Release order
 
-Release the extension to the stores first and publish the npm package last, once the new extension version is live in every store it is published in: the Chrome Web Store and, once the Safari app is released, the Mac App Store. Approved or pending review is not enough.
+Release the extension to the stores first and publish the npm package last, once the new extension version is live in every store it is published in: the Chrome Web Store and, once the Safari app is released, the Mac App Store, and addons.mozilla.org once the Firefox extension is listed there. Approved or pending review is not enough. The first Firefox release is the one exception, because servers from before Firefox support refuse its connection; see [firefox.md](firefox.md#release-order).
 
 A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y agent-browser-bridge-mcp@latest`. The extension takes days to get through store review. A server published first would talk to the old extension for that whole time.
 

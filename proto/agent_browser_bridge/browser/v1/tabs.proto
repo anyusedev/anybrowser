@@ -23,7 +23,7 @@ message Tab {
   int32 index = 3;
   optional string title = 4;
   optional string url = 5;
-  optional int32 group_id = 6;
+  optional int64 group_id = 6;
   bool pinned = 7;
   bool active = 8;
   bool audible = 9;
@@ -35,7 +35,7 @@ message Tab {
 
 message TabsServiceListRequest {
   optional int32 window_id = 1;
-  optional int32 group_id = 2;
+  optional int64 group_id = 2;
   optional string title = 3;
   repeated string url = 4;
   optional bool active = 5;

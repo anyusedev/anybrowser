@@ -4,7 +4,7 @@ import { FeatureSet_FieldPresence, ValueSchema, type Value } from '@bufbuild/pro
 
 type Fields = Record<string, unknown>;
 
-const NO_GROUP = -1;
+const NO_GROUP = -1n;
 const STRUCT = 'google.protobuf.Struct';
 const VALUE = 'google.protobuf.Value';
 

@@ -18,9 +18,10 @@ import { ReadingListService } from './gen/agent_browser_bridge/chrome/v1/reading
 import { TabGroupsService } from './gen/agent_browser_bridge/chrome/v1/tab_groups_pb.ts';
 import { TabsService as ChromeTabsService } from './gen/agent_browser_bridge/chrome/v1/tabs_pb.ts';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askBrowsers } from './ask.ts';
+import { browserApis, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatBrowsers } from './chat.ts';
 import { messageFromJson, messageToJson } from './mapping.ts';
-import { browserApis, SET_INSTANCE_NAME_METHOD, type Browser } from './tools.ts';
+import { SET_INSTANCE_NAME_METHOD } from './tools.ts';
 
 export const apiServicesNewestFirst: readonly DescService[] = [
   WindowsService,
@@ -116,9 +117,7 @@ const methodsOf = (browser: Browser): ReadonlySet<string> =>
 
 export function servicesFor(browser: Browser): string[] {
   const methods = methodsOf(browser);
-  const packages = ['browser', browser].map((name) => `agent_browser_bridge.${name}.`);
   return apiServicesNewestFirst
-    .filter(({ typeName }) => packages.some((prefix) => typeName.startsWith(prefix)))
     .filter((service) => service.methods.some((rpc) => methods.has(methodOf(rpcNameOf(rpc)))))
     .map(({ typeName }) => typeName);
 }

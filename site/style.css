@@ -89,6 +89,7 @@ h2, h3, h4 { scroll-margin-top: 16px; }
 .landing article { padding-bottom: 72px; }
 .landing article > * { max-width: 44rem; }
 .landing article > p:has(> img) { max-width: none; margin: 28px 0; }
+.landing article > table { max-width: none; }
 .landing h2 { margin: 3.2em 0 0.7em; font-size: 1.9rem; line-height: 1.15; letter-spacing: -0.02em; }
 .landing h3 { margin: 2em 0 0.6em; }
 

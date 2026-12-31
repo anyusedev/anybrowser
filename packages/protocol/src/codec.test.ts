@@ -1,10 +1,10 @@
 import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
 import { describe, expect, it } from 'vitest';
 import { servicesFor } from './api.ts';
+import type { Browser } from './browsers.ts';
 import { chooseSubprotocol, EXTENSION_SUBPROTOCOLS, extensionCodec, JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL, serverCodec } from './codec.ts';
 import { ExtensionMessageSchema, ServerMessageSchema } from './gen/agent_browser_bridge/bridge/v1/bridge_pb.ts';
 import type { AgentSession, ExtensionToServer, HelloMessage, ServerToExtension } from './messages.ts';
-import type { Browser } from './tools.ts';
 
 const hello: HelloMessage = { type: 'hello', protocolVersion: 1, extensionVersion: '1.0.0', userAgent: 'test', browser: 'chrome', instanceId: 'abc', label: 'Chrome', name: 'Work' };
 const agent: AgentSession = {

@@ -28,7 +28,7 @@ message PlannedGroup {
 
 message PlanAction {
   PlanActionType action = 1;
-  optional int32 group_id = 2;
+  optional int64 group_id = 2;
   optional string title = 3;
   optional int32 window_id = 4;
   repeated int32 tab_ids = 5;
@@ -36,7 +36,7 @@ message PlanAction {
 
 message AppliedGroup {
   string title = 1;
-  int32 group_id = 2;
+  int64 group_id = 2;
   int32 tab_count = 3;
 }
 
