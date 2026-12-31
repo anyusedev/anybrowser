@@ -85,3 +85,35 @@ npm run build:firefox -w agent-browser-bridge-extension
 ```
 
 In Firefox, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `packages/extension/dist-firefox/manifest.json`. Firefox removes a temporary add-on when it quits. Then connect your agent as above. [docs/firefox.md](docs/firefox.md) lists what works in Firefox and what does not.
+
+## Supported extension APIs
+
+Agents reach these browser extension APIs through MCP tools named after the browser, the API and the method, such as `chrome_tabs_list` or `firefox_bookmarks_search`.
+
+| API | Methods | Chrome | Firefox | Safari |
+| --- | --- | --- | --- | --- |
+| `windows` | `list`, `create`, `update`, `remove` | Yes | Yes | Yes |
+| `tabs` | `list`, `create`, `navigate`, `waitFor`, `update`, `move`, `duplicate`, `close` | Yes | Yes | Yes |
+| `tabs` | `group`, `ungroup`, `discard` | Yes | Yes | No |
+| `tabGroups` | `list`, `update`, `move` | Yes | Yes | No |
+| `history` | `search`, `getVisits` | Yes | Yes | No |
+| `sessions` | `getRecentlyClosed`, `restore` | Yes | Yes | No |
+| `sessions` | `getDevices` | Yes | No | No |
+| `bookmarks` | `search`, `getRecent`, `getChildren`, `getSubTree`, `create`, `update`, `move`, `remove`, `removeTree` | Yes | Yes | No |
+| `downloads` | `search`, `download`, `show`, `erase` | Yes | Yes | No |
+| `topSites` | `get` | Yes | Yes | No |
+| `search` | `query` | Yes | Yes | No |
+| `notifications` | `create`, `clear` | Yes | Yes | No |
+| `readingList` | `query`, `addEntry`, `updateEntry`, `removeEntry` | Yes | No | No |
+| `debugger`, as `page` | `snapshot`, `click`, `hover`, `type`, `pressKey`, `scroll`, `screenshot`, `waitFor`, `evaluate`, `listTools`, `callTool` | Yes | No | No |
+| `debugger`, as `cdp` | `send`, `detach` | Yes | No | No |
+
+Some features combine several APIs:
+
+| Feature | Tools | Chrome | Firefox | Safari |
+| --- | --- | --- | --- | --- |
+| Tab plans with undo | `plan_apply`, `plan_undo` | Yes | Yes | No |
+| [Asking you in the page](docs/asking.md) | `browser_ask_user` | Yes | Yes | Yes |
+| [Chat panel](docs/chat.md) | `browser_chat_send`, `browser_chat_receive` | Yes | No | No |
+
+[docs/firefox.md](docs/firefox.md) lists where Firefox behaves differently from Chrome.
