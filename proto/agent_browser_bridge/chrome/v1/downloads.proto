@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package agent_browser_bridge.chrome.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service DownloadsService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Search(DownloadsServiceSearchRequest) returns (DownloadsServiceSearchResponse);
+  rpc Download(DownloadsServiceDownloadRequest) returns (DownloadsServiceDownloadResponse);
+  rpc Show(DownloadsServiceShowRequest) returns (DownloadsServiceShowResponse);
+  rpc Erase(DownloadsServiceEraseRequest) returns (DownloadsServiceEraseResponse);
+}
+
+enum DownloadState {
+  DOWNLOAD_STATE_UNSPECIFIED = 0;
+  DOWNLOAD_STATE_IN_PROGRESS = 1;
+  DOWNLOAD_STATE_INTERRUPTED = 2;
+  DOWNLOAD_STATE_COMPLETE = 3;
+}
+
+enum FilenameConflictAction {
+  FILENAME_CONFLICT_ACTION_UNSPECIFIED = 0;
+  FILENAME_CONFLICT_ACTION_UNIQUIFY = 1;
+  FILENAME_CONFLICT_ACTION_OVERWRITE = 2;
+  FILENAME_CONFLICT_ACTION_PROMPT = 3;
+}
+
+message DownloadItem {
+  int32 id = 1;
+  string url = 2;
+  optional string final_url = 3;
+  optional string referrer = 4;
+  string filename = 5;
+  optional string mime = 6;
+  optional string danger = 7;
+  string start_time = 8;
+  optional string end_time = 9;
+  optional string estimated_end_time = 10;
+  DownloadState state = 11;
+  optional string error = 12;
+  bool paused = 13;
+  bool can_resume = 14;
+  bool exists = 15;
+  bool incognito = 16;
+  int64 bytes_received = 17;
+  int64 total_bytes = 18;
+  int64 file_size = 19;
+  optional string by_extension_id = 20;
+  optional string by_extension_name = 21;
+}
+
+message DownloadsServiceSearchRequest {
+  optional int32 id = 1;
+  repeated string query = 2;
+  optional string started_after = 3;
+  optional string started_before = 4;
+  optional string filename_regex = 5;
+  optional string url_regex = 6;
+  optional string mime = 7;
+  DownloadState state = 8;
+  optional bool exists = 9;
+  repeated string order_by = 10;
+  optional int32 limit = 11;
+}
+
+message DownloadsServiceSearchResponse {
+  repeated DownloadItem items = 1;
+}
+
+message DownloadsServiceDownloadRequest {
+  string url = 1;
+  optional string filename = 2;
+  FilenameConflictAction conflict_action = 3;
+}
+
+message DownloadsServiceDownloadResponse {
+  int32 download_id = 1;
+}
+
+message DownloadsServiceShowRequest {
+  int32 download_id = 1;
+}
+
+message DownloadsServiceShowResponse {
+  int32 shown = 1;
+}
+
+message DownloadsServiceEraseRequest {
+  int32 download_id = 1;
+}
+
+message DownloadsServiceEraseResponse {
+  repeated int32 erased = 1;
+}

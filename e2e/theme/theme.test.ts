@@ -15,6 +15,7 @@ afterAll(async () => {
 const PAGES = [
   { name: 'chat panel', path: 'src/sidepanel/index.html', ready: '#empty' },
   { name: 'options page', path: 'src/welcome/index.html', ready: '#status[data-state="connected"]' },
+  { name: 'activity log', path: 'src/audit/index.html', ready: '#retention option' },
 ];
 
 const style = (page: Page, selector: string, property: string) =>
@@ -42,7 +43,7 @@ describe('light and dark appearance', () => {
       const page = await harness.context.newPage();
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(`chrome-extension://${harness.extensionId}/${path}`);
-      await page.waitForSelector(ready);
+      await page.waitForSelector(ready, { state: 'attached' });
 
       const light = await themeOf(page, 'light');
       const dark = await themeOf(page, 'dark');
@@ -63,7 +64,7 @@ describe('light and dark appearance', () => {
       PAGES.map(async ({ path, ready }) => {
         const page = await harness.context.newPage();
         await page.goto(`chrome-extension://${harness.extensionId}/${path}`);
-        await page.waitForSelector(ready);
+        await page.waitForSelector(ready, { state: 'attached' });
         return page;
       }),
     );

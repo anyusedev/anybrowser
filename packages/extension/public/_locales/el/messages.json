@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 χρειάζεται την απάντησή σας"
+  },
+  "auditTitle": {
+    "message": "Αρχείο καταγραφής δραστηριότητας"
+  },
+  "auditHint": {
+    "message": "Κάθε κλήση των πρακτόρων σας προς αυτό το πρόγραμμα περιήγησης. Το αρχείο παραμένει σε αυτήν τη συσκευή."
+  },
+  "auditKeepFor": {
+    "message": "Διατήρηση εγγραφών για"
+  },
+  "auditSearch": {
+    "message": "Αναζήτηση"
+  },
+  "auditExport": {
+    "message": "Εξαγωγή"
+  },
+  "auditClear": {
+    "message": "Διαγραφή αρχείου"
+  },
+  "auditClearConfirm": {
+    "message": "Κάντε ξανά κλικ για διαγραφή όλων των εγγραφών"
+  },
+  "auditCleared": {
+    "message": "Το αρχείο διαγράφηκε"
+  },
+  "auditEmpty": {
+    "message": "Δεν έχουν καταγραφεί ακόμη κλήσεις."
+  },
+  "auditNoMatch": {
+    "message": "Καμία κλήση δεν αντιστοιχεί στην αναζήτησή σας."
+  },
+  "auditShowOlder": {
+    "message": "Εμφάνιση παλαιότερων"
+  },
+  "auditFailed": {
+    "message": "Απέτυχε"
+  },
+  "auditUnfinished": {
+    "message": "Δεν ολοκληρώθηκε"
+  },
+  "auditPrivate": {
+    "message": "Ιδιωτικό παράθυρο"
+  },
+  "auditUnknownAgent": {
+    "message": "Άγνωστος πράκτορας"
   }
 }

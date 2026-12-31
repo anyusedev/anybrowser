@@ -47,7 +47,7 @@ Read and update Chrome tab groups, including names, colours, collapsed state and
 
 ### storage
 
-Store the previous tab and group layout in session storage for undo. Local storage retains the browser instance identifier, analytics preference, random analytics installation identifier and analytics timing state across service-worker restarts.
+Store the previous tab and group layout in session storage for undo. Local storage retains the browser instance identifier, analytics preference, random analytics installation identifier and analytics timing state across service-worker restarts, and how long to keep the activity log. The activity log itself, a record of the calls agents make so the user can audit them, is kept in the extension's IndexedDB on the device.
 
 ### history
 
@@ -104,6 +104,8 @@ The submitted 0.3.0 dashboard selected Web history, User activity and Website co
 - Web history: tab titles, URLs and window/tab metadata are returned to the connected agent through the local bridge.
 - User activity: release builds send usage events, tool names, success/failure, timing and counts to PostHog EU. Analytics excludes tab titles, URLs, page contents and tool parameters/results.
 - Website content: page tools return accessibility trees, form values, screenshots, JavaScript results and DevTools Protocol results to the connected agent.
+
+Since the activity log was added, the extension also keeps tool names, parameters, tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere.
 
 Review additional categories before the next submission: analytics uses a persistent random installation identifier and the service receives an IP address. Page tools can also return personal communications, account details, financial or health information, authentication information and other sensitive data present in the requested page. The three selections above record what was submitted, not a claim that other categories can never be processed.
 

@@ -331,5 +331,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 necessita la teva resposta"
+  },
+  "auditTitle": {
+    "message": "Registre d'activitat"
+  },
+  "auditHint": {
+    "message": "Totes les crides que els teus agents fan a aquest navegador. El registre es queda en aquest dispositiu."
+  },
+  "auditKeepFor": {
+    "message": "Conserva les entrades durant"
+  },
+  "auditSearch": {
+    "message": "Cerca"
+  },
+  "auditExport": {
+    "message": "Exporta"
+  },
+  "auditClear": {
+    "message": "Esborra el registre"
+  },
+  "auditClearConfirm": {
+    "message": "Torna a fer clic per suprimir totes les entrades"
+  },
+  "auditCleared": {
+    "message": "Registre esborrat"
+  },
+  "auditEmpty": {
+    "message": "Encara no s'ha registrat cap crida."
+  },
+  "auditNoMatch": {
+    "message": "Cap crida coincideix amb la cerca."
+  },
+  "auditShowOlder": {
+    "message": "Mostra'n d'anteriors"
+  },
+  "auditFailed": {
+    "message": "Ha fallat"
+  },
+  "auditUnfinished": {
+    "message": "No s'ha completat"
+  },
+  "auditPrivate": {
+    "message": "Finestra privada"
+  },
+  "auditUnknownAgent": {
+    "message": "Agent desconegut"
   }
 }

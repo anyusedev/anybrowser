@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 очаква вашия отговор"
+  },
+  "auditTitle": {
+    "message": "Дневник на активността"
+  },
+  "auditHint": {
+    "message": "Всяко извикване от вашите агенти към този браузър. Дневникът остава на това устройство."
+  },
+  "auditKeepFor": {
+    "message": "Запазване на записите за"
+  },
+  "auditSearch": {
+    "message": "Търсене"
+  },
+  "auditExport": {
+    "message": "Експортиране"
+  },
+  "auditClear": {
+    "message": "Изчистване на дневника"
+  },
+  "auditClearConfirm": {
+    "message": "Кликнете отново, за да изтриете всички записи"
+  },
+  "auditCleared": {
+    "message": "Дневникът е изчистен"
+  },
+  "auditEmpty": {
+    "message": "Все още няма записани извиквания."
+  },
+  "auditNoMatch": {
+    "message": "Няма извиквания, които съответстват на търсенето."
+  },
+  "auditShowOlder": {
+    "message": "Показване на по-стари"
+  },
+  "auditFailed": {
+    "message": "Неуспешно"
+  },
+  "auditUnfinished": {
+    "message": "Незавършено"
+  },
+  "auditPrivate": {
+    "message": "Частен прозорец"
+  },
+  "auditUnknownAgent": {
+    "message": "Неизвестен агент"
   }
 }
