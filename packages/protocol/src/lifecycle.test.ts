@@ -105,6 +105,12 @@ describe('lifecycleProblems', () => {
     ]);
   });
 
+  it('refuses marks for a release after the next one', () => {
+    expect(problems({ service: { since: '1.2.0' } })).toEqual(['test.v1.ItemsService says 1.2.0, but the next release is 1.1.0']);
+    expect(problems({ field: { since: '1.1.1' } })).toEqual(['test.v1.Item.color says 1.1.1, but the next release is 1.1.0']);
+    expect(problems({ method: { deprecated: true, deprecatedSince: '2.0.0' } })).toEqual(['test.v1.ItemsService/Get says 2.0.0, but the next release is 1.1.0']);
+  });
+
   it('points out what is overdue for removal', () => {
     expect(problems({ field: { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.2.0' } }, '1.2.0')).toEqual(['test.v1.Item.color was due to be removed in 1.2.0']);
   });

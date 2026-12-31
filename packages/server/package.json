@@ -1,6 +1,6 @@
 {
   "name": "agent-browser-bridge-mcp",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "MCP server that lets Claude Code, Cursor, VS Code and other AI agents work in your own Chrome, with your tabs, signed-in pages, history and bookmarks, through the Agent Browser Bridge extension.",
   "keywords": [
     "mcp",
@@ -10,6 +10,7 @@
     "chrome",
     "chrome-extension",
     "safari",
+    "firefox",
     "tabs",
     "browser-automation",
     "ai-agent",
