@@ -30,6 +30,7 @@ export const PAGES: PageConfig[] = [
   { source: 'README.md', slug: '', label: 'Overview' },
   { source: 'docs/chat.md', slug: 'docs/chat/', label: 'Chat from the side panel' },
   { source: 'docs/sessions.md', slug: 'docs/sessions/', label: 'Agent sessions' },
+  { source: 'docs/activity-log.md', slug: 'docs/activity-log/', label: 'Activity log' },
   { source: 'docs/profiles.md', slug: 'docs/profiles/', label: 'Browsers and profiles' },
   { source: 'docs/waiting.md', slug: 'docs/waiting/', label: 'Waiting for the user' },
   { source: 'docs/updates.md', slug: 'docs/updates/', label: 'Updates without restarts' },

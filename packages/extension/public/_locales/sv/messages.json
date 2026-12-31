@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 behöver ditt svar"
+  },
+  "auditTitle": {
+    "message": "Aktivitetslogg"
+  },
+  "auditHint": {
+    "message": "Alla anrop som dina agenter gör till den här webbläsaren. Loggen stannar på den här enheten."
+  },
+  "auditKeepFor": {
+    "message": "Behåll poster i"
+  },
+  "auditSearch": {
+    "message": "Sök"
+  },
+  "auditExport": {
+    "message": "Exportera"
+  },
+  "auditClear": {
+    "message": "Rensa loggen"
+  },
+  "auditClearConfirm": {
+    "message": "Klicka igen för att radera alla poster"
+  },
+  "auditCleared": {
+    "message": "Loggen har rensats"
+  },
+  "auditEmpty": {
+    "message": "Inga anrop har registrerats än."
+  },
+  "auditNoMatch": {
+    "message": "Inga anrop matchar din sökning."
+  },
+  "auditShowOlder": {
+    "message": "Visa äldre"
+  },
+  "auditFailed": {
+    "message": "Misslyckades"
+  },
+  "auditUnfinished": {
+    "message": "Inte slutfört"
+  },
+  "auditPrivate": {
+    "message": "Privat fönster"
+  },
+  "auditUnknownAgent": {
+    "message": "Okänd agent"
   }
 }

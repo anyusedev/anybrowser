@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 আপনার উত্তরের অপেক্ষায় আছে"
+  },
+  "auditTitle": {
+    "message": "কার্যকলাপের লগ"
+  },
+  "auditHint": {
+    "message": "আপনার এজেন্টরা এই ব্রাউজারে যেসব কল করে তার প্রতিটি। লগটি এই ডিভাইসেই থাকে।"
+  },
+  "auditKeepFor": {
+    "message": "এন্ট্রি রাখার সময়"
+  },
+  "auditSearch": {
+    "message": "খুঁজুন"
+  },
+  "auditExport": {
+    "message": "এক্সপোর্ট করুন"
+  },
+  "auditClear": {
+    "message": "লগ মুছুন"
+  },
+  "auditClearConfirm": {
+    "message": "সব এন্ট্রি মুছতে আবার ক্লিক করুন"
+  },
+  "auditCleared": {
+    "message": "লগ মুছে ফেলা হয়েছে"
+  },
+  "auditEmpty": {
+    "message": "এখনও কোনো কল রেকর্ড করা হয়নি।"
+  },
+  "auditNoMatch": {
+    "message": "আপনার সার্চের সাথে কোনো কল মেলেনি।"
+  },
+  "auditShowOlder": {
+    "message": "আরও পুরনো দেখুন"
+  },
+  "auditFailed": {
+    "message": "ব্যর্থ হয়েছে"
+  },
+  "auditUnfinished": {
+    "message": "শেষ হয়নি"
+  },
+  "auditPrivate": {
+    "message": "ব্যক্তিগত উইন্ডো"
+  },
+  "auditUnknownAgent": {
+    "message": "অজানা এজেন্ট"
   }
 }

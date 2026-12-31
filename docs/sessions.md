@@ -31,4 +31,4 @@ Desktop's Code sessions also keep the tool list they got when Desktop started th
 
 ## Privacy
 
-Session details stay on your computer: the bridge sends them to the extension over `127.0.0.1`, and the extension only displays them. Usage analytics still include only the agent's name and version, never the project or session id. See [PRIVACY.md](../PRIVACY.md).
+Session details stay on your computer: the bridge sends them to the extension over `127.0.0.1`, and the extension shows them and saves them with each call in the [activity log](activity-log.md). Usage analytics still include only the agent's name and version, never the project or session id. See [PRIVACY.md](../PRIVACY.md).

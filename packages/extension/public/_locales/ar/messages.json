@@ -367,5 +367,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 بحاجة إلى إجابتك"
+  },
+  "auditTitle": {
+    "message": "سجلّ النشاط"
+  },
+  "auditHint": {
+    "message": "كل استدعاء يجريه وكلاؤك لهذا المتصفح. يبقى السجلّ على هذا الجهاز."
+  },
+  "auditKeepFor": {
+    "message": "الاحتفاظ بالإدخالات لمدة"
+  },
+  "auditSearch": {
+    "message": "بحث"
+  },
+  "auditExport": {
+    "message": "تصدير"
+  },
+  "auditClear": {
+    "message": "محو السجلّ"
+  },
+  "auditClearConfirm": {
+    "message": "انقر مرة أخرى لحذف كل الإدخالات"
+  },
+  "auditCleared": {
+    "message": "تم محو السجلّ"
+  },
+  "auditEmpty": {
+    "message": "لم يتم تسجيل أي استدعاءات بعد."
+  },
+  "auditNoMatch": {
+    "message": "لا توجد استدعاءات تطابق بحثك."
+  },
+  "auditShowOlder": {
+    "message": "عرض الأقدم"
+  },
+  "auditFailed": {
+    "message": "تعذّر التنفيذ"
+  },
+  "auditUnfinished": {
+    "message": "لم يكتمل"
+  },
+  "auditPrivate": {
+    "message": "نافذة خاصة"
+  },
+  "auditUnknownAgent": {
+    "message": "وكيل غير معروف"
   }
 }

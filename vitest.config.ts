@@ -17,6 +17,8 @@ export default defineConfig({
         '**/*.test.ts',
         '**/*.d.ts',
         'packages/extension/src/test/**',
+        'packages/extension/src/audit/main.ts',
+        'packages/extension/src/background/auditStore.ts',
         'packages/extension/src/background/index.ts',
         'packages/extension/src/background/handlers.ts',
         'packages/extension/src/background/navigation.ts',

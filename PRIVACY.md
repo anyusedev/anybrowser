@@ -1,6 +1,6 @@
 # Agent Browser Bridge privacy policy
 
-Last updated: 23 November 2026
+Last updated: 31 December 2026
 
 Agent Browser Bridge connects your browser's tabs, tab groups and web pages to an MCP-compatible agent through a bridge server running on your computer. It runs in Chrome, in other Chromium browsers such as Edge and Brave, and in Safari. Safari offers fewer tools, so less information is used there; see [Safari](#safari).
 
@@ -20,13 +20,21 @@ When an agent asks you to confirm something with `browser_ask_user`, the extensi
 
 When an agent uses the chat panel, the extension keeps that conversation in Chrome session storage: the messages the agent and you write, when they were sent, the name of the agent session, and the id and name the agent chose for the conversation. Each message you send also includes the title and URL of the tab you were looking at. Your messages go only to the agent session the conversation belongs to, through the local bridge. Chrome clears the conversations when the browser session ends or the extension updates or reloads, the extension removes a conversation a day after it ended or its agent disconnected, and you can remove a conversation from the panel. Chat messages are not included in usage analytics.
 
-The local bridge also tells the extension which agent sessions are connected, so the setup page can list them. For each session this includes the name and version the agent reports for itself, a random session identifier, when the session started, the name and path of the project folder the agent is working in, the last browser tool it used and when, how many tool calls it made, and which browser profiles it used. The extension only shows this on its own pages; it is not stored and not included in usage analytics.
+The local bridge also tells the extension which agent sessions are connected, so the setup page can list them. For each session this includes the name and version the agent reports for itself, a random session identifier, when the session started, the name and path of the project folder the agent is working in, the last browser tool it used and when, how many tool calls it made, and which browser profiles it used. The extension shows this on its own pages and does not include it in usage analytics. It stores the agent's details with each call in the activity log described below, but not the last-used tool, the call count or the profiles used.
+
+### Activity log
+
+So that you can check what agents did, the extension keeps a log of the calls it receives, in its own storage on your device. For each call it records the time; the tool; the agent's name and version, session identifier, start time, project folder and bridge server version; the titles and URLs of the tabs the call acted on; the parameters the agent sent, such as addresses, search words, scripts, chat messages and questions to you; how long it took; whether it succeeded, with the error message if not; how long the result was; and your answer when an agent asked you to confirm something.
+
+The log does not contain what a call returned, such as page contents, screenshots, history or your chat replies. Text typed with the typing tools is replaced by its length, but text an agent puts in a script or another parameter is recorded. For calls that act only in incognito or private windows, the log leaves out titles, URLs, parameters and error messages.
+
+Entries are deleted after 7 days. You can choose 1, 7, 30 or 90 days, export the log to a file, or clear it on the activity log page, which the setup page links to. The log never leaves your device unless you export it, and it is not included in usage analytics. Removing the extension deletes it.
 
 ### Safari
 
 In Safari the extension has window and tab tools only. A connected agent can list, open, focus, resize and close windows, and list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a popover in a page. For this the extension can send tab titles and URLs, tab and window identifiers, and tab order and state to the local bridge, together with the extension version and browser user-agent string in the connection handshake. Safari gives the extension a tab's title and URL only for websites you have allowed the extension on.
 
-The history, sessions, bookmarks, Reading List, downloads, most-visited-sites, search, notification, tab-group and page tools do not exist in Safari. The extension does not read page content, browsing history, bookmarks or downloads there, and it keeps no undo snapshot. The list of connected agent sessions, where information goes, and usage analytics work as described in the rest of this policy.
+The history, sessions, bookmarks, Reading List, downloads, most-visited-sites, search, notification, tab-group and page tools do not exist in Safari. The extension does not read page content, browsing history, bookmarks or downloads there, and it keeps no undo snapshot. The list of connected agent sessions, the activity log, where information goes, and usage analytics work as described in the rest of this policy.
 
 ## Where information goes
 
@@ -68,7 +76,7 @@ Browser information is used to provide the extension's single purpose: letting y
 
 ## Your choices
 
-You control which agent you connect and its permissions. A connected agent can request browser information, including your browsing history and the tabs on your other signed-in devices; open, change, move, group, unload or close tabs and windows; reopen closed tabs; change your bookmarks and Reading List; start downloads; search with your default search engine; show you notifications; and read pages and act in them as you, including submitting forms. Chrome shows a banner while the extension is attached to a page; cancelling it detaches the extension from that tab. In Safari a connected agent can only list, open, focus, resize and close windows, list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a page. Disconnect the agent or stop the local MCP server to stop bridge communication; disable or uninstall the extension to stop its operation. Removing the extension removes its extension storage, including the analytics identifier. Consult your agent provider about deleting information it has received.
+You control which agent you connect and its permissions. A connected agent can request browser information, including your browsing history and the tabs on your other signed-in devices; open, change, move, group, unload or close tabs and windows; reopen closed tabs; change your bookmarks and Reading List; start downloads; search with your default search engine; show you notifications; and read pages and act in them as you, including submitting forms. Chrome shows a banner while the extension is attached to a page; cancelling it detaches the extension from that tab. In Safari a connected agent can only list, open, focus, resize and close windows, list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a page. Disconnect the agent or stop the local MCP server to stop bridge communication; disable or uninstall the extension to stop its operation. Removing the extension removes its extension storage, including the analytics identifier and the activity log. Consult your agent provider about deleting information it has received.
 
 ## Changes and contact
 

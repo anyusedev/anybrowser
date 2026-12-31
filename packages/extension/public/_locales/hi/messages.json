@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 आपके जवाब का इंतज़ार कर रहा है"
+  },
+  "auditTitle": {
+    "message": "गतिविधि लॉग"
+  },
+  "auditHint": {
+    "message": "आपके एजेंट इस ब्राउज़र को जो भी कॉल करते हैं, वे सभी। यह लॉग इसी डिवाइस पर रहता है।"
+  },
+  "auditKeepFor": {
+    "message": "एंट्री रखने की अवधि"
+  },
+  "auditSearch": {
+    "message": "खोजें"
+  },
+  "auditExport": {
+    "message": "एक्सपोर्ट करें"
+  },
+  "auditClear": {
+    "message": "लॉग मिटाएं"
+  },
+  "auditClearConfirm": {
+    "message": "सभी एंट्री मिटाने के लिए फिर से क्लिक करें"
+  },
+  "auditCleared": {
+    "message": "लॉग मिटाया गया"
+  },
+  "auditEmpty": {
+    "message": "अभी तक कोई कॉल रिकॉर्ड नहीं हुई है।"
+  },
+  "auditNoMatch": {
+    "message": "आपकी खोज से मेल खाने वाली कोई कॉल नहीं है।"
+  },
+  "auditShowOlder": {
+    "message": "पुरानी दिखाएं"
+  },
+  "auditFailed": {
+    "message": "विफल"
+  },
+  "auditUnfinished": {
+    "message": "पूरी नहीं हुई"
+  },
+  "auditPrivate": {
+    "message": "निजी विंडो"
+  },
+  "auditUnknownAgent": {
+    "message": "अज्ञात एजेंट"
   }
 }

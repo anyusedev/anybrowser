@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 మీ సమాధానం కోసం వేచి ఉంది"
+  },
+  "auditTitle": {
+    "message": "కార్యకలాపాల లాగ్"
+  },
+  "auditHint": {
+    "message": "మీ ఏజెంట్లు ఈ బ్రౌజర్‌కు చేసే ప్రతి కాల్. లాగ్ ఈ పరికరంలోనే ఉంటుంది."
+  },
+  "auditKeepFor": {
+    "message": "ఎంట్రీలను ఉంచే వ్యవధి"
+  },
+  "auditSearch": {
+    "message": "వెతకండి"
+  },
+  "auditExport": {
+    "message": "ఎగుమతి చేయండి"
+  },
+  "auditClear": {
+    "message": "లాగ్‌ను తుడిచివేయండి"
+  },
+  "auditClearConfirm": {
+    "message": "అన్ని ఎంట్రీలను తొలగించడానికి మళ్లీ క్లిక్ చేయండి"
+  },
+  "auditCleared": {
+    "message": "లాగ్ తుడిచివేయబడింది"
+  },
+  "auditEmpty": {
+    "message": "ఇంకా కాల్స్ ఏవీ రికార్డ్ కాలేదు."
+  },
+  "auditNoMatch": {
+    "message": "మీ శోధనకు సరిపోయే కాల్స్ లేవు."
+  },
+  "auditShowOlder": {
+    "message": "పాతవి చూపండి"
+  },
+  "auditFailed": {
+    "message": "విఫలమైంది"
+  },
+  "auditUnfinished": {
+    "message": "పూర్తి కాలేదు"
+  },
+  "auditPrivate": {
+    "message": "ప్రైవేట్ విండో"
+  },
+  "auditUnknownAgent": {
+    "message": "తెలియని ఏజెంట్"
   }
 }

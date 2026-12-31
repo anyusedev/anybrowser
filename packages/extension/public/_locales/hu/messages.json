@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 az Ön válaszára vár"
+  },
+  "auditTitle": {
+    "message": "Tevékenységnapló"
+  },
+  "auditHint": {
+    "message": "Az ügynökei által ehhez a böngészőhöz intézett összes hívás. A napló ezen az eszközön marad."
+  },
+  "auditKeepFor": {
+    "message": "Bejegyzések megőrzése"
+  },
+  "auditSearch": {
+    "message": "Keresés"
+  },
+  "auditExport": {
+    "message": "Exportálás"
+  },
+  "auditClear": {
+    "message": "Napló törlése"
+  },
+  "auditClearConfirm": {
+    "message": "Kattintson újra az összes bejegyzés törléséhez"
+  },
+  "auditCleared": {
+    "message": "Napló törölve"
+  },
+  "auditEmpty": {
+    "message": "Még nincs rögzített hívás."
+  },
+  "auditNoMatch": {
+    "message": "Egyetlen hívás sem felel meg a keresésnek."
+  },
+  "auditShowOlder": {
+    "message": "Régebbiek megjelenítése"
+  },
+  "auditFailed": {
+    "message": "Sikertelen"
+  },
+  "auditUnfinished": {
+    "message": "Nem fejeződött be"
+  },
+  "auditPrivate": {
+    "message": "Privát ablak"
+  },
+  "auditUnknownAgent": {
+    "message": "Ismeretlen ügynök"
   }
 }
