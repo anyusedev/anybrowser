@@ -16,7 +16,7 @@ The server turns tool calls into extension API calls. An agent sees the same too
 | `agent_browser_bridge.chrome.v1` | Services only the Chrome extension offers: grouping and discarding tabs, tab groups, plans, history, sessions, bookmarks, downloads, top sites, the Reading List, search, notifications and the debugger |
 | `agent_browser_bridge.lifecycle.v1` | The options that record when something was added, deprecated and removed |
 
-A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. A service or message cannot move to another package once it is released, because its package is part of its name. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
+A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
 
 Each browser API namespace is a service, and each method has its own request and response message. Values whose shape the page or browser decides stay open: the result of `PageService.Evaluate`, page tool input and output, and debugger command parameters and results.
 
@@ -45,6 +45,12 @@ Extensions and servers update at different times, so each side works with the cu
 - **Breaking changes** get a new package version, such as `browser.v2`. The extension implements the old and new services side by side and lists both. The server uses the newest one it shares with the extension; `apiServicesNewestFirst` in `packages/protocol/src/api.ts` sets that order.
 
 The JSON protocol counts as the version before `v1`. It can go once no supported release needs it.
+
+### Renaming
+
+Encoded messages hold field numbers, not names, so renaming a message, a field or an enum value, or moving a message to another package, does not affect older extensions or servers. Never change or reuse a number. The TypeScript mapping matches fields and enum values to the tools' JSON by name, so rename them there too.
+
+Package, service and method names are different: `Hello.services` and `Request.method` send them as text. After a release, renaming one means supporting the old name next to the new one until no supported release uses it.
 
 ### Marking when something changed
 
