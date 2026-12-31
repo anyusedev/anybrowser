@@ -1,0 +1,89 @@
+syntax = "proto3";
+
+package agent_browser_bridge.browser.v1;
+
+import "agent_browser_bridge/browser/v1/tabs.proto";
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service WindowsService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc List(WindowsServiceListRequest) returns (WindowsServiceListResponse);
+  rpc Create(WindowsServiceCreateRequest) returns (WindowsServiceCreateResponse);
+  rpc Update(WindowsServiceUpdateRequest) returns (WindowsServiceUpdateResponse);
+  rpc Remove(WindowsServiceRemoveRequest) returns (WindowsServiceRemoveResponse);
+}
+
+enum WindowState {
+  WINDOW_STATE_UNSPECIFIED = 0;
+  WINDOW_STATE_NORMAL = 1;
+  WINDOW_STATE_MINIMIZED = 2;
+  WINDOW_STATE_MAXIMIZED = 3;
+  WINDOW_STATE_FULLSCREEN = 4;
+  WINDOW_STATE_LOCKED_FULLSCREEN = 5;
+}
+
+enum WindowType {
+  WINDOW_TYPE_UNSPECIFIED = 0;
+  WINDOW_TYPE_NORMAL = 1;
+  WINDOW_TYPE_POPUP = 2;
+  WINDOW_TYPE_PANEL = 3;
+  WINDOW_TYPE_APP = 4;
+  WINDOW_TYPE_DEVTOOLS = 5;
+}
+
+message Window {
+  optional int32 id = 1;
+  bool focused = 2;
+  WindowType type = 3;
+  WindowState state = 4;
+  bool incognito = 5;
+  int32 tab_count = 6;
+  optional string session_id = 7;
+  repeated Tab tabs = 8;
+}
+
+message WindowsServiceListRequest {}
+
+message WindowsServiceListResponse {
+  repeated Window windows = 1;
+}
+
+message WindowsServiceCreateRequest {
+  repeated string url = 1;
+  optional int32 tab_id = 2;
+  optional bool focused = 3;
+  WindowState state = 4;
+  optional bool incognito = 5;
+  optional int32 left = 6;
+  optional int32 top = 7;
+  optional int32 width = 8;
+  optional int32 height = 9;
+}
+
+message WindowsServiceCreateResponse {
+  Window window = 1;
+}
+
+message WindowsServiceUpdateRequest {
+  int32 window_id = 1;
+  optional bool focused = 2;
+  WindowState state = 3;
+  optional bool draw_attention = 4;
+  optional int32 left = 5;
+  optional int32 top = 6;
+  optional int32 width = 7;
+  optional int32 height = 8;
+}
+
+message WindowsServiceUpdateResponse {
+  Window window = 1;
+}
+
+message WindowsServiceRemoveRequest {
+  int32 window_id = 1;
+}
+
+message WindowsServiceRemoveResponse {
+  int32 closed = 1;
+}

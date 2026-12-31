@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package agent_browser_bridge.chrome.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service ReadingListService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Query(ReadingListServiceQueryRequest) returns (ReadingListServiceQueryResponse);
+  rpc AddEntry(ReadingListServiceAddEntryRequest) returns (ReadingListServiceAddEntryResponse);
+  rpc UpdateEntry(ReadingListServiceUpdateEntryRequest) returns (ReadingListServiceUpdateEntryResponse);
+  rpc RemoveEntry(ReadingListServiceRemoveEntryRequest) returns (ReadingListServiceRemoveEntryResponse);
+}
+
+message ReadingListEntry {
+  string url = 1;
+  string title = 2;
+  bool has_been_read = 3;
+  optional double creation_time = 4;
+  optional double last_update_time = 5;
+}
+
+message ReadingListServiceQueryRequest {
+  optional string url = 1;
+  optional string title = 2;
+  optional bool has_been_read = 3;
+}
+
+message ReadingListServiceQueryResponse {
+  repeated ReadingListEntry entries = 1;
+}
+
+message ReadingListServiceAddEntryRequest {
+  string url = 1;
+  string title = 2;
+  optional bool has_been_read = 3;
+}
+
+message ReadingListServiceAddEntryResponse {
+  ReadingListEntry added = 1;
+}
+
+message ReadingListServiceUpdateEntryRequest {
+  string url = 1;
+  optional string title = 2;
+  optional bool has_been_read = 3;
+}
+
+message ReadingListServiceUpdateEntryResponse {
+  ReadingListEntry entry = 1;
+}
+
+message ReadingListServiceRemoveEntryRequest {
+  string url = 1;
+}
+
+message ReadingListServiceRemoveEntryResponse {
+  string removed = 1;
+}
