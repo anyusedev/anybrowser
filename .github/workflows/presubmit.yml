@@ -27,6 +27,23 @@ jobs:
       - run: node packages/extension/scripts/build-firefox.mjs
       - run: npm run build:site
 
+  version:
+    name: Version is unreleased
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Compare with the latest GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RELEASED=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          node packages/extension/scripts/check-version.mjs "$RELEASED"
+
   e2e-chrome:
     name: End-to-end in Chromium
     runs-on: ubuntu-latest

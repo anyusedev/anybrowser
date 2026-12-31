@@ -271,7 +271,7 @@ describe('servicesFor', () => {
 });
 
 describe('API lifecycle', () => {
-  it('marks every part of the API correctly for the current release', () => {
+  it('marks every part of the API correctly for the next release', () => {
     expect(lifecycleProblems(apiServicesNewestFirst, extensionPackage.version)).toEqual([]);
   });
 });
