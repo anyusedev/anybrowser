@@ -1,0 +1,130 @@
+import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
+import { describe, expect, it } from 'vitest';
+import { servicesFor } from './api.ts';
+import type { Browser } from './browsers.ts';
+import { chooseSubprotocol, EXTENSION_SUBPROTOCOLS, extensionCodec, JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL, serverCodec } from './codec.ts';
+import { ExtensionMessageSchema, ServerMessageSchema } from './gen/agent_browser_bridge/bridge/v1/bridge_pb.ts';
+import type { AgentSession, ExtensionToServer, HelloMessage, ServerToExtension } from './messages.ts';
+
+const hello: HelloMessage = { type: 'hello', protocolVersion: 1, extensionVersion: '1.0.0', userAgent: 'test', browser: 'chrome', instanceId: 'abc', label: 'Chrome', name: 'Work' };
+const agent: AgentSession = {
+  serverVersion: '1.0.0',
+  client: { name: 'claude-code', version: '2.0' },
+  sessionId: 's1',
+  startedAt: 1789000000000,
+  project: { name: 'site', path: '/work/site' },
+  activity: { lastUsedAt: 1789000000001, lastTool: 'tabs.list', calls: 0, instances: [{ browser: 'chrome', instanceId: 'abc' }] },
+};
+const { activity: _activity, ...agentInfo } = agent;
+
+function pair(subprotocol = PROTOBUF_SUBPROTOCOL, browser: Browser = 'chrome') {
+  const server = serverCodec(subprotocol);
+  const extension = extensionCodec(subprotocol, servicesFor(browser));
+  const toServer = (message: ExtensionToServer) => server.decode(extension.encode(message));
+  const toExtension = (message: ServerToExtension) => extension.decode(server.encode(message));
+  return { server, extension, toServer, toExtension };
+}
+
+function introduced(browser: Browser = 'chrome') {
+  const both = pair(PROTOBUF_SUBPROTOCOL, browser);
+  both.toServer({ ...hello, browser });
+  return both;
+}
+
+describe('subprotocols', () => {
+  it('prefers protobuf, falls back to JSON and ignores others', () => {
+    expect(chooseSubprotocol(new Set(EXTENSION_SUBPROTOCOLS))).toBe(PROTOBUF_SUBPROTOCOL);
+    expect(chooseSubprotocol(new Set([JSON_SUBPROTOCOL]))).toBe(JSON_SUBPROTOCOL);
+    expect(chooseSubprotocol(new Set(['chat']))).toBe(false);
+  });
+
+  it('offers JSON first, which servers that do not know the protocols select', () => {
+    expect(EXTENSION_SUBPROTOCOLS[0]).toBe(JSON_SUBPROTOCOL);
+  });
+});
+
+describe.each([PROTOBUF_SUBPROTOCOL, JSON_SUBPROTOCOL, ''])('codecs for "%s"', (subprotocol) => {
+  it('carry every message from the extension', () => {
+    const { toServer } = pair(subprotocol);
+    const { instanceId: _id, label: _label, name: _name, ...anonymous } = hello;
+    for (const message of [hello, anonymous, { type: 'ping' }, { type: 'reloading' }, { type: 'response', id: '1', ok: false, error: 'No' }] as ExtensionToServer[]) {
+      expect(toServer(message)).toEqual(message);
+    }
+  });
+
+  it('carry every message from the server', () => {
+    const { toServer, toExtension } = pair(subprotocol);
+    toServer(hello);
+    const messages: ServerToExtension[] = [
+      { type: 'pong' },
+      { type: 'agents', agents: [] },
+      { type: 'agents', agents: [agent, { serverVersion: '1.0.0', client: null }] },
+      { type: 'request', id: '1', method: 'tabs.close', params: { tabIds: [1, 2] } },
+      { type: 'request', id: '2', method: 'cdp.send', params: { tabId: 1, method: 'Page.reload', params: {} }, agent: agentInfo },
+    ];
+    for (const message of messages) expect(toExtension(message)).toEqual(message);
+  });
+
+  it('carry results', () => {
+    const { toServer, toExtension } = pair(subprotocol);
+    toServer(hello);
+    toExtension({ type: 'request', id: '1', method: 'page.evaluate', params: { tabId: 1, expression: '1' } });
+    expect(toServer({ type: 'response', id: '1', ok: true, result: { value: null } })).toEqual({ type: 'response', id: '1', ok: true, result: { value: null } });
+  });
+
+  it('ignore frames they cannot read', () => {
+    const { server, extension } = pair(subprotocol);
+    for (const frame of ['{not json', '{"type":"unknown"}', new Uint8Array([255, 255]), new Uint8Array()]) {
+      expect(server.decode(frame)).toBeUndefined();
+      expect(extension.decode(frame)).toBeUndefined();
+    }
+  });
+});
+
+describe('protobuf codecs', () => {
+  it('names the typed method on the wire', () => {
+    const { server } = introduced();
+    const frame = server.encode({ type: 'request', id: '1', method: 'tabs.group', params: { tabIds: [1] } }) as Uint8Array;
+    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: 'agent_browser_bridge.chrome.v1.TabsService/Group' });
+  });
+
+  it('refuses methods whose service the browser did not offer', () => {
+    const { server } = introduced('safari');
+    expect(() => server.encode({ type: 'request', id: '1', method: 'tabs.list', params: {} })).not.toThrow();
+    expect(() => server.encode({ type: 'request', id: '2', method: 'tabs.group', params: { tabIds: [1] } })).toThrow('Unknown method: tabs.group');
+  });
+
+  it('passes on a method the extension does not have, so it can answer that it is unknown', () => {
+    const { extension } = pair();
+    const frame = toBinary(
+      ServerMessageSchema,
+      create(ServerMessageSchema, { message: { case: 'request', value: { id: '1', method: 'agent_browser_bridge.browser.v1.TabsService/Fold', payload: new Uint8Array([1]) } } }),
+    );
+    expect(extension.decode(frame)).toEqual({ type: 'request', id: '1', method: 'tabs.fold', params: undefined });
+  });
+
+  it('ignores a request whose parameters cannot be read', () => {
+    const { extension } = pair();
+    const value = { id: '1', method: 'agent_browser_bridge.browser.v1.TabsService/Close', payload: new Uint8Array([255]) };
+    expect(extension.decode(toBinary(ServerMessageSchema, create(ServerMessageSchema, { message: { case: 'request', value } })))).toBeUndefined();
+  });
+
+  it('reports a result that cannot be read', () => {
+    const { server, toExtension } = introduced();
+    toExtension({ type: 'request', id: '1', method: 'tabs.list', params: {} });
+    const value = { id: '1', outcome: { case: 'payload' as const, value: new Uint8Array([255]) } };
+    expect(server.decode(toBinary(ExtensionMessageSchema, create(ExtensionMessageSchema, { message: { case: 'response', value } })))).toEqual({
+      type: 'response',
+      id: '1',
+      ok: false,
+      error: "The browser's answer to tabs.list could not be read.",
+    });
+  });
+
+  it('ignores answers to requests it did not send', () => {
+    const { server, extension } = introduced();
+    const value = { id: '9', outcome: { case: 'payload' as const, value: new Uint8Array() } };
+    expect(server.decode(toBinary(ExtensionMessageSchema, create(ExtensionMessageSchema, { message: { case: 'response', value } })))).toBeUndefined();
+    expect(() => extension.encode({ type: 'response', id: '9', ok: true, result: {} })).toThrow('No request 9');
+  });
+});

@@ -1,4 +1,4 @@
-import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL } from '@agent-browser-bridge/protocol';
+import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL } from '../../packages/protocol/src/tools.ts';
 import type { Page } from 'playwright';
 import { refOf, type Harness, type Tab, type TabGroup } from '../../e2e/support/harness.ts';
 import type { DemoSite } from './demo.ts';

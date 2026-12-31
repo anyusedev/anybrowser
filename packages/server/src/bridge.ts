@@ -7,9 +7,9 @@ import {
   CHAT_PEEK_METHOD,
   CHAT_RECEIVE_METHOD,
   chatToolNames,
+  chooseSubprotocol,
   CHROME_WEB_STORE_URL,
   extensionOrigin,
-  extensionToServer,
   isBrowser,
   isChatMethod,
   hostToRelay,
@@ -17,6 +17,7 @@ import {
   PROTOCOL_VERSION,
   REPLACED_CLOSE_CODE,
   relayToHost,
+  serverCodec,
   SET_INSTANCE_NAME_METHOD,
   toolDefinitions,
   type AgentActivity,
@@ -28,7 +29,9 @@ import {
   type Method,
   type ReconnectingInstance,
   type RelayToHost,
+  type RequestMessage,
   type ResponseMessage,
+  type ServerCodec,
   type ServerToExtension,
 } from '@agent-browser-bridge/protocol';
 import { describeInstance, identifyHint } from './instances.ts';
@@ -105,6 +108,7 @@ const instanceKey = (instance: { browser: string; instanceId?: string }) => `${i
 const isRetryable = (method: string) =>
   method === CHAT_RECEIVE_METHOD || method === CHAT_PEEK_METHOD || (method in toolDefinitions && toolDefinitions[method as Method].readOnly);
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
+const bytesOf = (raw: WebSocket.RawData) => (Array.isArray(raw) ? Buffer.concat(raw) : new Uint8Array(raw));
 const browserWaitOf = (params: unknown) => {
   const timeoutMs = (params as { timeoutMs?: unknown } | null | undefined)?.timeoutMs;
   return typeof timeoutMs === 'number' ? timeoutMs : undefined;
@@ -130,6 +134,7 @@ export class ExtensionBridge {
   private pending = new Map<string, Pending>();
   private expected = new Map<string, ExpectedInstance>();
   private reloading = new WeakSet<WebSocket>();
+  private codecs = new WeakMap<WebSocket, ServerCodec>();
   private changeListeners = new Set<() => void>();
   private startupUntil: number;
   private readonly log: (msg: string) => void;
@@ -336,7 +341,11 @@ export class ExtensionBridge {
   }
 
   private toExtension(socket: WebSocket, message: ServerToExtension) {
-    if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+    if (socket.readyState === WebSocket.OPEN) socket.send(this.encode(socket, message));
+  }
+
+  private encode(socket: WebSocket, message: ServerToExtension) {
+    return this.codecs.get(socket)?.encode(message) ?? JSON.stringify(message);
   }
 
   private announceAgent(upstream: WebSocket) {
@@ -369,7 +378,7 @@ export class ExtensionBridge {
     target?: { browser: string; instance?: string },
   ): Promise<unknown> {
     const id = randomUUID();
-    const message: ServerToExtension = {
+    const message: RequestMessage = {
       type: 'request',
       id,
       method,
@@ -381,13 +390,19 @@ export class ExtensionBridge {
     const browserWait = browserWaitOf(params);
     const limitMs = browserWait === undefined ? this.timeoutMs : Math.max(this.timeoutMs, browserWait + RESPONSE_MARGIN_MS);
     if (socket.readyState !== WebSocket.OPEN) return Promise.reject(new ConnectionLostError('The connection to the browser closed.'));
+    let frame: ReturnType<ServerCodec['encode']>;
+    try {
+      frame = this.encode(socket, message);
+    } catch (err) {
+      return Promise.reject(err instanceof Error ? err : new Error(String(err)));
+    }
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         this.pending.delete(id);
         reject(new Error(`Browser did not answer ${method} within ${limitMs / 1000}s`));
       }, limitMs);
       this.pending.set(id, { resolve, reject, timer, socket });
-      socket.send(JSON.stringify(message));
+      socket.send(frame);
     });
   }
 
@@ -448,6 +463,7 @@ export class ExtensionBridge {
         host: this.hostname,
         port: this.port,
         verifyClient: ({ req }: { req: IncomingMessage }) => this.isAllowedClient(req),
+        handleProtocols: chooseSubprotocol,
       });
       wss.once('error', (err) => {
         wss.close();
@@ -636,11 +652,13 @@ export class ExtensionBridge {
   }
 
   private attachExtension(socket: WebSocket) {
+    const codec = serverCodec(socket.protocol);
     this.extensions.set(socket, undefined);
+    this.codecs.set(socket, codec);
     socket.on('error', (err) => this.log(`Extension connection error: ${errorMessage(err)}`));
 
-    socket.on('message', (raw) => {
-      const msg = this.parse(raw, extensionToServer);
+    socket.on('message', (raw, isBinary) => {
+      const msg = codec.decode(isBinary ? bytesOf(raw) : raw.toString());
       if (!msg) return;
       switch (msg.type) {
         case 'hello':

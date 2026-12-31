@@ -32,6 +32,7 @@ interface BookmarkNode {
   title: string;
   url?: string;
   children?: BookmarkNode[];
+  type?: string;
 }
 
 interface DownloadItem {
@@ -146,6 +147,7 @@ describe('bookmarks, downloads, search and notifications in Firefox', () => {
 
     const [tree] = await call<BookmarkNode[]>('firefox_bookmarks_get_sub_tree', { id: folder.id });
     expect(tree!.children!.map((node) => node.id)).toEqual([bookmark.id]);
+    expect([tree!.type, tree!.children![0]!.type]).toEqual(['folder', 'bookmark']);
 
     expect((await harness.agent.raw('firefox_bookmarks_remove', { id: folder.id })).isError).toBe(true);
     await call('firefox_bookmarks_remove', { id: bookmark.id });

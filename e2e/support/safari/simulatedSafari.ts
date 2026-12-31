@@ -217,8 +217,8 @@ export function startSimulatedSafari(options: SimulatedSafariOptions): Simulated
   };
 
   class ExtensionSocket extends WebSocketClient {
-    constructor(url: string) {
-      super(url, { origin });
+    constructor(url: string, protocols?: string | string[]) {
+      super(url, protocols, { origin });
       this.on('error', () => {});
       sockets.add(this);
     }

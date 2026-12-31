@@ -7,7 +7,8 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { chromium, type BrowserContext } from 'playwright';
 import { build } from 'vite';
-import { DEFAULT_PORT, STATUS_TOOL } from '@agent-browser-bridge/protocol';
+import { DEFAULT_PORT } from '../../packages/protocol/src/constants.ts';
+import { STATUS_TOOL } from '../../packages/protocol/src/tools.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const EXTENSION_ROOT = join(ROOT, 'packages/extension');
