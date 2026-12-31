@@ -85,7 +85,7 @@ Which countries can install the extension is a separate setting under Distributi
 
 ## Release steps
 
-1. Run the repository checks and the Publish Release workflow on the intended main commit.
+1. Run the repository checks and the Publish Release workflow on the intended main commit. Once it finishes, raise the extension's version on `main`; see [Version numbers](npm-publishing.md#version-numbers).
 2. Download the extension ZIP from that GitHub release and verify its manifest version.
 3. Upload the ZIP under Package in the developer dashboard.
 4. Review the description, permission justifications and data disclosures in the [submission copy](../store/chrome/submission.md) against the new package and privacy policy. If the release changes what the extension looks like or does, regenerate the [store assets](#store-assets) and upload them. Save the draft.

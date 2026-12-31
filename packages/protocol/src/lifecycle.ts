@@ -49,6 +49,10 @@ function problemsOf(element: Marked, name: string, inheritedSince: string | unde
   if (removedIn && !deprecatedSince) problems.push(`${name} has removed_in but no deprecated_since`);
   if (removedIn && deprecatedSince && !isLaterMinor(removedIn, deprecatedSince)) problems.push(`${name} must stay deprecated for at least one minor release`);
   const current = releaseOf(currentVersion);
+  for (const key of ['since', 'deprecatedSince'] as const) {
+    const marked = releaseOf(lifecycle[key]);
+    if (marked && current && compare(marked, current) > 0) problems.push(`${name} says ${lifecycle[key]}, but the next release is ${currentVersion}`);
+  }
   if (removedIn && current && compare(current, removedIn) >= 0) problems.push(`${name} was due to be removed in ${lifecycle.removedIn}`);
   return problems;
 }

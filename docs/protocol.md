@@ -78,11 +78,12 @@ message Tab {
 }
 ```
 
+- For `since` and `deprecated_since`, use the version in `packages/extension/package.json`, which is always the [next release](npm-publishing.md#version-numbers).
 - Every service has a `since`. Anything inside it that has none was there from the start. `0.8.0` is the first release with the typed API, although most methods existed in the JSON protocol before.
 - `deprecated_since` goes together with protobuf's own `deprecated = true`, which makes the generated code warn.
 - `removed_in` is the release that will no longer have it, at least one minor release after `deprecated_since`. In that release, delete the element and list its number and name as `reserved`.
 
-`npm test` checks these rules, and fails when the extension's version reaches a `removed_in` that is still there. The options are part of the generated descriptors, so other languages can read them too.
+`npm test` checks these rules. It fails when a `since` or `deprecated_since` is later than the next release, and when something is still there although its `removed_in` is the next release or earlier. If you change the number of the next release, change the marks that use it too. The options are part of the generated descriptors, so other languages can read them too.
 
 ## TypeScript
 
