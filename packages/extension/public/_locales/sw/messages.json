@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 anasubiri jibu lako"
+  },
+  "auditTitle": {
+    "message": "Kumbukumbu ya shughuli"
+  },
+  "auditHint": {
+    "message": "Kila ombi ambalo mawakala wako hutuma kwa kivinjari hiki. Kumbukumbu inabaki kwenye kifaa hiki."
+  },
+  "auditKeepFor": {
+    "message": "Hifadhi maingizo kwa"
+  },
+  "auditSearch": {
+    "message": "Tafuta"
+  },
+  "auditExport": {
+    "message": "Hamisha"
+  },
+  "auditClear": {
+    "message": "Futa kumbukumbu"
+  },
+  "auditClearConfirm": {
+    "message": "Bofya tena ili ufute maingizo yote"
+  },
+  "auditCleared": {
+    "message": "Kumbukumbu imefutwa"
+  },
+  "auditEmpty": {
+    "message": "Hakuna maombi yaliyorekodiwa bado."
+  },
+  "auditNoMatch": {
+    "message": "Hakuna maombi yanayolingana na utafutaji wako."
+  },
+  "auditShowOlder": {
+    "message": "Onyesha ya zamani zaidi"
+  },
+  "auditFailed": {
+    "message": "Imeshindwa"
+  },
+  "auditUnfinished": {
+    "message": "Haijakamilika"
+  },
+  "auditPrivate": {
+    "message": "Dirisha la faragha"
+  },
+  "auditUnknownAgent": {
+    "message": "Wakala asiyejulikana"
   }
 }

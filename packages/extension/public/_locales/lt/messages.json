@@ -358,5 +358,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 laukia jūsų atsakymo"
+  },
+  "auditTitle": {
+    "message": "Veiklos žurnalas"
+  },
+  "auditHint": {
+    "message": "Visi jūsų agentų iškvietimai šioje naršyklėje. Žurnalas lieka šiame įrenginyje."
+  },
+  "auditKeepFor": {
+    "message": "Įrašų saugojimo trukmė"
+  },
+  "auditSearch": {
+    "message": "Ieškoti"
+  },
+  "auditExport": {
+    "message": "Eksportuoti"
+  },
+  "auditClear": {
+    "message": "Išvalyti žurnalą"
+  },
+  "auditClearConfirm": {
+    "message": "Spustelėkite dar kartą, kad ištrintumėte visus įrašus"
+  },
+  "auditCleared": {
+    "message": "Žurnalas išvalytas"
+  },
+  "auditEmpty": {
+    "message": "Dar nėra įrašytų iškvietimų."
+  },
+  "auditNoMatch": {
+    "message": "Jūsų paiešką atitinkančių iškvietimų nėra."
+  },
+  "auditShowOlder": {
+    "message": "Rodyti senesnius"
+  },
+  "auditFailed": {
+    "message": "Nepavyko"
+  },
+  "auditUnfinished": {
+    "message": "Nebaigta"
+  },
+  "auditPrivate": {
+    "message": "Privatus langas"
+  },
+  "auditUnknownAgent": {
+    "message": "Nežinomas agentas"
   }
 }

@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 braucht Ihre Antwort"
+  },
+  "auditTitle": {
+    "message": "Aktivitätsprotokoll"
+  },
+  "auditHint": {
+    "message": "Jeder Aufruf Ihrer Agenten an diesen Browser. Das Protokoll bleibt auf diesem Gerät."
+  },
+  "auditKeepFor": {
+    "message": "Einträge aufbewahren für"
+  },
+  "auditSearch": {
+    "message": "Suchen"
+  },
+  "auditExport": {
+    "message": "Exportieren"
+  },
+  "auditClear": {
+    "message": "Protokoll löschen"
+  },
+  "auditClearConfirm": {
+    "message": "Zum Löschen aller Einträge erneut klicken"
+  },
+  "auditCleared": {
+    "message": "Protokoll gelöscht"
+  },
+  "auditEmpty": {
+    "message": "Noch keine Aufrufe aufgezeichnet."
+  },
+  "auditNoMatch": {
+    "message": "Keine Aufrufe entsprechen Ihrer Suche."
+  },
+  "auditShowOlder": {
+    "message": "Ältere anzeigen"
+  },
+  "auditFailed": {
+    "message": "Fehlgeschlagen"
+  },
+  "auditUnfinished": {
+    "message": "Nicht abgeschlossen"
+  },
+  "auditPrivate": {
+    "message": "Privates Fenster"
+  },
+  "auditUnknownAgent": {
+    "message": "Unbekannter Agent"
   }
 }

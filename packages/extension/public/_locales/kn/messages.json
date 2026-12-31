@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 ನಿಮ್ಮ ಉತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ"
+  },
+  "auditTitle": {
+    "message": "ಚಟುವಟಿಕೆ ಲಾಗ್"
+  },
+  "auditHint": {
+    "message": "ನಿಮ್ಮ ಏಜೆಂಟ್‌ಗಳು ಈ ಬ್ರೌಸರ್‌ಗೆ ಮಾಡುವ ಪ್ರತಿಯೊಂದು ಕರೆ. ಲಾಗ್ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ."
+  },
+  "auditKeepFor": {
+    "message": "ನಮೂದುಗಳನ್ನು ಇರಿಸುವ ಅವಧಿ"
+  },
+  "auditSearch": {
+    "message": "ಹುಡುಕಿ"
+  },
+  "auditExport": {
+    "message": "ರಫ್ತು ಮಾಡಿ"
+  },
+  "auditClear": {
+    "message": "ಲಾಗ್ ತೆರವುಗೊಳಿಸಿ"
+  },
+  "auditClearConfirm": {
+    "message": "ಎಲ್ಲಾ ನಮೂದುಗಳನ್ನು ಅಳಿಸಲು ಮತ್ತೆ ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
+  "auditCleared": {
+    "message": "ಲಾಗ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ"
+  },
+  "auditEmpty": {
+    "message": "ಇನ್ನೂ ಯಾವುದೇ ಕರೆ ದಾಖಲಾಗಿಲ್ಲ."
+  },
+  "auditNoMatch": {
+    "message": "ನಿಮ್ಮ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಕರೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ."
+  },
+  "auditShowOlder": {
+    "message": "ಹಳೆಯದನ್ನು ತೋರಿಸಿ"
+  },
+  "auditFailed": {
+    "message": "ವಿಫಲವಾಗಿದೆ"
+  },
+  "auditUnfinished": {
+    "message": "ಪೂರ್ಣಗೊಂಡಿಲ್ಲ"
+  },
+  "auditPrivate": {
+    "message": "ಖಾಸಗಿ ವಿಂಡೋ"
+  },
+  "auditUnknownAgent": {
+    "message": "ಅಪರಿಚಿತ ಏಜೆಂಟ್"
   }
 }

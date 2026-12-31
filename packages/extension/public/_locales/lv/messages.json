@@ -346,5 +346,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 gaida jūsu atbildi"
+  },
+  "auditTitle": {
+    "message": "Darbību žurnāls"
+  },
+  "auditHint": {
+    "message": "Visi jūsu aģentu izsaukumi šajā pārlūkprogrammā. Žurnāls paliek šajā ierīcē."
+  },
+  "auditKeepFor": {
+    "message": "Ierakstu glabāšanas ilgums"
+  },
+  "auditSearch": {
+    "message": "Meklēt"
+  },
+  "auditExport": {
+    "message": "Eksportēt"
+  },
+  "auditClear": {
+    "message": "Notīrīt žurnālu"
+  },
+  "auditClearConfirm": {
+    "message": "Noklikšķiniet vēlreiz, lai dzēstu visus ierakstus"
+  },
+  "auditCleared": {
+    "message": "Žurnāls notīrīts"
+  },
+  "auditEmpty": {
+    "message": "Vēl nav reģistrēts neviens izsaukums."
+  },
+  "auditNoMatch": {
+    "message": "Neviens izsaukums neatbilst meklējumam."
+  },
+  "auditShowOlder": {
+    "message": "Rādīt vecākus"
+  },
+  "auditFailed": {
+    "message": "Neizdevās"
+  },
+  "auditUnfinished": {
+    "message": "Nav pabeigts"
+  },
+  "auditPrivate": {
+    "message": "Privāts logs"
+  },
+  "auditUnknownAgent": {
+    "message": "Nezināms aģents"
   }
 }

@@ -358,5 +358,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 чекає на вашу відповідь"
+  },
+  "auditTitle": {
+    "message": "Журнал дій"
+  },
+  "auditHint": {
+    "message": "Усі виклики, які ваші агенти надсилають у цей браузер. Журнал залишається на цьому пристрої."
+  },
+  "auditKeepFor": {
+    "message": "Зберігати записи"
+  },
+  "auditSearch": {
+    "message": "Пошук"
+  },
+  "auditExport": {
+    "message": "Експортувати"
+  },
+  "auditClear": {
+    "message": "Очистити журнал"
+  },
+  "auditClearConfirm": {
+    "message": "Натисніть ще раз, щоб видалити всі записи"
+  },
+  "auditCleared": {
+    "message": "Журнал очищено"
+  },
+  "auditEmpty": {
+    "message": "Викликів ще немає."
+  },
+  "auditNoMatch": {
+    "message": "Немає викликів, що відповідають запиту."
+  },
+  "auditShowOlder": {
+    "message": "Показати давніші"
+  },
+  "auditFailed": {
+    "message": "Помилка"
+  },
+  "auditUnfinished": {
+    "message": "Не завершено"
+  },
+  "auditPrivate": {
+    "message": "Приватне вікно"
+  },
+  "auditUnknownAgent": {
+    "message": "Невідомий агент"
   }
 }

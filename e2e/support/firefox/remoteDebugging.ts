@@ -44,6 +44,7 @@ interface Waiter {
 
 export interface RemoteDebugger {
   request(packet: Packet & { to: string; type: string }): Promise<Packet>;
+  next(actor: string): Promise<Packet>;
   close(): void;
 }
 
@@ -125,6 +126,7 @@ export async function connectRemoteDebugger(port: number): Promise<RemoteDebugge
       if (answer.error) throw new Error(`Firefox refused ${packet.type}: ${answer.message ?? answer.error}`);
       return answer;
     },
+    next,
     close: () => socket.destroy(),
   };
 }

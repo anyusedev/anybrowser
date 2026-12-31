@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 የእርስዎን መልስ ይፈልጋል"
+  },
+  "auditTitle": {
+    "message": "የእንቅስቃሴ ምዝግብ"
+  },
+  "auditHint": {
+    "message": "ወኪሎችዎ ወደዚህ አሳሽ የሚያደርጉት እያንዳንዱ ጥሪ። ምዝግቡ በዚህ መሣሪያ ላይ ይቆያል።"
+  },
+  "auditKeepFor": {
+    "message": "ግቤቶችን አቆይ ለ"
+  },
+  "auditSearch": {
+    "message": "ፈልግ"
+  },
+  "auditExport": {
+    "message": "ወደ ውጭ ላክ"
+  },
+  "auditClear": {
+    "message": "ምዝግብ አጽዳ"
+  },
+  "auditClearConfirm": {
+    "message": "ሁሉንም ግቤቶች ለመሰረዝ እንደገና ጠቅ ያድርጉ"
+  },
+  "auditCleared": {
+    "message": "ምዝግቡ ጸድቷል"
+  },
+  "auditEmpty": {
+    "message": "እስካሁን የተመዘገበ ጥሪ የለም።"
+  },
+  "auditNoMatch": {
+    "message": "ከፍለጋዎ ጋር የሚዛመድ ጥሪ የለም።"
+  },
+  "auditShowOlder": {
+    "message": "የቆዩትን አሳይ"
+  },
+  "auditFailed": {
+    "message": "አልተሳካም"
+  },
+  "auditUnfinished": {
+    "message": "አልተጠናቀቀም"
+  },
+  "auditPrivate": {
+    "message": "የግል መስኮት"
+  },
+  "auditUnknownAgent": {
+    "message": "ያልታወቀ ወኪል"
   }
 }

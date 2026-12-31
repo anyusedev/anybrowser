@@ -346,5 +346,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 attend votre réponse"
+  },
+  "auditTitle": {
+    "message": "Journal d'activité"
+  },
+  "auditHint": {
+    "message": "Tous les appels de vos agents à ce navigateur. Le journal reste sur cet appareil."
+  },
+  "auditKeepFor": {
+    "message": "Conserver les entrées pendant"
+  },
+  "auditSearch": {
+    "message": "Rechercher"
+  },
+  "auditExport": {
+    "message": "Exporter"
+  },
+  "auditClear": {
+    "message": "Effacer le journal"
+  },
+  "auditClearConfirm": {
+    "message": "Cliquez à nouveau pour supprimer toutes les entrées"
+  },
+  "auditCleared": {
+    "message": "Journal effacé"
+  },
+  "auditEmpty": {
+    "message": "Aucun appel enregistré pour le moment."
+  },
+  "auditNoMatch": {
+    "message": "Aucun appel ne correspond à votre recherche."
+  },
+  "auditShowOlder": {
+    "message": "Afficher les plus anciens"
+  },
+  "auditFailed": {
+    "message": "Échec"
+  },
+  "auditUnfinished": {
+    "message": "Non terminé"
+  },
+  "auditPrivate": {
+    "message": "Fenêtre privée"
+  },
+  "auditUnknownAgent": {
+    "message": "Agent inconnu"
   }
 }

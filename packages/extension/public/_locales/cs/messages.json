@@ -358,5 +358,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 potřebuje vaši odpověď"
+  },
+  "auditTitle": {
+    "message": "Protokol aktivity"
+  },
+  "auditHint": {
+    "message": "Každé volání, které vaši agenti v tomto prohlížeči provedou. Protokol zůstává v tomto zařízení."
+  },
+  "auditKeepFor": {
+    "message": "Uchovávat záznamy po dobu"
+  },
+  "auditSearch": {
+    "message": "Hledat"
+  },
+  "auditExport": {
+    "message": "Exportovat"
+  },
+  "auditClear": {
+    "message": "Vymazat protokol"
+  },
+  "auditClearConfirm": {
+    "message": "Dalším kliknutím smažete všechny záznamy"
+  },
+  "auditCleared": {
+    "message": "Protokol byl vymazán"
+  },
+  "auditEmpty": {
+    "message": "Zatím nebylo zaznamenáno žádné volání."
+  },
+  "auditNoMatch": {
+    "message": "Hledání neodpovídá žádné volání."
+  },
+  "auditShowOlder": {
+    "message": "Zobrazit starší"
+  },
+  "auditFailed": {
+    "message": "Selhalo"
+  },
+  "auditUnfinished": {
+    "message": "Nedokončeno"
+  },
+  "auditPrivate": {
+    "message": "Soukromé okno"
+  },
+  "auditUnknownAgent": {
+    "message": "Neznámý agent"
   }
 }

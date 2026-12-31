@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 があなたの回答を待っています"
+  },
+  "auditTitle": {
+    "message": "アクティビティ ログ"
+  },
+  "auditHint": {
+    "message": "エージェントがこのブラウザに対して行ったすべての呼び出しです。ログはこのデバイスに保存されます。"
+  },
+  "auditKeepFor": {
+    "message": "記録の保存期間"
+  },
+  "auditSearch": {
+    "message": "検索"
+  },
+  "auditExport": {
+    "message": "エクスポート"
+  },
+  "auditClear": {
+    "message": "ログを消去"
+  },
+  "auditClearConfirm": {
+    "message": "もう一度クリックするとすべての記録を削除します"
+  },
+  "auditCleared": {
+    "message": "ログを消去しました"
+  },
+  "auditEmpty": {
+    "message": "記録された呼び出しはまだありません。"
+  },
+  "auditNoMatch": {
+    "message": "検索に一致する呼び出しはありません。"
+  },
+  "auditShowOlder": {
+    "message": "古い記録を表示"
+  },
+  "auditFailed": {
+    "message": "失敗"
+  },
+  "auditUnfinished": {
+    "message": "未完了"
+  },
+  "auditPrivate": {
+    "message": "プライベート ウィンドウ"
+  },
+  "auditUnknownAgent": {
+    "message": "不明なエージェント"
   }
 }

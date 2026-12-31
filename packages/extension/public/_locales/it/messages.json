@@ -346,5 +346,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 attende la tua risposta"
+  },
+  "auditTitle": {
+    "message": "Registro attività"
+  },
+  "auditHint": {
+    "message": "Tutte le chiamate dei tuoi agenti a questo browser. Il registro resta su questo dispositivo."
+  },
+  "auditKeepFor": {
+    "message": "Conserva le voci per"
+  },
+  "auditSearch": {
+    "message": "Cerca"
+  },
+  "auditExport": {
+    "message": "Esporta"
+  },
+  "auditClear": {
+    "message": "Cancella registro"
+  },
+  "auditClearConfirm": {
+    "message": "Fai di nuovo clic per eliminare tutte le voci"
+  },
+  "auditCleared": {
+    "message": "Registro cancellato"
+  },
+  "auditEmpty": {
+    "message": "Nessuna chiamata ancora registrata."
+  },
+  "auditNoMatch": {
+    "message": "Nessuna chiamata corrisponde alla ricerca."
+  },
+  "auditShowOlder": {
+    "message": "Mostra precedenti"
+  },
+  "auditFailed": {
+    "message": "Non riuscita"
+  },
+  "auditUnfinished": {
+    "message": "Non completata"
+  },
+  "auditPrivate": {
+    "message": "Finestra privata"
+  },
+  "auditUnknownAgent": {
+    "message": "Agente sconosciuto"
   }
 }

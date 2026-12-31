@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 wacht op je antwoord"
+  },
+  "auditTitle": {
+    "message": "Activiteitenlogboek"
+  },
+  "auditHint": {
+    "message": "Elke aanroep van je agents naar deze browser. Het logboek blijft op dit apparaat."
+  },
+  "auditKeepFor": {
+    "message": "Items bewaren gedurende"
+  },
+  "auditSearch": {
+    "message": "Zoeken"
+  },
+  "auditExport": {
+    "message": "Exporteren"
+  },
+  "auditClear": {
+    "message": "Logboek wissen"
+  },
+  "auditClearConfirm": {
+    "message": "Klik nogmaals om alle items te verwijderen"
+  },
+  "auditCleared": {
+    "message": "Logboek gewist"
+  },
+  "auditEmpty": {
+    "message": "Nog geen aanroepen vastgelegd."
+  },
+  "auditNoMatch": {
+    "message": "Geen aanroepen komen overeen met je zoekopdracht."
+  },
+  "auditShowOlder": {
+    "message": "Oudere tonen"
+  },
+  "auditFailed": {
+    "message": "Mislukt"
+  },
+  "auditUnfinished": {
+    "message": "Niet voltooid"
+  },
+  "auditPrivate": {
+    "message": "Privévenster"
+  },
+  "auditUnknownAgent": {
+    "message": "Onbekende agent"
   }
 }

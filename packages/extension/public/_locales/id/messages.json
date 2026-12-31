@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 menunggu jawaban Anda"
+  },
+  "auditTitle": {
+    "message": "Log aktivitas"
+  },
+  "auditHint": {
+    "message": "Setiap panggilan yang dilakukan agen Anda ke browser ini. Log tetap berada di perangkat ini."
+  },
+  "auditKeepFor": {
+    "message": "Simpan entri selama"
+  },
+  "auditSearch": {
+    "message": "Telusuri"
+  },
+  "auditExport": {
+    "message": "Ekspor"
+  },
+  "auditClear": {
+    "message": "Hapus log"
+  },
+  "auditClearConfirm": {
+    "message": "Klik lagi untuk menghapus semua entri"
+  },
+  "auditCleared": {
+    "message": "Log dihapus"
+  },
+  "auditEmpty": {
+    "message": "Belum ada panggilan yang dicatat."
+  },
+  "auditNoMatch": {
+    "message": "Tidak ada panggilan yang cocok dengan penelusuran Anda."
+  },
+  "auditShowOlder": {
+    "message": "Tampilkan yang lebih lama"
+  },
+  "auditFailed": {
+    "message": "Gagal"
+  },
+  "auditUnfinished": {
+    "message": "Belum selesai"
+  },
+  "auditPrivate": {
+    "message": "Jendela pribadi"
+  },
+  "auditUnknownAgent": {
+    "message": "Agen tidak dikenal"
   }
 }

@@ -446,5 +446,65 @@
   "askNotificationTitle": {
     "message": "$1 needs your answer",
     "description": "Title of the desktop notification shown while an agent waits for an answer in a page. $1 is the agent name, such as claude-code, or \"Your agent\"."
+  },
+  "auditTitle": {
+    "message": "Activity log",
+    "description": "Title of the page that lists every call agents made, and the link to it on the setup page"
+  },
+  "auditHint": {
+    "message": "Every call your agents make to this browser. The log stays on this device.",
+    "description": "Under the activity log title, on the page and the setup page"
+  },
+  "auditKeepFor": {
+    "message": "Keep entries for",
+    "description": "Label before a menu of durations, such as \"7 days\""
+  },
+  "auditSearch": {
+    "message": "Search",
+    "description": "Placeholder of the search box on the activity log"
+  },
+  "auditExport": {
+    "message": "Export",
+    "description": "Button that downloads the activity log as a file"
+  },
+  "auditClear": {
+    "message": "Clear log",
+    "description": "Button that deletes every activity log entry"
+  },
+  "auditClearConfirm": {
+    "message": "Click again to delete every entry",
+    "description": "Replaces the clear button text until it is clicked a second time"
+  },
+  "auditCleared": {
+    "message": "Log cleared",
+    "description": "Entry left in the activity log after it was cleared"
+  },
+  "auditEmpty": {
+    "message": "No calls recorded yet.",
+    "description": "Shown when the activity log has no entries"
+  },
+  "auditNoMatch": {
+    "message": "No calls match your search.",
+    "description": "Shown when a search finds no activity log entries"
+  },
+  "auditShowOlder": {
+    "message": "Show older",
+    "description": "Button that shows more, earlier activity log entries"
+  },
+  "auditFailed": {
+    "message": "Failed",
+    "description": "Marks a call that returned an error"
+  },
+  "auditUnfinished": {
+    "message": "Not finished",
+    "description": "Marks a call that has no result yet, or was cut off"
+  },
+  "auditPrivate": {
+    "message": "Private window",
+    "description": "Marks a call that acted in an incognito or private window"
+  },
+  "auditUnknownAgent": {
+    "message": "Unknown agent",
+    "description": "Shown in place of the agent name when a call did not say which agent sent it"
   }
 }

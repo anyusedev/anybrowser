@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 yanıtınızı bekliyor"
+  },
+  "auditTitle": {
+    "message": "Etkinlik günlüğü"
+  },
+  "auditHint": {
+    "message": "Ajanlarınızın bu tarayıcıya yaptığı tüm çağrılar. Günlük bu cihazda kalır."
+  },
+  "auditKeepFor": {
+    "message": "Kayıtları saklama süresi"
+  },
+  "auditSearch": {
+    "message": "Ara"
+  },
+  "auditExport": {
+    "message": "Dışa aktar"
+  },
+  "auditClear": {
+    "message": "Günlüğü temizle"
+  },
+  "auditClearConfirm": {
+    "message": "Tüm kayıtları silmek için tekrar tıklayın"
+  },
+  "auditCleared": {
+    "message": "Günlük temizlendi"
+  },
+  "auditEmpty": {
+    "message": "Henüz kaydedilen çağrı yok."
+  },
+  "auditNoMatch": {
+    "message": "Aramanızla eşleşen çağrı yok."
+  },
+  "auditShowOlder": {
+    "message": "Daha eskileri göster"
+  },
+  "auditFailed": {
+    "message": "Başarısız"
+  },
+  "auditUnfinished": {
+    "message": "Tamamlanmadı"
+  },
+  "auditPrivate": {
+    "message": "Gizli pencere"
+  },
+  "auditUnknownAgent": {
+    "message": "Bilinmeyen ajan"
   }
 }

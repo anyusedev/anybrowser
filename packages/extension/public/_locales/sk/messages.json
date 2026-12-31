@@ -358,5 +358,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 čaká na vašu odpoveď"
+  },
+  "auditTitle": {
+    "message": "Denník aktivity"
+  },
+  "auditHint": {
+    "message": "Každé volanie, ktoré vaši agenti v tomto prehliadači vykonajú. Denník zostáva v tomto zariadení."
+  },
+  "auditKeepFor": {
+    "message": "Uchovávať záznamy počas"
+  },
+  "auditSearch": {
+    "message": "Hľadať"
+  },
+  "auditExport": {
+    "message": "Exportovať"
+  },
+  "auditClear": {
+    "message": "Vymazať denník"
+  },
+  "auditClearConfirm": {
+    "message": "Ďalším kliknutím odstránite všetky záznamy"
+  },
+  "auditCleared": {
+    "message": "Denník bol vymazaný"
+  },
+  "auditEmpty": {
+    "message": "Zatiaľ nebolo zaznamenané žiadne volanie."
+  },
+  "auditNoMatch": {
+    "message": "Vyhľadávaniu nezodpovedá žiadne volanie."
+  },
+  "auditShowOlder": {
+    "message": "Zobraziť staršie"
+  },
+  "auditFailed": {
+    "message": "Zlyhalo"
+  },
+  "auditUnfinished": {
+    "message": "Nedokončené"
+  },
+  "auditPrivate": {
+    "message": "Súkromné okno"
+  },
+  "auditUnknownAgent": {
+    "message": "Neznámy agent"
   }
 }

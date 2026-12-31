@@ -346,5 +346,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 מחכה לתשובה שלך"
+  },
+  "auditTitle": {
+    "message": "יומן פעילות"
+  },
+  "auditHint": {
+    "message": "כל קריאה שהסוכנים שלך מבצעים לדפדפן הזה. היומן נשאר במכשיר הזה."
+  },
+  "auditKeepFor": {
+    "message": "שמירת רשומות למשך"
+  },
+  "auditSearch": {
+    "message": "חיפוש"
+  },
+  "auditExport": {
+    "message": "ייצוא"
+  },
+  "auditClear": {
+    "message": "ניקוי היומן"
+  },
+  "auditClearConfirm": {
+    "message": "יש ללחוץ שוב כדי למחוק את כל הרשומות"
+  },
+  "auditCleared": {
+    "message": "היומן נוקה"
+  },
+  "auditEmpty": {
+    "message": "עדיין לא תועדו קריאות."
+  },
+  "auditNoMatch": {
+    "message": "אין קריאות שתואמות לחיפוש."
+  },
+  "auditShowOlder": {
+    "message": "הצגת ישנות יותר"
+  },
+  "auditFailed": {
+    "message": "נכשלה"
+  },
+  "auditUnfinished": {
+    "message": "לא הסתיימה"
+  },
+  "auditPrivate": {
+    "message": "חלון פרטי"
+  },
+  "auditUnknownAgent": {
+    "message": "סוכן לא ידוע"
   }
 }

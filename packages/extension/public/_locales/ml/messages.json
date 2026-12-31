@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 നിങ്ങളുടെ മറുപടിക്കായി കാത്തിരിക്കുന്നു"
+  },
+  "auditTitle": {
+    "message": "പ്രവർത്തന ലോഗ്"
+  },
+  "auditHint": {
+    "message": "നിങ്ങളുടെ ഏജന്റുകൾ ഈ ബ്രൗസറിലേക്ക് നടത്തുന്ന ഓരോ കോളും. ലോഗ് ഈ ഉപകരണത്തിൽ തന്നെ തുടരും."
+  },
+  "auditKeepFor": {
+    "message": "എൻട്രികൾ സൂക്ഷിക്കുന്ന കാലയളവ്"
+  },
+  "auditSearch": {
+    "message": "തിരയുക"
+  },
+  "auditExport": {
+    "message": "എക്സ്പോർട്ട് ചെയ്യുക"
+  },
+  "auditClear": {
+    "message": "ലോഗ് മായ്ക്കുക"
+  },
+  "auditClearConfirm": {
+    "message": "എല്ലാ എൻട്രികളും ഇല്ലാതാക്കാൻ വീണ്ടും ക്ലിക്ക് ചെയ്യുക"
+  },
+  "auditCleared": {
+    "message": "ലോഗ് മായ്ച്ചു"
+  },
+  "auditEmpty": {
+    "message": "ഇതുവരെ കോളുകളൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല."
+  },
+  "auditNoMatch": {
+    "message": "നിങ്ങളുടെ തിരയലുമായി പൊരുത്തപ്പെടുന്ന കോളുകളില്ല."
+  },
+  "auditShowOlder": {
+    "message": "പഴയവ കാണിക്കുക"
+  },
+  "auditFailed": {
+    "message": "പരാജയപ്പെട്ടു"
+  },
+  "auditUnfinished": {
+    "message": "പൂർത്തിയായില്ല"
+  },
+  "auditPrivate": {
+    "message": "സ്വകാര്യ വിൻഡോ"
+  },
+  "auditUnknownAgent": {
+    "message": "അജ്ഞാത ഏജന്റ്"
   }
 }

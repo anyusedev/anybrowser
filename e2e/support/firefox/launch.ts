@@ -6,6 +6,7 @@ import { firefox, type BrowserContext } from 'playwright';
 import { extensionOrigin } from '@agent-browser-bridge/protocol';
 import { FIREFOX_ADDON_ID } from '../../../packages/extension/src/firefoxManifest.ts';
 import { freePort, removeProfile } from '../harness.ts';
+import { evaluateInExtensionPage } from './extensionPages.ts';
 import { installTemporaryAddon } from './remoteDebugging.ts';
 
 export const LOCAL_ONLY_PROXY = { server: 'http://127.0.0.1:9', bypass: '127.0.0.1' };
@@ -14,6 +15,7 @@ export interface FirefoxProfile {
   context: BrowserContext;
   origin: string;
   downloads: string;
+  evaluateInExtensionPage<T>(path: string, expression: string): Promise<T>;
   close(): Promise<void>;
 }
 
@@ -52,7 +54,14 @@ export async function launchFirefoxWithExtension(extensionDir: string): Promise<
     });
     const installedId = await installTemporaryAddon(debuggerPort, extensionDir);
     if (installedId !== FIREFOX_ADDON_ID) throw new Error(`Firefox installed ${installedId}, not ${FIREFOX_ADDON_ID}.`);
-    return { context, origin: extensionOrigin('firefox', extensionUuid), downloads: join(profile, 'downloads'), close };
+    const origin = extensionOrigin('firefox', extensionUuid);
+    return {
+      context,
+      origin,
+      downloads: join(profile, 'downloads'),
+      evaluateInExtensionPage: (path, expression) => evaluateInExtensionPage(debuggerPort, FIREFOX_ADDON_ID, `${origin}/${path}`, expression),
+      close,
+    };
   } catch (error) {
     await close();
     throw error;

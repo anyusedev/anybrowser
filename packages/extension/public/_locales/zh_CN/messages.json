@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 需要您的答复"
+  },
+  "auditTitle": {
+    "message": "活动日志"
+  },
+  "auditHint": {
+    "message": "您的智能体对此浏览器发出的每次调用。日志仅保留在此设备上。"
+  },
+  "auditKeepFor": {
+    "message": "记录保留时间"
+  },
+  "auditSearch": {
+    "message": "搜索"
+  },
+  "auditExport": {
+    "message": "导出"
+  },
+  "auditClear": {
+    "message": "清除日志"
+  },
+  "auditClearConfirm": {
+    "message": "再次点击即可删除所有记录"
+  },
+  "auditCleared": {
+    "message": "日志已清除"
+  },
+  "auditEmpty": {
+    "message": "尚未记录任何调用。"
+  },
+  "auditNoMatch": {
+    "message": "没有与搜索匹配的调用。"
+  },
+  "auditShowOlder": {
+    "message": "显示更早的记录"
+  },
+  "auditFailed": {
+    "message": "失败"
+  },
+  "auditUnfinished": {
+    "message": "未完成"
+  },
+  "auditPrivate": {
+    "message": "隐私窗口"
+  },
+  "auditUnknownAgent": {
+    "message": "未知智能体"
   }
 }

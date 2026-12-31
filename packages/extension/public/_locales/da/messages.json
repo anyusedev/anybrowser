@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 har brug for dit svar"
+  },
+  "auditTitle": {
+    "message": "Aktivitetslog"
+  },
+  "auditHint": {
+    "message": "Alle kald, dine agenter foretager til denne browser. Loggen bliver på denne enhed."
+  },
+  "auditKeepFor": {
+    "message": "Behold poster i"
+  },
+  "auditSearch": {
+    "message": "Søg"
+  },
+  "auditExport": {
+    "message": "Eksportér"
+  },
+  "auditClear": {
+    "message": "Ryd log"
+  },
+  "auditClearConfirm": {
+    "message": "Klik igen for at slette alle poster"
+  },
+  "auditCleared": {
+    "message": "Loggen er ryddet"
+  },
+  "auditEmpty": {
+    "message": "Ingen kald er registreret endnu."
+  },
+  "auditNoMatch": {
+    "message": "Ingen kald matcher din søgning."
+  },
+  "auditShowOlder": {
+    "message": "Vis ældre"
+  },
+  "auditFailed": {
+    "message": "Mislykkedes"
+  },
+  "auditUnfinished": {
+    "message": "Ikke afsluttet"
+  },
+  "auditPrivate": {
+    "message": "Privat vindue"
+  },
+  "auditUnknownAgent": {
+    "message": "Ukendt agent"
   }
 }

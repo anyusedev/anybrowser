@@ -42,6 +42,8 @@ Each difference below was seen in Firefox 155 and has a test. The tool descripti
 | `sessions_get_recently_closed` | `lastModified` is in milliseconds. Chrome uses seconds. | Passes it on; the description says so. |
 | `history_search` | No `typedCount`. A `startTime` after the `endTime` is an error; Chrome returns an empty list. | Passes both on. |
 | `history_get_visits` | No `isLocal`. | Passes it on. |
+| `tab_groups_*` | Group ids have 16 digits. | Passes them on; the [protocol](protocol.md) carries group ids as 64-bit numbers. |
+| `bookmarks_*` | Each entry has a `type`: `bookmark`, `folder` or `separator`. | Passes it on. |
 | `bookmarks_*` | Folder ids are `root________`, `menu________`, `toolbar_____`, `unfiled_____` and `mobile______`. A bookmark created without a parent goes to Other Bookmarks. | The description lists the ids. |
 | `downloads_download` | `conflictAction: "prompt"` is not implemented. | The parameter accepts only `uniquify` and `overwrite`. |
 | `notifications_create` | `contextMessage`, `requireInteraction` and `silent` make the call fail. | The tool does not have these parameters, and the question notification is sent without them. |

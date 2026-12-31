@@ -346,5 +346,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 чека ваш одговор"
+  },
+  "auditTitle": {
+    "message": "Евиденција активности"
+  },
+  "auditHint": {
+    "message": "Сваки позив који ваши агенти упуте овом прегледачу. Евиденција остаје на овом уређају."
+  },
+  "auditKeepFor": {
+    "message": "Чувај уносе"
+  },
+  "auditSearch": {
+    "message": "Претражи"
+  },
+  "auditExport": {
+    "message": "Извези"
+  },
+  "auditClear": {
+    "message": "Обриши евиденцију"
+  },
+  "auditClearConfirm": {
+    "message": "Кликните поново да бисте избрисали све уносе"
+  },
+  "auditCleared": {
+    "message": "Евиденција је обрисана"
+  },
+  "auditEmpty": {
+    "message": "Још нема забележених позива."
+  },
+  "auditNoMatch": {
+    "message": "Ниједан позив не одговара претрази."
+  },
+  "auditShowOlder": {
+    "message": "Прикажи старије"
+  },
+  "auditFailed": {
+    "message": "Није успело"
+  },
+  "auditUnfinished": {
+    "message": "Није завршено"
+  },
+  "auditPrivate": {
+    "message": "Приватан прозор"
+  },
+  "auditUnknownAgent": {
+    "message": "Непознат агент"
   }
 }

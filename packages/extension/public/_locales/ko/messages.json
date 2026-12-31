@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1에서 답변을 기다리고 있습니다"
+  },
+  "auditTitle": {
+    "message": "활동 로그"
+  },
+  "auditHint": {
+    "message": "에이전트가 이 브라우저에 보낸 모든 호출입니다. 로그는 이 기기에만 저장됩니다."
+  },
+  "auditKeepFor": {
+    "message": "기록 보관 기간"
+  },
+  "auditSearch": {
+    "message": "검색"
+  },
+  "auditExport": {
+    "message": "내보내기"
+  },
+  "auditClear": {
+    "message": "로그 지우기"
+  },
+  "auditClearConfirm": {
+    "message": "모든 기록을 삭제하려면 다시 클릭하세요"
+  },
+  "auditCleared": {
+    "message": "로그를 지웠습니다"
+  },
+  "auditEmpty": {
+    "message": "아직 기록된 호출이 없습니다."
+  },
+  "auditNoMatch": {
+    "message": "검색과 일치하는 호출이 없습니다."
+  },
+  "auditShowOlder": {
+    "message": "이전 기록 보기"
+  },
+  "auditFailed": {
+    "message": "실패"
+  },
+  "auditUnfinished": {
+    "message": "완료되지 않음"
+  },
+  "auditPrivate": {
+    "message": "비공개 창"
+  },
+  "auditUnknownAgent": {
+    "message": "알 수 없는 에이전트"
   }
 }

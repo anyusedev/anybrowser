@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 tarvitsee vastauksesi"
+  },
+  "auditTitle": {
+    "message": "Toimintaloki"
+  },
+  "auditHint": {
+    "message": "Kaikki agenttiesi kutsut tähän selaimeen. Loki pysyy tällä laitteella."
+  },
+  "auditKeepFor": {
+    "message": "Säilytä merkinnät"
+  },
+  "auditSearch": {
+    "message": "Hae"
+  },
+  "auditExport": {
+    "message": "Vie"
+  },
+  "auditClear": {
+    "message": "Tyhjennä loki"
+  },
+  "auditClearConfirm": {
+    "message": "Poista kaikki merkinnät napsauttamalla uudelleen"
+  },
+  "auditCleared": {
+    "message": "Loki tyhjennetty"
+  },
+  "auditEmpty": {
+    "message": "Kutsuja ei ole vielä tallennettu."
+  },
+  "auditNoMatch": {
+    "message": "Mikään kutsu ei vastaa hakuasi."
+  },
+  "auditShowOlder": {
+    "message": "Näytä vanhemmat"
+  },
+  "auditFailed": {
+    "message": "Epäonnistui"
+  },
+  "auditUnfinished": {
+    "message": "Kesken"
+  },
+  "auditPrivate": {
+    "message": "Yksityinen ikkuna"
+  },
+  "auditUnknownAgent": {
+    "message": "Tuntematon agentti"
   }
 }

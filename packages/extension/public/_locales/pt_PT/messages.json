@@ -346,5 +346,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 precisa da sua resposta"
+  },
+  "auditTitle": {
+    "message": "Registo de atividade"
+  },
+  "auditHint": {
+    "message": "Todas as chamadas que os seus agentes fazem a este navegador. O registo fica neste dispositivo."
+  },
+  "auditKeepFor": {
+    "message": "Manter entradas durante"
+  },
+  "auditSearch": {
+    "message": "Pesquisar"
+  },
+  "auditExport": {
+    "message": "Exportar"
+  },
+  "auditClear": {
+    "message": "Limpar registo"
+  },
+  "auditClearConfirm": {
+    "message": "Clique novamente para eliminar todas as entradas"
+  },
+  "auditCleared": {
+    "message": "Registo limpo"
+  },
+  "auditEmpty": {
+    "message": "Ainda não foram registadas chamadas."
+  },
+  "auditNoMatch": {
+    "message": "Nenhuma chamada corresponde à sua pesquisa."
+  },
+  "auditShowOlder": {
+    "message": "Mostrar mais antigas"
+  },
+  "auditFailed": {
+    "message": "Falhou"
+  },
+  "auditUnfinished": {
+    "message": "Não concluída"
+  },
+  "auditPrivate": {
+    "message": "Janela privada"
+  },
+  "auditUnknownAgent": {
+    "message": "Agente desconhecido"
   }
 }

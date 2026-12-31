@@ -358,5 +358,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 ждёт вашего ответа"
+  },
+  "auditTitle": {
+    "message": "Журнал действий"
+  },
+  "auditHint": {
+    "message": "Все вызовы, которые ваши агенты отправляют в этот браузер. Журнал остаётся на этом устройстве."
+  },
+  "auditKeepFor": {
+    "message": "Хранить записи"
+  },
+  "auditSearch": {
+    "message": "Поиск"
+  },
+  "auditExport": {
+    "message": "Экспорт"
+  },
+  "auditClear": {
+    "message": "Очистить журнал"
+  },
+  "auditClearConfirm": {
+    "message": "Нажмите ещё раз, чтобы удалить все записи"
+  },
+  "auditCleared": {
+    "message": "Журнал очищен"
+  },
+  "auditEmpty": {
+    "message": "Вызовов пока нет."
+  },
+  "auditNoMatch": {
+    "message": "Нет вызовов, соответствующих запросу."
+  },
+  "auditShowOlder": {
+    "message": "Показать более ранние"
+  },
+  "auditFailed": {
+    "message": "Ошибка"
+  },
+  "auditUnfinished": {
+    "message": "Не завершено"
+  },
+  "auditPrivate": {
+    "message": "Приватное окно"
+  },
+  "auditUnknownAgent": {
+    "message": "Неизвестный агент"
   }
 }

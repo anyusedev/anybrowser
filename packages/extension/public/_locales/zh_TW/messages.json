@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 需要你的回覆"
+  },
+  "auditTitle": {
+    "message": "活動記錄"
+  },
+  "auditHint": {
+    "message": "你的代理程式對這個瀏覽器發出的每次呼叫。記錄只會保留在這部裝置上。"
+  },
+  "auditKeepFor": {
+    "message": "記錄保留時間"
+  },
+  "auditSearch": {
+    "message": "搜尋"
+  },
+  "auditExport": {
+    "message": "匯出"
+  },
+  "auditClear": {
+    "message": "清除記錄"
+  },
+  "auditClearConfirm": {
+    "message": "再按一下即可刪除所有項目"
+  },
+  "auditCleared": {
+    "message": "記錄已清除"
+  },
+  "auditEmpty": {
+    "message": "尚未記錄任何呼叫。"
+  },
+  "auditNoMatch": {
+    "message": "沒有符合搜尋的呼叫。"
+  },
+  "auditShowOlder": {
+    "message": "顯示較舊的項目"
+  },
+  "auditFailed": {
+    "message": "失敗"
+  },
+  "auditUnfinished": {
+    "message": "未完成"
+  },
+  "auditPrivate": {
+    "message": "私密視窗"
+  },
+  "auditUnknownAgent": {
+    "message": "不明的代理程式"
   }
 }

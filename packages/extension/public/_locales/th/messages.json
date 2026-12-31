@@ -334,5 +334,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 รอคำตอบจากคุณ"
+  },
+  "auditTitle": {
+    "message": "บันทึกกิจกรรม"
+  },
+  "auditHint": {
+    "message": "ทุกการเรียกที่เอเจนต์ของคุณส่งถึงเบราว์เซอร์นี้ บันทึกจะอยู่ในอุปกรณ์นี้เท่านั้น"
+  },
+  "auditKeepFor": {
+    "message": "เก็บรายการไว้"
+  },
+  "auditSearch": {
+    "message": "ค้นหา"
+  },
+  "auditExport": {
+    "message": "ส่งออก"
+  },
+  "auditClear": {
+    "message": "ล้างบันทึก"
+  },
+  "auditClearConfirm": {
+    "message": "คลิกอีกครั้งเพื่อลบทุกรายการ"
+  },
+  "auditCleared": {
+    "message": "ล้างบันทึกแล้ว"
+  },
+  "auditEmpty": {
+    "message": "ยังไม่มีการเรียกที่บันทึกไว้"
+  },
+  "auditNoMatch": {
+    "message": "ไม่มีการเรียกที่ตรงกับการค้นหา"
+  },
+  "auditShowOlder": {
+    "message": "แสดงรายการเก่ากว่า"
+  },
+  "auditFailed": {
+    "message": "ไม่สำเร็จ"
+  },
+  "auditUnfinished": {
+    "message": "ยังไม่เสร็จ"
+  },
+  "auditPrivate": {
+    "message": "หน้าต่างส่วนตัว"
+  },
+  "auditUnknownAgent": {
+    "message": "เอเจนต์ที่ไม่รู้จัก"
   }
 }
