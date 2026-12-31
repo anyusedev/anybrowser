@@ -71,6 +71,9 @@
   "statusConnectedHint": {
     "message": "Jūsu aģents var izmantot šo pārlūkprogrammu. Izmēģiniet kādu no tālāk norādītajām uzvednēm."
   },
+  "statusAddress": {
+    "message": "Servera adrese: $1"
+  },
   "welcomeStepConnect": {
     "message": "Pievienojiet savu aģentu"
   },

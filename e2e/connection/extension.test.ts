@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SERVER_PACKAGE } from '@agent-browser-bridge/protocol';
-import { EXTENSION_VERSION, startHarness, type Harness } from '../support/harness.ts';
+import { EXTENSION_VERSION, startHarness, testBridge, type Harness } from '../support/harness.ts';
 
 const DIST = resolve(import.meta.dirname, '../../packages/extension/dist');
 let harness: Harness;
@@ -83,9 +83,15 @@ describe('the packaged extension', () => {
     await page.close();
   });
 
-  it('reconnects when a new agent session replaces the old one', async () => {
+  it('shows the server address while connected and not, and reconnects to a new agent session', async () => {
+    const addressLine = `Server address: ws://127.0.0.1:${(await testBridge()).port}`;
     const { page } = await openExtensionPage('src/welcome/index.html');
     await page.waitForSelector('#status[data-state="connected"]');
+    expect(await page.locator('#status-address-line').innerText()).toBe(addressLine);
+
+    await harness.agent.close();
+    await page.waitForSelector('#status:not([data-state="connected"])');
+    expect(await page.locator('#status-address-line').innerText()).toBe(addressLine);
 
     const agent = await harness.restartAgent();
     const status = await agent.waitUntilConnected();

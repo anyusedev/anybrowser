@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "ወኪልዎ ይህን አሳሽ መጠቀም ይችላል። ከታች ካሉት ጥያቄዎች አንዱን ይሞክሩ።"
   },
+  "statusAddress": {
+    "message": "የአገልጋይ አድራሻ፦ $1"
+  },
   "welcomeStepConnect": {
     "message": "ወኪልዎን ያገናኙ"
   },

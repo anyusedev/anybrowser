@@ -74,6 +74,9 @@
   "statusConnectedHint": {
     "message": "Jūsų agentas gali naudoti šią naršyklę. Išbandykite vieną iš toliau pateiktų raginimų."
   },
+  "statusAddress": {
+    "message": "Serverio adresas: $1"
+  },
   "welcomeStepConnect": {
     "message": "Prijunkite savo agentą"
   },

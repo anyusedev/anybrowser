@@ -105,6 +105,8 @@ function render(status: ConnectionStatus | undefined) {
   $('status').dataset.state = state;
   $('status-text').textContent = headline;
   $('status-hint').textContent = hint;
+  $('status-address').textContent = status?.url ?? '';
+  $('status-address-line').hidden = !status?.url;
   setup.dataset.done = String(state === 'connected');
   renderSessionList($('agents'), status?.agents ?? [], status?.instanceId);
   if (status && state !== 'connecting' && !setupPlaced) {

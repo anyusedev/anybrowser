@@ -91,6 +91,10 @@
     "message": "Your agent can use this browser. Try one of the prompts below.",
     "description": "Setup page: next step under the headline once an agent is connected."
   },
+  "statusAddress": {
+    "message": "Server address: $1",
+    "description": "Setup page: under the connection status. $1 is the address the extension connects to, such as ws://127.0.0.1:17373."
+  },
   "welcomeStepConnect": {
     "message": "Connect your agent",
     "description": "Setup page: heading of step 1."

@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "ನಿಮ್ಮ ಏಜೆಂಟ್ ಈ ಬ್ರೌಸರ್ ಬಳಸಬಹುದು. ಕೆಳಗಿನ ಪ್ರಾಂಪ್ಟ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಪ್ರಯತ್ನಿಸಿ ನೋಡಿ."
   },
+  "statusAddress": {
+    "message": "ಸರ್ವರ್ ವಿಳಾಸ: $1"
+  },
   "welcomeStepConnect": {
     "message": "ನಿಮ್ಮ ಏಜೆಂಟ್ ಅನ್ನು ಕನೆಕ್ಟ್ ಮಾಡಿ"
   },

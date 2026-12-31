@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Ejen anda boleh menggunakan penyemak imbas ini. Cuba salah satu gesaan di bawah."
   },
+  "statusAddress": {
+    "message": "Alamat pelayan: $1"
+  },
   "welcomeStepConnect": {
     "message": "Sambungkan ejen anda"
   },

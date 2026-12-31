@@ -71,6 +71,9 @@
   "statusConnectedHint": {
     "message": "Tu agente puede usar este navegador. Prueba uno de los prompts de abajo."
   },
+  "statusAddress": {
+    "message": "Dirección del servidor: $1"
+  },
   "welcomeStepConnect": {
     "message": "Conecta tu agente"
   },

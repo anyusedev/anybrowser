@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "आपका एजेंट इस ब्राउज़र का इस्तेमाल कर सकता है। नीचे दिए गए किसी प्रॉम्प्ट को आज़माकर देखें।"
   },
+  "statusAddress": {
+    "message": "सर्वर का पता: $1"
+  },
   "welcomeStepConnect": {
     "message": "अपना एजेंट कनेक्ट करें"
   },

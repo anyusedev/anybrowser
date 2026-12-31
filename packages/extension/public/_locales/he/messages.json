@@ -71,6 +71,9 @@
   "statusConnectedHint": {
     "message": "הסוכן שלך יכול להשתמש בדפדפן הזה. אפשר לנסות את אחת ההנחיות שלמטה."
   },
+  "statusAddress": {
+    "message": "כתובת השרת: $1"
+  },
   "welcomeStepConnect": {
     "message": "חיבור הסוכן"
   },

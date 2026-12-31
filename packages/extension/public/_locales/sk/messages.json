@@ -74,6 +74,9 @@
   "statusConnectedHint": {
     "message": "Váš agent môže používať tento prehliadač. Vyskúšajte niektorý z promptov nižšie."
   },
+  "statusAddress": {
+    "message": "Adresa servera: $1"
+  },
   "welcomeStepConnect": {
     "message": "Pripojte svojho agenta"
   },

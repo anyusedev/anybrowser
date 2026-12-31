@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Агентът ви може да използва този браузър. Изпробвайте някой от промптовете по-долу."
   },
+  "statusAddress": {
+    "message": "Адрес на сървъра: $1"
+  },
   "welcomeStepConnect": {
     "message": "Свържете агента си"
   },

@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Teie agent saab seda brauserit kasutada. Proovige mõnda allolevat viipa."
   },
+  "statusAddress": {
+    "message": "Serveri aadress: $1"
+  },
   "welcomeStepConnect": {
     "message": "Ühendage oma agent"
   },

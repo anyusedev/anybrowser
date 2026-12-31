@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "你的代理程式可以使用這個瀏覽器了。試試下方的其中一個提示吧。"
   },
+  "statusAddress": {
+    "message": "伺服器位址：$1"
+  },
   "welcomeStepConnect": {
     "message": "連線你的代理程式"
   },

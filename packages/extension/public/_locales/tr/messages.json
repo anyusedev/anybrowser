@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Ajanınız bu tarayıcıyı kullanabilir. Aşağıdaki istemlerden birini deneyin."
   },
+  "statusAddress": {
+    "message": "Sunucu adresi: $1"
+  },
   "welcomeStepConnect": {
     "message": "Ajanınızı bağlayın"
   },

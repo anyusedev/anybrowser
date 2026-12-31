@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "તમારો એજન્ટ આ બ્રાઉઝરનો ઉપયોગ કરી શકે છે. નીચેના પ્રૉમ્પ્ટમાંથી કોઈ એક અજમાવી જુઓ."
   },
+  "statusAddress": {
+    "message": "સર્વરનું સરનામું: $1"
+  },
   "welcomeStepConnect": {
     "message": "તમારા એજન્ટને કનેક્ટ કરો"
   },

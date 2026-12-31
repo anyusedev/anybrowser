@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Je agent kan deze browser gebruiken. Probeer een van de prompts hieronder."
   },
+  "statusAddress": {
+    "message": "Serveradres: $1"
+  },
   "welcomeStepConnect": {
     "message": "Verbind je agent"
   },

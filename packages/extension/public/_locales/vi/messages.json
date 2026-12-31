@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Tác nhân của bạn có thể sử dụng trình duyệt này. Hãy thử một trong các câu lệnh bên dưới."
   },
+  "statusAddress": {
+    "message": "Địa chỉ máy chủ: $1"
+  },
   "welcomeStepConnect": {
     "message": "Kết nối tác nhân của bạn"
   },

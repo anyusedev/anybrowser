@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "আপনার এজেন্ট এই ব্রাউজার ব্যবহার করতে পারবে। নিচের প্রম্পটগুলোর একটি চেষ্টা করে দেখুন।"
   },
+  "statusAddress": {
+    "message": "সার্ভারের ঠিকানা: $1"
+  },
   "welcomeStepConnect": {
     "message": "আপনার এজেন্ট কানেক্ট করুন"
   },

@@ -31,6 +31,7 @@ describe.skipIf(process.platform === 'darwin')('the extension in another languag
     expect(await page.getAttribute('html', 'dir')).toBe('ltr');
     expect(await page.textContent('[data-i18n="welcomeStepConnect"]')).toBe(german.welcomeStepConnect!.message);
     expect(await page.textContent('#status-text')).toBe(german.statusConnected!.message);
+    expect(await page.locator('#status-address-line').innerText()).toMatch(/^Serveradresse: ws:\/\/127\.0\.0\.1:\d+$/);
     expect(await page.getAttribute('#instance-name', 'placeholder')).toBe(german.profilePlaceholder!.message);
     expect(await page.textContent('#cursor-link')).toBe(german.welcomeAddTo!.message.replace('$1', 'Cursor'));
     expect(await page.textContent('#panel-cursor p')).toBe(german.welcomeOpensToConfirm!.message.replace('$1', 'Cursor'));

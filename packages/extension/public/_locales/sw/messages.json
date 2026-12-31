@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Wakala wako anaweza kutumia kivinjari hiki. Jaribu mojawapo ya maagizo yaliyo hapa chini."
   },
+  "statusAddress": {
+    "message": "Anwani ya seva: $1"
+  },
   "welcomeStepConnect": {
     "message": "Unganisha wakala wako"
   },

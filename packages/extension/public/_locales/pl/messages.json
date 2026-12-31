@@ -74,6 +74,9 @@
   "statusConnectedHint": {
     "message": "Agent może korzystać z tej przeglądarki. Wypróbuj jeden z promptów poniżej."
   },
+  "statusAddress": {
+    "message": "Adres serwera: $1"
+  },
   "welcomeStepConnect": {
     "message": "Połącz agenta"
   },

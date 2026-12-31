@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "عامل شما می‌تواند از این مرورگر استفاده کند. یکی از پرامپت‌های زیر را امتحان کنید."
   },
+  "statusAddress": {
+    "message": "نشانی سرور: $1"
+  },
   "welcomeStepConnect": {
     "message": "عامل خود را متصل کنید"
   },

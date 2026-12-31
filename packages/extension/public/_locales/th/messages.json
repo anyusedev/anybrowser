@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "เอเจนต์ของคุณใช้เบราว์เซอร์นี้ได้แล้ว ลองใช้พรอมต์ด้านล่างสักรายการ"
   },
+  "statusAddress": {
+    "message": "ที่อยู่เซิร์ฟเวอร์: $1"
+  },
   "welcomeStepConnect": {
     "message": "เชื่อมต่อเอเจนต์ของคุณ"
   },

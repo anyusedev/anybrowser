@@ -71,6 +71,9 @@
   "statusConnectedHint": {
     "message": "Vaš agent može koristiti ovaj preglednik. Isprobajte neki od upita u nastavku."
   },
+  "statusAddress": {
+    "message": "Adresa poslužitelja: $1"
+  },
   "welcomeStepConnect": {
     "message": "Povežite svog agenta"
   },
