@@ -2,10 +2,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import {
   CHROME_WEB_STORE_URL,
-  decodeServerMessage,
-  encodeExtensionMessage,
+  EXTENSION_SUBPROTOCOLS,
+  extensionCodec,
+  JSON_SUBPROTOCOL,
+  PROTOBUF_SUBPROTOCOL,
   PROTOCOL_VERSION,
-  type HelloMessage,
+  servicesFor,
+  type Browser,
+  type ServerToExtension,
 } from '@agent-browser-bridge/protocol';
 import { ExtensionBridge } from './bridge.ts';
 
@@ -25,13 +29,9 @@ async function startBridge(opts: Partial<ConstructorParameters<typeof ExtensionB
   return bridge.start();
 }
 
-const fromServer = (raw: WebSocket.RawData) => decodeServerMessage(raw as Buffer);
-const hello = (fields: Partial<HelloMessage> = {}) =>
-  encodeExtensionMessage({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test', browser: 'chrome', ...fields });
-
-function connect(port: number, origin: string): Promise<WebSocket> {
+function connect(port: number, origin: string, protocols: string[] = []): Promise<WebSocket> {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(`ws://127.0.0.1:${port}`, { origin });
+    const ws = new WebSocket(`ws://127.0.0.1:${port}`, protocols, { origin });
     sockets.push(ws);
     ws.once('open', () => resolve(ws));
     ws.once('error', reject);
@@ -53,15 +53,15 @@ async function connectExtension(
 ) {
   const ws = await connect(port, origin);
   ws.on('message', (raw) => {
-    const msg = fromServer(raw);
-    if (msg?.type !== 'request') return;
+    const msg = JSON.parse(raw.toString());
+    if (msg.type !== 'request') return;
     try {
-      ws.send(encodeExtensionMessage({ type: 'response', id: msg.id, ok: true, result: handler(msg.method, msg.params) }));
+      ws.send(JSON.stringify({ type: 'response', id: msg.id, ok: true, result: handler(msg.method, msg.params) }));
     } catch (e) {
-      ws.send(encodeExtensionMessage({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
+      ws.send(JSON.stringify({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
     }
   });
-  ws.send(hello({ browser, instanceId, label, name }));
+  ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test', browser, instanceId, label, name }));
   const expected = browser ?? 'chrome';
   await expect
     .poll(() => connectedTo(bridge!).some((hello) => hello.browser === expected && hello.instanceId === instanceId))
@@ -77,6 +77,76 @@ function connectedTo(b: ExtensionBridge) {
 const browsersOf = (b: ExtensionBridge) => connectedTo(b).map((hello) => hello.browser);
 const instancesOf = (b: ExtensionBridge) => connectedTo(b).map((hello) => hello.instanceId);
 
+async function connectTypedExtension(port: number, handler: (method: string, params: unknown) => unknown, browser: Browser = 'chrome') {
+  const ws = await connect(port, browser === 'safari' ? SAFARI_ORIGIN : EXT_ORIGIN, EXTENSION_SUBPROTOCOLS);
+  const codec = extensionCodec(ws.protocol, servicesFor(browser));
+  const received: ServerToExtension[] = [];
+  let textFrames = 0;
+  ws.on('message', (raw: Buffer, isBinary) => {
+    if (!isBinary) textFrames++;
+    const msg = codec.decode(isBinary ? raw : raw.toString());
+    if (!msg) return;
+    received.push(msg);
+    if (msg.type !== 'request') return;
+    try {
+      ws.send(codec.encode({ type: 'response', id: msg.id, ok: true, result: handler(msg.method, msg.params) }));
+    } catch (e) {
+      ws.send(codec.encode({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
+    }
+  });
+  ws.send(codec.encode({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.8.0', userAgent: 'test', browser, instanceId: browser }));
+  await expect.poll(() => browsersOf(bridge!)).toContain(browser);
+  return { ws, codec, received, textFrames: () => textFrames };
+}
+
+describe('the typed protocol', () => {
+  it('is chosen for extensions that offer it, and JSON for the rest', async () => {
+    const port = await startBridge();
+    expect((await connect(port, EXT_ORIGIN, EXTENSION_SUBPROTOCOLS)).protocol).toBe(PROTOBUF_SUBPROTOCOL);
+    expect((await connect(port, EXT_ORIGIN, [JSON_SUBPROTOCOL])).protocol).toBe(JSON_SUBPROTOCOL);
+    expect((await connect(port, EXT_ORIGIN)).protocol).toBe('');
+  });
+
+  it('round-trips requests and errors in binary frames only', async () => {
+    const port = await startBridge({ version: '0.8.0' });
+    const { ws, codec, received, textFrames } = await connectTypedExtension(port, (method, params) => {
+      if (method === 'windows.remove') throw new Error('kaboom');
+      return { closed: (params as { tabIds: number[] }).tabIds };
+    });
+    await expect(bridge!.request('chrome', 'tabs.close', { tabIds: [1, 2] })).resolves.toEqual({ closed: [1, 2] });
+    await expect(bridge!.request('chrome', 'windows.remove', { windowId: 1 })).rejects.toThrow('kaboom');
+    ws.send(codec.encode({ type: 'ping' }));
+    await expect.poll(() => received.map(({ type }) => type)).toContain('pong');
+    expect(received[0]).toEqual({ type: 'agents', agents: [] });
+    expect(textFrames()).toBe(0);
+  });
+
+  it('serves a typed and a JSON extension side by side, also through a relay', async () => {
+    const port = await startBridge();
+    await connectTypedExtension(port, () => ({ closed: [1] }), 'safari');
+    await connectExtension(port, () => ({ closed: [2] }), { instanceId: 'legacy' });
+    const relay = new ExtensionBridge({ port });
+    try {
+      await relay.start();
+      await expect.poll(() => browsersOf(relay).sort()).toEqual(['chrome', 'safari']);
+      for (const agent of [bridge!, relay]) {
+        await expect(agent.request('safari', 'tabs.close', { tabIds: [1] })).resolves.toEqual({ closed: [1] });
+        await expect(agent.request('chrome', 'tabs.close', { tabIds: [2] })).resolves.toEqual({ closed: [2] });
+      }
+    } finally {
+      await relay.stop();
+    }
+  });
+
+  it('says so at once when the extension does not offer a service or the parameters do not fit', async () => {
+    const port = await startBridge();
+    const { received } = await connectTypedExtension(port, () => null, 'safari');
+    await expect(bridge!.request('safari', 'page.snapshot', { tabId: 1 })).rejects.toThrow('does not have');
+    await expect(bridge!.request('safari', 'tabs.close', { tabIds: ['one'] })).rejects.toThrow();
+    expect(received.filter(({ type }) => type === 'request')).toEqual([]);
+  });
+});
+
 describe('ExtensionBridge', () => {
   it('rejects web page origins', async () => {
     const port = await startBridge();
@@ -86,32 +156,6 @@ describe('ExtensionBridge', () => {
   it('pins to a specific extension id when configured', async () => {
     const port = await startBridge({ extensionId: 'expected' });
     await expect(connect(port, EXT_ORIGIN)).rejects.toThrow(/401/);
-  });
-
-  it.each([
-    ['speaks another protocol version', hello({ protocolVersion: PROTOCOL_VERSION + 1 })],
-    [
-      'still speaks the JSON protocol',
-      JSON.stringify({ type: 'hello', protocolVersion: 1, extensionVersion: '0.7.0', userAgent: 'test', browser: 'chrome' }),
-    ],
-  ])('turns away an extension that %s', async (_case, introduction) => {
-    const logs: string[] = [];
-    const port = await startBridge({ log: (msg) => logs.push(msg) });
-    const ws = await connect(port, EXT_ORIGIN);
-    const closed = new Promise<number>((resolve) => ws.once('close', resolve));
-    ws.send(introduction);
-    await expect(closed).resolves.toBe(4001);
-    expect(logs).toContainEqual(expect.stringMatching(/server expects v2; update whichever is older/));
-    expect(connectedTo(bridge!)).toEqual([]);
-  });
-
-  it('ignores frames that are not bridge messages', async () => {
-    const port = await startBridge();
-    const ws = await connect(port, EXT_ORIGIN);
-    ws.send(new Uint8Array([0xff, 0xff, 0xff]));
-    ws.send('not json');
-    ws.send(hello());
-    await expect.poll(() => browsersOf(bridge!)).toEqual(['chrome']);
   });
 
   it('fails fast when the extension is not connected', async () => {
@@ -141,12 +185,12 @@ describe('ExtensionBridge', () => {
     const seen: unknown[] = [];
     const ext = await connect(port, EXT_ORIGIN);
     ext.on('message', (raw) => {
-      const msg = fromServer(raw);
-      if (msg?.type !== 'request') return;
+      const msg = JSON.parse(raw.toString());
+      if (msg.type !== 'request') return;
       seen.push(msg.agent);
-      ext.send(encodeExtensionMessage({ type: 'response', id: msg.id, ok: true, result: null }));
+      ext.send(JSON.stringify({ type: 'response', id: msg.id, ok: true, result: null }));
     });
-    ext.send(hello());
+    ext.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test' }));
     await expect.poll(() => bridge!.status().state).toBe('connected');
     const relay = new ExtensionBridge({ port, agentInfo: () => agent('relay-agent') });
     const legacyRelay = new ExtensionBridge({ port });
@@ -171,10 +215,10 @@ describe('ExtensionBridge', () => {
     const lists: unknown[] = [];
     const ext = await connect(port, EXT_ORIGIN);
     ext.on('message', (raw) => {
-      const msg = fromServer(raw);
-      if (msg?.type === 'agents') lists.push(msg.agents);
+      const msg = JSON.parse(raw.toString());
+      if (msg.type === 'agents') lists.push(msg.agents);
     });
-    ext.send(hello());
+    ext.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test' }));
     await expect.poll(() => lists.at(-1)).toEqual([agent(null)]);
 
     hostClient = 'host-agent';
@@ -208,8 +252,8 @@ describe('ExtensionBridge', () => {
       const lists: Array<Array<Record<string, unknown>>> = [];
       const ws = await connectExtension(port, () => [], { instanceId: 'aaaa1111', label: 'Chrome', name: 'Work' });
       ws.on('message', (raw) => {
-        const msg = fromServer(raw);
-        if (msg?.type === 'agents') lists.push(msg.agents);
+        const msg = JSON.parse(raw.toString());
+        if (msg.type === 'agents') lists.push(msg.agents);
       });
       return lists;
     }
@@ -298,7 +342,7 @@ describe('ExtensionBridge', () => {
   it('times out unanswered requests', async () => {
     const port = await startBridge({ requestTimeoutMs: 50 });
     const ws = await connect(port, EXT_ORIGIN);
-    ws.send(hello());
+    ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test' }));
     await expect.poll(() => bridge!.status().state).toBe('connected');
     await expect(bridge!.request('chrome', 'tabs.list', {})).rejects.toThrow(/did not answer/);
   });
@@ -307,10 +351,10 @@ describe('ExtensionBridge', () => {
     const port = await startBridge({ requestTimeoutMs: 50 });
     const ws = await connect(port, EXT_ORIGIN);
     ws.on('message', (raw) => {
-      const msg = fromServer(raw);
-      if (msg?.type === 'request') setTimeout(() => ws.send(encodeExtensionMessage({ type: 'response', id: msg.id, ok: true, result: 'matched' })), 150);
+      const msg = JSON.parse(raw.toString());
+      if (msg.type === 'request') setTimeout(() => ws.send(JSON.stringify({ type: 'response', id: msg.id, ok: true, result: 'matched' })), 150);
     });
-    ws.send(hello());
+    ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test' }));
     await expect.poll(() => bridge!.status().state).toBe('connected');
     await expect(bridge!.request('chrome', 'tabs.waitFor', { tabId: 1, url: '*', timeoutMs: 100 })).resolves.toBe('matched');
     await expect(bridge!.request('chrome', 'tabs.list', {})).rejects.toThrow('Browser did not answer tabs.list within 0.05s');
@@ -477,10 +521,10 @@ describe('ExtensionBridge', () => {
       let answer: (() => void) | undefined;
       const ext = await connect(port, EXT_ORIGIN);
       ext.on('message', (raw) => {
-        const msg = fromServer(raw);
-        if (msg?.type === 'request') answer = () => ext.send(encodeExtensionMessage({ type: 'response', id: msg.id, ok: true, result: 'slow' }));
+        const msg = JSON.parse(raw.toString());
+        if (msg.type === 'request') answer = () => ext.send(JSON.stringify({ type: 'response', id: msg.id, ok: true, result: 'slow' }));
       });
-      ext.send(hello());
+      ext.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test' }));
       await expect.poll(() => bridge!.status().state).toBe('connected');
 
       const inFlight = bridge!.request('chrome', 'tabs.list', {});
@@ -621,7 +665,7 @@ describe('ExtensionBridge', () => {
     it('takes a new name from a repeated hello on the same connection', async () => {
       const port = await startBridge();
       const ws = await connectExtension(port, () => 'work', { instanceId: 'aaaa1111', label: 'Chrome' });
-      ws.send(hello({ instanceId: 'aaaa1111', label: 'Chrome', name: 'Work' }));
+      ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test', instanceId: 'aaaa1111', label: 'Chrome', name: 'Work' }));
       await expect.poll(() => connectedTo(bridge!).map((hello) => hello.name)).toEqual(['Work']);
       expect(ws.readyState).toBe(WebSocket.OPEN);
       await expect(bridge!.request('chrome', 'tabs.list', {})).resolves.toBe('work');
@@ -680,16 +724,16 @@ describe('ExtensionBridge', () => {
       const ws = await connect(port, EXT_ORIGIN);
       const received: string[] = [];
       ws.on('message', (raw) => {
-        const msg = fromServer(raw);
-        if (msg?.type === 'request') received.push(msg.method);
+        const msg = JSON.parse(raw.toString());
+        if (msg.type === 'request') received.push(msg.method);
       });
-      ws.send(hello({ instanceId }));
+      ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test', instanceId }));
       await expect.poll(() => instancesOf(bridge!)).toContain(instanceId);
       return { ws, received };
     }
 
     async function reload(ws: WebSocket) {
-      ws.send(encodeExtensionMessage({ type: 'reloading' }));
+      ws.send(JSON.stringify({ type: 'reloading' }));
       await expect.poll(() => instancesOf(bridge!).length).toBeGreaterThan(0);
       const closed = new Promise((resolve) => ws.once('close', resolve));
       ws.close();

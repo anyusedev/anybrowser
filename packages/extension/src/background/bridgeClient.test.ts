@@ -1,26 +1,27 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import WebSocketClient, { WebSocketServer, type WebSocket as ServerSocket } from 'ws';
 import {
-  decodeExtensionMessage,
-  encodeServerMessage,
+  chooseSubprotocol,
+  JSON_SUBPROTOCOL,
+  PROTOBUF_SUBPROTOCOL,
   PROTOCOL_VERSION,
   REPLACED_CLOSE_CODE,
-  type AgentInfo,
+  serverCodec,
   type ExtensionToServer,
-  type HelloMessage,
 } from '@agent-browser-bridge/protocol';
 import { BridgeClient, type ConnectionState } from './bridgeClient.ts';
 
 type Dispatch = ConstructorParameters<typeof BridgeClient>[1];
+type Message = Record<string, unknown>;
 
 interface Peer {
   socket: ServerSocket;
-  received: (ExtensionToServer | undefined)[];
+  received: Message[];
 }
 
 class BrowserLikeSocket extends WebSocketClient {
-  constructor(url: string) {
-    super(url);
+  constructor(url: string, protocols?: string | string[]) {
+    super(url, protocols);
     this.on('error', () => {});
   }
 }
@@ -41,7 +42,7 @@ function listen(port = 0): Promise<number> {
     wss.on('connection', (socket) => {
       const peer: Peer = { socket, received: [] };
       peers.push(peer);
-      socket.on('message', (raw) => peer.received.push(decodeExtensionMessage(raw as Buffer)));
+      socket.on('message', (raw) => peer.received.push(JSON.parse(raw.toString())));
     });
     server = wss;
   });
@@ -70,10 +71,8 @@ async function connected(dispatch?: Dispatch) {
   return { ...created, port, peer: peers[0]! };
 }
 
-const introducedInstanceId = (peer: Peer) => (peer.received[0] as HelloMessage).instanceId;
-
-const request = (peer: Peer, id: string, method: string, params: unknown = {}, agent?: AgentInfo) =>
-  peer.socket.send(encodeServerMessage({ type: 'request', id, method, params, ...(agent ? { agent } : {}) }));
+const request = (peer: Peer, id: string, method: string, params: unknown = {}, agent?: unknown) =>
+  peer.socket.send(JSON.stringify({ type: 'request', id, method, params, ...(agent ? { agent } : {}) }));
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
@@ -209,10 +208,9 @@ describe('BridgeClient', () => {
   it('ignores malformed and non-request messages', async () => {
     const dispatch = vi.fn(async () => 'ok');
     const { peer } = await connected(dispatch);
-    peer.socket.send('not protobuf');
-    peer.socket.send(JSON.stringify({ type: 'request', id: 'json', method: 'tabs.list' }));
-    peer.socket.send(new Uint8Array([0xff, 0xff, 0xff]));
-    peer.socket.send(encodeServerMessage({ type: 'pong' }));
+    peer.socket.send('not json');
+    peer.socket.send(JSON.stringify({ type: 'request', method: 'tabs.list' }));
+    peer.socket.send(JSON.stringify({ type: 'pong' }));
     request(peer, 'e', 'tabs.list');
     await until(() => peer.received.length === 2);
     expect(dispatch).toHaveBeenCalledTimes(1);
@@ -226,7 +224,7 @@ describe('BridgeClient', () => {
       { serverVersion: '1.0.0', client: null },
     ];
     expect(client.status.agents).toEqual([]);
-    peer.socket.send(encodeServerMessage({ type: 'agents', agents }));
+    peer.socket.send(JSON.stringify({ type: 'agents', agents }));
     await until(() => client.status.agents.length === 2);
     expect(client.status).toMatchObject({ state: 'connected', agents });
     expect(states).toEqual(['connecting', 'connected', 'connected']);
@@ -339,7 +337,7 @@ describe('BridgeClient', () => {
     await until(() => states.at(-1) === 'disconnected');
     await vi.advanceTimersByTimeAsync(1000);
     await until(() => peers.length === 2 && peers[1]!.received.length === 1);
-    const renewed = introducedInstanceId(peers[1]!);
+    const renewed = peers[1]!.received[0]!.instanceId;
     expect(renewed).toMatch(/^[0-9a-f]{8}$/);
     expect(renewed).not.toBe('abc12345');
     expect(stored.bridgeInstanceId).toBe(renewed);
@@ -360,7 +358,55 @@ describe('BridgeClient', () => {
       storage: { local: { get: async () => Promise.reject(new Error('storage unavailable')), set: async () => {} } },
     });
     const { peer } = await connected();
-    expect(introducedInstanceId(peer)).toMatch(/^[0-9a-f]{8}$/);
+    expect(peer.received[0]!.instanceId).toMatch(/^[0-9a-f]{8}$/);
     expect(peer.received[0]).not.toHaveProperty('name');
+  });
+});
+
+describe('protocol choice', () => {
+  it('speaks JSON to a server from before the typed protocol', async () => {
+    const { peer } = await connected();
+    expect(peer.socket.protocol).toBe(JSON_SUBPROTOCOL);
+  });
+
+  it('speaks the typed protocol in binary frames when the server offers it', async () => {
+    const received: ExtensionToServer[] = [];
+    let socket: ServerSocket | undefined;
+    let textFrames = 0;
+    const wss = new WebSocketServer({ port: 0, host: '127.0.0.1', handleProtocols: chooseSubprotocol });
+    server = wss;
+    await new Promise<void>((resolve) => wss.once('listening', resolve));
+    const codec = serverCodec(PROTOBUF_SUBPROTOCOL);
+    wss.on('connection', (peer) => {
+      socket = peer;
+      peer.on('message', (raw: Buffer, isBinary) => {
+        if (!isBinary) textFrames++;
+        const message = codec.decode(isBinary ? raw : raw.toString());
+        if (message) received.push(message);
+      });
+    });
+    const dispatch = vi.fn<Dispatch>(async (method) => {
+      if (method === 'windows.remove') throw new Error('No window');
+      return method === 'tabs.list' ? [] : { closed: 'not a list of ids' };
+    });
+    const { client } = createClient((wss.address() as { port: number }).port, dispatch);
+    client.connect();
+    await until(() => received.length === 1);
+    expect(received[0]).toMatchObject({ type: 'hello', extensionVersion: '9.9.9', browser: 'chrome', instanceId: 'abc12345' });
+
+    const agent = { serverVersion: '9.9.9', client: null };
+    socket!.send(codec.encode({ type: 'request', id: '1', method: 'tabs.list', params: { active: false }, agent }));
+    await until(() => received.length === 2);
+    expect(dispatch).toHaveBeenCalledWith('tabs.list', { active: false }, agent);
+    expect(received[1]).toEqual({ type: 'response', id: '1', ok: true, result: [] });
+
+    socket!.send(codec.encode({ type: 'request', id: '2', method: 'windows.remove', params: { windowId: 1 } }));
+    await until(() => received.length === 3);
+    expect(received[2]).toEqual({ type: 'response', id: '2', ok: false, error: 'No window' });
+
+    socket!.send(codec.encode({ type: 'request', id: '3', method: 'tabs.close', params: { tabIds: [1] } }));
+    await until(() => received.length === 4);
+    expect(received[3]).toMatchObject({ type: 'response', id: '3', ok: false });
+    expect(textFrames).toBe(0);
   });
 });

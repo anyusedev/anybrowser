@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package agent_browser_bridge.chrome.v1;
+
+import "agent_browser_bridge/browser/v1/sessions.proto";
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service SessionsService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc GetDevices(SessionsServiceGetDevicesRequest) returns (SessionsServiceGetDevicesResponse);
+}
+
+message Device {
+  string device_name = 1;
+  repeated agent_browser_bridge.browser.v1.Session sessions = 2;
+}
+
+message SessionsServiceGetDevicesRequest {
+  optional int32 max_results = 1;
+}
+
+message SessionsServiceGetDevicesResponse {
+  repeated Device devices = 1;
+}

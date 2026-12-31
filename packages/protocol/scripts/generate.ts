@@ -8,7 +8,7 @@ const protoDir = resolve(packageDir, '../../proto');
 const template = {
   version: 'v2',
   clean: true,
-  plugins: [{ local: 'protoc-gen-es', out: resolve(packageDir, 'src/gen'), opt: ['target=ts', 'import_extension=ts'] }],
+  plugins: [{ local: 'protoc-gen-es', out: resolve(packageDir, 'src/gen'), opt: ['target=js+dts', 'import_extension=js'] }],
 };
 
 execFileSync('buf', ['generate', protoDir, '--template', JSON.stringify(template)], { cwd: packageDir, stdio: 'inherit' });

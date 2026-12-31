@@ -1,52 +1,110 @@
-# Bridge protocol
+# Extension API and bridge protocol
 
-The extension and the MCP server talk over a local WebSocket (port 17373 by default). The messages on that connection are defined with Protocol Buffers in [`proto/agent_browser_bridge/v2/bridge.proto`](../proto/agent_browser_bridge/v2/bridge.proto). The schema sits at the top of the repository, outside any TypeScript package, so code in other languages can be generated from the same file.
+There are two layers, and each has its own definition:
 
-## Messages
+- **The extension API** is what the browser extension offers to a server: typed methods, modelled on the browsers' own extension APIs. It is defined with Protocol Buffers in [`proto/`](../proto/agent_browser_bridge), at the top of the repository and outside any TypeScript package, so servers in other languages can be generated from the same files.
+- **The MCP tools** are what the server offers to agents. Their names, descriptions, parameters and defaults are the zod schemas in `packages/protocol/src/tools.ts`, `chat.ts` and `ask.ts`.
 
-Every WebSocket frame is a binary frame holding one encoded message:
+The server turns tool calls into extension API calls. An agent sees the same tools and the same JSON whichever protocol the extension speaks.
 
-- the extension sends `ExtensionMessage`: `Hello` once the socket opens and again when its name changes, a `Response` to each request, a `Ping` every 20 seconds to keep the service worker alive, and `Reloading` just before it reloads to install an update;
-- the server sends `ServerMessage`: a `Request` to call a bridge method, a `Pong` for each ping, and `Agents`, the list of agent sessions sharing the bridge, whenever it changes.
+## Packages
 
-Each message is one case of a `oneof`, so either side can add a message type later. Code that receives a type it does not know ignores it.
+| Package | Holds |
+| --- | --- |
+| `agent_browser_bridge.bridge.v1` | The connection itself: `Hello`, `Request`, `Response`, `Ping`, `Agents` |
+| `agent_browser_bridge.browser.v1` | Services any browser can implement: windows, tabs, history, sessions, bookmarks, downloads, top sites, search, notifications, page control, chat, questions and the instance name |
+| `agent_browser_bridge.chrome.v1` | Services for APIs only Chrome has: tab groups, `TabsService` for grouping and discarding, plans, the Reading List, sessions on other devices, and the debugger |
+| `agent_browser_bridge.lifecycle.v1` | The options that record when something was added, deprecated and removed |
 
-Tool arguments (`Request.params`) and tool results (`Response.result`) are `google.protobuf.Value`. Their shapes are defined once by the zod schemas in `packages/protocol/src/tools.ts`, `chat.ts` and `ask.ts`. The server publishes those schemas to agents as the MCP tools' input schemas, and the extension checks arguments against them. A value is converted the way `JSON.stringify` would convert it: `undefined` properties are dropped, a `Date` becomes its ISO string, and a missing result becomes `null`.
+A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
 
-Timestamps are milliseconds since the epoch, stored as `double` so they arrive as JavaScript numbers.
+Each browser API namespace is a service, and each method has its own request and response message. Values whose shape the page or browser decides stay open: the result of `PageService.Evaluate`, page tool input and output, and debugger command parameters and results.
+
+## Connection
+
+The extension connects to the server's local WebSocket (port 17373 by default), because an extension cannot listen for connections. The server then calls the extension over it.
+
+Both sides agree on a WebSocket subprotocol when the connection opens:
+
+| Subprotocol | Frames |
+| --- | --- |
+| `agent-browser-bridge.bridge.v1.proto` | Binary, one `ExtensionMessage` or `ServerMessage` each |
+| `agent-browser-bridge.json`, or none | JSON text, as in 0.7.0 and earlier |
+
+The extension offers both, JSON first. A current server picks protobuf. A server from before the typed API picks the first one offered, so it gets JSON. An older extension offers none and also gets JSON.
+
+With protobuf, the extension's `Hello` lists the services it implements. A `Request` names its method in full, such as `agent_browser_bridge.browser.v1.TabsService/List`, and carries the encoded request message; the `Response` carries the encoded response message or an error. The server does not call a service the extension did not list. An extension that is asked for a method it does not have answers `Unknown method`, and the server tells the agent that the extension needs an update.
+
+The connection between agent sessions that share one bridge (see [updates.md](updates.md)) is a different link. It stays JSON, so a newer server can still join an older host and take hosting over from it.
+
+## Compatibility
+
+Extensions and servers update at different times, so each side works with the current version of the API and the one before it.
+
+- **Compatible changes** stay in the same package version: a new service, a new method, or a new field with a new number. Older code ignores fields it does not know.
+- **Breaking changes** get a new package version, such as `browser.v2`. The extension implements the old and new services side by side and lists both. The server uses the newest one it shares with the extension; `apiServicesNewestFirst` in `packages/protocol/src/api.ts` sets that order.
+
+The JSON protocol counts as the version before `v1`. It can go once no supported release needs it.
+
+### Marking when something changed
+
+Services, methods, fields and enum values say in which release they changed, using the options in `lifecycle.proto`:
+
+```proto
+service TabsService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Fold(TabsServiceFoldRequest) returns (TabsServiceFoldResponse) {
+    option (lifecycle.v1.method).since = "0.9.0";
+  }
+}
+
+message Tab {
+  optional int32 old_id = 20 [
+    deprecated = true,
+    (lifecycle.v1.field) = {
+      deprecated_since: "0.9.0"
+      removed_in: "0.10.0"
+    }
+  ];
+}
+```
+
+- Every service has a `since`. Anything inside it that has none was there from the start. `0.8.0` is the first release with the typed API, although most methods existed in the JSON protocol before.
+- `deprecated_since` goes together with protobuf's own `deprecated = true`, which makes the generated code warn.
+- `removed_in` is the release that will no longer have it, at least one minor release after `deprecated_since`. In that release, delete the element and list its number and name as `reserved`.
+
+`npm test` checks these rules, and fails when the extension's version reaches a `removed_in` that is still there. The options are part of the generated descriptors, so other languages can read them too.
 
 ## TypeScript
 
-`packages/protocol/src/wire.ts` converts between protobuf messages and the plain objects the rest of the code uses (`ExtensionToServer` and `ServerToExtension` in `messages.ts`):
+- `packages/protocol/src/api.ts` lists the services, matches each method to its bridge method name (`tabs.list`), and encodes and decodes parameters and results.
+- `packages/protocol/src/mapping.ts` converts between typed messages and the JSON objects that the tools and the extension's handlers use.
+- `packages/protocol/src/codec.ts` holds the two protocols. `BridgeClient` in the extension and `ExtensionBridge` in the server pick a codec for each connection and otherwise do not know which protocol is in use.
 
-- `encodeExtensionMessage` and `decodeServerMessage` are used by `BridgeClient` in the extension;
-- `encodeServerMessage` and `decodeExtensionMessage` are used by `ExtensionBridge` in the server.
+Every parameter is `optional` or required as in the tool's zod schema. The extension checks parameters against that schema, which also has the ranges and defaults.
 
-Decoders return `undefined` for bytes they cannot read and for messages they do not know, and callers ignore those frames.
+Times are `double`, because browsers report fractions of a millisecond.
 
-The connection between agent sessions that share one bridge (a relay and its host, see [updates.md](updates.md)) is a different link. It stays JSON, validated with the zod schemas in `messages.ts`, so a newer server can still join an older host and take hosting over from it.
+A tab outside any group has `group_id` -1, as in Chrome's own API. Agents see it as `null`.
+
+### Adding a method
+
+1. Add the tool to `tools.ts`, and its handler to the extension.
+2. Add the method and its messages to the service's `.proto` file, with a `since`, and run `npm run generate`.
+3. If the tool's result is a bare list or object rather than a message with named fields, add it to `bareResults` in `api.ts`.
+4. Add a sample to `api.test.ts`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
 
 ## Generating code
 
-The TypeScript code is generated with [buf](https://buf.build) and [protoc-gen-es](https://github.com/bufbuild/protobuf-es), both installed from npm, so nothing else needs to be installed. The runtime is `@bufbuild/protobuf`.
-
-`npm ci` and `npm install` generate the code automatically through the root `postinstall` script. After changing the `.proto` file, regenerate it with:
+The TypeScript code is generated with [buf](https://buf.build) and [protoc-gen-es](https://github.com/bufbuild/protobuf-es), both installed from npm. `npm ci` and `npm install` run it through the root `postinstall` script. After changing a `.proto` file, run:
 
 ```bash
 npm run generate
 ```
 
-`packages/protocol/scripts/generate.ts` runs `buf generate` with the plugin settings written in the script, so there are no buf YAML files. The output goes to `packages/protocol/src/gen/`. It is not committed, because generated code is full of comments, which this repository's code does not use.
+`packages/protocol/scripts/generate.ts` runs `buf generate` with the plugin settings written in the script, so there are no buf YAML files. The output goes to `packages/protocol/src/gen/`. It is JavaScript with type declarations rather than TypeScript, because Node runs some of this repository's scripts directly and cannot load TypeScript enums. It is not committed, because generated code is full of comments, which this repository's code does not use.
 
-To generate code in another language, such as Go for a cloud-hosted MCP server, add a plugin entry to the `plugins` list in the script, or run `buf generate proto` with a template of its own. Set Go's import path with buf's managed mode (`managed.override` with `go_package_prefix`) rather than with a `go_package` option in the `.proto` file, so the schema does not name any one language. `Value` maps to `structpb.Value` in Go.
+To generate another language, such as Go or Rust for a cloud-hosted MCP server, add its plugin to the `plugins` list in the script. Set Go's import path with buf's managed mode rather than a `go_package` option in the `.proto` files, so the schema names no language.
 
-## Changing the schema
-
-`npx buf lint proto` checks the schema against buf's standard rules. Keep changes wire compatible: add fields and message types with new numbers, and never reuse or renumber an existing one.
-
-Bump `PROTOCOL_VERSION` in `packages/protocol/src/constants.ts` only for a change that older code cannot read. The server closes the connection of an extension whose `Hello` has a different version with close code 4001, and also of an extension that still sends version 1's JSON text frames, and it logs that one side needs updating.
-
-## Version history
-
-- **1**: JSON text frames validated with zod.
-- **2**: Protocol Buffers binary frames. This release switched all at once, an exception to the compatibility rule in [npm-publishing.md](npm-publishing.md): until both the extension and the server are updated, an extension on version 1 cannot connect to a server on version 2, and an extension on version 2 gets no requests from a server on version 1.
+`npx buf lint proto` checks the schema against buf's standard rules, and `npx buf format -w proto` formats it.

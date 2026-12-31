@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package agent_browser_bridge.chrome.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service TabGroupsService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc List(TabGroupsServiceListRequest) returns (TabGroupsServiceListResponse);
+  rpc Update(TabGroupsServiceUpdateRequest) returns (TabGroupsServiceUpdateResponse);
+  rpc Move(TabGroupsServiceMoveRequest) returns (TabGroupsServiceMoveResponse);
+}
+
+enum GroupColor {
+  GROUP_COLOR_UNSPECIFIED = 0;
+  GROUP_COLOR_GREY = 1;
+  GROUP_COLOR_BLUE = 2;
+  GROUP_COLOR_RED = 3;
+  GROUP_COLOR_YELLOW = 4;
+  GROUP_COLOR_GREEN = 5;
+  GROUP_COLOR_PINK = 6;
+  GROUP_COLOR_PURPLE = 7;
+  GROUP_COLOR_CYAN = 8;
+  GROUP_COLOR_ORANGE = 9;
+}
+
+message TabGroup {
+  int32 id = 1;
+  int32 window_id = 2;
+  string title = 3;
+  GroupColor color = 4;
+  bool collapsed = 5;
+  repeated int32 tab_ids = 6;
+}
+
+message TabGroupsServiceListRequest {
+  optional int32 window_id = 1;
+}
+
+message TabGroupsServiceListResponse {
+  repeated TabGroup groups = 1;
+}
+
+message TabGroupsServiceUpdateRequest {
+  int32 group_id = 1;
+  optional string title = 2;
+  GroupColor color = 3;
+  optional bool collapsed = 4;
+}
+
+message TabGroupsServiceUpdateResponse {
+  TabGroup group = 1;
+}
+
+message TabGroupsServiceMoveRequest {
+  int32 group_id = 1;
+  int32 index = 2;
+  optional int32 window_id = 3;
+}
+
+message TabGroupsServiceMoveResponse {
+  TabGroup group = 1;
+}

@@ -3,4 +3,5 @@ export * from './messages.ts';
 export * from './tools.ts';
 export * from './chat.ts';
 export * from './ask.ts';
-export * from './wire.ts';
+export { servicesFor } from './api.ts';
+export * from './codec.ts';

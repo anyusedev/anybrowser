@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package agent_browser_bridge.browser.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service TopSitesService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Get(TopSitesServiceGetRequest) returns (TopSitesServiceGetResponse);
+}
+
+message TopSite {
+  string url = 1;
+  string title = 2;
+}
+
+message TopSitesServiceGetRequest {}
+
+message TopSitesServiceGetResponse {
+  repeated TopSite sites = 1;
+}
