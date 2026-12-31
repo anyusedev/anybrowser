@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 منتظر پاسخ شماست"
+  },
+  "auditTitle": {
+    "message": "گزارش فعالیت"
+  },
+  "auditHint": {
+    "message": "همه فراخوانی‌هایی که عامل‌های شما در این مرورگر انجام می‌دهند. این گزارش در همین دستگاه می‌ماند."
+  },
+  "auditKeepFor": {
+    "message": "مدت نگهداری موارد"
+  },
+  "auditSearch": {
+    "message": "جستجو"
+  },
+  "auditExport": {
+    "message": "صادر کردن"
+  },
+  "auditClear": {
+    "message": "پاک کردن گزارش"
+  },
+  "auditClearConfirm": {
+    "message": "برای حذف همه موارد دوباره کلیک کنید"
+  },
+  "auditCleared": {
+    "message": "گزارش پاک شد"
+  },
+  "auditEmpty": {
+    "message": "هنوز هیچ فراخوانی ثبت نشده است."
+  },
+  "auditNoMatch": {
+    "message": "هیچ فراخوانی با جستجوی شما مطابقت ندارد."
+  },
+  "auditShowOlder": {
+    "message": "نمایش موارد قدیمی‌تر"
+  },
+  "auditFailed": {
+    "message": "ناموفق"
+  },
+  "auditUnfinished": {
+    "message": "ناتمام"
+  },
+  "auditPrivate": {
+    "message": "پنجره خصوصی"
+  },
+  "auditUnknownAgent": {
+    "message": "عامل ناشناس"
   }
 }

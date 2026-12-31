@@ -7,7 +7,8 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { chromium, type BrowserContext } from 'playwright';
 import { build } from 'vite';
-import { DEFAULT_PORT, STATUS_TOOL } from '@agent-browser-bridge/protocol';
+import { DEFAULT_PORT } from '../../packages/protocol/src/constants.ts';
+import { STATUS_TOOL } from '../../packages/protocol/src/tools.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const EXTENSION_ROOT = join(ROOT, 'packages/extension');
@@ -105,13 +106,19 @@ function requireOnlyTestPort({ port, extensionDir }: TestBridge) {
   }
 }
 
-export async function createTestBridge(): Promise<TestBridge> {
-  requireBuild();
+async function freeTestPort(): Promise<number> {
   let port = await freePort();
   while (port === DEFAULT_PORT) port = await freePort();
-  const extensionDir = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-extension-'));
+  return port;
+}
+
+export async function createTestBridge(options: Partial<TestBridge> = {}): Promise<TestBridge> {
+  requireBuild();
+  const port = options.port ?? (await freeTestPort());
+  const extensionDir = options.extensionDir ?? mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-extension-'));
   const bridge = { port, extensionDir };
   try {
+    rmSync(extensionDir, { recursive: true, force: true });
     cpSync(EXTENSION_DIST, extensionDir, { recursive: true });
     await build({
       configFile: join(EXTENSION_ROOT, 'vite.background.config.ts'),

@@ -343,5 +343,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 čaka na vaš odgovor"
+  },
+  "auditTitle": {
+    "message": "Dnevnik dejavnosti"
+  },
+  "auditHint": {
+    "message": "Vsak klic, ki ga vaši agenti pošljejo temu brskalniku. Dnevnik ostane v tej napravi."
+  },
+  "auditKeepFor": {
+    "message": "Čas hranjenja vnosov"
+  },
+  "auditSearch": {
+    "message": "Iskanje"
+  },
+  "auditExport": {
+    "message": "Izvozi"
+  },
+  "auditClear": {
+    "message": "Počisti dnevnik"
+  },
+  "auditClearConfirm": {
+    "message": "Kliknite znova, da izbrišete vse vnose"
+  },
+  "auditCleared": {
+    "message": "Dnevnik je počiščen"
+  },
+  "auditEmpty": {
+    "message": "Zabeležen ni še noben klic."
+  },
+  "auditNoMatch": {
+    "message": "Iskanju ne ustreza noben klic."
+  },
+  "auditShowOlder": {
+    "message": "Pokaži starejše"
+  },
+  "auditFailed": {
+    "message": "Ni uspelo"
+  },
+  "auditUnfinished": {
+    "message": "Ni dokončano"
+  },
+  "auditPrivate": {
+    "message": "Zasebno okno"
+  },
+  "auditUnknownAgent": {
+    "message": "Neznan agent"
   }
 }

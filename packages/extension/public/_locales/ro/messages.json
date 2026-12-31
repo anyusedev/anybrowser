@@ -331,5 +331,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 așteaptă răspunsul dvs."
+  },
+  "auditTitle": {
+    "message": "Jurnal de activitate"
+  },
+  "auditHint": {
+    "message": "Toate apelurile pe care agenții dvs. le fac către acest browser. Jurnalul rămâne pe acest dispozitiv."
+  },
+  "auditKeepFor": {
+    "message": "Păstrați înregistrările timp de"
+  },
+  "auditSearch": {
+    "message": "Căutați"
+  },
+  "auditExport": {
+    "message": "Exportați"
+  },
+  "auditClear": {
+    "message": "Ștergeți jurnalul"
+  },
+  "auditClearConfirm": {
+    "message": "Faceți clic din nou pentru a șterge toate înregistrările"
+  },
+  "auditCleared": {
+    "message": "Jurnal șters"
+  },
+  "auditEmpty": {
+    "message": "Niciun apel înregistrat încă."
+  },
+  "auditNoMatch": {
+    "message": "Niciun apel nu corespunde căutării."
+  },
+  "auditShowOlder": {
+    "message": "Afișați mai vechi"
+  },
+  "auditFailed": {
+    "message": "Eșuat"
+  },
+  "auditUnfinished": {
+    "message": "Nefinalizat"
+  },
+  "auditPrivate": {
+    "message": "Fereastră privată"
+  },
+  "auditUnknownAgent": {
+    "message": "Agent necunoscut"
   }
 }

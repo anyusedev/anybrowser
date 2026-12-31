@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import WebSocketClient, { WebSocketServer, type WebSocket as ServerSocket } from 'ws';
-import { PROTOCOL_VERSION, REPLACED_CLOSE_CODE } from '@agent-browser-bridge/protocol';
+import {
+  chooseSubprotocol,
+  JSON_SUBPROTOCOL,
+  PROTOBUF_SUBPROTOCOL,
+  PROTOCOL_VERSION,
+  REPLACED_CLOSE_CODE,
+  serverCodec,
+  type ExtensionToServer,
+} from '@agent-browser-bridge/protocol';
 import { BridgeClient, type ConnectionState } from './bridgeClient.ts';
 
 type Dispatch = ConstructorParameters<typeof BridgeClient>[1];
@@ -12,8 +20,8 @@ interface Peer {
 }
 
 class BrowserLikeSocket extends WebSocketClient {
-  constructor(url: string) {
-    super(url);
+  constructor(url: string, protocols?: string | string[]) {
+    super(url, protocols);
     this.on('error', () => {});
   }
 }
@@ -352,5 +360,53 @@ describe('BridgeClient', () => {
     const { peer } = await connected();
     expect(peer.received[0]!.instanceId).toMatch(/^[0-9a-f]{8}$/);
     expect(peer.received[0]).not.toHaveProperty('name');
+  });
+});
+
+describe('protocol choice', () => {
+  it('speaks JSON to a server from before the typed protocol', async () => {
+    const { peer } = await connected();
+    expect(peer.socket.protocol).toBe(JSON_SUBPROTOCOL);
+  });
+
+  it('speaks the typed protocol in binary frames when the server offers it', async () => {
+    const received: ExtensionToServer[] = [];
+    let socket: ServerSocket | undefined;
+    let textFrames = 0;
+    const wss = new WebSocketServer({ port: 0, host: '127.0.0.1', handleProtocols: chooseSubprotocol });
+    server = wss;
+    await new Promise<void>((resolve) => wss.once('listening', resolve));
+    const codec = serverCodec(PROTOBUF_SUBPROTOCOL);
+    wss.on('connection', (peer) => {
+      socket = peer;
+      peer.on('message', (raw: Buffer, isBinary) => {
+        if (!isBinary) textFrames++;
+        const message = codec.decode(isBinary ? raw : raw.toString());
+        if (message) received.push(message);
+      });
+    });
+    const dispatch = vi.fn<Dispatch>(async (method) => {
+      if (method === 'windows.remove') throw new Error('No window');
+      return method === 'tabs.list' ? [] : { closed: 'not a list of ids' };
+    });
+    const { client } = createClient((wss.address() as { port: number }).port, dispatch);
+    client.connect();
+    await until(() => received.length === 1);
+    expect(received[0]).toMatchObject({ type: 'hello', extensionVersion: '9.9.9', browser: 'chrome', instanceId: 'abc12345' });
+
+    const agent = { serverVersion: '9.9.9', client: null };
+    socket!.send(codec.encode({ type: 'request', id: '1', method: 'tabs.list', params: { active: false }, agent }));
+    await until(() => received.length === 2);
+    expect(dispatch).toHaveBeenCalledWith('tabs.list', { active: false }, agent);
+    expect(received[1]).toEqual({ type: 'response', id: '1', ok: true, result: [] });
+
+    socket!.send(codec.encode({ type: 'request', id: '2', method: 'windows.remove', params: { windowId: 1 } }));
+    await until(() => received.length === 3);
+    expect(received[2]).toEqual({ type: 'response', id: '2', ok: false, error: 'No window' });
+
+    socket!.send(codec.encode({ type: 'request', id: '3', method: 'tabs.close', params: { tabIds: [1] } }));
+    await until(() => received.length === 4);
+    expect(received[3]).toMatchObject({ type: 'response', id: '3', ok: false });
+    expect(textFrames).toBe(0);
   });
 });

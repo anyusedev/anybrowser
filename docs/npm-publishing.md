@@ -21,6 +21,8 @@ Some users stay on an older extension for a while, because Chrome rolls updates 
 
 Do not bump `PROTOCOL_VERSION` for this. The server closes the connection of any extension whose protocol version differs from its own, so a bump disconnects every user still on the previous extension.
 
+The extension API has versions of its own, in its Protocol Buffers packages. [protocol.md](protocol.md) describes how to change it without breaking the previous release.
+
 ## Trusted publisher settings
 
 Configure the package's Trusted publishing section on npm with:

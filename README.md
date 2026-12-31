@@ -131,6 +131,7 @@ In Chrome the agent gets about 60 tools. In Safari it gets the window and tab to
 - **Chat with your agent from Chrome's side panel.** Ask your agent to continue in the browser and keep talking to it there, instead of switching back to its window between steps. See [docs/chat.md](docs/chat.md).
 - **Confirm in the page you're looking at.** Before the agent submits, sends, buys or deletes something, it can ask you in a small popover in the tab, and your click goes straight back to it. Works in Chrome and Safari; see [docs/asking.md](docs/asking.md).
 - **Share one browser across agents.** Multiple agent processes connect through a shared local bridge, with automatic host failover. The extension lists each agent session with its project, last activity and the browser profiles it used; see [docs/sessions.md](docs/sessions.md).
+- **See what agents did.** An activity log on your device records every call agents make to the browser: which agent, which page, with which parameters and whether it worked. Search or export it if something looks wrong. See [docs/activity-log.md](docs/activity-log.md).
 - **Connect multiple browsers and profiles.** Chrome and Safari can connect together; Chromium profiles and instances are addressed separately. Ask your agent to tell your profiles apart and it shows you a few tabs from each, then names them, so "my Work Chrome" just works. Safari supports tabs and windows; Chrome also supports tab groups, history, sessions, bookmarks, the Reading List, downloads, search, notifications and page control. See [docs/profiles.md](docs/profiles.md).
 - **In your language.** The extension's pages follow your browser's language, in every language the Chrome Web Store supports. See [docs/localisation.md](docs/localisation.md).
 - **Choose your agent.** Use Cursor, VS Code, Claude Code, Claude Desktop or another MCP client. The extension stays the same when you change agent.
@@ -139,7 +140,7 @@ In Chrome the agent gets about 60 tools. In Safari it gets the window and tab to
 
 - **It runs on your computer.** The extension talks only to a bridge server on `127.0.0.1`. There is no account and no cloud service in between.
 - **Your agent sees what it asks for.** Tab titles, URLs and page contents go to the agent you connect, and from there to its model provider under that provider's terms. Connect only agents you trust.
-- **You can see it working.** Chrome shows its debugging banner while the agent controls a page, and the setup page lists every connected agent session.
+- **You can see it working.** Chrome shows its debugging banner while the agent controls a page, and the setup page lists every connected agent session. An activity log on your device records every call agents make to the browser.
 - **The source is open.** The extension and the server are in this repository under the AGPL-3.0 licence.
 - **Analytics are anonymous and optional.** They never include titles, URLs or page contents, and one checkbox on the setup page turns them off. The [privacy policy](PRIVACY.md) has the details.
 

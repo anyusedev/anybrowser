@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="auditTitle">Activity log</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 data-i18n="auditTitle">Activity log</h1>
+        <p class="hint" data-i18n="auditHint">Every call your agents make to this browser. The log stays on this device.</p>
+      </header>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search" aria-label="Search" data-i18n-placeholder="auditSearch" data-i18n-aria-label="auditSearch" autocomplete="off" spellcheck="false" />
+        <label class="retention">
+          <span data-i18n="auditKeepFor">Keep entries for</span>
+          <select id="retention"></select>
+        </label>
+        <button type="button" id="export" data-i18n="auditExport">Export</button>
+        <button type="button" id="clear" data-i18n="auditClear">Clear log</button>
+      </div>
+      <p id="empty" class="empty" hidden></p>
+      <div id="entries"></div>
+      <button type="button" id="older" data-i18n="auditShowOlder" hidden>Show older</button>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

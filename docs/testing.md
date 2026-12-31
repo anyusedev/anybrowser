@@ -13,18 +13,20 @@ There are four layers. Presubmit runs all of them on every pull request.
 
 Tests live next to the code as `*.test.ts` and run with Vitest in a Node environment.
 
+- `packages/protocol/src/api.test.ts` checks the typed extension API against the tools: every tool has a method with the same parameters, and a sample of each method's parameters and results survives encoding unchanged. It also checks the `since`, `deprecated_since` and `removed_in` marks. `codec.test.ts` covers the protobuf and JSON connections. [protocol.md](protocol.md) describes both.
 - `packages/server/src/mcp.test.ts` connects a real MCP client to `createMcpServer` over an in-memory transport with a fake bridge. It checks the tool list against the protocol, the published schemas and annotations, the text, JSON and image result formats, and error results.
-- `packages/server/src/bridge.test.ts` runs hosts and relays on real local WebSockets. Besides routing, it covers handing the bridge over to a newer server version, including requests in flight and other relays.
+- `packages/server/src/bridge.test.ts` runs hosts and relays on real local WebSockets. Besides routing, it covers extensions on the typed and the JSON protocol, and handing the bridge over to a newer server version, including requests in flight and other relays.
 - `packages/server/src/launcher.test.ts` drives the self-updating launcher with in-memory fake workers. It covers passing messages through, replaying the handshake to a new version, draining the old worker, routing cancellations, failed upgrades and update check timing. `docs/updates.md` describes the design.
-- `packages/extension/src/background/bridgeClient.test.ts` runs `BridgeClient` against a real local WebSocket server with fake timers. It covers the hello handshake, the list of connected agent sessions, request dispatch, error responses, malformed messages, keepalive pings, reconnecting, backoff and waiting for requests in flight. The test uses the `ws` client as the `WebSocket` global because it reports refused connections the way Chrome does on every supported Node version.
+- `packages/extension/src/background/bridgeClient.test.ts` runs `BridgeClient` against a real local WebSocket server with fake timers. It covers the hello handshake, the list of connected agent sessions, the choice between the typed and the JSON protocol, request dispatch, error responses, malformed messages, keepalive pings, reconnecting, backoff and waiting for requests in flight. The test uses the `ws` client as the `WebSocket` global because it reports refused connections the way Chrome does on every supported Node version.
 - `packages/extension/src/background/update.test.ts` checks that a pending extension update reloads the service worker once requests have finished, or after a minute at most, and that nothing happens in a browser without update events, such as Safari.
+- `packages/extension/src/background/audit.test.ts` checks what the activity log records and leaves out, such as typed text and private windows, and that a failing log never stops a call. `ownPages.test.ts` covers refusing page tools on the extension's own pages.
 - `packages/extension/src/test/` holds in-memory fakes of `chrome.tabs`, `chrome.tabGroups`, `chrome.storage.session` and `chrome.debugger` for the plan and page logic.
 
 ## Coverage
 
 `npm run test:coverage` prints a table and writes an HTML report to `coverage/`. Thresholds are set in `vitest.config.ts` a little below the current numbers, so a change that removes tests or adds untested logic fails presubmit. Raise them when coverage rises.
 
-Files that only wire things to the browser are excluded from the unit coverage numbers because the end-to-end suite is what exercises them: the service worker entry, the `chrome.*` handlers, navigation, serialisation, the welcome page, and the server entry points (`index.ts`, `standalone.ts`, `worker.ts` and the process wiring in `autoUpdate.ts`). The end-to-end suite starts the server through the launcher, so it runs that wiring too.
+Files that only wire things to the browser are excluded from the unit coverage numbers because the end-to-end suite is what exercises them: the service worker entry, the `chrome.*` handlers, navigation, serialisation, the activity log's page and its IndexedDB store, the welcome page, and the server entry points (`index.ts`, `standalone.ts`, `worker.ts` and the process wiring in `autoUpdate.ts`). The end-to-end suite starts the server through the launcher, so it runs that wiring too.
 
 ## End-to-end tests
 
@@ -50,7 +52,8 @@ The tests are grouped by what a user does with the bridge, one folder each. `e2e
 | | `browserData.test.ts` | The Reading List, bookmarks, downloads, most visited sites, searching with the default search engine and notifications. Playwright saves downloads under random names in its own folder, so the download test finds its file by URL rather than by name. |
 | `chat/` | `chat.test.ts` | The side panel chat: the empty state, the toolbar badge, replies typed in the panel or sent with the send button reaching the agent, the send button staying off for a blank draft, the unread note on other tools, ending the chat, the header action switching from End chat to Remove, the message box growing with the draft, and picking and removing conversations. |
 | `ask/` | `ask.test.ts` | Asking the user in a page: the popover's text, confirming and cancelling with real clicks inside its closed shadow root, asking in the active tab, bringing the tab to the front, `navigated` after a navigation, a page script that can neither see the answer nor click for the user, the timeout removing the popover, and one question per tab. |
-| `theme/` | `theme.test.ts` | The chat panel and the setup page switching between light and dark with the system colour scheme, and both using the same colours. |
+| `audit/` | `audit.test.ts` | The activity log page: calls appearing as they arrive, search, export, retention, clearing, and agents being unable to operate the page. |
+| `theme/` | `theme.test.ts` | The chat panel, the setup page and the activity log switching between light and dark with the system colour scheme, and both using the same colours. |
 | `localisation/` | `localisation.test.ts` | The setup page in German and in Arabic: translated text, code and links kept inside translated sentences, and the right-to-left layout. |
 | `resilience/` | `serverRestart.test.ts` | Killing the MCP server process mid-session: the launcher starts a new one, the agent's next call still reaches the browser, and a tool call the crash cut off is reported as possibly not finished. It needs the launcher, so it does not run against the Claude Desktop bundle. |
 | `safari/` | `safari.test.ts` | The built extension in a simulated Safari instead of Chromium. See [Safari](#safari). |
@@ -83,6 +86,8 @@ VITE_BRIDGE_PORT=17374 npm run build -w agent-browser-bridge-extension
 AGENT_BROWSER_BRIDGE_PORT=17374 node packages/server/dist/index.js
 ```
 
+`npm run e2e:manual:chrome` does this for you, so you can try a change in Chrome by hand before a release. See [Trying a change in Chromium by hand](#trying-a-change-in-chromium-by-hand).
+
 `e2e/support/harness.ts` holds the shared setup. Add fixtures as plain HTML files in `e2e/support/fixtures/`. Put a new test file in the folder for the use case it covers, or start a new folder for a new one. `startHarness` returns `openAnotherProfile()` to launch a second Chromium profile with the extension, and also takes a browser locale, device scale factor, colour scheme and the MCP client name and version the agent reports. The tests use the defaults; the [store asset generator](chrome-web-store.md#store-assets) sets them.
 
 ### Stale element refs
@@ -105,6 +110,22 @@ A hidden element gets the same hint as a removed one. It is absent from a new sn
 - Locally you need Playwright's Chromium once: `npx playwright install chromium`.
 - To run against an existing build without rebuilding: `npx vitest run --config vitest.e2e.config.ts`.
 - To watch the browser, change `headless` to `false` in `e2e/support/harness.ts`.
+
+### Trying a change in Chromium by hand
+
+`npm run e2e:manual:chrome` builds both packages and opens a visible Chromium window with this checkout's extension loaded on the setup page. It uses the same test copy as the suite (`createTestBridge` in `e2e/support/harness.ts`), fixed to port 17374, so it runs beside your normal browser and agent on 17373 without either one reaching the other. The script is `e2e/manual/chrome.ts`.
+
+The extension copy and the browser profile live in `.manual/chrome/`, which git ignores. The profile is kept between runs, so profile names, chats and sign-ins stay. The extension's id is fixed by its folder, so its storage stays too. Run `npm run e2e:manual:chrome -- --fresh` to start with an empty profile.
+
+The script prints the command to add an agent on the same port, for example:
+
+```bash
+claude mcp add agent-browser-bridge-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node /path/to/checkout/packages/server/dist/index.js
+```
+
+`AGENT_BROWSER_BRIDGE_WORKER=1` runs the local server directly instead of through the [self-updating launcher](updates.md#launcher-and-worker), which would otherwise swap to a newer published version. Rerun the script after a change to rebuild, then restart the agent session so it loads the new server.
+
+It uses Playwright's Chromium, not Google Chrome, because Chrome's release builds no longer accept `--load-extension`. To try the build in your own Chrome, use **Load unpacked** on `.manual/chrome/extension` after one run instead.
 
 ## Safari
 

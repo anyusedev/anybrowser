@@ -1,6 +1,16 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
-import { CHROME_WEB_STORE_URL, PROTOCOL_VERSION } from '@agent-browser-bridge/protocol';
+import {
+  CHROME_WEB_STORE_URL,
+  EXTENSION_SUBPROTOCOLS,
+  extensionCodec,
+  JSON_SUBPROTOCOL,
+  PROTOBUF_SUBPROTOCOL,
+  PROTOCOL_VERSION,
+  servicesFor,
+  type Browser,
+  type ServerToExtension,
+} from '@agent-browser-bridge/protocol';
 import { ExtensionBridge } from './bridge.ts';
 
 const EXT_ORIGIN = 'chrome-extension://abcdefghijklmnopabcdefghijklmnop';
@@ -19,9 +29,9 @@ async function startBridge(opts: Partial<ConstructorParameters<typeof ExtensionB
   return bridge.start();
 }
 
-function connect(port: number, origin: string): Promise<WebSocket> {
+function connect(port: number, origin: string, protocols: string[] = []): Promise<WebSocket> {
   return new Promise((resolve, reject) => {
-    const ws = new WebSocket(`ws://127.0.0.1:${port}`, { origin });
+    const ws = new WebSocket(`ws://127.0.0.1:${port}`, protocols, { origin });
     sockets.push(ws);
     ws.once('open', () => resolve(ws));
     ws.once('error', reject);
@@ -66,6 +76,76 @@ function connectedTo(b: ExtensionBridge) {
 
 const browsersOf = (b: ExtensionBridge) => connectedTo(b).map((hello) => hello.browser);
 const instancesOf = (b: ExtensionBridge) => connectedTo(b).map((hello) => hello.instanceId);
+
+async function connectTypedExtension(port: number, handler: (method: string, params: unknown) => unknown, browser: Browser = 'chrome') {
+  const ws = await connect(port, browser === 'safari' ? SAFARI_ORIGIN : EXT_ORIGIN, EXTENSION_SUBPROTOCOLS);
+  const codec = extensionCodec(ws.protocol, servicesFor(browser));
+  const received: ServerToExtension[] = [];
+  let textFrames = 0;
+  ws.on('message', (raw: Buffer, isBinary) => {
+    if (!isBinary) textFrames++;
+    const msg = codec.decode(isBinary ? raw : raw.toString());
+    if (!msg) return;
+    received.push(msg);
+    if (msg.type !== 'request') return;
+    try {
+      ws.send(codec.encode({ type: 'response', id: msg.id, ok: true, result: handler(msg.method, msg.params) }));
+    } catch (e) {
+      ws.send(codec.encode({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
+    }
+  });
+  ws.send(codec.encode({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.8.0', userAgent: 'test', browser, instanceId: browser }));
+  await expect.poll(() => browsersOf(bridge!)).toContain(browser);
+  return { ws, codec, received, textFrames: () => textFrames };
+}
+
+describe('the typed protocol', () => {
+  it('is chosen for extensions that offer it, and JSON for the rest', async () => {
+    const port = await startBridge();
+    expect((await connect(port, EXT_ORIGIN, EXTENSION_SUBPROTOCOLS)).protocol).toBe(PROTOBUF_SUBPROTOCOL);
+    expect((await connect(port, EXT_ORIGIN, [JSON_SUBPROTOCOL])).protocol).toBe(JSON_SUBPROTOCOL);
+    expect((await connect(port, EXT_ORIGIN)).protocol).toBe('');
+  });
+
+  it('round-trips requests and errors in binary frames only', async () => {
+    const port = await startBridge({ version: '0.8.0' });
+    const { ws, codec, received, textFrames } = await connectTypedExtension(port, (method, params) => {
+      if (method === 'windows.remove') throw new Error('kaboom');
+      return { closed: (params as { tabIds: number[] }).tabIds };
+    });
+    await expect(bridge!.request('chrome', 'tabs.close', { tabIds: [1, 2] })).resolves.toEqual({ closed: [1, 2] });
+    await expect(bridge!.request('chrome', 'windows.remove', { windowId: 1 })).rejects.toThrow('kaboom');
+    ws.send(codec.encode({ type: 'ping' }));
+    await expect.poll(() => received.map(({ type }) => type)).toContain('pong');
+    expect(received[0]).toEqual({ type: 'agents', agents: [] });
+    expect(textFrames()).toBe(0);
+  });
+
+  it('serves a typed and a JSON extension side by side, also through a relay', async () => {
+    const port = await startBridge();
+    await connectTypedExtension(port, () => ({ closed: [1] }), 'safari');
+    await connectExtension(port, () => ({ closed: [2] }), { instanceId: 'legacy' });
+    const relay = new ExtensionBridge({ port });
+    try {
+      await relay.start();
+      await expect.poll(() => browsersOf(relay).sort()).toEqual(['chrome', 'safari']);
+      for (const agent of [bridge!, relay]) {
+        await expect(agent.request('safari', 'tabs.close', { tabIds: [1] })).resolves.toEqual({ closed: [1] });
+        await expect(agent.request('chrome', 'tabs.close', { tabIds: [2] })).resolves.toEqual({ closed: [2] });
+      }
+    } finally {
+      await relay.stop();
+    }
+  });
+
+  it('says so at once when the extension does not offer a service or the parameters do not fit', async () => {
+    const port = await startBridge();
+    const { received } = await connectTypedExtension(port, () => null, 'safari');
+    await expect(bridge!.request('safari', 'page.snapshot', { tabId: 1 })).rejects.toThrow('does not have');
+    await expect(bridge!.request('safari', 'tabs.close', { tabIds: ['one'] })).rejects.toThrow();
+    expect(received.filter(({ type }) => type === 'request')).toEqual([]);
+  });
+});
 
 describe('ExtensionBridge', () => {
   it('rejects web page origins', async () => {

@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 तुमच्या उत्तराची वाट पाहत आहे"
+  },
+  "auditTitle": {
+    "message": "अ‍ॅक्टिव्हिटी लॉग"
+  },
+  "auditHint": {
+    "message": "तुमचे एजंट या ब्राउझरला करतात तो प्रत्येक कॉल. लॉग याच डिव्हाइसवर राहतो."
+  },
+  "auditKeepFor": {
+    "message": "नोंदी ठेवण्याचा कालावधी"
+  },
+  "auditSearch": {
+    "message": "शोधा"
+  },
+  "auditExport": {
+    "message": "एक्सपोर्ट करा"
+  },
+  "auditClear": {
+    "message": "लॉग साफ करा"
+  },
+  "auditClearConfirm": {
+    "message": "सर्व नोंदी हटवण्यासाठी पुन्हा क्लिक करा"
+  },
+  "auditCleared": {
+    "message": "लॉग साफ केला"
+  },
+  "auditEmpty": {
+    "message": "अद्याप कोणताही कॉल नोंदवलेला नाही."
+  },
+  "auditNoMatch": {
+    "message": "तुमच्या शोधाशी जुळणारा कॉल नाही."
+  },
+  "auditShowOlder": {
+    "message": "आणखी जुने दाखवा"
+  },
+  "auditFailed": {
+    "message": "अयशस्वी"
+  },
+  "auditUnfinished": {
+    "message": "पूर्ण झाले नाही"
+  },
+  "auditPrivate": {
+    "message": "खाजगी विंडो"
+  },
+  "auditUnknownAgent": {
+    "message": "अज्ञात एजंट"
   }
 }

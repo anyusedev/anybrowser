@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 trenger svaret ditt"
+  },
+  "auditTitle": {
+    "message": "Aktivitetslogg"
+  },
+  "auditHint": {
+    "message": "Alle kall agentene dine gjør til denne nettleseren. Loggen blir værende på denne enheten."
+  },
+  "auditKeepFor": {
+    "message": "Behold oppføringer i"
+  },
+  "auditSearch": {
+    "message": "Søk"
+  },
+  "auditExport": {
+    "message": "Eksporter"
+  },
+  "auditClear": {
+    "message": "Tøm loggen"
+  },
+  "auditClearConfirm": {
+    "message": "Klikk igjen for å slette alle oppføringer"
+  },
+  "auditCleared": {
+    "message": "Loggen er tømt"
+  },
+  "auditEmpty": {
+    "message": "Ingen kall er registrert ennå."
+  },
+  "auditNoMatch": {
+    "message": "Ingen kall samsvarer med søket."
+  },
+  "auditShowOlder": {
+    "message": "Vis eldre"
+  },
+  "auditFailed": {
+    "message": "Mislyktes"
+  },
+  "auditUnfinished": {
+    "message": "Ikke fullført"
+  },
+  "auditPrivate": {
+    "message": "Privat vindu"
+  },
+  "auditUnknownAgent": {
+    "message": "Ukjent agent"
   }
 }
