@@ -31,6 +31,7 @@ message BookmarkTreeNode {
   optional bool syncing = 10;
   optional string unmodifiable = 11;
   repeated BookmarkTreeNode children = 12;
+  optional string type = 13;
 }
 
 message BookmarksServiceSearchRequest {

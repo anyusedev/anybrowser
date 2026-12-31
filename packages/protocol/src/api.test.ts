@@ -3,9 +3,10 @@ import type { z } from 'zod';
 import extensionPackage from '../../extension/package.json' with { type: 'json' };
 import { apiRpcs, apiServicesNewestFirst, decodeParams, decodeResult, encodeParams, encodeResult, findRpc, methodOf, rpcForMethod, rpcNameOf, servicesFor } from './api.ts';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askCancelParams, askShowParams, askWaitParams } from './ask.ts';
+import { browserApis, browsers } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatPeekParams, chatReceiveParams, chatSendParams } from './chat.ts';
 import { lifecycleProblems } from './lifecycle.ts';
-import { browserApis, browsers, SET_INSTANCE_NAME_METHOD, setInstanceNameParams, toolDefinitions } from './tools.ts';
+import { SET_INSTANCE_NAME_METHOD, setInstanceNameParams, toolDefinitions } from './tools.ts';
 
 const schemas: Record<string, z.ZodObject> = {
   ...Object.fromEntries(Object.entries(toolDefinitions).map(([method, { params }]) => [method, params])),
@@ -34,6 +35,7 @@ const tab = {
 };
 const window = { id: 2, focused: true, type: 'normal', state: 'maximized', incognito: false, tabCount: 1 };
 const group = { id: 7, windowId: 2, title: 'Work', color: 'blue', collapsed: false, tabIds: [1, 3] };
+const firefoxGroupId = 1798755929250017;
 const session = { lastModified: 1789000000, tab: { ...tab, sessionId: '12' } };
 const windowSession = { lastModified: 1789000000, window: { ...window, sessionId: '13', tabs: [{ ...tab, groupId: 7 }] } };
 const node = { id: '5', parentId: '1', index: 0, title: 'Docs', url: 'https://example.com/', dateAdded: 1789000000000.5, syncing: false };
@@ -62,7 +64,7 @@ const samples: Record<string, { params: unknown; results: unknown[] }> = {
   'windows.create': { params: { url: ['https://a.example', 'https://b.example'], focused: false, state: 'normal', left: -10, width: 800 }, results: [{ ...window, tabs: [tab] }] },
   'windows.update': { params: { windowId: 2, focused: false, state: 'minimized', drawAttention: true, top: 0 }, results: [window] },
   'windows.remove': { params: { windowId: 0 }, results: [{ closed: 2 }] },
-  'tabs.list': { params: { windowId: 0, url: ['*://*.example.com/*'], active: false, discarded: true }, results: [[], [tab, { ...tab, groupId: 7 }]] },
+  'tabs.list': { params: { windowId: 0, url: ['*://*.example.com/*'], active: false, discarded: true }, results: [[], [tab, { ...tab, groupId: 7 }, { ...tab, groupId: firefoxGroupId }]] },
   'tabs.group': { params: { tabIds: [1, 3], groupId: 7, title: '', color: 'cyan', collapsed: false }, results: [group] },
   'tabs.ungroup': { params: { tabIds: [1] }, results: [{ ungrouped: [1] }] },
   'tabs.move': { params: { tabIds: [1], index: -1, windowId: 2 }, results: [[tab]] },
@@ -74,7 +76,7 @@ const samples: Record<string, { params: unknown; results: unknown[] }> = {
   'tabs.navigate': { params: { tabId: 1, to: 'back', timeoutMs: 0 }, results: [{ ...tab, loaded: true }] },
   'tabs.waitFor': { params: { tabId: 1, url: '*done*', title: 'Done', timeoutMs: 600_000 }, results: [{ ...tab, elapsedMs: 0 }] },
   'tabGroups.list': { params: { windowId: 2 }, results: [[], [group]] },
-  'tabGroups.update': { params: { groupId: 7, color: 'orange' }, results: [{ ...group, title: '', tabIds: [] }] },
+  'tabGroups.update': { params: { groupId: firefoxGroupId, color: 'orange' }, results: [{ ...group, id: firefoxGroupId, title: '', tabIds: [] }] },
   'tabGroups.move': { params: { groupId: 7, index: 0 }, results: [group, null] },
   'plan.apply': {
     params: { windowId: 2, groups: [{ title: 'Work', color: 'red', collapsed: true, tabIds: [1] }], ungroupTabIds: [3], dryRun: true },
@@ -89,7 +91,7 @@ const samples: Record<string, { params: unknown; results: unknown[] }> = {
         warnings: ['Tab 9 no longer exists; skipped.'],
       },
       { dryRun: true, actions: [], warnings: [] },
-      { applied: true, groups: [{ title: 'Work', groupId: 7, tabCount: 1 }], warnings: [], undo: 'Call chrome_plan_undo' },
+      { applied: true, groups: [{ title: 'Work', groupId: firefoxGroupId, tabCount: 1 }], warnings: [], undo: 'Call chrome_plan_undo' },
       { applied: true, groups: [], warnings: [], undo: 'Call chrome_plan_undo' },
     ],
   },
@@ -111,7 +113,7 @@ const samples: Record<string, { params: unknown; results: unknown[] }> = {
   'readingList.removeEntry': { params: { url: 'https://example.com/' }, results: [{ removed: 'https://example.com/' }] },
   'bookmarks.search': { params: { query: 'docs', url: 'https://example.com/', title: 'Docs' }, results: [[node]] },
   'bookmarks.getRecent': { params: { numberOfItems: 5 }, results: [[node]] },
-  'bookmarks.getChildren': { params: { id: '0' }, results: [[node]] },
+  'bookmarks.getChildren': { params: { id: '0' }, results: [[node, { ...node, type: 'separator' }]] },
   'bookmarks.getSubTree': { params: { id: '1' }, results: [[{ id: '1', title: 'Bar', folderType: 'bookmarks-bar', children: [node] }]] },
   'bookmarks.create': { params: { parentId: '1', index: 0, title: '', url: 'https://example.com/' }, results: [node] },
   'bookmarks.update': { params: { id: '5', title: '', url: 'https://example.com/' }, results: [node] },
@@ -255,6 +257,11 @@ describe('servicesFor', () => {
 
   it('offers only what Safari implements', () => {
     expect(servicesFor('safari')).toEqual(['Windows', 'Tabs', 'Ask', 'Instance'].map((name) => `agent_browser_bridge.browser.v1.${name}Service`));
+  });
+
+  it('offers Firefox everything but page control, chat, the Reading List and the debugger', () => {
+    const missing = [...allServices].filter((service) => !servicesFor('firefox').includes(service));
+    expect(missing.map((service) => service.split('.').at(-1)).sort()).toEqual(['ChatService', 'DebuggerService', 'PageService', 'ReadingListService']);
   });
 
   it.each(browsers)('covers every %s tool', (browser) => {

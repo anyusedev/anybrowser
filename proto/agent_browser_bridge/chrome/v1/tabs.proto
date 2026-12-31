@@ -21,7 +21,7 @@ message DiscardFailure {
 
 message TabsServiceGroupRequest {
   repeated int32 tab_ids = 1;
-  optional int32 group_id = 2;
+  optional int64 group_id = 2;
   optional int32 window_id = 3;
   optional string title = 4;
   GroupColor color = 5;

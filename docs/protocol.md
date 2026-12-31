@@ -13,8 +13,10 @@ The server turns tool calls into extension API calls. An agent sees the same too
 | --- | --- |
 | `agent_browser_bridge.bridge.v1` | The connection itself: `Hello`, `Request`, `Response`, `Ping`, `Agents` |
 | `agent_browser_bridge.browser.v1` | Services any browser can implement: windows, tabs, page control, chat, questions and the instance name |
-| `agent_browser_bridge.chrome.v1` | Services only the Chrome extension offers: grouping and discarding tabs, tab groups, plans, history, sessions, bookmarks, downloads, top sites, the Reading List, search, notifications and the debugger |
+| `agent_browser_bridge.chrome.v1` | Services modelled on Chrome's own extension APIs that not every browser has: grouping and discarding tabs, tab groups, plans, history, sessions, bookmarks, downloads, top sites, the Reading List, search, notifications and the debugger |
 | `agent_browser_bridge.lifecycle.v1` | The options that record when something was added, deprecated and removed |
+
+A package is named after the browser whose API it follows, not the only one that offers it: the Firefox extension implements most of `chrome.v1`, because Firefox has the same APIs. Each extension lists the services that hold at least one of its browser's methods in `browserApis`.
 
 A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
 
@@ -89,6 +91,8 @@ message Tab {
 - `packages/protocol/src/codec.ts` holds the two protocols. `BridgeClient` in the extension and `ExtensionBridge` in the server pick a codec for each connection and otherwise do not know which protocol is in use.
 
 Every parameter is `optional` or required as in the tool's zod schema. The extension checks parameters against that schema, which also has the ranges and defaults.
+
+Tab group ids are `int64`, because Firefox's have 16 digits. They still fit a JavaScript number exactly.
 
 Times are `double`, because browsers report fractions of a millisecond.
 
