@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       input: {
         welcome: resolve(__dirname, 'src/welcome/index.html'),
+        audit: resolve(__dirname, 'src/audit/index.html'),
         sidepanel: resolve(__dirname, 'src/sidepanel/index.html'),
       },
       output: {

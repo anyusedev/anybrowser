@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 cần câu trả lời của bạn"
+  },
+  "auditTitle": {
+    "message": "Nhật ký hoạt động"
+  },
+  "auditHint": {
+    "message": "Mọi lệnh gọi mà tác nhân của bạn gửi đến trình duyệt này. Nhật ký chỉ nằm trên thiết bị này."
+  },
+  "auditKeepFor": {
+    "message": "Giữ các mục trong"
+  },
+  "auditSearch": {
+    "message": "Tìm kiếm"
+  },
+  "auditExport": {
+    "message": "Xuất"
+  },
+  "auditClear": {
+    "message": "Xóa nhật ký"
+  },
+  "auditClearConfirm": {
+    "message": "Nhấp lần nữa để xóa mọi mục"
+  },
+  "auditCleared": {
+    "message": "Đã xóa nhật ký"
+  },
+  "auditEmpty": {
+    "message": "Chưa ghi lại lệnh gọi nào."
+  },
+  "auditNoMatch": {
+    "message": "Không có lệnh gọi nào khớp với nội dung tìm kiếm."
+  },
+  "auditShowOlder": {
+    "message": "Hiện mục cũ hơn"
+  },
+  "auditFailed": {
+    "message": "Không thành công"
+  },
+  "auditUnfinished": {
+    "message": "Chưa hoàn tất"
+  },
+  "auditPrivate": {
+    "message": "Cửa sổ riêng tư"
+  },
+  "auditUnknownAgent": {
+    "message": "Tác nhân không xác định"
   }
 }

@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 તમારા જવાબની રાહ જુએ છે"
+  },
+  "auditTitle": {
+    "message": "પ્રવૃત્તિ લૉગ"
+  },
+  "auditHint": {
+    "message": "તમારા એજન્ટ આ બ્રાઉઝરને કરે છે તે દરેક કૉલ. લૉગ આ ડિવાઇસ પર જ રહે છે."
+  },
+  "auditKeepFor": {
+    "message": "એન્ટ્રી રાખવાનો સમય"
+  },
+  "auditSearch": {
+    "message": "શોધો"
+  },
+  "auditExport": {
+    "message": "નિકાસ કરો"
+  },
+  "auditClear": {
+    "message": "લૉગ સાફ કરો"
+  },
+  "auditClearConfirm": {
+    "message": "બધી એન્ટ્રી કાઢી નાખવા ફરી ક્લિક કરો"
+  },
+  "auditCleared": {
+    "message": "લૉગ સાફ કર્યો"
+  },
+  "auditEmpty": {
+    "message": "હજી સુધી કોઈ કૉલ રેકોર્ડ થયો નથી."
+  },
+  "auditNoMatch": {
+    "message": "તમારી શોધ સાથે કોઈ કૉલ મેળ ખાતો નથી."
+  },
+  "auditShowOlder": {
+    "message": "વધુ જૂના બતાવો"
+  },
+  "auditFailed": {
+    "message": "નિષ્ફળ"
+  },
+  "auditUnfinished": {
+    "message": "પૂરું થયું નથી"
+  },
+  "auditPrivate": {
+    "message": "ખાનગી વિંડો"
+  },
+  "auditUnknownAgent": {
+    "message": "અજાણ્યો એજન્ટ"
   }
 }

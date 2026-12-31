@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 ay naghihintay ng iyong sagot"
+  },
+  "auditTitle": {
+    "message": "Log ng aktibidad"
+  },
+  "auditHint": {
+    "message": "Bawat tawag na ginagawa ng iyong mga agent sa browser na ito. Nananatili ang log sa device na ito."
+  },
+  "auditKeepFor": {
+    "message": "Panatilihin ang mga entry nang"
+  },
+  "auditSearch": {
+    "message": "Maghanap"
+  },
+  "auditExport": {
+    "message": "I-export"
+  },
+  "auditClear": {
+    "message": "I-clear ang log"
+  },
+  "auditClearConfirm": {
+    "message": "Mag-click ulit para i-delete ang lahat ng entry"
+  },
+  "auditCleared": {
+    "message": "Na-clear ang log"
+  },
+  "auditEmpty": {
+    "message": "Wala pang naitalang tawag."
+  },
+  "auditNoMatch": {
+    "message": "Walang tawag na tumutugma sa hinahanap mo."
+  },
+  "auditShowOlder": {
+    "message": "Ipakita ang mas luma"
+  },
+  "auditFailed": {
+    "message": "Hindi nagtagumpay"
+  },
+  "auditUnfinished": {
+    "message": "Hindi natapos"
+  },
+  "auditPrivate": {
+    "message": "Pribadong window"
+  },
+  "auditUnknownAgent": {
+    "message": "Hindi kilalang agent"
   }
 }

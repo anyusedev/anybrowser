@@ -331,5 +331,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 precisa da sua resposta"
+  },
+  "auditTitle": {
+    "message": "Registro de atividades"
+  },
+  "auditHint": {
+    "message": "Todas as chamadas que seus agentes fazem a este navegador. O registro fica neste dispositivo."
+  },
+  "auditKeepFor": {
+    "message": "Manter entradas por"
+  },
+  "auditSearch": {
+    "message": "Pesquisar"
+  },
+  "auditExport": {
+    "message": "Exportar"
+  },
+  "auditClear": {
+    "message": "Limpar registro"
+  },
+  "auditClearConfirm": {
+    "message": "Clique novamente para excluir todas as entradas"
+  },
+  "auditCleared": {
+    "message": "Registro limpo"
+  },
+  "auditEmpty": {
+    "message": "Nenhuma chamada registrada ainda."
+  },
+  "auditNoMatch": {
+    "message": "Nenhuma chamada corresponde à sua pesquisa."
+  },
+  "auditShowOlder": {
+    "message": "Mostrar mais antigas"
+  },
+  "auditFailed": {
+    "message": "Falhou"
+  },
+  "auditUnfinished": {
+    "message": "Não concluída"
+  },
+  "auditPrivate": {
+    "message": "Janela privada"
+  },
+  "auditUnknownAgent": {
+    "message": "Agente desconhecido"
   }
 }

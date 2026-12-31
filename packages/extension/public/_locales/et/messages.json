@@ -319,5 +319,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 vajab teie vastust"
+  },
+  "auditTitle": {
+    "message": "Tegevuslogi"
+  },
+  "auditHint": {
+    "message": "Kõik kutsed, mille teie agendid sellele brauserile teevad. Logi jääb sellesse seadmesse."
+  },
+  "auditKeepFor": {
+    "message": "Säilita kirjeid"
+  },
+  "auditSearch": {
+    "message": "Otsi"
+  },
+  "auditExport": {
+    "message": "Ekspordi"
+  },
+  "auditClear": {
+    "message": "Tühjenda logi"
+  },
+  "auditClearConfirm": {
+    "message": "Kõigi kirjete kustutamiseks klõpsake uuesti"
+  },
+  "auditCleared": {
+    "message": "Logi on tühjendatud"
+  },
+  "auditEmpty": {
+    "message": "Ühtegi kutset pole veel salvestatud."
+  },
+  "auditNoMatch": {
+    "message": "Otsingule ei vasta ükski kutse."
+  },
+  "auditShowOlder": {
+    "message": "Kuva vanemad"
+  },
+  "auditFailed": {
+    "message": "Ebaõnnestus"
+  },
+  "auditUnfinished": {
+    "message": "Lõpetamata"
+  },
+  "auditPrivate": {
+    "message": "Privaatne aken"
+  },
+  "auditUnknownAgent": {
+    "message": "Tundmatu agent"
   }
 }

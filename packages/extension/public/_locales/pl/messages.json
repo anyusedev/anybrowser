@@ -343,5 +343,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 czeka na Twoją odpowiedź"
+  },
+  "auditTitle": {
+    "message": "Dziennik aktywności"
+  },
+  "auditHint": {
+    "message": "Wszystkie wywołania Twoich agentów w tej przeglądarce. Dziennik pozostaje na tym urządzeniu."
+  },
+  "auditKeepFor": {
+    "message": "Przechowuj wpisy przez"
+  },
+  "auditSearch": {
+    "message": "Szukaj"
+  },
+  "auditExport": {
+    "message": "Eksportuj"
+  },
+  "auditClear": {
+    "message": "Wyczyść dziennik"
+  },
+  "auditClearConfirm": {
+    "message": "Kliknij ponownie, aby usunąć wszystkie wpisy"
+  },
+  "auditCleared": {
+    "message": "Dziennik wyczyszczony"
+  },
+  "auditEmpty": {
+    "message": "Nie zarejestrowano jeszcze żadnych wywołań."
+  },
+  "auditNoMatch": {
+    "message": "Żadne wywołanie nie pasuje do wyszukiwania."
+  },
+  "auditShowOlder": {
+    "message": "Pokaż starsze"
+  },
+  "auditFailed": {
+    "message": "Niepowodzenie"
+  },
+  "auditUnfinished": {
+    "message": "Nieukończone"
+  },
+  "auditPrivate": {
+    "message": "Okno prywatne"
+  },
+  "auditUnknownAgent": {
+    "message": "Nieznany agent"
   }
 }
