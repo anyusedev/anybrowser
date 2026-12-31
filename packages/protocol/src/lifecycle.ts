@@ -1,5 +1,5 @@
 import { getExtension, hasExtension, type DescEnumValue, type DescField, type DescMessage, type DescMethod, type DescService } from '@bufbuild/protobuf';
-import { enum_value, field, method, service, type Lifecycle } from './gen/agent_browser_bridge/lifecycle/v1/lifecycle_pb.js';
+import { enum_value, field, method, service, type Lifecycle } from './gen/agent_browser_bridge/lifecycle/v1/lifecycle_pb.ts';
 
 type Marked = DescService | DescMethod | DescField | DescEnumValue;
 type Release = [number, number, number];

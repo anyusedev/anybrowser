@@ -12,11 +12,11 @@ The server turns tool calls into extension API calls. An agent sees the same too
 | Package | Holds |
 | --- | --- |
 | `agent_browser_bridge.bridge.v1` | The connection itself: `Hello`, `Request`, `Response`, `Ping`, `Agents` |
-| `agent_browser_bridge.browser.v1` | Services any browser can implement: windows, tabs, history, sessions, bookmarks, downloads, top sites, search, notifications, page control, chat, questions and the instance name |
-| `agent_browser_bridge.chrome.v1` | Services for APIs only Chrome has: tab groups, `TabsService` for grouping and discarding, plans, the Reading List, sessions on other devices, and the debugger |
+| `agent_browser_bridge.browser.v1` | Services any browser can implement: windows, tabs, page control, chat, questions and the instance name |
+| `agent_browser_bridge.chrome.v1` | Services only the Chrome extension offers: grouping and discarding tabs, tab groups, plans, history, sessions, bookmarks, downloads, top sites, the Reading List, search, notifications and the debugger |
 | `agent_browser_bridge.lifecycle.v1` | The options that record when something was added, deprecated and removed |
 
-A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
+A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. A service or message cannot move to another package once it is released, because its package is part of its name. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
 
 Each browser API namespace is a service, and each method has its own request and response message. Values whose shape the page or browser decides stay open: the result of `PageService.Evaluate`, page tool input and output, and debugger command parameters and results.
 
@@ -103,7 +103,7 @@ The TypeScript code is generated with [buf](https://buf.build) and [protoc-gen-e
 npm run generate
 ```
 
-`packages/protocol/scripts/generate.ts` runs `buf generate` with the plugin settings written in the script, so there are no buf YAML files. The output goes to `packages/protocol/src/gen/`. It is JavaScript with type declarations rather than TypeScript, because Node runs some of this repository's scripts directly and cannot load TypeScript enums. It is not committed, because generated code is full of comments, which this repository's code does not use.
+`packages/protocol/scripts/generate.ts` runs `buf generate` with the plugin settings written in the script, so there are no buf YAML files. The output goes to `packages/protocol/src/gen/`. It is TypeScript with enums, which Node cannot load directly, so scripts that run in plain Node (`store:assets`, `e2e:manual:chrome` and `build:site`) import what they need from `constants.ts` or `tools.ts` rather than from the package's index. It is not committed, because generated code is full of comments, which this repository's code does not use.
 
 To generate another language, such as Go or Rust for a cloud-hosted MCP server, add its plugin to the `plugins` list in the script. Set Go's import path with buf's managed mode rather than a `go_package` option in the `.proto` files, so the schema names no language.
 

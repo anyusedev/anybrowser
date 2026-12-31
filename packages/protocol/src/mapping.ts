@@ -18,7 +18,7 @@ const enumText: Record<string, string> = {
   WINDOW_STATE_LOCKED_FULLSCREEN: 'locked-fullscreen',
 };
 
-const omittedWhenEmpty = new Set(['agent_browser_bridge.browser.v1.BookmarkTreeNode.children', 'agent_browser_bridge.browser.v1.Window.tabs']);
+const omittedWhenEmpty = new Set(['agent_browser_bridge.chrome.v1.BookmarkTreeNode.children', 'agent_browser_bridge.browser.v1.Window.tabs']);
 const omittedWhenEmptyWithout: Record<string, string> = {
   'agent_browser_bridge.chrome.v1.PlanServiceApplyResponse.actions': 'dryRun',
   'agent_browser_bridge.chrome.v1.PlanServiceApplyResponse.groups': 'applied',

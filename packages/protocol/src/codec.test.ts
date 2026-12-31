@@ -2,7 +2,7 @@ import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
 import { describe, expect, it } from 'vitest';
 import { servicesFor } from './api.ts';
 import { chooseSubprotocol, EXTENSION_SUBPROTOCOLS, extensionCodec, JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL, serverCodec } from './codec.ts';
-import { ExtensionMessageSchema, ServerMessageSchema } from './gen/agent_browser_bridge/bridge/v1/bridge_pb.js';
+import { ExtensionMessageSchema, ServerMessageSchema } from './gen/agent_browser_bridge/bridge/v1/bridge_pb.ts';
 import type { AgentSession, ExtensionToServer, HelloMessage, ServerToExtension } from './messages.ts';
 import type { Browser } from './tools.ts';
 

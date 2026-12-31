@@ -10,7 +10,7 @@ import {
   ServiceOptionsSchema,
 } from '@bufbuild/protobuf/wkt';
 import { describe, expect, it } from 'vitest';
-import { enum_value, field, LifecycleSchema, method, service } from './gen/agent_browser_bridge/lifecycle/v1/lifecycle_pb.js';
+import { enum_value, field, LifecycleSchema, method, service } from './gen/agent_browser_bridge/lifecycle/v1/lifecycle_pb.ts';
 import { lifecycleProblems } from './lifecycle.ts';
 
 interface Marks {

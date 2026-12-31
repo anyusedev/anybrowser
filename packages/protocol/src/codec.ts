@@ -9,7 +9,7 @@ import {
   type AgentInfoSchema,
   type AgentSession as AgentSessionMessage,
   type AgentSessionSchema,
-} from './gen/agent_browser_bridge/bridge/v1/bridge_pb.js';
+} from './gen/agent_browser_bridge/bridge/v1/bridge_pb.ts';
 import { messageToJson } from './mapping.ts';
 import {
   extensionToServer,

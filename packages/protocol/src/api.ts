@@ -1,23 +1,22 @@
 import { fromBinary, toBinary, type DescMethod, type DescService, type Message } from '@bufbuild/protobuf';
-import { AskService } from './gen/agent_browser_bridge/browser/v1/ask_pb.js';
-import { BookmarksService } from './gen/agent_browser_bridge/browser/v1/bookmarks_pb.js';
-import { ChatService } from './gen/agent_browser_bridge/browser/v1/chat_pb.js';
-import { DownloadsService } from './gen/agent_browser_bridge/browser/v1/downloads_pb.js';
-import { HistoryService } from './gen/agent_browser_bridge/browser/v1/history_pb.js';
-import { InstanceService } from './gen/agent_browser_bridge/browser/v1/instance_pb.js';
-import { NotificationsService } from './gen/agent_browser_bridge/browser/v1/notifications_pb.js';
-import { PageService } from './gen/agent_browser_bridge/browser/v1/page_pb.js';
-import { SearchService } from './gen/agent_browser_bridge/browser/v1/search_pb.js';
-import { SessionsService } from './gen/agent_browser_bridge/browser/v1/sessions_pb.js';
-import { TabsService } from './gen/agent_browser_bridge/browser/v1/tabs_pb.js';
-import { TopSitesService } from './gen/agent_browser_bridge/browser/v1/top_sites_pb.js';
-import { WindowsService } from './gen/agent_browser_bridge/browser/v1/windows_pb.js';
-import { DebuggerService } from './gen/agent_browser_bridge/chrome/v1/debugger_pb.js';
-import { PlanService } from './gen/agent_browser_bridge/chrome/v1/plan_pb.js';
-import { ReadingListService } from './gen/agent_browser_bridge/chrome/v1/reading_list_pb.js';
-import { SessionsService as ChromeSessionsService } from './gen/agent_browser_bridge/chrome/v1/sessions_pb.js';
-import { TabGroupsService } from './gen/agent_browser_bridge/chrome/v1/tab_groups_pb.js';
-import { TabsService as ChromeTabsService } from './gen/agent_browser_bridge/chrome/v1/tabs_pb.js';
+import { AskService } from './gen/agent_browser_bridge/browser/v1/ask_pb.ts';
+import { BookmarksService } from './gen/agent_browser_bridge/chrome/v1/bookmarks_pb.ts';
+import { ChatService } from './gen/agent_browser_bridge/browser/v1/chat_pb.ts';
+import { DownloadsService } from './gen/agent_browser_bridge/chrome/v1/downloads_pb.ts';
+import { HistoryService } from './gen/agent_browser_bridge/chrome/v1/history_pb.ts';
+import { InstanceService } from './gen/agent_browser_bridge/browser/v1/instance_pb.ts';
+import { NotificationsService } from './gen/agent_browser_bridge/chrome/v1/notifications_pb.ts';
+import { PageService } from './gen/agent_browser_bridge/browser/v1/page_pb.ts';
+import { SearchService } from './gen/agent_browser_bridge/chrome/v1/search_pb.ts';
+import { SessionsService } from './gen/agent_browser_bridge/chrome/v1/sessions_pb.ts';
+import { TabsService } from './gen/agent_browser_bridge/browser/v1/tabs_pb.ts';
+import { TopSitesService } from './gen/agent_browser_bridge/chrome/v1/top_sites_pb.ts';
+import { WindowsService } from './gen/agent_browser_bridge/browser/v1/windows_pb.ts';
+import { DebuggerService } from './gen/agent_browser_bridge/chrome/v1/debugger_pb.ts';
+import { PlanService } from './gen/agent_browser_bridge/chrome/v1/plan_pb.ts';
+import { ReadingListService } from './gen/agent_browser_bridge/chrome/v1/reading_list_pb.ts';
+import { TabGroupsService } from './gen/agent_browser_bridge/chrome/v1/tab_groups_pb.ts';
+import { TabsService as ChromeTabsService } from './gen/agent_browser_bridge/chrome/v1/tabs_pb.ts';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askBrowsers } from './ask.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatBrowsers } from './chat.ts';
 import { messageFromJson, messageToJson } from './mapping.ts';
@@ -40,7 +39,6 @@ export const apiServicesNewestFirst: readonly DescService[] = [
   ChromeTabsService,
   TabGroupsService,
   PlanService,
-  ChromeSessionsService,
   ReadingListService,
   DebuggerService,
 ];
