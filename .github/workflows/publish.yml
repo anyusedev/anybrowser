@@ -11,10 +11,26 @@ permissions:
 
 jobs:
   compatibility:
-    name: Compatibility
+    name: Compatibility / ${{ matrix.name }}
     permissions:
       contents: read
-    uses: ./.github/workflows/compatibility.yml
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: With the released extension
+            check: extension
+          - name: With the released server
+            check: server
+          - name: API definitions
+            check: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: ${{ matrix.check }}
 
   release:
     needs: compatibility
