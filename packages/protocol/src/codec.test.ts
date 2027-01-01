@@ -85,13 +85,19 @@ describe('protobuf codecs', () => {
   it('names the typed method on the wire', () => {
     const { server } = introduced();
     const frame = server.encode({ type: 'request', id: '1', method: 'tabs.group', params: { tabIds: [1] } }) as Uint8Array;
-    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: 'agent_browser_bridge.chrome.v1.TabsService/Group' });
+    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: 'agent_browser_bridge.browser.v1.TabsService/Group' });
+  });
+
+  it.each(['chrome', 'firefox'] as const)('calls the history service of %s itself', (browser) => {
+    const { server } = introduced(browser);
+    const frame = server.encode({ type: 'request', id: '1', method: 'history.search', params: { text: '' } }) as Uint8Array;
+    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: `agent_browser_bridge.${browser}.v1.HistoryService/Search` });
   });
 
   it('refuses methods whose service the browser did not offer', () => {
     const { server } = introduced('safari');
     expect(() => server.encode({ type: 'request', id: '1', method: 'tabs.list', params: {} })).not.toThrow();
-    expect(() => server.encode({ type: 'request', id: '2', method: 'tabs.group', params: { tabIds: [1] } })).toThrow('Unknown method: tabs.group');
+    expect(() => server.encode({ type: 'request', id: '2', method: 'tabGroups.list', params: {} })).toThrow('Unknown method: tabGroups.list');
   });
 
   it('passes on a method the extension does not have, so it can answer that it is unknown', () => {

@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package agent_browser_bridge.chrome.v1;
+package agent_browser_bridge.browser.v1;
 
 import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
 

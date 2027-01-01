@@ -12,13 +12,14 @@ The server turns tool calls into extension API calls. An agent sees the same too
 | Package | Holds |
 | --- | --- |
 | `agent_browser_bridge.bridge.v1` | The connection itself: `Hello`, `Request`, `Response`, `Ping`, `Agents` |
-| `agent_browser_bridge.browser.v1` | Services any browser can implement: windows, tabs, page control, chat, questions and the instance name |
-| `agent_browser_bridge.chrome.v1` | Services modelled on Chrome's own extension APIs that not every browser has: grouping and discarding tabs, tab groups, plans, history, sessions, bookmarks, downloads, top sites, the Reading List, search, notifications and the debugger |
+| `agent_browser_bridge.browser.v1` | Services that mean the same in every browser that has them: windows, tabs, tab groups, plans, search, page control, chat, questions and the instance name |
+| `agent_browser_bridge.chrome.v1` | Chrome's own APIs: history, sessions, bookmarks, downloads, top sites, notifications, the Reading List and the debugger |
+| `agent_browser_bridge.firefox.v1` | Firefox's own APIs: history, sessions, bookmarks, downloads, top sites and notifications |
 | `agent_browser_bridge.lifecycle.v1` | The options that record when something was added, deprecated and removed |
 
-A package is named after the browser whose API it follows, not the only one that offers it: the Firefox extension implements most of `chrome.v1`, because Firefox has the same APIs. Each extension lists the services that hold at least one of its browser's methods in `browserApis`.
+A service belongs in `browser.v1` only when its fields mean the same in every browser that has it. Otherwise each browser gets its own service, modelled on that browser's extension API, even when the two look alike. A closed tab's `last_modified`, for example, is in seconds in `chrome.v1.Session` and in milliseconds in `firefox.v1.Session`.
 
-A browser gets a package of its own, such as `safari.v1`, once it has an API no other browser has. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
+Sharing a service does not mean every browser has it. Each extension lists the services that hold at least one of its browser's methods in `browserApis`, from `browser.v1` and from its own package. When a browser only lacks one field of a shared message, the field is `optional` and the browser leaves it empty: Safari sends no `Tab.group_id`.
 
 Each browser API namespace is a service, and each method has its own request and response message. Values whose shape the page or browser decides stay open: the result of `PageService.Evaluate`, page tool input and output, and debugger command parameters and results.
 
@@ -102,9 +103,9 @@ A tab outside any group has `group_id` -1, as in Chrome's own API. Agents see it
 ### Adding a method
 
 1. Add the tool to `tools.ts`, and its handler to the extension.
-2. Add the method and its messages to the service's `.proto` file, with a `since`, and run `npm run generate`.
+2. Add the method and its messages to the service's `.proto` file, with a `since`. If browsers have their own version of the service, add it to each one that offers the tool. Then run `npm run generate`.
 3. If the tool's result is a bare list or object rather than a message with named fields, add it to `bareResults` in `api.ts`.
-4. Add a sample to `api.test.ts`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
+4. Add a sample to `api.test.ts`, and one to `firefoxSamples` if the method is in `firefox.v1`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
 
 ## Generating code
 

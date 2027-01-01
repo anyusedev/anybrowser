@@ -164,7 +164,7 @@ describe('bookmarks, downloads, search and notifications in Firefox', () => {
     const find = async () => (await call<DownloadItem[]>('firefox_downloads_search', { id: downloadId }))[0];
     await expect.poll(async () => (await find())?.state).toBe('complete');
     const item = (await find())!;
-    expect(item).toMatchObject({ url: harness.fixture('second.html'), exists: true, filename: join(harness.downloads, 'agent-bridge-download.html') });
+    expect(item).toMatchObject({ url: harness.fixture('second.html'), exists: true, filename: join(harness.downloads, 'agent-bridge-download.html'), cookieStoreId: 'firefox-default' });
     expect(existsSync(item.filename)).toBe(true);
 
     const byUrl = await call<DownloadItem[]>('firefox_downloads_search', { urlRegex: 'second\\.html$', state: 'complete' });
