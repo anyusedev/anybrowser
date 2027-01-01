@@ -45,7 +45,7 @@ export const realAgents: RealAgent[] = [
     command: join(NPM_COMMANDS, 'codex'),
     args: ['exec', '--skip-git-repo-check', '--dangerously-bypass-approvals-and-sandbox', PROMPT],
     settings: (url) => ({
-      '.codex/config.toml': `model = "mock"\nmodel_provider = "mock"\n\n[model_providers.mock]\nname = "mock"\nbase_url = "${url}/v1"\nwire_api = "responses"\n`,
+      '.codex/config.toml': `mcp_optional_startup_grace_ms = 0\nmodel = "mock"\nmodel_provider = "mock"\n\n[model_providers.mock]\nname = "mock"\nbase_url = "${url}/v1"\nwire_api = "responses"\n`,
     }),
   },
   {
