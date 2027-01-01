@@ -2,6 +2,7 @@ package bridge
 
 import (
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -13,6 +14,8 @@ import (
 const (
 	chatReceiveMethod    = "chat.receive"
 	chatPeekMethod       = "chat.peek"
+	liveWatchMethod      = "live.watch"
+	liveMethods          = "live."
 	activityInterval     = 250 * time.Millisecond
 	maxInstancesPerAgent = 8
 )
@@ -26,7 +29,7 @@ var readOnlyMethods = sync.OnceValue(func() map[string]bool {
 })
 
 func isRepeatable(method string) bool {
-	return method == chatReceiveMethod || method == chatPeekMethod || readOnlyMethods()[method]
+	return method == chatReceiveMethod || method == chatPeekMethod || method == liveWatchMethod || readOnlyMethods()[method]
 }
 
 func (b *Bridge) Agents() []wire.AgentSession {
@@ -86,7 +89,7 @@ func (b *Bridge) forgetIfGone(sessionID string) {
 }
 
 func (b *Bridge) recordActivity(call Call, hello wire.Hello) {
-	if call.Agent == nil || call.Agent.SessionID == "" || call.Method == chatPeekMethod {
+	if call.Agent == nil || call.Agent.SessionID == "" || call.Method == chatPeekMethod || strings.HasPrefix(call.Method, liveMethods) {
 		return
 	}
 	previous := b.activity[call.Agent.SessionID]

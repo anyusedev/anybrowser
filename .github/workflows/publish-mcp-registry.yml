@@ -1,0 +1,50 @@
+name: Publish MCP Registry listing
+
+on:
+  workflow_run:
+    workflows: [Publish npm package]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: Write the listing
+        run: node packages/server/npm/writeListing.ts server.json
+      - name: Wait until npm serves this version
+        run: |
+          name=$(jq -r .name server.json)
+          package=$(jq -r '.packages[0] | "\(.identifier)@\(.version)"' server.json)
+          for attempt in $(seq 20); do
+            if [ "$(npm view "$package" mcpName --prefer-online 2>/dev/null)" = "$name" ]; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::npm does not serve $package with mcpName $name."
+          exit 1
+      - name: Publish the listing
+        run: |
+          /home/linuxbrew/.linuxbrew/bin/brew install mcp-publisher
+          publisher=$(/home/linuxbrew/.linuxbrew/bin/brew --prefix)/bin/mcp-publisher
+          "$publisher" login github-oidc
+          "$publisher" publish

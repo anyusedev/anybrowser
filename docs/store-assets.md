@@ -53,7 +53,7 @@ The script builds the extension and the MCP server, then needs Playwright's Chro
 
 ## What is real and what is drawn
 
-The script uses the end-to-end harness in `e2e/support/`. Each workflow is a real session: agents call the built MCP server, and the built extension carries the calls out in a browser. The tab lists, groups, form contents and the question in the page are what the extension produced, captured at that point in the session. The three agents are three connected sessions.
+The script uses the end-to-end harness in `e2e/support/`. Each workflow is a real session: agents call the built MCP server, and the built extension carries the calls out in a browser. The tab lists, groups, form contents and the agent's question are what the extension produced, captured at that point in the session. Chrome shows the question in a window of its own, so the script captures that window and places it over the page, with a plain title bar. Safari's popover has the same layout, so the Safari pictures use the same capture without the title bar. The three agents are three connected sessions.
 
 The demo pages are made up and served under `example.com` addresses, so they belong to no real site. The caption, the chat, the window frame with its sidebar of tabs, and the two labelled pointers are drawn around the captures. The chat leaves out calls that only read a page.
 

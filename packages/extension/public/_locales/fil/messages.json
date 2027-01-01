@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "Hindi kilalang agent"
+  },
+  "anyuseTitle": {
+    "message": "Gamitin ang browser na ito kahit saan"
+  },
+  "anyuseHint": {
+    "message": "Magagamit ng mga agent sa web o sa ibang device ang browser na ito sa pamamagitan ng anyuse. Ikaw ang nag-aapruba sa bawat agent. Dumadaan sa server ng anyuse ang nakikita nito."
+  },
+  "anyuseConnect": {
+    "message": "Kumonekta sa anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Idiskonekta"
+  },
+  "anyuseCompareCode": {
+    "message": "Aprubahan ang browser na ito sa page na nagbukas kung pareho ang ipinapakita nitong code."
+  },
+  "anyuseOpenApproval": {
+    "message": "Buksan ang page ng pag-apruba"
+  },
+  "anyuseConnecting": {
+    "message": "Kumokonekta sa anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Nakakonekta sa anyuse bilang $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Idagdag ang address ng MCP server na ito sa iyong agent:"
+  },
+  "anyuseDeclined": {
+    "message": "Tinanggihan ang kahilingan o nag-expire ang code. Kumonekta ulit para makakuha ng bagong code."
+  },
+  "anyuseRemoved": {
+    "message": "Inalis ang browser na ito sa iyong anyuse account."
+  },
+  "anyuseReplaced": {
+    "message": "Na-off dahil isang kopya ng profile ng browser na ito ang kumonekta sa halip."
+  },
+  "anyuseOutdated": {
+    "message": "I-update ang iyong browser at ang extension na ito para kumonekta sa anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Hindi maabot ang anyuse sa ngayon. Subukan ulit mamaya."
+  },
+  "anyusePrivacy": {
+    "message": "Nakakonekta ang browser na ito sa anyuse. Mapapamahalaan ng mga agent na inaprubahan mo roon ang iyong mga tab, at makakabasa at makakakilos sila sa mga web page. Dumadaan sa server ng anyuse ang hinihiling at nakikita nila. Agad itong hihinto kapag nagdiskonekta ka."
+  },
+  "takeOverActive": {
+    "message": "Ikaw ang may kontrol. Naka-pause ang mga agent."
+  },
+  "takeOverHandBack": {
+    "message": "Ibalik ang kontrol"
   }
 }

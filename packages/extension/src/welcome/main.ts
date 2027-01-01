@@ -9,6 +9,8 @@ import { bindInstanceName } from '../settings/instanceName.ts';
 import { t } from '../i18n/messages.ts';
 import { localizePage } from '../i18n/page.ts';
 import { PRIVACY_URL } from '../settings/privacy.ts';
+import { ANYUSE_CHANGED, ANYUSE_CONNECT, ANYUSE_DISCONNECT, ANYUSE_GET_STATUS, type AnyuseStatus } from '../background/anyuse/status.ts';
+import { describeAnyuse } from './anyuse.ts';
 import { AGENT_TAB_KEY, initialAgentTab, isAgentTab, tabAfterKey } from './agentTabs.ts';
 import { agentSetupPrompt, claudeCodeCommand, claudeDesktopExtensionUrl, cursorInstallUrl, LAUNCH_SPEC, mcpJsonConfig, vscodeInstallUrl } from './install.ts';
 import { profileInitial } from './profile.ts';
@@ -115,7 +117,32 @@ function render(status: ConnectionStatus | undefined) {
   }
 }
 
+function renderAnyuse(status: AnyuseStatus | undefined) {
+  if (!status) return;
+  const { state, code = '', approvalUrl = '', mcpUrl = '' } = status;
+  const isOff = state === 'off';
+  $('anyuse').hidden = false;
+  $('anyuse').dataset.state = state;
+  $('anyuse-connect').hidden = !isOff;
+  $('anyuse-disconnect').hidden = isOff;
+  $('anyuse-disconnect').textContent = state === 'pairing' ? t('askCancel') : t('anyuseDisconnect');
+  $('anyuse-status').textContent = describeAnyuse(status);
+  $('anyuse-pairing').hidden = state !== 'pairing';
+  $('anyuse-code').textContent = code;
+  $<HTMLAnchorElement>('anyuse-approval').href = approvalUrl;
+  $('anyuse-address').hidden = state !== 'connected';
+  $('anyuse-mcp-url').textContent = mcpUrl;
+  const isOn = state === 'connecting' || state === 'connected';
+  $('anyuse-privacy').hidden = !isOn;
+  $('local-privacy').hidden = isOn;
+}
+
+$('anyuse-connect').addEventListener('click', () => void chrome.runtime.sendMessage({ type: ANYUSE_CONNECT }).catch(() => undefined));
+$('anyuse-disconnect').addEventListener('click', () => void chrome.runtime.sendMessage({ type: ANYUSE_DISCONNECT }).catch(() => undefined));
+void chrome.runtime.sendMessage({ type: ANYUSE_GET_STATUS }).then(renderAnyuse, () => undefined);
+
 chrome.runtime.onMessage.addListener((message) => {
+  if (message?.type === ANYUSE_CHANGED) renderAnyuse(message.status);
   if (message?.type === 'STATUS_CHANGED') render(message.status);
 });
 

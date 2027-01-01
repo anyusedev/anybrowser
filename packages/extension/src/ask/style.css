@@ -1,0 +1,41 @@
+@import '../theme.css';
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--fg);
+  font: 14px/1.45 var(--font);
+}
+main { display: flex; flex-direction: column; max-height: 100vh; }
+header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.mark { flex: none; width: 18px; height: 18px; padding: 3.5px; border-radius: 5px; background: #4f46e5; }
+.from { flex: 1 0 auto; max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.body { padding: 14px 16px 4px; overflow-y: auto; }
+h1 { margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+#message { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+h1:not([hidden]) + #message { color: var(--muted); }
+.actions { flex: none; display: flex; justify-content: flex-end; gap: 8px; padding: 14px 16px 16px; }
+button {
+  font: 500 13.5px/1 var(--font);
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+}
+button:hover { background: var(--subtle); }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.primary:hover { background: color-mix(in srgb, var(--accent) 88%, black); }
+.done { flex: none; margin: 0; padding: 14px 16px 16px; color: var(--muted); }

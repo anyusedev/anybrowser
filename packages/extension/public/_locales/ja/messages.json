@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "不明なエージェント"
+  },
+  "anyuseTitle": {
+    "message": "このブラウザをどこからでも使う"
+  },
+  "anyuseHint": {
+    "message": "ウェブ上や別のデバイスのエージェントが、anyuse を通じてこのブラウザを使用できます。エージェントは 1 つずつ承認します。エージェントに見える内容は anyuse のサーバーを経由します。"
+  },
+  "anyuseConnect": {
+    "message": "anyuse に接続"
+  },
+  "anyuseDisconnect": {
+    "message": "接続を解除"
+  },
+  "anyuseCompareCode": {
+    "message": "開いたページに同じコードが表示されていれば、そこでこのブラウザを承認してください。"
+  },
+  "anyuseOpenApproval": {
+    "message": "承認ページを開く"
+  },
+  "anyuseConnecting": {
+    "message": "anyuse に接続しています…"
+  },
+  "anyuseConnected": {
+    "message": "anyuse に「$1」として接続中"
+  },
+  "anyuseAddAddress": {
+    "message": "この MCP サーバーのアドレスをエージェントに追加してください:"
+  },
+  "anyuseDeclined": {
+    "message": "リクエストが拒否されたか、コードの有効期限が切れました。新しいコードを取得するには、もう一度接続してください。"
+  },
+  "anyuseRemoved": {
+    "message": "このブラウザは anyuse アカウントから削除されました。"
+  },
+  "anyuseReplaced": {
+    "message": "このブラウザ プロファイルのコピーが代わりに接続したため、オフになりました。"
+  },
+  "anyuseOutdated": {
+    "message": "anyuse に接続するには、ブラウザとこの拡張機能を更新してください。"
+  },
+  "anyuseUnreachable": {
+    "message": "現在 anyuse に接続できません。しばらくしてからもう一度お試しください。"
+  },
+  "anyusePrivacy": {
+    "message": "このブラウザは anyuse に接続されています。anyuse で承認したエージェントは、タブを管理し、ウェブページを読み取って操作できます。エージェントの要求と見える内容は anyuse のサーバーを経由します。接続を解除するとすぐに停止します。"
+  },
+  "takeOverActive": {
+    "message": "あなたが操作中です。エージェントは一時停止しています。"
+  },
+  "takeOverHandBack": {
+    "message": "操作を戻す"
   }
 }

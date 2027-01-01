@@ -38,6 +38,8 @@ The extension offers both, JSON first. A current server picks protobuf. A server
 
 With protobuf, the extension's `Hello` lists the services it implements. A `Request` names its method in full, such as `anybrowser.browser.v1.TabsService/List`, and carries the encoded request message; the `Response` carries the encoded response message or an error. The server does not call a service the extension did not list. An extension that is asked for a method it does not have answers `Unknown method`, and one that gets an argument or a value it does not know answers with an error instead of ignoring it. [compatibility.md](compatibility.md#what-agents-are-told) lists what the agent is told.
 
+The same messages also go over the direct connection to anyuse. [anyuse-connection.md](anyuse-connection.md) describes how it opens and what it leaves out.
+
 The connection between agent sessions that share one bridge (see [updates.md](updates.md)) is a different link. It stays JSON, so a newer server can still join an older host and take hosting over from it.
 
 ## Compatibility
@@ -107,6 +109,7 @@ A tab outside any group has `group_id` -1, as in Chrome's own API. Agents see it
 2. Add the method and its messages to the service's `.proto` file, with a `since`. If browsers have their own version of the service, add it to each one that offers the tool. Then run `npm run generate`.
 3. If the tool's result is a bare list or object rather than a message with named fields, add it to `bareResults` in `api.ts`.
 4. Add a sample to `samples` in `packages/protocol/src/samples.ts`, and one to `firefoxSamples` if the method is in `firefox.v1`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
+5. In `packages/server/src/toolReference.ts`, add the browser APIs that the handler calls to `apiCalls`, and the method to what it lets an agent do in `capabilities`. Then run `npm run docs:tools`, which rewrites the lists of what each browser can do, the tool definitions and the API tables in the [README](../README.md#mcp-tools). Run it after any change to a tool's description or parameters too.
 
 ## Generating code
 

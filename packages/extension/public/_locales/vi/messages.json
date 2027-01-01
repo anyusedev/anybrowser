@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "Tác nhân không xác định"
+  },
+  "anyuseTitle": {
+    "message": "Sử dụng trình duyệt này từ mọi nơi"
+  },
+  "anyuseHint": {
+    "message": "Các tác nhân trên web hoặc trên thiết bị khác có thể sử dụng trình duyệt này qua anyuse. Bạn phê duyệt từng tác nhân. Những gì tác nhân thấy sẽ đi qua máy chủ của anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Kết nối với anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Ngắt kết nối"
+  },
+  "anyuseCompareCode": {
+    "message": "Phê duyệt trình duyệt này trên trang vừa mở nếu trang đó hiển thị cùng một mã."
+  },
+  "anyuseOpenApproval": {
+    "message": "Mở trang phê duyệt"
+  },
+  "anyuseConnecting": {
+    "message": "Đang kết nối với anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Đã kết nối với anyuse bằng tên $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Thêm địa chỉ máy chủ MCP này vào tác nhân của bạn:"
+  },
+  "anyuseDeclined": {
+    "message": "Yêu cầu bị từ chối hoặc mã đã hết hạn. Hãy kết nối lại để nhận mã mới."
+  },
+  "anyuseRemoved": {
+    "message": "Trình duyệt này đã bị xóa khỏi tài khoản anyuse của bạn."
+  },
+  "anyuseReplaced": {
+    "message": "Đã tắt vì một bản sao của hồ sơ trình duyệt này đã kết nối thay thế."
+  },
+  "anyuseOutdated": {
+    "message": "Hãy cập nhật trình duyệt và tiện ích này để kết nối với anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Hiện không thể kết nối tới anyuse. Hãy thử lại sau."
+  },
+  "anyusePrivacy": {
+    "message": "Trình duyệt này đang kết nối với anyuse. Các tác nhân mà bạn phê duyệt ở đó có thể quản lý thẻ của bạn, đọc và thao tác trên các trang web. Những gì chúng yêu cầu và nhìn thấy sẽ đi qua máy chủ của anyuse. Ngắt kết nối sẽ dừng việc này ngay lập tức."
+  },
+  "takeOverActive": {
+    "message": "Bạn đang điều khiển. Các tác nhân đã tạm dừng."
+  },
+  "takeOverHandBack": {
+    "message": "Trả lại quyền điều khiển"
   }
 }

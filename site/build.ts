@@ -13,9 +13,10 @@ import {
   type PageConfig,
 } from './config.ts';
 import { htmlLink, markdownHref } from './links.ts';
+import { llmsTxt } from './llmsTxt.ts';
 import { renderMarkdown, rewriteMarkdownLinks, type Decorations, type RenderedMarkdown } from './markdown.ts';
 import { renderPage } from './template.ts';
-import { linkTarget, snippetName, storeUrl } from './tracking.ts';
+import { linkTarget, snippetName } from './tracking.ts';
 
 export interface BuildOptions {
   analytics?: AnalyticsConfig;
@@ -64,30 +65,6 @@ function structuredData(built: BuiltPage, version: string): object {
   };
 }
 
-function llmsTxt(pages: BuiltPage[]): string {
-  const [home] = pages;
-  const lines = [
-    `# ${PRODUCT_NAME}`,
-    '',
-    `> ${home.rendered.description}`,
-    '',
-    `${PRODUCT_NAME} is a Chrome, Safari and Firefox extension plus a local MCP server (\`@anyusedev/anybrowser\` on npm). It lets Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients read and organise the user's real browser tabs, history, bookmarks and pages.`,
-    '',
-    '## Docs',
-    '',
-    ...pages.map((built) => `- [${built.rendered.title}](${SITE_URL}${built.page.slug}index.md): ${built.rendered.description}`),
-    '',
-    '## Optional',
-    '',
-    `- [Chrome Web Store listing](${storeUrl('markdown')}): install the extension in Chrome, Edge, Brave and other Chromium browsers`,
-    `- [Source code](${REPO_URL})`,
-    `- [Latest release](${RELEASES_URL})`,
-    `- [MCP server on npm](${NPM_URL})`,
-    '',
-  ];
-  return lines.join('\n');
-}
-
 function sitemap(pages: BuiltPage[]): string {
   const urls = pages.map((built) => `  <url><loc>${SITE_URL}${built.page.slug}</loc></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -129,7 +106,7 @@ export async function buildSite(repoRoot: string, outDir: string, options: Build
     await write(`${page.slug}index.md`, rewriteMarkdownLinks(markdown, (href) => markdownHref(href, page)));
   }
 
-  await write('llms.txt', llmsTxt(pages));
+  await write('llms.txt', llmsTxt(pages.map(({ page, rendered }) => ({ slug: page.slug, title: rendered.title, description: rendered.description }))));
   await write('sitemap.xml', sitemap(pages));
   await write('.nojekyll', '');
 

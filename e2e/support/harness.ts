@@ -4,6 +4,7 @@ import { createServer as createNetServer, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import type { ClientCapabilities } from '@modelcontextprotocol/sdk/types.js';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { chromium, type BrowserContext } from 'playwright';
 import { build } from 'vite';
@@ -134,13 +135,16 @@ function replaceReleasedPort(extensionDir: string, port: number) {
   writeFileSync(path, background.replace(String(DEFAULT_PORT), String(port)));
 }
 
-async function buildBackgroundForPort(extensionDir: string, port: number, extensionRoot = EXTENSION_ROOT) {
+async function buildBackgroundForPort(extensionDir: string, port: number, extensionRoot = EXTENSION_ROOT, anyuseUrl?: string) {
   await build({
     configFile: join(extensionRoot, 'vite.background.config.ts'),
     root: extensionRoot,
     logLevel: 'error',
     build: { outDir: extensionDir },
-    define: { 'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)) },
+    define: {
+      'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)),
+      ...(anyuseUrl && { 'import.meta.env.VITE_ANYUSE_URL': JSON.stringify(anyuseUrl) }),
+    },
   });
 }
 
@@ -158,6 +162,12 @@ export async function useChangedExtension(extensionRoot: string): Promise<() => 
   await buildBackgroundForPort(bridge.extensionDir, bridge.port, extensionRoot);
   requireOnlyTestPort(bridge);
   return () => copyExtensionForPort(bridge, EXTENSION_DIST);
+}
+
+export async function createExtensionForAnyuse(anyuseUrl: string): Promise<TestBridge> {
+  const bridge = await createTestBridge();
+  await buildBackgroundForPort(bridge.extensionDir, bridge.port, EXTENSION_ROOT, anyuseUrl);
+  return bridge;
 }
 
 export const updateToBuiltExtension = (bridge: TestBridge) => copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
@@ -263,9 +273,9 @@ export const withoutLauncher = (entry: string, dir?: string): ServerProcess => (
 export const builtServer = withoutLauncher(BUILT_SERVER_ENTRY);
 export const serverUnderTest: ServerProcess = SERVER_RUNS_LAUNCHER ? { entry: SERVER_ENTRY } : withoutLauncher(SERVER_ENTRY);
 
-export async function startAgent(name = 'e2e', version = '0.0.0', server = serverUnderTest): Promise<Agent> {
+export async function startAgent(name = 'e2e', version = '0.0.0', server = serverUnderTest, capabilities: ClientCapabilities = {}): Promise<Agent> {
   const { port } = await testBridge();
-  const client = new Client({ name, version });
+  const client = new Client({ name, version }, { capabilities });
   const transport = new StdioClientTransport({
     ...(isScript(server.entry) ? { command: process.execPath, args: [server.entry] } : { command: server.entry, args: [] }),
     env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), AGENT_BROWSER_BRIDGE_DIR: sharedServerDir(), ...server.env },
@@ -334,6 +344,7 @@ export interface HarnessOptions {
   agentName?: string;
   agentVersion?: string;
   server?: ServerProcess;
+  capabilities?: ClientCapabilities;
 }
 
 export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
@@ -388,7 +399,7 @@ export async function startHarness(options: HarnessOptions = {}): Promise<Harnes
   };
 
   try {
-    const launchAgent = () => startAgent(options.agentName, options.agentVersion, options.server);
+    const launchAgent = () => startAgent(options.agentName, options.agentVersion, options.server, options.capabilities);
     agent = await launchAgent();
     main = await launchProfile(extensionDir, options);
     const { context } = main;

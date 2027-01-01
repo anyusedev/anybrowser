@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "不明的代理程式"
+  },
+  "anyuseTitle": {
+    "message": "隨時隨地使用這個瀏覽器"
+  },
+  "anyuseHint": {
+    "message": "網路上或其他裝置上的代理程式可以透過 anyuse 使用這個瀏覽器。每個代理程式都需要你核准。代理程式看到的內容會經過 anyuse 的伺服器。"
+  },
+  "anyuseConnect": {
+    "message": "連線到 anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "中斷連線"
+  },
+  "anyuseCompareCode": {
+    "message": "如果開啟的頁面顯示相同的代碼，請在該頁面核准這個瀏覽器。"
+  },
+  "anyuseOpenApproval": {
+    "message": "開啟核准頁面"
+  },
+  "anyuseConnecting": {
+    "message": "正在連線到 anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "已以「$1」連線到 anyuse"
+  },
+  "anyuseAddAddress": {
+    "message": "將這個 MCP 伺服器位址新增到你的代理程式："
+  },
+  "anyuseDeclined": {
+    "message": "要求遭到拒絕，或代碼已過期。請重新連線以取得新代碼。"
+  },
+  "anyuseRemoved": {
+    "message": "這個瀏覽器已從你的 anyuse 帳戶中移除。"
+  },
+  "anyuseReplaced": {
+    "message": "已關閉，因為這個瀏覽器設定檔的副本已代為連線。"
+  },
+  "anyuseOutdated": {
+    "message": "請更新你的瀏覽器和這個擴充功能，以連線到 anyuse。"
+  },
+  "anyuseUnreachable": {
+    "message": "目前無法連上 anyuse。請稍後再試。"
+  },
+  "anyusePrivacy": {
+    "message": "這個瀏覽器已連線到 anyuse。你在那裡核准的代理程式可以管理你的分頁，並讀取和操作網頁。它們要求和看到的內容會經過 anyuse 的伺服器。中斷連線會立即停止這一切。"
+  },
+  "takeOverActive": {
+    "message": "你正在控制。代理程式已暫停。"
+  },
+  "takeOverHandBack": {
+    "message": "交還控制權"
   }
 }

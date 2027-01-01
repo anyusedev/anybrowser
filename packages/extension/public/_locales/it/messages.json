@@ -394,5 +394,56 @@
   },
   "auditUnknownAgent": {
     "message": "Agente sconosciuto"
+  },
+  "anyuseTitle": {
+    "message": "Usa questo browser da qualsiasi luogo"
+  },
+  "anyuseHint": {
+    "message": "Gli agenti sul Web o su un altro dispositivo possono usare questo browser tramite anyuse. Sei tu ad approvare ogni agente. Ciò che vede passa dal server di anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Connetti ad anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Disconnetti"
+  },
+  "anyuseCompareCode": {
+    "message": "Approva questo browser nella pagina che si è aperta, se mostra lo stesso codice."
+  },
+  "anyuseOpenApproval": {
+    "message": "Apri la pagina di approvazione"
+  },
+  "anyuseConnecting": {
+    "message": "Connessione ad anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Connesso ad anyuse come $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Aggiungi questo indirizzo del server MCP al tuo agente:"
+  },
+  "anyuseDeclined": {
+    "message": "La richiesta è stata rifiutata o il codice è scaduto. Connettiti di nuovo per ottenere un nuovo codice."
+  },
+  "anyuseRemoved": {
+    "message": "Questo browser è stato rimosso dal tuo account anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Disattivato, perché al suo posto si è connessa una copia di questo profilo del browser."
+  },
+  "anyuseOutdated": {
+    "message": "Aggiorna il browser e questa estensione per connetterti ad anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Al momento anyuse non è raggiungibile. Riprova più tardi."
+  },
+  "anyusePrivacy": {
+    "message": "Questo browser è connesso ad anyuse. Gli agenti che approvi lì possono gestire le tue schede, leggere pagine web e agire al loro interno. Ciò che chiedono e vedono passa dal server di anyuse. Se ti disconnetti, tutto si interrompe subito."
+  },
+  "takeOverActive": {
+    "message": "Hai il controllo. Gli agenti sono in pausa."
+  },
+  "takeOverHandBack": {
+    "message": "Restituisci il controllo"
   }
 }

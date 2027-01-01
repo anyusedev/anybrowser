@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "Okänd agent"
+  },
+  "anyuseTitle": {
+    "message": "Använd den här webbläsaren var du än är"
+  },
+  "anyuseHint": {
+    "message": "Agenter på webben eller på en annan enhet kan använda den här webbläsaren via anyuse. Du godkänner varje agent. Det den ser går via anyuses server."
+  },
+  "anyuseConnect": {
+    "message": "Anslut till anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Koppla från"
+  },
+  "anyuseCompareCode": {
+    "message": "Godkänn den här webbläsaren på sidan som öppnades, om den visar samma kod."
+  },
+  "anyuseOpenApproval": {
+    "message": "Öppna godkännandesidan"
+  },
+  "anyuseConnecting": {
+    "message": "Ansluter till anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Ansluten till anyuse som $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Lägg till den här MCP-serveradressen i din agent:"
+  },
+  "anyuseDeclined": {
+    "message": "Begäran avvisades eller så har koden gått ut. Anslut igen för att få en ny kod."
+  },
+  "anyuseRemoved": {
+    "message": "Den här webbläsaren togs bort från ditt anyuse-konto."
+  },
+  "anyuseReplaced": {
+    "message": "Avstängd eftersom en kopia av den här webbläsarprofilen anslöt i stället."
+  },
+  "anyuseOutdated": {
+    "message": "Uppdatera webbläsaren och det här tillägget för att ansluta till anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Det går inte att nå anyuse just nu. Försök igen senare."
+  },
+  "anyusePrivacy": {
+    "message": "Den här webbläsaren är ansluten till anyuse. Agenter som du godkänner där kan hantera dina flikar och läsa och agera på webbsidor. Det de ber om och ser går via anyuses server. När du kopplar från upphör detta direkt."
+  },
+  "takeOverActive": {
+    "message": "Du har kontrollen. Agenterna är pausade."
+  },
+  "takeOverHandBack": {
+    "message": "Lämna tillbaka kontrollen"
   }
 }

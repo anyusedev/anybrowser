@@ -2,12 +2,12 @@ import { z } from 'zod';
 import { chatTab, type AgentSession } from '@anybrowser/protocol';
 import { t } from '../i18n/messages.ts';
 import { ChatStore, totalUnseen, type ChatMessage, type Conversation, type Conversations } from './chat.ts';
+import { ToolbarBadge } from './toolbarBadge.ts';
 
 export const CHAT_PANEL_PORT = 'chat-panel';
 const NOTIFICATION_ID = 'anybrowser-chat';
 const NOTIFICATION_ICON = 'icons/icon-128.png';
 const NOTIFICATION_PREVIEW_LENGTH = 200;
-const BADGE_COLOR = '#2563eb';
 
 const key = z.string().min(1);
 
@@ -28,7 +28,7 @@ export class ChatPanel {
   readonly store: ChatStore;
   private openPanels = 0;
 
-  constructor(ready?: Promise<void>) {
+  constructor(ready?: Promise<void>, private readonly badge = new ToolbarBadge()) {
     this.store = new ChatStore(chrome.storage.session, {
       ready,
       onChange: (all) => this.reflect(all),
@@ -74,9 +74,7 @@ export class ChatPanel {
   }
 
   private reflect(all: Conversations) {
-    const unseen = totalUnseen(all);
-    void chrome.action.setBadgeText({ text: unseen ? String(Math.min(unseen, 99)) : '' }).catch(() => undefined);
-    if (unseen) void chrome.action.setBadgeBackgroundColor({ color: BADGE_COLOR }).catch(() => undefined);
+    this.badge.showUnread(totalUnseen(all));
   }
 
   private announce(conversation: Conversation, message: ChatMessage) {

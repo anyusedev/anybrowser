@@ -32,6 +32,16 @@ done
 
 Choose to skip two-factor authentication for five minutes when npm offers it. Do this on the day of a release, because a trusted publisher expires after two days without a publish.
 
+## MCP Registry listing
+
+The Publish MCP Registry listing workflow lists each release in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.anyusedev/anybrowser`. Some MCP directories copy from that registry. Others, such as Glama, need the repository added by hand. It starts by itself after Publish npm package succeeds.
+
+`packages/server/npm/listing.ts` holds the listing, and takes the name and version from `packages/server/package.json`. The registry accepts a version only if the npm package carries the same `mcpName`, so a name change needs an npm release first. It never renames a listing or changes a published version, and it allows 100 characters for the description.
+
+The workflow signs in with GitHub Actions OIDC and needs no secret. It is a separate file from `publish-npm.yml` because npm trusts that filename, and the registry's publishing tool should not run with permission to publish to npm. If it fails, re-run the failed run rather than starting a new one, so that it uses the commit that was released.
+
+`glama.json` names who may manage the listing on [Glama](https://glama.ai/mcp/servers).
+
 ## Release order
 
 The npm package and the extension can be released in any order. The npm package does not wait for a store review, because each side works with the last three releases of the other:
@@ -50,6 +60,16 @@ The first Firefox release is the one exception: the npm package has to come firs
 Do not bump `PROTOCOL_VERSION` to make a change. The server closes a JSON connection from an extension whose protocol version differs from its own, so a bump disconnects every user still on 0.7.0.
 
 The extension API has versions of its own, in its Protocol Buffers packages. [protocol.md](protocol.md) describes how to change it without breaking a supported release.
+
+### The direct connection to anyuse
+
+anyuse has the test that runs its real server with the real extension. It is in anyuse's repository, which is private, so the workflows here cannot run it. Before publishing an extension that can [connect to anyuse](anyuse-connection.md), run it against the built zip, in a checkout of anyuse's default branch with Docker running:
+
+```bash
+cd golang/e2e && ANYBROWSER_EXTENSION=/absolute/path/to/anybrowser-<version>.zip go test -count=1 -run Extension ./...
+```
+
+A folder with the built extension works in place of the zip. Until both sides are finished, it only checks that the extension starts.
 
 ## Version numbers
 

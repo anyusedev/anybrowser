@@ -70,6 +70,8 @@ table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 0.95em
 th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
 th { background: var(--code-bg); }
 
+summary { cursor: pointer; font-weight: 600; }
+
 blockquote { margin: 1em 0; padding: 0 16px; border-left: 3px solid var(--border); color: var(--muted); }
 
 li + li { margin-top: 0.3em; }

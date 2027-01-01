@@ -394,5 +394,56 @@
   },
   "auditUnknownAgent": {
     "message": "Agent inconnu"
+  },
+  "anyuseTitle": {
+    "message": "Utiliser ce navigateur depuis n'importe où"
+  },
+  "anyuseHint": {
+    "message": "Des agents sur le Web ou sur un autre appareil peuvent utiliser ce navigateur via anyuse. Vous approuvez chaque agent. Ce qu'il voit passe par le serveur d'anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Se connecter à anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Se déconnecter"
+  },
+  "anyuseCompareCode": {
+    "message": "Approuvez ce navigateur sur la page qui s'est ouverte si elle affiche le même code."
+  },
+  "anyuseOpenApproval": {
+    "message": "Ouvrir la page d'approbation"
+  },
+  "anyuseConnecting": {
+    "message": "Connexion à anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Connecté à anyuse en tant que $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Ajoutez cette adresse de serveur MCP à votre agent :"
+  },
+  "anyuseDeclined": {
+    "message": "La demande a été refusée ou le code a expiré. Reconnectez-vous pour obtenir un nouveau code."
+  },
+  "anyuseRemoved": {
+    "message": "Ce navigateur a été retiré de votre compte anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Désactivé, car une copie de ce profil de navigateur s'est connectée à la place."
+  },
+  "anyuseOutdated": {
+    "message": "Mettez à jour votre navigateur et cette extension pour vous connecter à anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse est injoignable pour le moment. Réessayez plus tard."
+  },
+  "anyusePrivacy": {
+    "message": "Ce navigateur est connecté à anyuse. Les agents que vous y approuvez peuvent gérer vos onglets, et lire des pages Web et y agir. Ce qu'ils demandent et ce qu'ils voient passe par le serveur d'anyuse. Se déconnecter arrête tout immédiatement."
+  },
+  "takeOverActive": {
+    "message": "Vous avez le contrôle. Les agents sont en pause."
+  },
+  "takeOverHandBack": {
+    "message": "Rendre le contrôle"
   }
 }

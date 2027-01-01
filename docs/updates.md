@@ -12,12 +12,14 @@ The code is in `packages/extension/src/background/update.ts`. `BridgeClient.when
 
 ### What survives an update
 
-The extension keeps per-browser-session state in `chrome.storage.session`, which Chrome clears whenever the extension reloads, as well as when the browser quits. Two parts of it are carried over an update, so an agent can carry on where it was:
+The extension keeps per-browser-session state in `chrome.storage.session`, which Chrome clears whenever the extension reloads, as well as when the browser quits. Four parts of it are carried over an update, so an agent can carry on where it was:
 
 - the browser chat conversations (`chat.conversations`), so the side panel still shows them and the chat cursor the MCP server holds still points at the right messages;
-- the undo snapshot of the last `plan.apply` (`lastPlanSnapshot`), so `chrome_plan_undo` still works.
+- the undo snapshot of the last `plan.apply` (`lastPlanSnapshot`), so `chrome_plan_undo` still works;
+- who has control of the browser (`live.controller`), so agents stay paused while you operate it from the [live view](live-view.md);
+- the tabs the live view shows (`live.tabs`).
 
-Once bridge requests have finished, and before it sends `reloading`, the service worker copies both keys into `chrome.storage.local` under `reloadCarryOver`, with the time it was saved. When the service worker starts again it reads that copy, deletes it, and writes the keys back into `chrome.storage.session` unless they are already there. Bridge requests and the chat store wait for this to finish before they touch the state. The code is in `packages/extension/src/background/carryOver.ts`.
+Once bridge requests have finished, and before it sends `reloading`, the service worker copies these keys into `chrome.storage.local` under `reloadCarryOver`, with the time it was saved. When the service worker starts again it reads that copy, deletes it, and writes the keys back into `chrome.storage.session` unless they are already there. Bridge requests and the chat store wait for this to finish before they touch the state. The code is in `packages/extension/src/background/carryOver.ts`.
 
 A browser restart still clears this state. Normally there is no copy at start-up, because the one written before a reload is used and deleted straight away. A copy more than two minutes old, left behind if the browser quit between saving it and reloading, is deleted without being restored.
 

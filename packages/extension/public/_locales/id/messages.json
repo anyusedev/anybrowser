@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "Agen tidak dikenal"
+  },
+  "anyuseTitle": {
+    "message": "Gunakan browser ini dari mana saja"
+  },
+  "anyuseHint": {
+    "message": "Agen di web atau di perangkat lain dapat menggunakan browser ini melalui anyuse. Anda menyetujui setiap agen. Yang dilihat agen melewati server anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Hubungkan ke anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Putuskan koneksi"
+  },
+  "anyuseCompareCode": {
+    "message": "Setujui browser ini di halaman yang terbuka jika kodenya sama."
+  },
+  "anyuseOpenApproval": {
+    "message": "Buka halaman persetujuan"
+  },
+  "anyuseConnecting": {
+    "message": "Menghubungkan ke anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Terhubung ke anyuse sebagai $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Tambahkan alamat server MCP ini ke agen Anda:"
+  },
+  "anyuseDeclined": {
+    "message": "Permintaan ditolak atau kode sudah tidak berlaku. Hubungkan lagi untuk mendapatkan kode baru."
+  },
+  "anyuseRemoved": {
+    "message": "Browser ini telah dihapus dari akun anyuse Anda."
+  },
+  "anyuseReplaced": {
+    "message": "Dinonaktifkan karena salinan profil browser ini terhubung sebagai gantinya."
+  },
+  "anyuseOutdated": {
+    "message": "Update browser Anda dan ekstensi ini agar dapat terhubung ke anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse tidak dapat dijangkau saat ini. Coba lagi nanti."
+  },
+  "anyusePrivacy": {
+    "message": "Browser ini terhubung ke anyuse. Agen yang Anda setujui di sana dapat mengelola tab Anda, serta membaca dan bertindak di halaman web. Yang mereka minta dan lihat melewati server anyuse. Memutuskan koneksi akan langsung menghentikannya."
+  },
+  "takeOverActive": {
+    "message": "Anda memegang kendali. Agen dijeda."
+  },
+  "takeOverHandBack": {
+    "message": "Kembalikan kendali"
   }
 }

@@ -394,5 +394,56 @@
   },
   "auditUnknownAgent": {
     "message": "Nezināms aģents"
+  },
+  "anyuseTitle": {
+    "message": "Izmantojiet šo pārlūkprogrammu no jebkuras vietas"
+  },
+  "anyuseHint": {
+    "message": "Aģenti tīmeklī vai citā ierīcē var izmantot šo pārlūkprogrammu, izmantojot anyuse. Katru aģentu apstiprināt jūs. Tas, ko aģents redz, iet caur anyuse serveri."
+  },
+  "anyuseConnect": {
+    "message": "Izveidot savienojumu ar anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Atvienot"
+  },
+  "anyuseCompareCode": {
+    "message": "Apstipriniet šo pārlūkprogrammu atvērtajā lapā, ja tajā redzams tas pats kods."
+  },
+  "anyuseOpenApproval": {
+    "message": "Atvērt apstiprināšanas lapu"
+  },
+  "anyuseConnecting": {
+    "message": "Notiek savienojuma izveide ar anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Izveidots savienojums ar anyuse kā $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Pievienojiet šo MCP servera adresi savam aģentam:"
+  },
+  "anyuseDeclined": {
+    "message": "Pieprasījums tika noraidīts vai koda derīgums beidzās. Izveidojiet savienojumu vēlreiz, lai iegūtu jaunu kodu."
+  },
+  "anyuseRemoved": {
+    "message": "Šī pārlūkprogramma tika noņemta no jūsu anyuse konta."
+  },
+  "anyuseReplaced": {
+    "message": "Izslēgts, jo tās vietā savienojumu izveidoja šī pārlūkprogrammas profila kopija."
+  },
+  "anyuseOutdated": {
+    "message": "Lai izveidotu savienojumu ar anyuse, atjauniniet pārlūkprogrammu un šo paplašinājumu."
+  },
+  "anyuseUnreachable": {
+    "message": "Pašlaik nevar sasniegt anyuse. Vēlāk mēģiniet vēlreiz."
+  },
+  "anyusePrivacy": {
+    "message": "Šī pārlūkprogramma ir savienota ar anyuse. Tur apstiprinātie aģenti var pārvaldīt jūsu cilnes, kā arī lasīt tīmekļa lapas un darboties tajās. Tas, ko viņi pieprasa un redz, iet caur anyuse serveri. Atvienošana to nekavējoties aptur."
+  },
+  "takeOverActive": {
+    "message": "Vadība ir jūsu rokās. Aģenti ir apturēti."
+  },
+  "takeOverHandBack": {
+    "message": "Atdot vadību"
   }
 }

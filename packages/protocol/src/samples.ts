@@ -161,6 +161,31 @@ export const samples: Samples = {
   },
   'ask.wait': { params: { askId: 'a1', waitMs: 0 }, results: ['pending', 'confirmed', 'cancelled', 'navigated', 'tabClosed', 'expired'].map((answer) => ({ answer })) },
   'ask.cancel': { params: { askId: 'a1' }, results: [{ removed: false }] },
+  'live.watch': {
+    params: { viewer: 'v1', tabIds: [1], focusTabId: 1, after: 1789000000000, waitMs: 0, restartTabId: 1 },
+    results: [
+      { cursor: 1789000000001, controller: 'agent', tabs: [], frames: [] },
+      {
+        cursor: 1789000000002,
+        controller: 'user',
+        tabs: [{ id: 1, title: 'Docs', url: 'https://example.com/', picture: 'streaming', agent: 'codex', lastUsedAt: 1789000000000 }],
+        frames: [{ tabId: 1, data: 'iVBORw0KGg==', width: 1280, height: 720.5 }],
+      },
+    ],
+  },
+  'live.control': { params: { controller: 'user' }, results: [{ controller: 'user' }, { controller: 'agent' }] },
+  'live.input': {
+    params: {
+      tabId: 1,
+      events: [
+        { type: 'mouse_down', x: 0, y: 10.5, button: 'left', clickCount: 1, modifiers: 8 },
+        { type: 'wheel', x: 1, y: 2, deltaX: 0, deltaY: -40 },
+        { type: 'key', key: 'Control+A' },
+        { type: 'text', text: 'Hi' },
+      ],
+    },
+    results: [{ delivered: 4 }],
+  },
   'instance.setName': { params: { name: '' }, results: [{ instanceId: 'abc', name: 'Work' }, { instanceId: 'abc', name: null }] },
 };
 

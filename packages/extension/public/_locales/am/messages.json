@@ -382,5 +382,56 @@
   },
   "auditUnknownAgent": {
     "message": "ያልታወቀ ወኪል"
+  },
+  "anyuseTitle": {
+    "message": "ይህን አሳሽ ከየትኛውም ቦታ ይጠቀሙ"
+  },
+  "anyuseHint": {
+    "message": "በድር ላይ ወይም በሌላ መሣሪያ ላይ ያሉ ወኪሎች ይህን አሳሽ በanyuse በኩል መጠቀም ይችላሉ። እያንዳንዱን ወኪል እርስዎ ያጸድቃሉ። ወኪሉ የሚያየው በanyuse አገልጋይ በኩል ያልፋል።"
+  },
+  "anyuseConnect": {
+    "message": "ከanyuse ጋር አገናኝ"
+  },
+  "anyuseDisconnect": {
+    "message": "ግንኙነት አቋርጥ"
+  },
+  "anyuseCompareCode": {
+    "message": "በተከፈተው ገጽ ላይ ተመሳሳይ ኮድ ከታየ ይህን አሳሽ እዚያ ያጽድቁ።"
+  },
+  "anyuseOpenApproval": {
+    "message": "የማጽደቂያ ገጹን ክፈት"
+  },
+  "anyuseConnecting": {
+    "message": "ከanyuse ጋር በመገናኘት ላይ…"
+  },
+  "anyuseConnected": {
+    "message": "ከanyuse ጋር እንደ $1 ተገናኝቷል"
+  },
+  "anyuseAddAddress": {
+    "message": "ይህን የMCP አገልጋይ አድራሻ ወደ ወኪልዎ ያክሉ፦"
+  },
+  "anyuseDeclined": {
+    "message": "ጥያቄው ውድቅ ተደርጓል ወይም ኮዱ ጊዜው አልፎበታል። አዲስ ኮድ ለማግኘት እንደገና ያገናኙ።"
+  },
+  "anyuseRemoved": {
+    "message": "ይህ አሳሽ ከanyuse መለያዎ ተወግዷል።"
+  },
+  "anyuseReplaced": {
+    "message": "የዚህ አሳሽ መገለጫ ቅጂ በምትኩ ስለተገናኘ ጠፍቷል።"
+  },
+  "anyuseOutdated": {
+    "message": "ከanyuse ጋር ለመገናኘት አሳሽዎን እና ይህን ቅጥያ ያዘምኑ።"
+  },
+  "anyuseUnreachable": {
+    "message": "አሁን ከanyuse ጋር መገናኘት አልተቻለም። ቆይተው እንደገና ይሞክሩ።"
+  },
+  "anyusePrivacy": {
+    "message": "ይህ አሳሽ ከanyuse ጋር ተገናኝቷል። እዚያ ያጸደቋቸው ወኪሎች ትሮችዎን ማስተዳደር፣ ድረ-ገጾችን ማንበብ እና በውስጣቸው እርምጃ መውሰድ ይችላሉ። የሚጠይቁት እና የሚያዩት በanyuse አገልጋይ በኩል ያልፋል። ግንኙነቱን ማቋረጥ ይህን ወዲያውኑ ያስቆማል።"
+  },
+  "takeOverActive": {
+    "message": "መቆጣጠሪያው በእርስዎ እጅ ነው። ወኪሎች ቆመዋል።"
+  },
+  "takeOverHandBack": {
+    "message": "መልስ"
   }
 }

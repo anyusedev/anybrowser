@@ -19,6 +19,9 @@ var descriptors []byte
 //go:embed gen/manifest.json
 var manifest []byte
 
+//go:embed gen/live.html
+var LiveView string
+
 //go:embed gen/surface.json
 var surface []byte
 
@@ -46,6 +49,7 @@ type Tool struct {
 	Output      string          `json:"output"`
 	InputSchema json.RawMessage `json:"inputSchema"`
 	Annotations Annotations     `json:"annotations"`
+	Meta        map[string]any  `json:"_meta"`
 }
 
 type Manifest struct {
@@ -89,12 +93,26 @@ type Prompt struct {
 	TextWithArgument string         `json:"textWithArgument"`
 }
 
+type Resource struct {
+	URI         string         `json:"uri"`
+	Name        string         `json:"name"`
+	Description string         `json:"description"`
+	MimeType    string         `json:"mimeType"`
+	Meta        map[string]any `json:"_meta"`
+}
+
+type Live struct {
+	Resource Resource `json:"resource"`
+	Tools    []Tool   `json:"tools"`
+}
+
 type Surface struct {
 	Version             string   `json:"version"`
 	Instructions        string   `json:"instructions"`
 	ArgumentPlaceholder string   `json:"argumentPlaceholder"`
 	Tools               []Tool   `json:"tools"`
 	Prompts             []Prompt `json:"prompts"`
+	Live                Live     `json:"live"`
 }
 
 func parse[T any](name string, source []byte) *T {

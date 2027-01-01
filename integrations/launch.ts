@@ -1,4 +1,4 @@
-import { SERVER_NAME, SERVER_PACKAGE } from '@anybrowser/protocol';
+import { SERVER_NAME, SERVER_PACKAGE } from '@anybrowser/protocol/constants';
 
 export const LAUNCH_SPEC = `${SERVER_PACKAGE}@latest`;
 

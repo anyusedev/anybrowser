@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { MIN_NODE_VERSION } from '../integrations/launch.ts';
 import { buildSite } from './build.ts';
 import { analyticsFromEnv, CHROME_WEB_STORE_URL, NPM_URL, PAGES, REPO_URL, SITE_URL } from './config.ts';
 import { classifyLink, htmlLink, markdownHref, relativeHref } from './links.ts';
@@ -128,6 +129,35 @@ describe('site build', () => {
     for (const page of PAGES) {
       expect(llms).toContain(`(${SITE_URL}${page.slug}index.md)`);
       expect(sitemap).toContain(`<loc>${SITE_URL}${page.slug}</loc>`);
+    }
+  });
+
+  it('gives agents the same setup steps in llms.txt as the README', async () => {
+    const snippet = (markdown: string, language: string) => markdown.match(new RegExp('```' + language + '\\n([\\s\\S]*?)\\n```'))?.[1] ?? '';
+    const llms = await read('llms.txt');
+    const readme = await read('index.md');
+    expect(snippet(llms, 'bash')).toBe(snippet(readme, 'bash'));
+    expect(JSON.parse(snippet(llms, 'json'))).toEqual(JSON.parse(snippet(readme, 'json')));
+    expect(readme).toContain(`Node.js ${MIN_NODE_VERSION} or later`);
+  });
+
+  it('points llms.txt only at headings that exist', async () => {
+    const llms = await read('llms.txt');
+    const anchors = [...llms.matchAll(new RegExp(`\\(${SITE_URL}([^)#]*)index\\.md#([^)]+)\\)`, 'g'))];
+    expect(anchors.length).toBeGreaterThan(0);
+    for (const [, slug, hash] of anchors) expect(await read(`${slug}index.html`), `#${hash}`).toContain(`id="${hash}"`);
+  });
+
+  it('keeps llms.txt to the sections the format allows', async () => {
+    const llms = await read('llms.txt');
+    const headings = llms.split('\n').filter((line) => /^#{1,2} /.test(line));
+    expect(headings).toEqual(['# anybrowser', '## Docs', '## Optional']);
+  });
+
+  it('points every page at llms.txt', async () => {
+    for (const page of PAGES) {
+      const root = relativeHref(page.slug, '');
+      expect(await read(`${page.slug}index.html`)).toContain(`<link rel="describedby" type="text/plain" href="${root}llms.txt"`);
     }
   });
 });

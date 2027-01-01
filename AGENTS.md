@@ -8,6 +8,10 @@ These instructions apply to the entire repository.
 - Use clear names and straightforward code to communicate intent.
 - Put necessary explanations in Markdown documentation instead of source code comments.
 
+## Store submissions
+
+- When you submit a release to a store, save the answers you gave in `store/<store>/submission.md`, replacing the old ones.
+
 ## Promises
 
 `docs/promises.md` lists the product's intents, the promises users rely on, and the assumptions those promises depend on. Read the entries for the area you change before changing it.
