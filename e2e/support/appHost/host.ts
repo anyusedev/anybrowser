@@ -18,6 +18,8 @@ const PAGE = `<!doctype html><title>Test host</title>
   main[data-mode='fullscreen'] iframe { height: 100vh !important; }
 </style><main><iframe sandbox="allow-scripts"></iframe></main>`;
 
+const HOST_URL = 'http://app-host.test/';
+
 async function pageScript(): Promise<string> {
   const result = await build({
     configFile: false,
@@ -49,14 +51,15 @@ export async function openInAppHost(agent: Agent, tool: string, args: Record<str
   const html = (contents[0] as { text: string }).text.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${DEFAULT_POLICY}">`);
   const result = (await agent.client.callTool({ name: tool, arguments: args })) as CallToolResult;
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: 'chromium', headless: true });
   const page = await browser.newPage({ viewport: { width: 1000, height: 900 }, colorScheme: theme, ...options });
   const calls: AppHost['calls'] = [];
   await page.exposeFunction('mcpCallTool', (params: AppHost['calls'][number]) => {
     calls.push(params);
     return agent.client.callTool(params);
   });
-  await page.setContent(PAGE);
+  await page.route(HOST_URL, (route) => route.fulfill({ contentType: 'text/html', body: PAGE }));
+  await page.goto(HOST_URL);
   await page.addScriptTag({ content: await pageScript() });
   await page.evaluate(([view, shown, colours]) => (globalThis as any).showApp(view, shown, colours), [html, result, theme] as const);
   return { page, view: page.frames()[1]!, calls, close: () => browser.close() };
