@@ -11,8 +11,8 @@ it('gives the Go server the same browser tools as this one offers', async () => 
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await Promise.all([createMcpServer(bridge, '1.2.3').connect(serverTransport), client.connect(clientTransport)]);
   const { tools } = await client.listTools();
-  const offered = tools.filter(({ name }) => !name.startsWith('browser_')).map(({ name, description, inputSchema, annotations }) => ({ name, description, inputSchema, annotations }));
-  const exported = manifest().tools.map(({ name, description, inputSchema, annotations }) => ({ name, description, inputSchema, annotations }));
+  const offered = tools.filter(({ name }) => !name.startsWith('browser_')).map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations }));
+  const exported = manifest().tools.map(({ name, title, description, inputSchema, annotations }) => ({ name, title, description, inputSchema, annotations }));
   expect(JSON.parse(JSON.stringify(exported))).toEqual(offered);
   await client.close();
 });

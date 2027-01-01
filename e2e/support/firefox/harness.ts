@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { packageForFirefox } from '../../../packages/extension/src/firefoxPackage.ts';
-import { serveFixtures, serverUnderTest, sleep, startAgent, testBridge, type Agent, type Tab } from '../harness.ts';
+import { serveFixtures, sleep, startAgent, testBridge, type Agent, type ServerProcess, type Tab } from '../harness.ts';
 import { launchFirefoxWithExtension, type FirefoxProfile } from './launch.ts';
 
 const PAGE_TIMEOUT_MS = 10_000;
@@ -25,7 +25,7 @@ export interface FirefoxHarness {
 export interface FirefoxHarnessOptions {
   agentName?: string;
   agentVersion?: string;
-  agentFolder?: string;
+  server?: ServerProcess;
   deviceScaleFactor?: number;
 }
 
@@ -44,7 +44,7 @@ export async function startFirefoxHarness(options: FirefoxHarnessOptions = {}): 
   };
 
   try {
-    const launchAgent = () => startAgent(options.agentName, options.agentVersion, { ...serverUnderTest, cwd: options.agentFolder });
+    const launchAgent = () => startAgent(options.agentName, options.agentVersion, options.server);
     agent = await launchAgent();
     profile = await launchFirefoxWithExtension(extensionDir, options);
     await agent.waitUntilConnected();

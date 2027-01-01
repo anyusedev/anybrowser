@@ -25,6 +25,23 @@ Versions before 0.7.0 are not covered, so the promise grows to three releases as
 | Bridge protocol version, `PROTOCOL_VERSION` | `packages/protocol/src/constants.ts` | On a JSON connection, as in 0.7.0, the server disconnects an extension that has another number. It has always been 1, and raising it would break this promise. Typed connections do not send it. |
 | API package version, such as `v1` | The `.proto` packages | The extension lists the services it has, and the server calls only those. A breaking change gets a new package next to the old one; see [protocol.md](protocol.md#compatibility). |
 
+## What agents are told
+
+The server offers every agent the same tools, whichever extensions are connected, because one session can use several browsers at different versions. It works out what each extension lacks from its version and the [lifecycle marks](protocol.md#marking-when-something-changed) in the extension API, so this also works for extensions that are already released. The code is in `packages/protocol/src/availability.ts` and `packages/server/src/outdated.ts`.
+
+| Difference | What the agent gets |
+| --- | --- |
+| The extension lacks some tools or arguments | `browser_status` lists them in that browser's `missingTools` and `missingArguments`, with a `notice` on how to update. The first result from that browser names them once, for agents that never ask for the status. Nothing is added when nothing is missing. |
+| A tool the extension does not have yet | An error with both versions and the tool's name. It asks the user to restart the browser, or to use the Mac App Store for Safari. |
+| A tool the extension no longer has | The same, but it says that the extension is newer and asks the user to restart the agent session, which updates the server. |
+| An argument, or a value such as a colour, that the extension does not have | The server sends nothing and names the argument or value, so the agent can call again without it. |
+| An argument that only the extension knows is gone | The extension does nothing and answers that it does not know every argument. |
+| An argument the server does not know, from an agent with an outdated tool list | The server names it and lists the arguments the tool takes. |
+| A result field the extension does not send | The field is left out, rather than shown as `false`, `0` or an empty list. |
+| A result field the server does not know | It is ignored. |
+
+If a server from before these rules (0.8.0 or earlier) meets a newer extension, its own messages are used. It always says that the extension is the older one.
+
 ## The checks
 
 | Presubmit job | Command | What it does |
@@ -45,6 +62,8 @@ The released extension is the zip attached to the GitHub release, which is what 
 
 These are the same tests as `npm run test:e2e`, so a new test also covers compatibility. Chromium and the simulated Safari always run. Firefox runs once the released version is 0.8.0 or later, the first with Firefox support. The theme and localisation tests are left out, because they only look at the extension's own pages.
 
+`e2e/connection/changedRelease.test.ts` covers changes that no release has made yet. It builds a copy of this checkout as version 99.0.0 with a tool, an argument, an enum value or a result field added or removed, and checks what the agent is told. Here, it runs a changed server with each released extension, and a changed extension with each released server. In the normal end-to-end run, both meet this checkout.
+
 Three files in `e2e/compatibility/` run only here:
 
 | File | What it covers |
@@ -57,7 +76,8 @@ Three files in `e2e/compatibility/` run only here:
 
 `compatibility/apiChanges.ts` compares the `.proto` files with those in each release. It fails when:
 
-- a service, method, field or enum value that the release had is gone or has another number, unless the release already marked it `deprecated`,
+- a service, method, field or enum value that the release had is gone or has another number, unless the release already says in `removed_in` when it goes, because that is how a released server knows that a newer extension lacks it,
+- something the release does not have has no `since`, or a `since` that the released extension already reached, because the server would then think that extension has it,
 - a field changed its type, or changed between `optional` and required,
 - a message that the release knows has a new field that is not `optional`, which the release would never send.
 

@@ -9,6 +9,7 @@ import { ROOT, serverRef, supportedExtensions, supportedServers, tagRef } from '
 interface Release {
   name: string;
   ref: string;
+  extensionVersion?: string;
 }
 
 const git = (...args: string[]) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf-8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
@@ -26,22 +27,22 @@ function releasedProtoDir(ref: string, into: string): string | undefined {
 }
 
 const releases: Release[] = [
-  ...supportedExtensions().map(({ version }) => ({ name: `extension ${version}`, ref: tagRef(version) })),
+  ...supportedExtensions().map(({ version }) => ({ name: `extension ${version}`, ref: tagRef(version), extensionVersion: version })),
   ...supportedServers().map((version) => ({ name: `server ${version}`, ref: serverRef(version) })),
 ];
 const work = mkdtempSync(join(tmpdir(), 'anybrowser-released-api-'));
 const problems: string[] = [];
 try {
   const next = loadApi(join(ROOT, 'proto'));
-  for (const { name, ref } of releases) {
+  for (const { name, ref, extensionVersion } of releases) {
     const proto = releasedProtoDir(ref, work);
     if (!proto) {
       console.log(`The released ${name} has no typed API, so there is nothing to compare.`);
       continue;
     }
-    const changes = apiChanges(loadApi(proto), next);
-    console.log(`Compared the API with the released ${name}: ${changes.length || 'no'} breaking change${changes.length === 1 ? '' : 's'}.`);
-    problems.push(...changes.map((change) => `Breaks the released ${name}: ${change}. See docs/compatibility.md.`));
+    const changes = apiChanges(loadApi(proto), next, extensionVersion);
+    console.log(`Compared the API with the released ${name}: ${changes.length || 'no'} problem${changes.length === 1 ? '' : 's'}.`);
+    problems.push(...changes.map((change) => `Does not fit the released ${name}: ${change}. See docs/compatibility.md.`));
   }
 } finally {
   rmSync(work, { recursive: true, force: true });

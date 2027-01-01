@@ -31,14 +31,14 @@ const PROJECTS = mkdtempSync(join(tmpdir(), 'anybrowser-store-'));
 process.once('exit', () => rmSync(PROJECTS, { recursive: true, force: true }));
 
 function agentOptions(locale: Locale, { client, version, topic }: (typeof AGENTS)[number]) {
-  const agentFolder = join(PROJECTS, locale.code, locale.strings.tabs.groups[topic]);
-  mkdirSync(agentFolder, { recursive: true });
-  return { agentName: client, agentVersion: version, agentFolder };
+  const cwd = join(PROJECTS, locale.code, locale.strings.tabs.groups[topic]);
+  mkdirSync(cwd, { recursive: true });
+  return { agentName: client, agentVersion: version, server: { ...serverUnderTest, cwd } };
 }
 
 export function joinAgent(session: Session, agent: (typeof AGENTS)[number]) {
-  const { agentName, agentVersion, agentFolder } = agentOptions(session.locale, agent);
-  return startAgent(agentName, agentVersion, { ...serverUnderTest, cwd: agentFolder });
+  const { agentName, agentVersion, server } = agentOptions(session.locale, agent);
+  return startAgent(agentName, agentVersion, server);
 }
 
 const CAPTURE_SCALE = 2;
