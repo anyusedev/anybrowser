@@ -11,7 +11,7 @@ export const ANYUSE_RELEASE = 1;
 export const ANYUSE_CLOSE = { removed: 4003, replaced: 4009, outdated: 4010, turnedOff: 4020 } as const;
 
 export const ANYUSE_SILENCE_LIMIT_MS = 70_000;
-export const ANYUSE_MAX_MESSAGE_BYTES = 16 * 1024 * 1024;
+export const ANYUSE_MAX_MESSAGE_BYTES = 4 * 1024 * 1024;
 export const ANYUSE_MAX_NAME_LENGTH = 60;
 
 export const ANYUSE_SERVICES: readonly string[] = ['anybrowser.browser.v1.TabsService', 'anybrowser.browser.v1.PageService'];

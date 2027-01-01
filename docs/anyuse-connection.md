@@ -119,7 +119,7 @@ The [extension's own pages](activity-log.md) stay closed to remote agents, as th
 
 | Limit | Value | When it is reached |
 | --- | --- | --- |
-| Message to the server | 16 MiB | The extension answers that request with an error that says so, and the connection stays open |
+| Message to the server | 4 MiB | The extension answers that request with an error that says what to ask for instead, and the connection stays open. The server closes the connection if it gets more anyway |
 | Message to the extension | 1 MiB | The server refuses the agent's call before sending it |
 | Waiting for an answer | The server decides, but longer than a timeout inside the request | The server tells the agent, and ignores the answer if it still comes |
 
