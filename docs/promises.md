@@ -298,9 +298,10 @@ Servers from before the typed protocol select the first subprotocol offered, and
 
 ### A7. Every release of the MCP server is published to npm under its former name, `agent-browser-bridge-mcp`, as well as `@anyusedev/anybrowser`.
 
-The publish workflow does this. If it stops, agents set up before the rename stay on the last version published under the former name.
+`packages/server/npm/release.ts`, which the Publish npm package workflow runs, stages and publishes both names. If it stops, agents set up before the rename stay on the last version published under the former name.
 
 - Status: unchecked
 - Pinned:
-  - `.github/workflows/publish-npm.yml#for ENTRY in "current $CURRENT" "former agent-browser-bridge-mcp"; do`
-  - `.github/workflows/publish-npm.yml#npm pkg set name=agent-browser-bridge-mcp "bin.agent-browser-bridge-mcp=dist/index.js"`
+  - `packages/server/npm/packages.ts#export const FORMER_PACKAGE = 'agent-browser-bridge-mcp';`
+  - `packages/server/npm/packages.ts#stageEntry(into, FORMER_PACKAGE, FORMER_PACKAGE, programs)`
+  - `packages/server/npm/release.ts#[MAIN_PACKAGE, FORMER_PACKAGE]`
