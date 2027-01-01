@@ -38,6 +38,7 @@ export const realAgents: RealAgent[] = [
     command: join(NPM_COMMANDS, 'claude'),
     args: ['-p', PROMPT, '--allowedTools', 'mcp__anybrowser'],
     env: (url) => ({ ANTHROPIC_BASE_URL: url, ANTHROPIC_API_KEY: 'none', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1' }),
+    calls: [{ tool: 'ToolSearch', arguments: { query: `select:mcp__anybrowser__${LIST_TABS}`, max_results: 1 } }, ...listTabs],
   },
   {
     id: 'codex',
@@ -84,6 +85,7 @@ export const realAgents: RealAgent[] = [
         models: { providers: { mock: { baseUrl: `${url}/v1`, apiKey: 'none', api: 'openai-completions', models: [{ id: 'mock', name: 'mock', contextWindow: 200_000, maxTokens: 8_000 }] } } },
       }),
     }),
+    env: () => ({ OPENCLAW_PATH_BOOTSTRAPPED: '1' }),
   },
   {
     id: 'pi',
@@ -112,7 +114,7 @@ export const realAgents: RealAgent[] = [
         },
       }),
     }),
-    env: () => ({ CLINE_TRUST_WORKSPACE: '1' }),
+    env: () => ({ CLINE_TRUST_WORKSPACE: '1', CLINE_NO_AUTO_UPDATE: '1' }),
   },
   {
     id: 'qwen',

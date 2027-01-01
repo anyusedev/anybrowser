@@ -27,7 +27,7 @@ interface Reply {
 export interface ModelServer {
   urlFor(agent: string): string;
   expectCalls(agent: string, calls: ToolCall[]): void;
-  requests(agent: string): string[];
+  received(agent: string, text: string): Promise<void>;
   close(): Promise<void>;
 }
 
@@ -143,7 +143,7 @@ function nextCall(body: string, tools: OfferedTool[], calls: ToolCall[]): Turn {
 
 export async function startModelServer(): Promise<ModelServer> {
   const expected = new Map<string, ToolCall[]>();
-  const received = new Map<string, string[]>();
+  const waiting: { agent: string; text: string; done(): void }[] = [];
 
   const server = createServer(async (request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://localhost');
@@ -154,7 +154,7 @@ export async function startModelServer(): Promise<ModelServer> {
       return;
     }
     const body = await bodyOf(request);
-    received.set(agent, [...(received.get(agent) ?? []), body]);
+    waiting.filter((wait) => wait.agent === agent && body.includes(wait.text)).forEach(({ done }) => done());
     const { tools, stream } = JSON.parse(body);
     send(response, reply(nextCall(body, offeredTools(tools), expected.get(agent) ?? [])), stream === true || pathname.includes(':stream'));
   });
@@ -164,7 +164,7 @@ export async function startModelServer(): Promise<ModelServer> {
   return {
     urlFor: (agent) => `http://127.0.0.1:${port}/${agent}`,
     expectCalls: (agent, calls) => void expected.set(agent, calls),
-    requests: (agent) => received.get(agent) ?? [],
+    received: (agent, text) => new Promise((done) => waiting.push({ agent, text, done })),
     close: () =>
       new Promise((done) => {
         server.close(() => done());

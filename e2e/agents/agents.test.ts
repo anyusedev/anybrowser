@@ -1,14 +1,15 @@
 import { spawn, spawnSync } from 'node:child_process';
+import { once } from 'node:events';
 import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launch } from '../../integrations/launch.ts';
-import { BUILT_SERVER_ENTRY, startHarness, testBridge, type Harness } from '../support/harness.ts';
+import { BUILT_SERVER_ENTRY, sleep, startHarness, testBridge, type Harness } from '../support/harness.ts';
 import { startModelServer, type ModelServer } from '../support/modelServer.ts';
 import { listTabs, realAgents, type RealAgent } from './agents.ts';
 
-const AGENT_TIMEOUT_MS = 90_000;
+const AGENT_TIMEOUT_MS = 60_000;
 
 let harness: Harness;
 let model: ModelServer;
@@ -44,15 +45,26 @@ function homeFor({ id, command, settings, env }: RealAgent) {
   return { home, env: { HOME: home, PATH: path, LANG: 'C.UTF-8', TERM: 'dumb', CI: '1', ...env?.(url) } };
 }
 
-function run(command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv): Promise<string> {
-  return new Promise((done, fail) => {
-    const agent = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], timeout: AGENT_TIMEOUT_MS });
-    let output = '';
-    agent.stdout.on('data', (data) => (output += data));
-    agent.stderr.on('data', (data) => (output += data));
-    agent.once('error', fail);
-    agent.once('close', (code, signal) => done(`${output}\nExit: ${code ?? signal}`));
-  });
+function stopGroup(pid: number) {
+  try {
+    process.kill(-pid, 'SIGKILL');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error;
+  }
+}
+
+async function runUntil(goal: Promise<void>, { command, args }: RealAgent, cwd: string, env: NodeJS.ProcessEnv): Promise<string | undefined> {
+  const agent = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  let output = '';
+  agent.stdout.on('data', (data) => (output += data));
+  agent.stderr.on('data', (data) => (output += data));
+  const exited = once(agent, 'exit').then(([code]) => `${output}\nIt exited with ${code}.`);
+  const tooSlow = sleep(AGENT_TIMEOUT_MS).then(() => `${output}\nIt was still running after ${AGENT_TIMEOUT_MS} ms.`);
+  try {
+    return await Promise.race([goal.then(() => undefined), exited, tooSlow]);
+  } finally {
+    if (agent.pid) stopGroup(agent.pid);
+  }
 }
 
 beforeAll(async () => {
@@ -77,8 +89,7 @@ describe('after the install command', () => {
     const installed = spawnSync(process.execPath, [BUILT_SERVER_ENTRY, 'install', agent.id], { encoding: 'utf8', env });
     expect(installed.stdout + installed.stderr).toContain('added to');
 
-    const output = await run(agent.command, agent.args, join(home, 'project'), env);
-    const sawTab = model.requests(agent.id).some((request) => request.includes(tabUrl));
-    expect(sawTab, `${agent.id} did not pass the tab list to its model:\n${output}`).toBe(true);
+    const gaveUp = await runUntil(model.received(agent.id, tabUrl), agent, join(home, 'project'), env);
+    expect(gaveUp, `${agent.id} did not pass the tab list to its model`).toBeUndefined();
   });
 });
