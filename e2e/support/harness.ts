@@ -231,6 +231,8 @@ export interface ServerProcess {
   env?: Record<string, string>;
 }
 
+export const withoutInstanceLine = (content: ToolContent[]) => content.filter(({ text }) => !text?.startsWith('Browser instance: '));
+
 const serverUnderTest: ServerProcess = {
   entry: SERVER_ENTRY,
   ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
@@ -255,7 +257,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
   const text = async (tool: string, args?: Record<string, unknown>) => {
     const result = await raw(tool, args);
     if (result.isError) throw new Error(`${tool} failed: ${result.text}`);
-    return result.content[0]?.text ?? '';
+    return withoutInstanceLine(result.content)[0]?.text ?? '';
   };
   const call = async <T>(tool: string, args?: Record<string, unknown>) => JSON.parse(await text(tool, args)) as T;
   const waitUntilConnected = async () => {
