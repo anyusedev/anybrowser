@@ -20,7 +20,7 @@ The agent can do this for the user, so nobody needs to open the extension page.
 3. The agent shows the user these tabs and asks which instance is which.
 4. Once the user confirms, the agent calls `browser_name_instance`. The extension saves the name and reconnects with it within a second or two.
 
-The `name_browser_profiles` MCP prompt runs the same flow on request. In Claude Code it shows up as `/mcp__agent-browser-bridge__name_browser_profiles`.
+The `name_browser_profiles` MCP prompt runs the same flow on request. In Claude Code it shows up as `/mcp__anybrowser__name_browser_profiles`.
 
 Users can also type a name on the setup page, opened from the gear button in the side panel or the extension's options.
 

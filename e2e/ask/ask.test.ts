@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
-import { ASK_USER_TOOL } from '@agent-browser-bridge/protocol';
+import { ASK_USER_TOOL } from '@anybrowser/protocol';
 import { startHarness, type Harness, type Tab } from '../support/harness.ts';
 
 interface Answer {
@@ -17,7 +17,7 @@ interface DomNode {
   shadowRoots?: DomNode[];
 }
 
-const POPOVER = 'agent-browser-bridge-ask';
+const POPOVER = 'anybrowser-ask';
 const ARMED_AFTER_MS = 500;
 
 let harness: Harness;
@@ -149,7 +149,7 @@ describe('asking the user in a page', () => {
     const seenByPage = await page.evaluate(`(() => {
       const host = document.querySelector('${POPOVER}');
       host?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      return { shadowRoot: host?.shadowRoot ?? null, state: globalThis.__agentBrowserBridgeAsk ?? null };
+      return { shadowRoot: host?.shadowRoot ?? null, state: globalThis.__anybrowserAsk ?? null };
     })()`);
     expect(seenByPage).toEqual({ shadowRoot: null, state: null });
 

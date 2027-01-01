@@ -12,7 +12,7 @@ Control your own browser with any AI agent you like.
 
 Connect your AI coding agent to your everyday Chrome browser through Model Context Protocol (MCP).
 
-Agent Browser Bridge lets a connected agent list, open, focus and close windows and tabs, organise tabs into named and coloured groups, move, pin, mute, duplicate and unload tabs, and close tabs on request. Preview a grouping plan before applying it, and undo the last plan to restore the previous layout.
+anybrowser lets a connected agent list, open, focus and close windows and tabs, organise tabs into named and coloured groups, move, pin, mute, duplicate and unload tabs, and close tabs on request. Preview a grouping plan before applying it, and undo the last plan to restore the previous layout.
 
 Agents can also help you pick up earlier work: search your browsing history, list recently closed tabs and the tabs open on your other signed-in devices, and reopen them. They can search and organise your bookmarks and Reading List, find and start downloads, see your most visited sites, search with your default search engine, and notify you when a task finishes.
 
@@ -20,7 +20,7 @@ Connected agents can also inspect and operate web pages, navigate, click, type, 
 
 A side panel lets you chat with your agent from Chrome, so you don't need to switch back to the agent's window between steps.
 
-The setup page shows connection status and provides configuration options for Cursor, VS Code, Claude Code and other MCP-compatible agents. A separate local Agent Browser Bridge MCP server is required. The extension connects to that server on your computer.
+The setup page shows connection status and provides configuration options for Cursor, VS Code, Claude Code and other MCP-compatible agents. A separate local anybrowser MCP server is required. The extension connects to that server on your computer.
 
 Anonymous product usage analytics can be turned off in the extension settings. See the privacy policy for details.
 
@@ -111,7 +111,7 @@ Review additional categories before the next submission: analytics uses a persis
 
 Analytics is on by default in configured release builds and can be disabled on the setup page. Browser information goes to the local bridge and the user's chosen agent; that agent or its model provider may transmit or retain it under its own policies.
 
-Privacy policy URL: https://github.com/lx223/agent-bridge-browser-extension/blob/main/PRIVACY.md
+Privacy policy URL: https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md
 
 The dashboard declarations state that data is not sold or transferred outside approved use cases, used for unrelated purposes, or used to determine creditworthiness or for lending. Verify these statements against current behaviour before submitting.
 
@@ -125,9 +125,9 @@ No extension account is required. Use Chrome 116 or later and Node.js 20 or late
    ```json
    {
      "mcpServers": {
-       "agent-browser-bridge": {
+       "anybrowser": {
          "command": "npx",
-         "args": ["-y", "agent-browser-bridge-mcp@0.3.0"]
+         "args": ["-y", "@anyusedev/anybrowser@0.7.0"]
        }
      }
    }

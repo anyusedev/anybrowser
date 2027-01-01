@@ -2,7 +2,7 @@
 
 There are two layers, and each has its own definition:
 
-- **The extension API** is what the browser extension offers to a server: typed methods, modelled on the browsers' own extension APIs. It is defined with Protocol Buffers in [`proto/`](../proto/agent_browser_bridge), at the top of the repository and outside any TypeScript package, so servers in other languages can be generated from the same files.
+- **The extension API** is what the browser extension offers to a server: typed methods, modelled on the browsers' own extension APIs. It is defined with Protocol Buffers in [`proto/`](../proto/anybrowser), at the top of the repository and outside any TypeScript package, so servers in other languages can be generated from the same files.
 - **The MCP tools** are what the server offers to agents. Their names, descriptions, parameters and defaults are the zod schemas in `packages/protocol/src/tools.ts`, `chat.ts` and `ask.ts`.
 
 The server turns tool calls into extension API calls. An agent sees the same tools and the same JSON whichever protocol the extension speaks.
@@ -11,11 +11,11 @@ The server turns tool calls into extension API calls. An agent sees the same too
 
 | Package | Holds |
 | --- | --- |
-| `agent_browser_bridge.bridge.v1` | The connection itself: `Hello`, `Request`, `Response`, `Ping`, `Agents` |
-| `agent_browser_bridge.browser.v1` | Services that mean the same in every browser that has them: windows, tabs, tab groups, plans, search, page control, chat, questions and the instance name |
-| `agent_browser_bridge.chrome.v1` | Chrome's own APIs: history, sessions, bookmarks, downloads, top sites, notifications, the Reading List and the debugger |
-| `agent_browser_bridge.firefox.v1` | Firefox's own APIs: history, sessions, bookmarks, downloads, top sites and notifications |
-| `agent_browser_bridge.lifecycle.v1` | The options that record when something was added, deprecated and removed |
+| `anybrowser.bridge.v1` | The connection itself: `Hello`, `Request`, `Response`, `Ping`, `Agents` |
+| `anybrowser.browser.v1` | Services that mean the same in every browser that has them: windows, tabs, tab groups, plans, search, page control, chat, questions and the instance name |
+| `anybrowser.chrome.v1` | Chrome's own APIs: history, sessions, bookmarks, downloads, top sites, notifications, the Reading List and the debugger |
+| `anybrowser.firefox.v1` | Firefox's own APIs: history, sessions, bookmarks, downloads, top sites and notifications |
+| `anybrowser.lifecycle.v1` | The options that record when something was added, deprecated and removed |
 
 A service belongs in `browser.v1` only when its fields mean the same in every browser that has it. Otherwise each browser gets its own service, modelled on that browser's extension API, even when the two look alike. A closed tab's `last_modified`, for example, is in seconds in `chrome.v1.Session` and in milliseconds in `firefox.v1.Session`.
 
@@ -31,12 +31,12 @@ Both sides agree on a WebSocket subprotocol when the connection opens:
 
 | Subprotocol | Frames |
 | --- | --- |
-| `agent-browser-bridge.bridge.v1.proto` | Binary, one `ExtensionMessage` or `ServerMessage` each |
-| `agent-browser-bridge.json`, or none | JSON text, as in 0.7.0 and earlier |
+| `anybrowser.bridge.v1.proto` | Binary, one `ExtensionMessage` or `ServerMessage` each |
+| `anybrowser.json`, or none | JSON text, as in 0.7.0 and earlier |
 
 The extension offers both, JSON first. A current server picks protobuf. A server from before the typed API picks the first one offered, so it gets JSON. An older extension offers none and also gets JSON.
 
-With protobuf, the extension's `Hello` lists the services it implements. A `Request` names its method in full, such as `agent_browser_bridge.browser.v1.TabsService/List`, and carries the encoded request message; the `Response` carries the encoded response message or an error. The server does not call a service the extension did not list. An extension that is asked for a method it does not have answers `Unknown method`, and the server tells the agent that the extension needs an update.
+With protobuf, the extension's `Hello` lists the services it implements. A `Request` names its method in full, such as `anybrowser.browser.v1.TabsService/List`, and carries the encoded request message; the `Response` carries the encoded response message or an error. The server does not call a service the extension did not list. An extension that is asked for a method it does not have answers `Unknown method`, and the server tells the agent that the extension needs an update.
 
 The connection between agent sessions that share one bridge (see [updates.md](updates.md)) is a different link. It stays JSON, so a newer server can still join an older host and take hosting over from it.
 

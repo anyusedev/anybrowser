@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, type AgentInfo } from '@agent-browser-bridge/protocol';
+import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, type AgentInfo } from '@anybrowser/protocol';
 import { CHAT_STORAGE_KEY, ChatStore, MAX_CONVERSATIONS, PAST_CONVERSATION_KEEP_MS, RECONNECT_GRACE_MS, totalUnseen, type Conversations } from './chat.ts';
 
 const agent = (sessionId = 'session-1', project = 'shop'): AgentInfo => ({

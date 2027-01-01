@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { browsers } from '@agent-browser-bridge/protocol';
+import { browsers } from '@anybrowser/protocol';
 import { describe, expect, it } from 'vitest';
 import { showContentFor } from './browserContent.ts';
 

@@ -6,19 +6,19 @@
     "message": "Upravljajte svoj brskalnik s katerim koli agentom UI: urejajte zavihke in uporabljajte spletne strani prek MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: nastavitev in stanje"
+    "message": "anybrowser: nastavitev in stanje"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: noben agent ni povezan"
+    "message": "anybrowser: noben agent ni povezan"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent je povezan"
+    "message": "anybrowser: agent je povezan"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: povezano ($1)"
+    "message": "anybrowser: povezano ($1)"
   },
   "notificationReply": {
-    "message": "Za odgovor kliknite gumb Agent Browser Bridge v orodni vrstici"
+    "message": "Za odgovor kliknite gumb anybrowser v orodni vrstici"
   },
   "statusChecking": {
     "message": "Preverjanje povezave …"

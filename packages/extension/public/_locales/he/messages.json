@@ -6,19 +6,19 @@
     "message": "שליטה בדפדפן שלך בעזרת כל סוכן AI שבוחרים: ארגון כרטיסיות ותפעול דפי אינטרנט דרך MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: הגדרה וסטטוס"
+    "message": "anybrowser: הגדרה וסטטוס"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: אין סוכן מחובר"
+    "message": "anybrowser: אין סוכן מחובר"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: סוכן מחובר"
+    "message": "anybrowser: סוכן מחובר"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: מחובר אל $1"
+    "message": "anybrowser: מחובר אל $1"
   },
   "notificationReply": {
-    "message": "כדי להשיב, יש ללחוץ על הלחצן של Agent Browser Bridge בסרגל הכלים"
+    "message": "כדי להשיב, יש ללחוץ על הלחצן של anybrowser בסרגל הכלים"
   },
   "statusChecking": {
     "message": "בודק את החיבור…"

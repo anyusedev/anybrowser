@@ -6,19 +6,19 @@
     "message": "Vadiet savu pārlūkprogrammu ar jebkuru MI aģentu: kārtojiet cilnes un darbojieties tīmekļa lapās, izmantojot MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: iestatīšana un statuss"
+    "message": "anybrowser: iestatīšana un statuss"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: nav pievienots neviens aģents"
+    "message": "anybrowser: nav pievienots neviens aģents"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: aģents pievienots"
+    "message": "anybrowser: aģents pievienots"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: savienots ($1)"
+    "message": "anybrowser: savienots ($1)"
   },
   "notificationReply": {
-    "message": "Lai atbildētu, rīkjoslā noklikšķiniet uz pogas Agent Browser Bridge"
+    "message": "Lai atbildētu, rīkjoslā noklikšķiniet uz pogas anybrowser"
   },
   "statusChecking": {
     "message": "Notiek savienojuma pārbaude…"

@@ -6,19 +6,19 @@
     "message": "用你喜歡的任何 AI 代理程式控制自己的瀏覽器：透過 MCP 整理分頁、操作網頁。"
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge：設定和狀態"
+    "message": "anybrowser：設定和狀態"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge：沒有已連線的代理程式"
+    "message": "anybrowser：沒有已連線的代理程式"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge：代理程式已連線"
+    "message": "anybrowser：代理程式已連線"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge：已連線至 $1"
+    "message": "anybrowser：已連線至 $1"
   },
   "notificationReply": {
-    "message": "按一下工具列中的 Agent Browser Bridge 按鈕即可回覆"
+    "message": "按一下工具列中的 anybrowser 按鈕即可回覆"
   },
   "statusChecking": {
     "message": "正在檢查連線…"

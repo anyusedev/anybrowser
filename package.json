@@ -1,5 +1,5 @@
 {
-  "name": "agent-browser-bridge",
+  "name": "anybrowser",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
@@ -10,18 +10,18 @@
   ],
   "scripts": {
     "postinstall": "npm run generate",
-    "generate": "npm run generate -w @agent-browser-bridge/protocol",
-    "build": "npm run build -w agent-browser-bridge-mcp -w agent-browser-bridge-extension",
+    "generate": "npm run generate -w @anybrowser/protocol",
+    "build": "npm run build -w @anyusedev/anybrowser -w anybrowser-extension",
     "build:site": "node site/main.ts",
-    "dev:extension": "npm run dev -w agent-browser-bridge-extension",
-    "dev:server": "npm run dev -w agent-browser-bridge-mcp",
+    "dev:extension": "npm run dev -w anybrowser-extension",
+    "dev:server": "npm run dev -w @anyusedev/anybrowser",
     "typecheck": "tsc -p packages/protocol && tsc -p packages/server && tsc -p packages/extension && tsc -p e2e && tsc -p store && tsc -p plugins && tsc -p site",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "npm run build && vitest run --config vitest.e2e.config.ts",
     "store:assets": "npm run build && node store/assets/generate.ts",
-    "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w agent-browser-bridge-mcp && E2E_SERVER_ENTRY=packages/server/mcpb-dist/server/index.js vitest run --config vitest.e2e.config.ts",
+    "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w @anyusedev/anybrowser && E2E_SERVER_ENTRY=packages/server/mcpb-dist/server/index.js vitest run --config vitest.e2e.config.ts",
     "e2e:manual:chrome": "npm run build && node e2e/manual/chrome.ts"
   },
   "devDependencies": {

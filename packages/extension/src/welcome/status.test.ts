@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentSession } from '@anybrowser/protocol';
 import { describeStatus } from './status.ts';
 
 const session: AgentSession = { serverVersion: '1.0.0', client: { name: 'claude-code', version: '2.1.3' } };

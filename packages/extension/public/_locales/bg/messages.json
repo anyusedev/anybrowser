@@ -6,19 +6,19 @@
     "message": "Управлявайте браузъра си с ИИ агент по ваш избор: подреждайте раздели и работете с уеб страници чрез MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: настройка и състояние"
+    "message": "anybrowser: настройка и състояние"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: няма свързан агент"
+    "message": "anybrowser: няма свързан агент"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: агентът е свързан"
+    "message": "anybrowser: агентът е свързан"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge, свързано: $1"
+    "message": "anybrowser, свързано: $1"
   },
   "notificationReply": {
-    "message": "За да отговорите, кликнете върху бутона Agent Browser Bridge в лентата с инструменти"
+    "message": "За да отговорите, кликнете върху бутона anybrowser в лентата с инструменти"
   },
   "statusChecking": {
     "message": "Връзката се проверява…"

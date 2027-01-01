@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentSession } from '@anybrowser/protocol';
 import { EXTENSION_DIST } from '../../e2e/support/harness.ts';
 import { openSetupPageAsSafari } from '../../e2e/support/safari/setupPage.ts';
 import { FULL_WINDOW, PRODUCT_NAME, scaled, screenshotBody, SIDE_WINDOW, type ChatMessage, type Slide, type Stage } from './frame.ts';

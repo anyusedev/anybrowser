@@ -3,7 +3,7 @@ import { basename, parse } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { RootsListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
-import type { AgentProject } from '@agent-browser-bridge/protocol';
+import type { AgentProject } from '@anybrowser/protocol';
 
 export const SESSION_ID_ENV = 'AGENT_BROWSER_BRIDGE_SESSION_ID';
 export const SESSION_STARTED_AT_ENV = 'AGENT_BROWSER_BRIDGE_SESSION_STARTED_AT';

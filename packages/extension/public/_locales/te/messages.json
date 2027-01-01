@@ -6,19 +6,19 @@
     "message": "మీకు నచ్చిన ఏ AI ఏజెంట్‌తోనైనా మీ బ్రౌజర్‌ను కంట్రోల్ చేయండి: MCP ద్వారా ట్యాబ్‌లను ఆర్గనైజ్ చేయండి, వెబ్ పేజీలను ఆపరేట్ చేయండి."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: సెటప్, స్టేటస్"
+    "message": "anybrowser: సెటప్, స్టేటస్"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ఏ ఏజెంట్ కనెక్ట్ కాలేదు"
+    "message": "anybrowser: ఏ ఏజెంట్ కనెక్ట్ కాలేదు"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ఏజెంట్ కనెక్ట్ అయింది"
+    "message": "anybrowser: ఏజెంట్ కనెక్ట్ అయింది"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1కు కనెక్ట్ అయింది"
+    "message": "anybrowser: $1కు కనెక్ట్ అయింది"
   },
   "notificationReply": {
-    "message": "రిప్లయి ఇవ్వడానికి టూల్‌బార్‌లోని Agent Browser Bridge బటన్‌ను క్లిక్ చేయండి"
+    "message": "రిప్లయి ఇవ్వడానికి టూల్‌బార్‌లోని anybrowser బటన్‌ను క్లిక్ చేయండి"
   },
   "statusChecking": {
     "message": "కనెక్షన్‌ను చెక్ చేస్తోంది…"

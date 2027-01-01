@@ -1,13 +1,13 @@
 {
-  "name": "agent-browser-bridge",
-  "version": "0.1.0",
-  "description": "Let Claude organise your browser tabs and operate web pages in the browser you already use, through the Agent Browser Bridge extension.",
+  "name": "anybrowser",
+  "version": "0.2.0",
+  "description": "Let Claude organise your browser tabs and operate web pages in the browser you already use, through the anybrowser extension.",
   "author": {
-    "name": "Agent Browser Bridge",
-    "url": "https://github.com/lx223/agent-bridge-browser-extension"
+    "name": "anybrowser",
+    "url": "https://github.com/anyusedev/anybrowser"
   },
-  "homepage": "https://github.com/lx223/agent-bridge-browser-extension",
-  "repository": "https://github.com/lx223/agent-bridge-browser-extension",
+  "homepage": "https://github.com/anyusedev/anybrowser",
+  "repository": "https://github.com/anyusedev/anybrowser",
   "license": "AGPL-3.0-only",
   "keywords": ["browser", "chrome", "safari", "firefox", "tabs", "mcp"],
   "network": {

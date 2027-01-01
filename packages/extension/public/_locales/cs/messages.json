@@ -6,19 +6,19 @@
     "message": "Ovládejte svůj prohlížeč libovolným AI agentem: uspořádejte karty a pracujte s webovými stránkami přes MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: nastavení a stav"
+    "message": "anybrowser: nastavení a stav"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: není připojen žádný agent"
+    "message": "anybrowser: není připojen žádný agent"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent připojen"
+    "message": "anybrowser: agent připojen"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge, připojeno: $1"
+    "message": "anybrowser, připojeno: $1"
   },
   "notificationReply": {
-    "message": "Chcete-li odpovědět, klikněte na tlačítko Agent Browser Bridge na panelu nástrojů"
+    "message": "Chcete-li odpovědět, klikněte na tlačítko anybrowser na panelu nástrojů"
   },
   "statusChecking": {
     "message": "Kontrola připojení…"

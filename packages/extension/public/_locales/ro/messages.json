@@ -6,19 +6,19 @@
     "message": "Controlați propriul browser cu orice agent AI doriți: organizați filele și operați pagini web prin MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: configurare și stare"
+    "message": "anybrowser: configurare și stare"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: niciun agent conectat"
+    "message": "anybrowser: niciun agent conectat"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent conectat"
+    "message": "anybrowser: agent conectat"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: conectat la $1"
+    "message": "anybrowser: conectat la $1"
   },
   "notificationReply": {
-    "message": "Dați clic pe butonul Agent Browser Bridge din bara de instrumente pentru a răspunde"
+    "message": "Dați clic pe butonul anybrowser din bara de instrumente pentru a răspunde"
   },
   "statusChecking": {
     "message": "Se verifică conexiunea…"

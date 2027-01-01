@@ -36,7 +36,7 @@ Quitting and reopening the browser, or turning the extension off and on in `chro
 
 ## MCP server
 
-Agents start the server with `npx -y agent-browser-bridge-mcp@latest`. The `@latest` tag makes npx ask the registry for the newest version on every start instead of reusing whatever it cached first.
+Agents start the server with `npx -y @anyusedev/anybrowser@latest`. The `@latest` tag makes npx ask the registry for the newest version on every start instead of reusing whatever it cached first.
 
 A long-running agent session keeps its server process, so the server also updates itself while running.
 
@@ -46,7 +46,7 @@ The process the agent starts is a small launcher (`packages/server/src/launcher.
 
 A minute after start and then every hour, the launcher asks the npm registry (the one npm is configured with) for the latest version. When a newer one is published, it:
 
-1. starts `npx -y agent-browser-bridge-mcp@<version>` as a second worker, alongside the first;
+1. starts `npx -y @anyusedev/anybrowser@<version>` as a second worker, alongside the first;
 2. replays the agent's `initialize` request to it and waits for a successful answer, then sends `notifications/initialized`;
 3. sends new agent requests to the new worker, while the old worker finishes requests already in flight (for up to a minute) and then exits;
 4. tells the agent `notifications/tools/list_changed` and `notifications/prompts/list_changed`, so clients that support them refresh the tool and prompt lists.

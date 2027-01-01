@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { NAME_INSTANCE_TOOL, STATUS_TOOL } from '@agent-browser-bridge/protocol';
+import { NAME_INSTANCE_TOOL, STATUS_TOOL } from '@anybrowser/protocol';
 import { startHarness, type BridgeStatus, type BrowserProfile, type Harness, type Tab } from '../support/harness.ts';
 
 let harness: Harness;

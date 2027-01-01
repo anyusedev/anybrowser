@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { AgentInfo } from '@agent-browser-bridge/protocol';
+import type { AgentInfo } from '@anybrowser/protocol';
 import { AuditLog, retentionDays, tabIdsIn, withoutTypedText, type AuditBrowser, type AuditEntry } from './audit.ts';
 
 const DAY = 24 * 60 * 60_000;

@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { chatTab, type AgentSession } from '@agent-browser-bridge/protocol';
+import { chatTab, type AgentSession } from '@anybrowser/protocol';
 import { t } from '../i18n/messages.ts';
 import { ChatStore, totalUnseen, type ChatMessage, type Conversation, type Conversations } from './chat.ts';
 
 export const CHAT_PANEL_PORT = 'chat-panel';
-const NOTIFICATION_ID = 'agent-browser-bridge-chat';
+const NOTIFICATION_ID = 'anybrowser-chat';
 const NOTIFICATION_ICON = 'icons/icon-128.png';
 const NOTIFICATION_PREVIEW_LENGTH = 200;
 const BADGE_COLOR = '#2563eb';

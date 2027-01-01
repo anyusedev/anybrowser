@@ -1,6 +1,6 @@
 # Website
 
-The project website is served by GitHub Pages at <https://lanxiao.dev/agent-bridge-browser-extension/>. GitHub serves it on `lanxiao.dev` because the `lx223/lx223.github.io` user site uses that custom domain, and project sites inherit it under their repository name. No DNS record or `CNAME` file is needed in this repository.
+The project website is served by GitHub Pages at <https://anyusedev.github.io/anybrowser/>. That is the default address for a repository in the `anyusedev` organisation. Until the repository moved there it was `https://lanxiao.dev/agent-bridge-browser-extension/`, and GitHub does not redirect the old address. To use a custom domain, set it in the repository's Pages settings and change `SITE_URL` in `site/config.ts`.
 
 ## What is published
 
@@ -20,7 +20,7 @@ Each page carries a canonical URL, a meta description, Open Graph tags and schem
 
 For agents and AI search, every page also has a Markdown copy at `index.md` next to its `index.html`, advertised with `<link rel="alternate" type="text/markdown">`, with links made absolute. `llms.txt` at the site root lists every page with its description, and `sitemap.xml` lists the HTML pages.
 
-`robots.txt` is only read from the root of a domain, so it belongs to the `lanxiao.dev` user site rather than this one. No `robots.txt` there means crawlers may index everything.
+`robots.txt` is only read from the root of a domain, so it would belong to an `anyusedev/anyusedev.github.io` site rather than this one. No `robots.txt` there means crawlers may index everything.
 
 ## Analytics
 

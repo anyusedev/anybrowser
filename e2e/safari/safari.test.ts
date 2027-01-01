@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL, PROTOCOL_VERSION } from '@agent-browser-bridge/protocol';
+import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL, PROTOCOL_VERSION } from '@anybrowser/protocol';
 import { EXTENSION_VERSION, startAgent, testBridge, type Agent, type Tab } from '../support/harness.ts';
 import { COMPAT_DATA_VERSION, compareVersions, safariSupport } from '../support/safari/apiSupport.ts';
 import { openSetupPageAsSafari } from '../support/safari/setupPage.ts';
@@ -58,14 +58,14 @@ describe('the built extension in a simulated Safari', () => {
     await vi.waitFor(() => expect(browserUrls().filter((url) => url === welcomePage())).toHaveLength(2));
 
     const opened = await listTabs({ url: `${safari.origin}/*` });
-    expect(opened.map((tab) => tab.title)).toEqual(['Agent Browser Bridge', 'Agent Browser Bridge']);
+    expect(opened.map((tab) => tab.title)).toEqual(['anybrowser', 'anybrowser']);
     await agent.call('safari_tabs_close', { tabIds: opened.map((tab) => tab.id) });
     expect(browserUrls()).toEqual([NEWS, DOCS, SHOP]);
   });
 
   it('shows the connection on the toolbar button and to the setup page', async () => {
     await vi.waitFor(() => expect(safari.toolbar.icon).toEqual({ 16: 'icons/connected-16.png', 32: 'icons/connected-32.png' }));
-    await vi.waitFor(() => expect(safari.toolbar.title).toMatch(/^Agent Browser Bridge: connected to e2e/));
+    await vi.waitFor(() => expect(safari.toolbar.title).toMatch(/^anybrowser: connected to e2e/));
     expect(await safari.sendMessage({ type: 'GET_STATUS' })).toMatchObject({
       state: 'connected',
       instanceId: expect.stringMatching(/^[0-9a-f]{8}$/),

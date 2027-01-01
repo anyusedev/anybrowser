@@ -4,7 +4,7 @@ Claude Desktop users can install the MCP server as a Claude Desktop extension (`
 
 ## How it is built
 
-`npm run pack:mcpb -w agent-browser-bridge-mcp [output path]` runs `packages/server/scripts/pack-mcpb.mjs`, which:
+`npm run pack:mcpb -w @anyusedev/anybrowser [output path]` runs `packages/server/scripts/pack-mcpb.mjs`, which:
 
 1. bundles the server and all of its npm dependencies into `packages/server/mcpb-dist/server/index.js` with `packages/server/vite.mcpb.config.ts`, starting from `src/standalone.ts`,
 2. writes `manifest.json` from `packages/server/mcpb/manifest.json`, using the version in `packages/server/package.json`,

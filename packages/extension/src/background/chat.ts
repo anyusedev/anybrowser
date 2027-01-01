@@ -14,7 +14,7 @@ import {
   type ChatReceiveParams,
   type ChatSent,
   type ChatTab,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { plural, t } from '../i18n/messages.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
 
@@ -73,7 +73,7 @@ export interface ChatStoreOptions {
 }
 
 const sessionKey = (agent: AgentInfo | null) => {
-  if (agent?.sessionId === undefined) throw new Error('The browser chat needs an agent session id. Update the agent-browser-bridge MCP server.');
+  if (agent?.sessionId === undefined) throw new Error('The browser chat needs an agent session id. Update the anybrowser MCP server.');
   return agent.sessionId;
 };
 

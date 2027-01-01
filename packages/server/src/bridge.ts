@@ -12,6 +12,7 @@ import {
   extensionOrigin,
   isBrowser,
   isChatMethod,
+  EXTENSION_LABEL,
   hostToRelay,
   NAME_INSTANCE_TOOL,
   PROTOCOL_VERSION,
@@ -33,7 +34,7 @@ import {
   type ResponseMessage,
   type ServerCodec,
   type ServerToExtension,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { describeInstance, identifyHint } from './instances.ts';
 import { missingToolMessage } from './outdated.ts';
 import { isNewerVersion } from './version.ts';
@@ -93,7 +94,7 @@ const PROTOCOL_MISMATCH_CLOSE_CODE = 4001;
 const installHint = (browser: string) =>
   browser === 'chrome' ? ` If the user has not installed it, they can add it from the Chrome Web Store: ${CHROME_WEB_STORE_URL}` : '';
 const notConnected = (browser: string) =>
-  `The Agent Browser Bridge extension is not connected in ${browser}. Make sure ${browser} is open with the extension installed and enabled; it reconnects automatically within ~30 seconds.${installHint(browser)}`;
+  `The ${EXTENSION_LABEL} is not connected in ${browser}. Make sure ${browser} is open with the extension installed and enabled; it reconnects automatically within ~30 seconds.${installHint(browser)}`;
 const EXTENSION_ORIGINS = browsers.map((browser) => extensionOrigin(browser));
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -442,7 +443,7 @@ export class ExtensionBridge {
     }
     if (this.stopped) throw new NotConnectedError('Bridge stopped');
     throw new Error(
-      `Port ${this.opts.port} is already in use by a program that is not a compatible agent-browser-bridge server (${errorMessage(lastError)}). If it is an older agent-browser-bridge version, update it or close that agent session.`,
+      `Port ${this.opts.port} is already in use by a program that is not a compatible anybrowser server (${errorMessage(lastError)}). If it is an older anybrowser version, update it or close that agent session.`,
     );
   }
 
@@ -548,7 +549,7 @@ export class ExtensionBridge {
   private async takeOver(upstream: WebSocket) {
     if (this.upstream !== upstream) return;
     if (!(await this.listenForTakeOver())) return;
-    this.log('Took over hosting the bridge from an older agent-browser-bridge server');
+    this.log('Took over hosting the bridge from an older anybrowser server');
     this.upstream = undefined;
     this.upstreamBrowsers = [];
     await this.whenSettled(this.timeoutMs, upstream);
@@ -587,7 +588,7 @@ export class ExtensionBridge {
     await Promise.race([successorLeft, delay(this.opts.handoverWaitMs ?? HANDOVER_WAIT_MS)]);
     await this.whenSettled(this.timeoutMs);
     this.role = undefined;
-    this.error = 'Handing the bridge over to a newer agent-browser-bridge server; please retry.';
+    this.error = 'Handing the bridge over to a newer anybrowser server; please retry.';
     for (const socket of [...this.extensions.keys(), ...this.relays.keys()]) {
       socket.close(HANDOVER_CLOSE_CODE, 'Bridge handed over to a newer server');
     }

@@ -6,19 +6,19 @@
     "message": "お好きな AI エージェントで自分のブラウザを操作。MCP 経由でタブを整理したり、ウェブページを操作したりできます。"
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: セットアップと接続状況"
+    "message": "anybrowser: セットアップと接続状況"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: エージェント未接続"
+    "message": "anybrowser: エージェント未接続"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: エージェント接続済み"
+    "message": "anybrowser: エージェント接続済み"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1 に接続中"
+    "message": "anybrowser: $1 に接続中"
   },
   "notificationReply": {
-    "message": "返信するには、ツールバーの Agent Browser Bridge ボタンをクリックしてください"
+    "message": "返信するには、ツールバーの anybrowser ボタンをクリックしてください"
   },
   "statusChecking": {
     "message": "接続を確認しています…"

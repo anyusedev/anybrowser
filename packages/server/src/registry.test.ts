@@ -8,16 +8,16 @@ afterEach(() => vi.unstubAllEnvs());
 describe('latestPublishedVersion', () => {
   it('reads the latest version from the npm registry', async () => {
     vi.stubEnv('npm_config_registry', '');
-    const fetch = respond(200, { name: 'agent-browser-bridge-mcp', version: '0.4.0' });
+    const fetch = respond(200, { name: '@anyusedev/anybrowser', version: '0.4.0' });
     await expect(latestPublishedVersion(fetch)).resolves.toBe('0.4.0');
-    expect(fetch.mock.calls[0]![0]).toBe('https://registry.npmjs.org/agent-browser-bridge-mcp/latest');
+    expect(fetch.mock.calls[0]![0]).toBe('https://registry.npmjs.org/@anyusedev/anybrowser/latest');
   });
 
   it('uses the registry npm is configured with', async () => {
     vi.stubEnv('npm_config_registry', 'https://npm.example.com/repo');
     const fetch = respond(200, { version: '0.4.0' });
     await latestPublishedVersion(fetch);
-    expect(fetch.mock.calls[0]![0]).toBe('https://npm.example.com/repo/agent-browser-bridge-mcp/latest');
+    expect(fetch.mock.calls[0]![0]).toBe('https://npm.example.com/repo/@anyusedev/anybrowser/latest');
   });
 
   it('gives no version when the registry fails', async () => {

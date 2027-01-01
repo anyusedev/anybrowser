@@ -6,19 +6,19 @@
     "message": "तुमच्या आवडीच्या कोणत्याही AI एजंटद्वारे तुमचा ब्राउझर नियंत्रित करा: MCP वापरून टॅब व्यवस्थित करा आणि वेब पेज हाताळा."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: सेटअप आणि स्थिती"
+    "message": "anybrowser: सेटअप आणि स्थिती"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: कोणताही एजंट कनेक्ट केलेला नाही"
+    "message": "anybrowser: कोणताही एजंट कनेक्ट केलेला नाही"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: एजंट कनेक्ट केला आहे"
+    "message": "anybrowser: एजंट कनेक्ट केला आहे"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1 शी कनेक्ट केले आहे"
+    "message": "anybrowser: $1 शी कनेक्ट केले आहे"
   },
   "notificationReply": {
-    "message": "उत्तर देण्यासाठी टूलबारमधील Agent Browser Bridge बटणावर क्लिक करा"
+    "message": "उत्तर देण्यासाठी टूलबारमधील anybrowser बटणावर क्लिक करा"
   },
   "statusChecking": {
     "message": "कनेक्शन तपासत आहे…"

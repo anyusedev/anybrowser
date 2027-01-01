@@ -6,19 +6,19 @@
     "message": "Ελέγξτε το πρόγραμμα περιήγησής σας με όποιον πράκτορα AI θέλετε: οργανώστε καρτέλες και χειριστείτε ιστοσελίδες μέσω MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: ρύθμιση και κατάσταση"
+    "message": "anybrowser: ρύθμιση και κατάσταση"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: δεν έχει συνδεθεί πράκτορας"
+    "message": "anybrowser: δεν έχει συνδεθεί πράκτορας"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ο πράκτορας συνδέθηκε"
+    "message": "anybrowser: ο πράκτορας συνδέθηκε"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: συνδεδεμένο με $1"
+    "message": "anybrowser: συνδεδεμένο με $1"
   },
   "notificationReply": {
-    "message": "Για να απαντήσετε, κάντε κλικ στο κουμπί του Agent Browser Bridge στη γραμμή εργαλείων"
+    "message": "Για να απαντήσετε, κάντε κλικ στο κουμπί του anybrowser στη γραμμή εργαλείων"
   },
   "statusChecking": {
     "message": "Έλεγχος σύνδεσης…"

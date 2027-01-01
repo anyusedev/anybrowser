@@ -6,19 +6,19 @@
     "message": "تحكّم في متصفحك باستخدام أي وكيل ذكاء اصطناعي تريده: نظّم علامات التبويب وتعامل مع صفحات الويب عبر MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: الإعداد والحالة"
+    "message": "anybrowser: الإعداد والحالة"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: لا يوجد وكيل متصل"
+    "message": "anybrowser: لا يوجد وكيل متصل"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: الوكيل متصل"
+    "message": "anybrowser: الوكيل متصل"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: متصل بـ $1"
+    "message": "anybrowser: متصل بـ $1"
   },
   "notificationReply": {
-    "message": "انقر على زر Agent Browser Bridge في شريط الأدوات للرد"
+    "message": "انقر على زر anybrowser في شريط الأدوات للرد"
   },
   "statusChecking": {
     "message": "جارٍ التحقق من الاتصال…"

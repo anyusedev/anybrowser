@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROTOCOL_VERSION, type HelloMessage } from '@agent-browser-bridge/protocol';
+import { PROTOCOL_VERSION, type HelloMessage } from '@anybrowser/protocol';
 import { missingToolMessage, updateNotice } from './outdated.ts';
 
 const hello = (extensionVersion: string, extra: Partial<HelloMessage> = {}): HelloMessage => ({
@@ -32,7 +32,7 @@ describe('missingToolMessage', () => {
 
   it('points Safari users to the Mac App Store', () => {
     expect(missingToolMessage(hello('0.5.0', { browser: 'safari' }), 'safari_tabs_wait_for', '0.6.0')).toMatch(
-      /^The Safari extension is version 0\.5\.0, .* Ask the user to update Agent Browser Bridge from the Mac App Store\.$/,
+      /^The Safari extension is version 0\.5\.0, .* Ask the user to update anybrowser from the Mac App Store\.$/,
     );
   });
 });

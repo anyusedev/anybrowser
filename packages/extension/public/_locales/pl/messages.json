@@ -6,19 +6,19 @@
     "message": "Steruj własną przeglądarką za pomocą dowolnego agenta AI: porządkuj karty i obsługuj strony internetowe przez MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: konfiguracja i stan"
+    "message": "anybrowser: konfiguracja i stan"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: brak połączonego agenta"
+    "message": "anybrowser: brak połączonego agenta"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent połączony"
+    "message": "anybrowser: agent połączony"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge, połączono: $1"
+    "message": "anybrowser, połączono: $1"
   },
   "notificationReply": {
-    "message": "Aby odpowiedzieć, kliknij przycisk Agent Browser Bridge na pasku narzędzi"
+    "message": "Aby odpowiedzieć, kliknij przycisk anybrowser na pasku narzędzi"
   },
   "statusChecking": {
     "message": "Sprawdzanie połączenia…"

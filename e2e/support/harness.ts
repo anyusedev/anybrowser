@@ -115,7 +115,7 @@ async function freeTestPort(): Promise<number> {
 export async function createTestBridge(options: Partial<TestBridge> = {}): Promise<TestBridge> {
   requireBuild();
   const port = options.port ?? (await freeTestPort());
-  const extensionDir = options.extensionDir ?? mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-extension-'));
+  const extensionDir = options.extensionDir ?? mkdtempSync(join(tmpdir(), 'anybrowser-e2e-extension-'));
   const bridge = { port, extensionDir };
   try {
     rmSync(extensionDir, { recursive: true, force: true });
@@ -245,7 +245,7 @@ export interface HarnessOptions {
 export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 
 async function launchProfile(extensionDir: string, options: HarnessOptions): Promise<BrowserProfile> {
-  const profile = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-'));
+  const profile = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-'));
   try {
     const context = await chromium.launchPersistentContext(profile, {
       channel: 'chromium',

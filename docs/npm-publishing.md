@@ -1,12 +1,12 @@
 # npm publishing
 
-The Publish npm package workflow publishes `agent-browser-bridge-mcp` from `main` using GitHub Actions OIDC. It does not need `NPM_TOKEN` or `NODE_AUTH_TOKEN`. The workflow grants `id-token: write` and runs on a GitHub-hosted runner with Node 26, which includes a compatible npm CLI.
+The Publish npm package workflow publishes the MCP server from `main` using GitHub Actions OIDC, as `@anyusedev/anybrowser` and under its former name, `agent-browser-bridge-mcp`. Both packages have the same version and code. Agents set up before the rename still start the former name, and launchers up to 0.7.0 check it for updates, so do not stop publishing it. If one of the two fails to publish, run the workflow again: it skips the name that already has the version. It does not need `NPM_TOKEN` or `NODE_AUTH_TOKEN`. The workflow grants `id-token: write` and runs on a GitHub-hosted runner with Node 26, which includes a compatible npm CLI.
 
 ## Release order
 
 Release the extension to the stores first and publish the npm package last, once the new extension version is live in every store it is published in: the Chrome Web Store and, once the Safari app is released, the Mac App Store, and addons.mozilla.org once the Firefox extension is listed there. Approved or pending review is not enough. The first Firefox release is the one exception, because servers from before Firefox support refuse its connection; see [firefox.md](firefox.md#release-order).
 
-A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y agent-browser-bridge-mcp@latest`. The extension takes days to get through store review. A server published first would talk to the old extension for that whole time.
+A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y @anyusedev/anybrowser@latest`. The extension takes days to get through store review. A server published first would talk to the old extension for that whole time.
 
 Publish npm package publishes whatever is on `main` when it runs, which by then may include server changes merged after the extension release. Check that everything it publishes works with the extension version that is live in the stores.
 
@@ -36,13 +36,13 @@ The publish workflows only refuse a version that is already published. An unrele
 
 ## Trusted publisher settings
 
-Configure the package's Trusted publishing section on npm with:
+Configure the Trusted publishing section of both packages on npm with:
 
 | Field | Value |
 | --- | --- |
 | Provider | GitHub Actions |
-| Organization or user | lx223 |
-| Repository | agent-bridge-browser-extension |
+| Organization or user | anyusedev |
+| Repository | anybrowser |
 | Workflow filename | publish-npm.yml |
 | Environment name | Leave empty |
 | Allowed action | npm publish |
@@ -51,6 +51,6 @@ The workflow uses direct publishing. A stage-only publisher requires changing th
 
 After verifying a successful OIDC release, remove the repository's `NPM_TOKEN` Actions secret, revoke the corresponding npm token, and select Require two-factor authentication and disallow tokens in the package's publishing access settings. Verify the token is not needed by other packages before revoking it.
 
-New trusted publisher configurations must complete a first successful publish within two days or they expire. A version already published to npm cannot be republished; increment `packages/server/package.json` and its lockfile entry after each release, as described in [Version numbers](#version-numbers).
+New trusted publisher configurations must complete a first successful publish within two days or they expire. Add the publisher to both packages on the day of an npm release, not earlier. A version already published to npm cannot be republished; increment `packages/server/package.json` and its lockfile entry after each release, as described in [Version numbers](#version-numbers).
 
 See [npm's trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/) for setup requirements and troubleshooting.

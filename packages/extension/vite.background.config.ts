@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => ({
     copyPublicDir: false,
     lib: {
       entry: resolve(__dirname, 'src/background/index.ts'),
-      name: 'agentBrowserBridgeBackground',
+      name: 'anybrowserBackground',
       formats: ['iife'],
       fileName: () => 'background.js',
     },

@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import {
   browsers,
+  EXTENSION_LABEL,
   IDENTIFY_INSTANCES_TOOL,
   MAX_INSTANCE_NAME_LENGTH,
   NAME_INSTANCE_TOOL,
@@ -9,7 +10,7 @@ import {
   SET_INSTANCE_NAME_METHOD,
   STATUS_TOOL,
   type HelloMessage,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import { findInstance } from './instances.ts';
 
@@ -136,7 +137,7 @@ export function registerNamingTools(server: McpServer, bridge: ExtensionBridge, 
             {
               type: 'text' as const,
               text: outdated
-                ? 'This browser runs an older Agent Browser Bridge extension that cannot be named by an agent. Ask the user to update the extension, or to name the profile on the extension setup page.'
+                ? `This browser runs an older ${EXTENSION_LABEL} that cannot be named by an agent. Ask the user to update the extension, or to name the profile on the extension setup page.`
                 : message,
             },
           ],

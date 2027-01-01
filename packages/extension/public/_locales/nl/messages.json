@@ -6,19 +6,19 @@
     "message": "Bedien je eigen browser met elke AI-agent die je wilt: organiseer tabbladen en werk met webpagina's via MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: instellen en status"
+    "message": "anybrowser: instellen en status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: geen agent verbonden"
+    "message": "anybrowser: geen agent verbonden"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent verbonden"
+    "message": "anybrowser: agent verbonden"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: verbonden met $1"
+    "message": "anybrowser: verbonden met $1"
   },
   "notificationReply": {
-    "message": "Klik op de knop Agent Browser Bridge in de werkbalk om te antwoorden"
+    "message": "Klik op de knop anybrowser in de werkbalk om te antwoorden"
   },
   "statusChecking": {
     "message": "Verbinding controleren…"

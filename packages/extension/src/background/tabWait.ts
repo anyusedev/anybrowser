@@ -1,4 +1,4 @@
-import type { ParamsOf } from '@agent-browser-bridge/protocol';
+import type { ParamsOf } from '@anybrowser/protocol';
 import { serializeTab } from './serialize.ts';
 
 export function wildcardMatcher(pattern: string): (value: string | undefined) => boolean {

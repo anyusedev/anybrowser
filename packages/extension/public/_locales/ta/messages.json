@@ -6,19 +6,19 @@
     "message": "நீங்கள் விரும்பும் AI ஏஜென்ட் மூலம் உலாவியைக் கட்டுப்படுத்தலாம்: MCP மூலம் தாவல்களை ஒழுங்கமைக்கலாம், இணையப் பக்கங்களை இயக்கலாம்."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: அமைவும் நிலையும்"
+    "message": "anybrowser: அமைவும் நிலையும்"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ஏஜென்ட் எதுவும் இணைக்கப்படவில்லை"
+    "message": "anybrowser: ஏஜென்ட் எதுவும் இணைக்கப்படவில்லை"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ஏஜென்ட் இணைக்கப்பட்டுள்ளது"
+    "message": "anybrowser: ஏஜென்ட் இணைக்கப்பட்டுள்ளது"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1 உடன் இணைக்கப்பட்டுள்ளது"
+    "message": "anybrowser: $1 உடன் இணைக்கப்பட்டுள்ளது"
   },
   "notificationReply": {
-    "message": "பதிலளிக்க, கருவிப்பட்டியில் உள்ள Agent Browser Bridge பட்டனைக் கிளிக் செய்யவும்"
+    "message": "பதிலளிக்க, கருவிப்பட்டியில் உள்ள anybrowser பட்டனைக் கிளிக் செய்யவும்"
   },
   "statusChecking": {
     "message": "இணைப்பைச் சரிபார்க்கிறது…"

@@ -18,7 +18,7 @@ import {
   SERVER_NAME,
   STATUS_TOOL,
   type HelloMessage,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
 
@@ -370,7 +370,7 @@ describe('createMcpServer', () => {
       });
       const result = await client.callTool({ name: NAME_INSTANCE_TOOL, arguments: { browser: 'chrome', instance: 'aaaa1111', name: 'Work' } });
       expect(result.isError).toBe(true);
-      expect(contentOf(result)[0]!.text).toMatch(/older Agent Browser Bridge extension/);
+      expect(contentOf(result)[0]!.text).toMatch(/older anybrowser extension/);
     });
 
     it('reports other naming failures as they are', async () => {

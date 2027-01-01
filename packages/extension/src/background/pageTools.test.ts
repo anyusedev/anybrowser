@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toolDefinitions, type Method } from '@agent-browser-bridge/protocol';
+import { toolDefinitions, type Method } from '@anybrowser/protocol';
 import { installFakeDebugger } from '../test/fakeDebugger.ts';
 import { dispatch } from './handlers.ts';
 import { listenForPageToolEvents } from './pageTools.ts';

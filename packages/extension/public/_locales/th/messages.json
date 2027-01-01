@@ -6,19 +6,19 @@
     "message": "ควบคุมเบราว์เซอร์ของคุณเองด้วยเอเจนต์ AI ตัวใดก็ได้ที่คุณชอบ: จัดระเบียบแท็บและใช้งานหน้าเว็บผ่าน MCP"
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: การตั้งค่าและสถานะ"
+    "message": "anybrowser: การตั้งค่าและสถานะ"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ไม่มีเอเจนต์ที่เชื่อมต่อ"
+    "message": "anybrowser: ไม่มีเอเจนต์ที่เชื่อมต่อ"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: เชื่อมต่อเอเจนต์แล้ว"
+    "message": "anybrowser: เชื่อมต่อเอเจนต์แล้ว"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: เชื่อมต่อกับ $1 แล้ว"
+    "message": "anybrowser: เชื่อมต่อกับ $1 แล้ว"
   },
   "notificationReply": {
-    "message": "คลิกปุ่ม Agent Browser Bridge ในแถบเครื่องมือเพื่อตอบกลับ"
+    "message": "คลิกปุ่ม anybrowser ในแถบเครื่องมือเพื่อตอบกลับ"
   },
   "statusChecking": {
     "message": "กำลังตรวจสอบการเชื่อมต่อ…"

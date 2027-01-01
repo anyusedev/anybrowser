@@ -10,7 +10,7 @@ import {
   NAME_INSTANCE_TOOL,
   PROTOCOL_VERSION,
   STATUS_TOOL,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { EXTENSION_VERSION, startHarness, type Harness, type Tab } from '../support/harness.ts';
 
 let harness: Harness;

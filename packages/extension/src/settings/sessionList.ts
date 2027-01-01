@@ -1,4 +1,4 @@
-import type { AgentInfo, AgentInstanceUse, AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentInfo, AgentInstanceUse, AgentSession } from '@anybrowser/protocol';
 import { plural, relativeTime, t } from '../i18n/messages.ts';
 
 export const agentLabel = (agent: AgentInfo) => (agent.client ? `${agent.client.name} ${agent.client.version}` : t('agentStartingUp'));

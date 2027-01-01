@@ -6,19 +6,19 @@
     "message": "Kawal penyemak imbas anda sendiri dengan mana-mana ejen AI pilihan anda: susun tab dan kendalikan halaman web melalui MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: persediaan dan status"
+    "message": "anybrowser: persediaan dan status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: tiada ejen disambungkan"
+    "message": "anybrowser: tiada ejen disambungkan"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ejen disambungkan"
+    "message": "anybrowser: ejen disambungkan"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: disambungkan kepada $1"
+    "message": "anybrowser: disambungkan kepada $1"
   },
   "notificationReply": {
-    "message": "Klik butang Agent Browser Bridge pada bar alat untuk membalas"
+    "message": "Klik butang anybrowser pada bar alat untuk membalas"
   },
   "statusChecking": {
     "message": "Menyemak sambungan…"

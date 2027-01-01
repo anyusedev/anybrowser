@@ -1,11 +1,11 @@
 {
-  "name": "agent-browser-bridge-mcp",
+  "name": "@anyusedev/anybrowser",
   "version": "0.8.0",
-  "description": "MCP server that lets AI agents organise your browser tabs and operate web pages through the Agent Browser Bridge extension.",
+  "description": "MCP server that lets AI agents organise your browser tabs and operate web pages through the anybrowser extension.",
   "type": "module",
   "license": "AGPL-3.0-only",
   "bin": {
-    "agent-browser-bridge-mcp": "dist/index.js"
+    "anybrowser": "dist/index.js"
   },
   "files": [
     "dist"
@@ -26,13 +26,13 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@agent-browser-bridge/protocol": "*",
+    "@anybrowser/protocol": "*",
     "@anthropic-ai/mcpb": "^2.1.2",
     "@types/ws": "^8.18.2"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lx223/agent-bridge-browser-extension.git",
+    "url": "git+https://github.com/anyusedev/anybrowser.git",
     "directory": "packages/server"
   }
 }
