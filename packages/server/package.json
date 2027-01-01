@@ -1,6 +1,6 @@
 {
   "name": "@anyusedev/anybrowser",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "MCP server that lets AI agents organise your browser tabs and operate web pages through the anybrowser extension.",
   "type": "module",
   "license": "AGPL-3.0-only",
