@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Rezervujte stôl jednou vetou",
-      "subline": "Váš agent vyplní formulár na webe, kde ste prihlásení, a pred rezerváciou sa vás opýta priamo na stránke."
+    "release": {
+      "headline": "Vydajte novú verziu, kým robíte niečo iné",
+      "subline": "Váš agent vyplní formulár na webe, kde ste prihlásení, a keď potrebuje váš súhlas, ukáže vám príslušnú kartu."
     },
     "tabs": {
       "headline": "Nechajte AI agenta upratať vaše karty",
@@ -31,18 +31,14 @@
       "recipes": ["Rýchle cestoviny na všedný večer", "Pečená zelenina z plechu"]
     }
   },
-  "booking": {
-    "prompt": "Rezervuj na dnes večer stôl pre 4 v Casa Azul na meno Ada Lovelace.",
-    "reply": "Hotovo. Casa Azul potvrdila stôl pre 4 na meno Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervácia stola",
-    "name": "Meno",
-    "guests": "Počet osôb",
-    "when": "Kedy",
-    "tonight": "Dnes, 19:30",
-    "submit": "Rezervovať stôl",
-    "confirmation": "Stôl pre {guests} osoby na meno {name} je rezervovaný. Tešíme sa na vás večer!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Publikuj verziu 2.0 aplikácie Pocket Garden. Spýtaj sa ma, skôr než vyjde.",
+    "reply": "Hotovo. Pocket Garden 2.0 je vonku.",
+    "whatsNew": "Čo je nové",
+    "notes": "Pripomienky polievania",
+    "privacy": "Nezhromažďuje osobné údaje",
+    "publish": "Publikovať",
+    "live": "Pocket Garden 2.0 je vonku"
   },
   "video": {
     "tagline": "Nechajte AI agenta používať prehliadač, ktorý už používate.",

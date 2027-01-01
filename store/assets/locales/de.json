@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Mit einem Satz einen Tisch reservieren",
-      "subline": "Ihr Agent füllt das Formular auf einer Website aus, bei der Sie angemeldet sind, und fragt Sie vor dem Reservieren direkt auf der Seite."
+    "release": {
+      "headline": "Eine neue Version veröffentlichen, während Sie etwas anderes tun",
+      "subline": "Ihr Agent füllt das Formular auf einer Website aus, bei der Sie angemeldet sind, und holt den Tab nach vorn, wenn er Ihr Ja braucht."
     },
     "tabs": {
       "headline": "Lassen Sie Ihren KI-Agenten Ihre Tabs aufräumen",
@@ -31,18 +31,14 @@
       "recipes": ["Schnelle Pasta für unter der Woche", "Ofengemüse vom Blech"]
     }
   },
-  "booking": {
-    "prompt": "Reserviere heute Abend einen Tisch für 4 im Casa Azul auf den Namen Ada Lovelace.",
-    "reply": "Erledigt. Casa Azul hat einen Tisch für 4 auf den Namen Ada Lovelace bestätigt.",
-    "restaurant": "Casa Azul",
-    "heading": "Tisch reservieren",
-    "name": "Name",
-    "guests": "Personen",
-    "when": "Wann",
-    "tonight": "Heute, 19:30 Uhr",
-    "submit": "Tisch reservieren",
-    "confirmation": "Tisch für {guests} auf den Namen {name} reserviert. Bis heute Abend!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Veröffentliche Version 2.0 von Pocket Garden. Frag mich, bevor sie live geht.",
+    "reply": "Erledigt. Pocket Garden 2.0 ist live.",
+    "whatsNew": "Neuigkeiten",
+    "notes": "Gieß-Erinnerungen",
+    "privacy": "Erfasst keine personenbezogenen Daten",
+    "publish": "Veröffentlichen",
+    "live": "Pocket Garden 2.0 ist live"
   },
   "video": {
     "tagline": "Lassen Sie Ihren KI-Agenten den Browser nutzen, den Sie schon verwenden.",

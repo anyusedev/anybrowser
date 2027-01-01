@@ -10,12 +10,12 @@ export const STORE_ICON: Size = { width: 128, height: 128 };
 const STORE_ICON_ARTWORK = 96;
 const GROUPS = [
   { color: 'blue', tabs: [74, 52, 64] },
-  { color: 'purple', tabs: [56, 70] },
+  { color: 'cyan', tabs: [56, 70] },
   { color: 'orange', tabs: [66, 48] },
 ];
 
 const tileStyles = (size: Size) => `
-  body.tile { width: ${size.width}px; height: ${size.height}px; background: ${TONES.indigo}; color: #fff; }
+  body.tile { width: ${size.width}px; height: ${size.height}px; background: ${TONES.green}; color: #fff; }
   .tile h1 { white-space: nowrap; letter-spacing: -0.035em; line-height: 1; }
   .lockup { position: absolute; }
   .lockup .mark { display: block; }

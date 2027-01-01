@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "በአንድ ዓረፍተ ነገር ጠረጴዛ ያስይዙ",
-      "subline": "ወኪልዎ አስቀድመው በገቡበት ጣቢያ ላይ ቅጹን ይሞላል፣ ከማስያዙ በፊትም እዚያው ገጹ ላይ ይጠይቅዎታል።"
+    "release": {
+      "headline": "ሌላ ነገር እየሠሩ ሳለ ስሪት ይልቀቁ",
+      "subline": "ወኪልዎ አስቀድመው በገቡበት ጣቢያ ላይ ቅጹን ይሞላል፣ ፈቃድዎን ሲፈልግም ትሩን ያመጣልዎታል።"
     },
     "tabs": {
       "headline": "የAI ወኪልዎ ትሮችዎን እንዲያደራጅ ይፍቀዱ",
@@ -31,18 +31,14 @@
       "recipes": ["ቀላል የሳምንት ቀን ፓስታ", "በምድጃ የተጠበሱ አትክልቶች"]
     }
   },
-  "booking": {
-    "prompt": "ዛሬ ማታ Casa Azul ላይ ለ4 ሰዎች ጠረጴዛ በAda Lovelace ስም ያዝ።",
-    "reply": "ተጠናቋል። Casa Azul በAda Lovelace ስም ለ4 ሰዎች ጠረጴዛ አረጋግጧል።",
-    "restaurant": "Casa Azul",
-    "heading": "ጠረጴዛ ማስያዝ",
-    "name": "ስም",
-    "guests": "እንግዶች",
-    "when": "መቼ",
-    "tonight": "ዛሬ ማታ፣ 19:30",
-    "submit": "ጠረጴዛ አስይዝ",
-    "confirmation": "ለ{guests} ሰዎች ጠረጴዛ በ{name} ስም ተይዟል። ዛሬ ማታ እንገናኝ!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "የPocket Gardenን ስሪት 2.0 አትም። ከመለቀቁ በፊት ጠይቀኝ።",
+    "reply": "ተጠናቋል። Pocket Garden 2.0 ተለቋል።",
+    "whatsNew": "ምን አዲስ ነገር አለ",
+    "notes": "የውሃ ማጠጫ አስታዋሾች",
+    "privacy": "የግል ውሂብ አይሰበስብም",
+    "publish": "አትም",
+    "live": "Pocket Garden 2.0 ተለቋል"
   },
   "video": {
     "tagline": "የAI ወኪልዎ አስቀድመው የሚጠቀሙበትን አሳሽ እንዲጠቀም ይፍቀዱ።",

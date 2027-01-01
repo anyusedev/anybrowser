@@ -85,9 +85,9 @@ export const pastaArt = () => `<svg viewBox="0 0 960 440" preserveAspectRatio="x
 </svg>`;
 
 export const chartArt = () => `<svg viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="960" height="440" fill="#efe6ff"/>
-  ${[120, 190, 150, 240, 210, 300].map((height, index) => `<rect x="${170 + index * 106}" y="${380 - height}" width="70" height="${height}" rx="8" fill="${index === 5 ? '#7c3aed' : '#c4a6fb'}"/>`).join('')}
-  <rect x="130" y="380" width="700" height="4" fill="#7c3aed"/>
+  <rect width="960" height="440" fill="#e2f4f1"/>
+  ${[120, 190, 150, 240, 210, 300].map((height, index) => `<rect x="${170 + index * 106}" y="${380 - height}" width="70" height="${height}" rx="8" fill="${index === 5 ? '#0f7c86' : '#8fd0cf'}"/>`).join('')}
+  <rect x="130" y="380" width="700" height="4" fill="#0f7c86"/>
 </svg>`;
 
 const SHUTTERS = [130, 330, 530, 730].map(
@@ -104,21 +104,26 @@ export const hotelArt = () => `<svg viewBox="0 0 960 440" preserveAspectRatio="x
 export const trayArt = () => `<svg viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <rect width="960" height="440" fill="#1f6e5a"/><rect x="246" y="62" width="468" height="330" rx="36" fill="#13483b"/>
   <rect x="246" y="48" width="468" height="330" rx="36" fill="#3a3744"/><rect x="270" y="72" width="420" height="282" rx="22" fill="#57536a"/>
-  ${[[330, 130], [470, 110], [610, 140], [390, 230], [540, 225], [640, 290], [330, 305], [470, 320]].map(([x, y], index) => `<circle cx="${x}" cy="${y}" r="${34 + (index % 3) * 4}" fill="${['#ff8a3d', '#e5412b', '#ffc21a', '#8a4fb0'][index % 4]}"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" opacity="0.28"/>`).join('')}
+  ${[[330, 130], [470, 110], [610, 140], [390, 230], [540, 225], [640, 290], [330, 305], [470, 320]].map(([x, y], index) => `<circle cx="${x}" cy="${y}" r="${34 + (index % 3) * 4}" fill="${['#ff8a3d', '#e5412b', '#ffc21a', '#7ccf6a'][index % 4]}"/><circle cx="${x}" cy="${y}" r="17" fill="#fff" opacity="0.28"/>`).join('')}
   ${[[400, 165, 30], [560, 170, -40], [425, 285, 70], [590, 335, 15], [350, 200, -60]].map(([x, y, turn]) => `<path transform="translate(${x} ${y}) rotate(${turn})" d="M-26 0 Q0 -22 26 0 Q0 22 -26 0 Z" fill="#7ccf6a"/>`).join('')}
 </svg>`;
 
 export const reportArt = () => `<svg viewBox="0 0 960 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="960" height="440" fill="#efe6ff"/><circle cx="480" cy="220" r="140" fill="#c4a6fb"/>
-  <path d="M480 220 V80 A140 140 0 0 1 601 290 Z" fill="#7c3aed"/><path d="M480 220 L601 290 A140 140 0 0 1 410 341 Z" fill="#f26b1d"/><circle cx="480" cy="220" r="66" fill="#efe6ff"/>
+  <rect width="960" height="440" fill="#e2f4f1"/><circle cx="480" cy="220" r="140" fill="#8fd0cf"/>
+  <path d="M480 220 V80 A140 140 0 0 1 601 290 Z" fill="#0f7c86"/><path d="M480 220 L601 290 A140 140 0 0 1 410 341 Z" fill="#f26b1d"/><circle cx="480" cy="220" r="66" fill="#e2f4f1"/>
 </svg>`;
 
-const AZULEJO = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
-  <rect width="72" height="72" fill="#f7fbff"/>
-  <g fill="none" stroke="#1d4fb8" stroke-width="5"><circle cx="0" cy="0" r="22"/><circle cx="72" cy="0" r="22"/><circle cx="0" cy="72" r="22"/><circle cx="72" cy="72" r="22"/></g>
-  <path d="M36 12 Q46 26 60 36 Q46 46 36 60 Q26 46 12 36 Q26 26 36 12 Z" fill="#1d4fb8"/>
-  <circle cx="36" cy="36" r="8" fill="#ffc21a"/>
-  <g fill="#1d4fb8"><circle cx="0" cy="0" r="9"/><circle cx="72" cy="0" r="9"/><circle cx="0" cy="72" r="9"/><circle cx="72" cy="72" r="9"/></g>
-</svg>`);
-
-export const AZULEJO_TILES = `url("data:image/svg+xml,${AZULEJO}") 0 0 / 72px 72px`;
+export const gardenArt = () => {
+  const pots = [
+    { x: 118, color: '#e2683c', leaf: '#2f9e63' },
+    { x: 330, color: '#ffc21a', leaf: '#1c7a4c' },
+    { x: 542, color: '#f29bb0', leaf: '#3fae6f' },
+    { x: 754, color: '#5b6ee8', leaf: '#1c7a4c' },
+  ];
+  const leaves = (color: string, order: number) =>
+    [-58, -28, 0, 28, 58].map((turn) => `<path transform="rotate(${turn})" d="M0 0 C-30 -52 -24 -${112 + (order % 2) * 26} 0 -${142 + (order % 2) * 26} C24 -${112 + (order % 2) * 26} 30 -52 0 0 Z" fill="${color}"/>`).join('');
+  return `<svg viewBox="0 0 872 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <rect width="872" height="300" fill="#d3f0dc"/><circle cx="690" cy="76" r="42" fill="#ffd45c"/><rect y="270" width="872" height="30" fill="#8a5a3c"/>
+  ${pots.map(({ x, color, leaf }, order) => `<g transform="translate(${x} 196)">${leaves(leaf, order)}<path d="M-52 -6 H52 L40 74 H-40 Z" fill="${color}"/><rect x="-58" y="-14" width="116" height="22" rx="6" fill="${color}"/><rect x="-58" y="2" width="116" height="6" fill="#14352a" opacity="0.14"/></g>`).join('')}
+</svg>`;
+};

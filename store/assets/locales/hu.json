@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Foglaljon asztalt egyetlen mondattal",
-      "subline": "Ügynöke kitölti az űrlapot egy webhelyen, ahová Ön be van jelentkezve, és foglalás előtt az oldalon megkérdezi Önt."
+    "release": {
+      "headline": "Adjon ki új verziót, miközben mással foglalkozik",
+      "subline": "Ügynöke kitölti az űrlapot egy webhelyen, ahová Ön be van jelentkezve, és előhozza a lapot, amikor a jóváhagyására van szüksége."
     },
     "tabs": {
       "headline": "Bízza MI-ügynökére a lapok rendezését",
@@ -31,18 +31,14 @@
       "recipes": ["Egyszerű hétköznapi tészta", "Tepsiben sült zöldségek"]
     }
   },
-  "booking": {
-    "prompt": "Foglalj ma estére asztalt 4 főre a Casa Azulban Ada Lovelace nevére.",
-    "reply": "Kész. A Casa Azul visszaigazolta a 4 fős asztalt Ada Lovelace nevére.",
-    "restaurant": "Casa Azul",
-    "heading": "Asztalfoglalás",
-    "name": "Név",
-    "guests": "Létszám",
-    "when": "Időpont",
-    "tonight": "Ma, 19:30",
-    "submit": "Asztal foglalása",
-    "confirmation": "Asztal lefoglalva {guests} főre, {name} nevére. Várjuk ma este!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Tedd közzé a Pocket Garden 2.0-s verzióját. Kérdezz meg, mielőtt élesedik.",
+    "reply": "Kész. A Pocket Garden 2.0 megjelent.",
+    "whatsNew": "Újdonságok",
+    "notes": "Öntözési emlékeztetők",
+    "privacy": "Nem gyűjt személyes adatokat",
+    "publish": "Közzététel",
+    "live": "A Pocket Garden 2.0 megjelent"
   },
   "video": {
     "tagline": "Engedje, hogy MI-ügynöke a már megszokott böngészőjét használja.",

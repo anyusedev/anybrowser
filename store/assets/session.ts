@@ -42,7 +42,7 @@ export function joinAgent(session: Session, agent: (typeof AGENTS)[number]) {
 }
 
 const CAPTURE_SCALE = 2;
-export const TOPIC_COLORS: Record<Topic, string> = { travel: 'blue', work: 'purple', recipes: 'orange' };
+export const TOPIC_COLORS: Record<Topic, string> = { travel: 'blue', work: 'cyan', recipes: 'orange' };
 export const ANSWERED = { click: 0.55, shown: 0.8 };
 
 export async function startChromium(locale: Locale, shownAs: BrowserName): Promise<Session> {
@@ -144,7 +144,7 @@ export async function captureQuestion(session: Session, page: Page, tabId: numbe
   return { asked, answered, button };
 }
 
-async function openTabs(session: Session, wanted: Array<{ topic: Topic; index: number }>) {
+export async function openTabs(session: Session, wanted: Array<{ topic: Topic; index: number }>) {
   const opened = new Map<number, { topic: Topic; index: number }>();
   for (const place of wanted) {
     const page = await session.context.newPage();
@@ -157,7 +157,7 @@ async function openTabs(session: Session, wanted: Array<{ topic: Topic; index: n
   return opened;
 }
 
-async function rowsOf(session: Session, opened: Map<number, { topic: Topic }>, active: number): Promise<Map<number, TabRow>> {
+export async function rowsOf(session: Session, opened: Map<number, { topic: Topic }>, active: number): Promise<Map<number, TabRow>> {
   const tabs = await call<Tab[]>(session, 'tabs_list');
   return new Map(
     tabs.filter((tab) => opened.has(tab.id)).map((tab) => [tab.id, { id: String(tab.id), title: tab.title, color: TOPIC_COLORS[opened.get(tab.id)!.topic], active: tab.id === active }]),

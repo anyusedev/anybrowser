@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "ひと言でテーブルを予約",
-      "subline": "ログイン済みのサイトでエージェントがフォームに入力し、予約する前にページ上で確認します。"
+    "release": {
+      "headline": "別のことをしている間に新バージョンを公開",
+      "subline": "ログイン済みのサイトでエージェントがフォームに入力し、承認が必要になるとそのタブを前面に出します。"
     },
     "tabs": {
       "headline": "AI エージェントがタブを整理",
@@ -31,18 +31,14 @@
       "recipes": ["平日に簡単パスタ", "天板で焼く野菜のオーブン焼き"]
     }
   },
-  "booking": {
-    "prompt": "今夜 Casa Azul に 4 名で予約して。名前は Ada Lovelace で。",
-    "reply": "完了しました。Casa Azul で Ada Lovelace 様、4 名のお席が確定しました。",
-    "restaurant": "Casa Azul",
-    "heading": "席を予約",
-    "name": "お名前",
-    "guests": "人数",
-    "when": "日時",
-    "tonight": "今夜 19:30",
-    "submit": "予約する",
-    "confirmation": "{name} 様、{guests} 名様のご予約を承りました。今夜お待ちしております。",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Pocket Garden のバージョン 2.0 を公開して。公開する前に確認して。",
+    "reply": "完了しました。Pocket Garden 2.0 を公開しました。",
+    "whatsNew": "新機能",
+    "notes": "水やりリマインダー",
+    "privacy": "個人データを収集しない",
+    "publish": "公開",
+    "live": "Pocket Garden 2.0 を公開しました"
   },
   "video": {
     "tagline": "いつものブラウザを AI エージェントに任せましょう。",

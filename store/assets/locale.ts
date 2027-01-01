@@ -16,7 +16,7 @@ export const textDirection = (languageTag: string) => (RIGHT_TO_LEFT_LOCALES.inc
 export const topics = ['travel', 'work', 'recipes'] as const;
 export type Topic = (typeof topics)[number];
 
-export const sceneNames = ['booking', 'tabs', 'agents'] as const;
+export const sceneNames = ['release', 'tabs', 'agents'] as const;
 export type SceneName = (typeof sceneNames)[number];
 
 export interface Caption {
@@ -33,18 +33,14 @@ export interface LocaleStrings {
     groups: Record<Topic, string>;
     pages: Record<Topic, string[]>;
   };
-  booking: {
+  release: {
     prompt: string;
     reply: string;
-    restaurant: string;
-    heading: string;
-    name: string;
-    guests: string;
-    when: string;
-    tonight: string;
-    submit: string;
-    confirmation: string;
-    guestName: string;
+    whatsNew: string;
+    notes: string;
+    privacy: string;
+    publish: string;
+    live: string;
   };
   video: {
     tagline: string;

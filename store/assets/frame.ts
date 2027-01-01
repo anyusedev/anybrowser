@@ -53,10 +53,9 @@ export const GROUP_COLORS: Record<string, string> = {
 export const colorOf = (color: string) => GROUP_COLORS[color] ?? GROUP_COLORS.grey!;
 
 export const TONES = {
-  indigo: '#4f46e5',
   green: '#0b6b4f',
-  berry: '#b31b5c',
-
+  clay: '#b5411c',
+  ocean: '#0d5378',
 };
 export type Tone = keyof typeof TONES;
 
@@ -136,10 +135,10 @@ export const displayStack = (languageTag: string) => `'Inter Display', ${fontSta
 const styles = (layout: Layout, languageTag: string) => `
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { width: ${layout.width}px; height: ${layout.height}px; overflow: hidden; font-family: ${fontStack(languageTag)}; color: ${INK}; background: ${TONES.indigo}; }
+  body { width: ${layout.width}px; height: ${layout.height}px; overflow: hidden; font-family: ${fontStack(languageTag)}; color: ${INK}; background: ${TONES.green}; }
   .frame { position: absolute; inset: 0; overflow: hidden; color: #fff; }
   .giant { position: absolute; width: 760px; height: 905px; inset-inline-end: -150px; top: -210px; opacity: 0.09; }
-  header { position: absolute; left: ${MARGIN}px; right: ${MARGIN}px; top: 0; height: ${layout.stageTop}px; padding: 20px 0 14px; display: flex; flex-direction: column; justify-content: center; }
+  header { position: absolute; left: ${MARGIN}px; right: ${MARGIN}px; top: 0; height: ${layout.stageTop}px; padding: 28px 0 14px; display: flex; flex-direction: column; justify-content: safe center; }
   h1 { margin: 0; font-family: ${displayStack(languageTag)}; font-size: 62px; line-height: 1.08; font-weight: 700; letter-spacing: -0.022em; text-wrap: balance; }
   :lang(ar) h1, :lang(fa) h1, :lang(he) h1, :lang(hi) h1, :lang(ja) h1, :lang(ko) h1, :lang(zh) h1 { letter-spacing: 0; }
   .subline { margin: 12px 0 0; font-size: 23px; line-height: 1.35; opacity: 0.92; text-wrap: pretty; }

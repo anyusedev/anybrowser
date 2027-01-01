@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Rezervirajte stol jednom rečenicom",
-      "subline": "Vaš agent ispunjava obrazac na web-lokaciji na kojoj ste prijavljeni i pita vas na stranici prije rezervacije."
+    "release": {
+      "headline": "Objavite novu verziju dok radite nešto drugo",
+      "subline": "Vaš agent ispunjava obrazac na web-lokaciji na kojoj ste prijavljeni i donosi vam karticu kad treba vaš pristanak."
     },
     "tabs": {
       "headline": "Neka AI agent pospremi vaše kartice",
@@ -31,18 +31,14 @@
       "recipes": ["Brza tjestenina za radne dane", "Pečeno povrće iz pećnice"]
     }
   },
-  "booking": {
-    "prompt": "Rezerviraj večeras stol za 4 osobe u restoranu Casa Azul na ime Ada Lovelace.",
-    "reply": "Gotovo. Restoran Casa Azul potvrdio je stol za 4 osobe na ime Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervirajte stol",
-    "name": "Ime",
-    "guests": "Broj osoba",
-    "when": "Kada",
-    "tonight": "Večeras, 19:30",
-    "submit": "Rezerviraj stol",
-    "confirmation": "Stol za {guests} osobe rezerviran je na ime {name}. Vidimo se večeras!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Objavi verziju 2.0 aplikacije Pocket Garden. Pitaj me prije objave.",
+    "reply": "Gotovo. Pocket Garden 2.0 je objavljen.",
+    "whatsNew": "Što je novo",
+    "notes": "Podsjetnici za zalijevanje",
+    "privacy": "Ne prikuplja osobne podatke",
+    "publish": "Objavi",
+    "live": "Pocket Garden 2.0 je objavljen"
   },
   "video": {
     "tagline": "Neka vaš AI agent koristi preglednik koji već koristite.",

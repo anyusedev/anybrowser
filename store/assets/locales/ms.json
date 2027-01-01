@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Tempah meja dengan satu ayat",
-      "subline": "Ejen anda mengisi borang di laman yang telah anda log masuk, dan bertanya kepada anda pada halaman itu sebelum menempah."
+    "release": {
+      "headline": "Keluarkan versi baharu sambil anda buat perkara lain",
+      "subline": "Ejen anda mengisi borang di laman yang telah anda log masuk, dan membawa tab kepada anda apabila perlukan persetujuan anda."
     },
     "tabs": {
       "headline": "Biarkan ejen AI anda menyusun tab anda",
@@ -31,18 +31,14 @@
       "recipes": ["Pasta mudah untuk hari bekerja", "Sayur panggang dalam dulang"]
     }
   },
-  "booking": {
-    "prompt": "Tempah meja untuk 4 orang di Casa Azul malam ini atas nama Ada Lovelace.",
-    "reply": "Selesai. Casa Azul mengesahkan meja untuk 4 orang atas nama Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Tempah meja",
-    "name": "Nama",
-    "guests": "Tetamu",
-    "when": "Bila",
-    "tonight": "Malam ini, 7:30 malam",
-    "submit": "Tempah meja",
-    "confirmation": "Meja untuk {guests} orang telah ditempah atas nama {name}. Jumpa malam ini!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Terbitkan Pocket Garden versi 2.0. Tanya saya sebelum ia disiarkan.",
+    "reply": "Selesai. Pocket Garden 2.0 sudah disiarkan.",
+    "whatsNew": "Apa yang baharu",
+    "notes": "Peringatan menyiram",
+    "privacy": "Tidak mengumpul data peribadi",
+    "publish": "Terbitkan",
+    "live": "Pocket Garden 2.0 sudah disiarkan"
   },
   "video": {
     "tagline": "Biarkan ejen AI anda menggunakan penyemak imbas anda sendiri.",

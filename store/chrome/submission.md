@@ -27,7 +27,7 @@ Anonymous product usage analytics can be turned off in the extension settings. S
 
 ## Graphic Assets
 
-`npm run store:assets -- --store chrome` writes the screenshots, promo tiles, store icon and promo video. See [Store assets](../../docs/chrome-web-store.md#store-assets) for which file goes in which dashboard field.
+The screenshots, promo tiles, store icon and promo video are in [`store/listing/chrome/`](../listing/chrome). See [Store assets](../../docs/store-assets.md) for which file goes in which dashboard field.
 
 
 ## Single Purpose

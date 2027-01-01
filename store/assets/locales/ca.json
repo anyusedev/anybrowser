@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Reserva taula amb una sola frase",
-      "subline": "El teu agent omple el formulari en un lloc on ja tens la sessió iniciada i et pregunta a la pàgina abans de reservar."
+    "release": {
+      "headline": "Publica una versió mentre fas una altra cosa",
+      "subline": "El teu agent omple el formulari en un lloc on ja tens la sessió iniciada i et porta la pestanya quan necessita el teu sí."
     },
     "tabs": {
       "headline": "Deixa que l'agent d'IA organitzi les pestanyes",
@@ -31,18 +31,14 @@
       "recipes": ["Pasta fàcil per a cada dia", "Verdures rostides al forn"]
     }
   },
-  "booking": {
-    "prompt": "Reserva una taula per a 4 a Casa Azul aquesta nit a nom d'Ada Lovelace.",
-    "reply": "Fet. Casa Azul ha confirmat una taula per a 4 a nom d'Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Reserva una taula",
-    "name": "Nom",
-    "guests": "Persones",
-    "when": "Quan",
-    "tonight": "Aquesta nit, 19:30",
-    "submit": "Reserva taula",
-    "confirmation": "{name}, la teva taula per a {guests} està reservada. Fins aquesta nit!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Publica la versió 2.0 de Pocket Garden. Pregunta'm abans de publicar-la.",
+    "reply": "Fet. Pocket Garden 2.0 ja està publicada.",
+    "whatsNew": "Novetats",
+    "notes": "Recordatoris de reg",
+    "privacy": "No recull dades personals",
+    "publish": "Publica",
+    "live": "Pocket Garden 2.0 ja està publicada"
   },
   "video": {
     "tagline": "Deixa que el teu agent d'IA utilitzi el navegador que ja fas servir.",

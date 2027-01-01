@@ -3,7 +3,7 @@ import { shownStage, type ChatMessage, type Slide, type Stage } from './frame.ts
 import { APP_PREVIEW_SECONDS, timeline, videoSeconds, type VideoScript } from './video.ts';
 
 const chatSlide = (count: number, stateSteps: number[], extra: Partial<Stage> = {}): Slide => ({
-  tone: 'indigo',
+  tone: 'green',
   caption: { headline: 'Headline', subline: 'Subline' },
   stage: {
     messages: Array.from({ length: count }, (_, index): ChatMessage => ({ kind: 'tool', name: `tool_${index}` })),

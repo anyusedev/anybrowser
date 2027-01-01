@@ -15,7 +15,7 @@ const TRIP = {
     { id: 'search-flights', title: 'lisbon flights – Search', color: 'grey', active: true },
     { id: 'search-hotels', title: 'alfama hotels – Search', color: 'grey' },
   ],
-  notes: { id: 'notes', title: 'Team meeting notes', color: 'purple' },
+  notes: { id: 'notes', title: 'Team meeting notes', color: 'cyan' },
   pages: [
     { id: 'flights', title: 'Flights to Lisbon – compare prices', color: 'blue', active: true },
     { id: 'hotels', title: 'Hotels in Alfama', color: 'green' },
@@ -55,17 +55,17 @@ export async function safariSlides(): Promise<Array<Slide & { file: string }>> {
     return [
       {
         file: '1-trip',
-        tone: 'indigo',
+        tone: 'green',
         caption: { headline: 'Set up a whole trip in one request', subline: 'Your AI agent opens the pages you need and clears the old tabs, in the Safari you already use.' },
         stage: await openTrip(session),
       },
       {
         file: '2-duplicates',
-        tone: 'berry',
+        tone: 'clay',
         caption: { headline: 'Clear out duplicates with one yes', subline: 'Your agent finds them, asks you right in the page, and closes them when you agree.' },
         stage: await closeDuplicates(session),
       },
-      { file: '3-agents', tone: 'green', caption: locale.strings.captions.agents, stage: await workAtOnce(session) },
+      { file: '3-agents', tone: 'ocean', caption: locale.strings.captions.agents, stage: await workAtOnce(session) },
     ];
   } finally {
     await session.close();

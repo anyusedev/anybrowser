@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "一句話訂好餐位",
-      "subline": "代理程式會在你已登入的網站上填寫表單，預訂前直接在網頁中詢問你。"
+    "release": {
+      "headline": "你忙別的，新版本照樣發布",
+      "subline": "代理程式會在你已登入的網站上填寫表單，需要你同意時會把分頁帶到你面前。"
     },
     "tabs": {
       "headline": "讓 AI 代理程式幫你整理分頁",
@@ -31,18 +31,14 @@
       "recipes": ["平日快速義大利麵", "烤盤烤蔬菜"]
     }
   },
-  "booking": {
-    "prompt": "今晚幫我在 Casa Azul 訂 4 人桌，名字寫 Ada Lovelace。",
-    "reply": "完成了。Casa Azul 已確認 Ada Lovelace 名下的 4 人桌。",
-    "restaurant": "Casa Azul",
-    "heading": "預訂座位",
-    "name": "姓名",
-    "guests": "人數",
-    "when": "時間",
-    "tonight": "今晚 19:30",
-    "submit": "預訂",
-    "confirmation": "已為 {name} 預訂 {guests} 人桌，今晚見！",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "發布 Pocket Garden 2.0 版。上線前先問我。",
+    "reply": "完成。Pocket Garden 2.0 已上線。",
+    "whatsNew": "新功能",
+    "notes": "澆水提醒",
+    "privacy": "不收集個人資料",
+    "publish": "發布",
+    "live": "Pocket Garden 2.0 已上線"
   },
   "video": {
     "tagline": "讓 AI 代理程式使用你平常用的瀏覽器。",

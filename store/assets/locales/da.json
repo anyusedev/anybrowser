@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Book et bord med én sætning",
-      "subline": "Din agent udfylder formularen på et websted, hvor du er logget ind, og spørger dig på siden, før den booker."
+    "release": {
+      "headline": "Udgiv en ny version, mens du laver noget andet",
+      "subline": "Din agent udfylder formularen på et websted, hvor du er logget ind, og viser dig fanen, når den har brug for dit ja."
     },
     "tabs": {
       "headline": "Lad din AI-agent organisere dine faner",
@@ -31,18 +31,14 @@
       "recipes": ["Nem hverdagspasta", "Ovnbagte grøntsager i fad"]
     }
   },
-  "booking": {
-    "prompt": "Book et bord til 4 på Casa Azul i aften i navnet Ada Lovelace.",
-    "reply": "Færdig. Casa Azul har bekræftet et bord til 4 i navnet Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Reserver et bord",
-    "name": "Navn",
-    "guests": "Gæster",
-    "when": "Hvornår",
-    "tonight": "I aften kl. 19.30",
-    "submit": "Book bord",
-    "confirmation": "Bord til {guests} er booket i navnet {name}. Vi ses i aften!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Udgiv version 2.0 af Pocket Garden. Spørg mig, før den går live.",
+    "reply": "Færdig. Pocket Garden 2.0 er live.",
+    "whatsNew": "Nyheder",
+    "notes": "Påmindelser om vanding",
+    "privacy": "Indsamler ingen personlige data",
+    "publish": "Udgiv",
+    "live": "Pocket Garden 2.0 er live"
   },
   "video": {
     "tagline": "Lad din AI-agent bruge den browser, du allerede bruger.",

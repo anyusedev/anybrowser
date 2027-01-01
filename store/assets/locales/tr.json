@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Tek cümleyle masa ayırtın",
-      "subline": "Ajanınız oturum açtığınız sitede formu doldurur ve rezervasyondan önce size sayfanın içinde sorar."
+    "release": {
+      "headline": "Siz başka bir şey yaparken yeni sürüm yayınlayın",
+      "subline": "Ajanınız oturum açtığınız sitede formu doldurur ve onayınız gerektiğinde sekmeyi önünüze getirir."
     },
     "tabs": {
       "headline": "Sekmelerinizi yapay zeka ajanınız düzenlesin",
@@ -31,18 +31,14 @@
       "recipes": ["Kolay hafta içi makarna", "Fırında sebze"]
     }
   },
-  "booking": {
-    "prompt": "Bu akşam Casa Azul'da Ada Lovelace adına 4 kişilik masa ayırt.",
-    "reply": "Tamamlandı. Casa Azul, Ada Lovelace adına 4 kişilik masayı onayladı.",
-    "restaurant": "Casa Azul",
-    "heading": "Masa ayırtın",
-    "name": "Ad",
-    "guests": "Kişi",
-    "when": "Ne zaman",
-    "tonight": "Bu akşam, 19.30",
-    "submit": "Masa ayırt",
-    "confirmation": "{name} adına {guests} kişilik masa ayrıldı. Bu akşam görüşmek üzere!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Pocket Garden'ın 2.0 sürümünü yayınla. Yayına girmeden önce bana sor.",
+    "reply": "Tamamlandı. Pocket Garden 2.0 yayında.",
+    "whatsNew": "Yenilikler",
+    "notes": "Sulama hatırlatıcıları",
+    "privacy": "Kişisel veri toplamaz",
+    "publish": "Yayınla",
+    "live": "Pocket Garden 2.0 yayında"
   },
   "video": {
     "tagline": "Zaten kullandığınız tarayıcıyı yapay zeka ajanınıza bırakın.",

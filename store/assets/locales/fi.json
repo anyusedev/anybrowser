@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Varaa pöytä yhdellä lauseella",
-      "subline": "Agenttisi täyttää lomakkeen sivustolla, jolle olet kirjautunut, ja kysyy sinulta sivulla ennen varaamista."
+    "release": {
+      "headline": "Julkaise uusi versio samalla kun teet muuta",
+      "subline": "Agenttisi täyttää lomakkeen sivustolla, jolle olet kirjautunut, ja tuo välilehden eteesi, kun se tarvitsee hyväksyntäsi."
     },
     "tabs": {
       "headline": "Anna tekoälyagentin siivota välilehtesi",
@@ -31,18 +31,14 @@
       "recipes": ["Helppo arkipasta", "Uunikasvikset pellillä"]
     }
   },
-  "booking": {
-    "prompt": "Varaa tälle illalle pöytä 4 hengelle Casa Azulista nimellä Ada Lovelace.",
-    "reply": "Valmis. Casa Azul vahvisti pöydän 4 hengelle nimellä Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Varaa pöytä",
-    "name": "Nimi",
-    "guests": "Henkilömäärä",
-    "when": "Milloin",
-    "tonight": "Tänään klo 19.30",
-    "submit": "Varaa",
-    "confirmation": "Pöytä {guests} hengelle varattu nimellä {name}. Nähdään tänä iltana!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Julkaise Pocket Gardenin versio 2.0. Kysy minulta ennen julkaisua.",
+    "reply": "Valmis. Pocket Garden 2.0 on julkaistu.",
+    "whatsNew": "Uutta",
+    "notes": "Kastelumuistutukset",
+    "privacy": "Ei kerää henkilötietoja",
+    "publish": "Julkaise",
+    "live": "Pocket Garden 2.0 on julkaistu"
   },
   "video": {
     "tagline": "Anna tekoälyagenttisi käyttää selainta, jota jo käytät.",

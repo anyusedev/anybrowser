@@ -96,7 +96,7 @@ AGENT_BROWSER_BRIDGE_PORT=17374 node packages/server/dist/index.js
 
 `npm run e2e:manual:chrome` does this for you, so you can try a change in Chrome by hand before a release. See [Trying a change in Chromium by hand](#trying-a-change-in-chromium-by-hand).
 
-`e2e/support/harness.ts` holds the shared setup. Add fixtures as plain HTML files in `e2e/support/fixtures/`. Put a new test file in the folder for the use case it covers, or start a new folder for a new one. `startHarness` returns `openAnotherProfile()` to launch a second Chromium profile with the extension, and also takes a browser locale, device scale factor, colour scheme and the MCP client name and version the agent reports. The tests use the defaults; the [store asset generator](chrome-web-store.md#store-assets) sets them.
+`e2e/support/harness.ts` holds the shared setup. Add fixtures as plain HTML files in `e2e/support/fixtures/`. Put a new test file in the folder for the use case it covers, or start a new folder for a new one. `startHarness` returns `openAnotherProfile()` to launch a second Chromium profile with the extension, and also takes a browser locale, device scale factor, colour scheme, the MCP client name and version the agent reports, and the server to start. Most tests use the defaults; the [store asset generator](store-assets.md) sets them.
 
 ### Stale element refs
 

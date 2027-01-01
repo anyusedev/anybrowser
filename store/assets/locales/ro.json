@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Rezervați o masă cu o singură propoziție",
-      "subline": "Agentul completează formularul pe un site unde sunteți deja conectat și vă întreabă în pagină înainte să rezerve."
+    "release": {
+      "headline": "Lansați o versiune nouă în timp ce faceți altceva",
+      "subline": "Agentul completează formularul pe un site unde sunteți deja conectat și vă aduce fila în față când are nevoie de acordul dvs."
     },
     "tabs": {
       "headline": "Lăsați agentul AI să vă organizeze filele",
@@ -31,18 +31,14 @@
       "recipes": ["Paste rapide pentru zilele lucrătoare", "Legume coapte la cuptor"]
     }
   },
-  "booking": {
-    "prompt": "Rezervă o masă pentru 4 la Casa Azul diseară, pe numele Ada Lovelace.",
-    "reply": "Gata. Casa Azul a confirmat o masă pentru 4 pe numele Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervați o masă",
-    "name": "Nume",
-    "guests": "Persoane",
-    "when": "Când",
-    "tonight": "Diseară, 19:30",
-    "submit": "Rezervați masa",
-    "confirmation": "Masă pentru {guests} rezervată pe numele {name}. Ne vedem diseară!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Publică versiunea 2.0 a aplicației Pocket Garden. Întreabă-mă înainte să apară.",
+    "reply": "Gata. Pocket Garden 2.0 este disponibilă.",
+    "whatsNew": "Noutăți",
+    "notes": "Mementouri pentru udat",
+    "privacy": "Nu colectează date personale",
+    "publish": "Publică",
+    "live": "Pocket Garden 2.0 este disponibilă"
   },
   "video": {
     "tagline": "Lăsați agentul AI să folosească browserul pe care îl aveți deja.",

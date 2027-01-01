@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Broneerige laud ühe lausega",
-      "subline": "Teie agent täidab vormi saidil, kuhu olete sisse logitud, ja küsib enne broneerimist teilt otse lehel."
+    "release": {
+      "headline": "Avaldage uus versioon, kuni teete midagi muud",
+      "subline": "Teie agent täidab vormi saidil, kuhu olete sisse logitud, ja toob vahekaardi teie ette, kui vajab teie nõusolekut."
     },
     "tabs": {
       "headline": "Laske AI-agendil oma vahelehed korraldada",
@@ -31,18 +31,14 @@
       "recipes": ["Lihtne argipäevapasta", "Ahjuköögiviljad plaadil"]
     }
   },
-  "booking": {
-    "prompt": "Broneeri täna õhtuks restoranis Casa Azul laud 4 inimesele nimele Ada Lovelace.",
-    "reply": "Valmis. Casa Azul kinnitas laua 4 inimesele nimele Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Laua broneerimine",
-    "name": "Nimi",
-    "guests": "Inimesi",
-    "when": "Aeg",
-    "tonight": "Täna kell 19.30",
-    "submit": "Broneeri laud",
-    "confirmation": "Laud {guests} inimesele on broneeritud nimele {name}. Kohtumiseni õhtul!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Avalda Pocket Gardeni versioon 2.0. Küsi minult enne avaldamist.",
+    "reply": "Valmis. Pocket Garden 2.0 on avaldatud.",
+    "whatsNew": "Mis on uut",
+    "notes": "Kastmise meeldetuletused",
+    "privacy": "Ei kogu isikuandmeid",
+    "publish": "Avalda",
+    "live": "Pocket Garden 2.0 on avaldatud"
   },
   "video": {
     "tagline": "Laske AI-agendil kasutada brauserit, mida te juba kasutate.",

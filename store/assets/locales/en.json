@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Book a table in one sentence",
-      "subline": "Your agent fills in the form on a site you're signed in to, and asks you in the page before it books."
+    "release": {
+      "headline": "Ship a release while you do something else",
+      "subline": "Your agent fills in the form on a site you're signed in to, and brings you the tab when it needs your yes."
     },
     "tabs": {
       "headline": "Let your AI agent tidy your tabs",
@@ -31,18 +31,14 @@
       "recipes": ["Easy weeknight pasta", "Roast vegetable tray bake"]
     }
   },
-  "booking": {
-    "prompt": "Book a table for 4 at Casa Azul tonight under Ada Lovelace.",
-    "reply": "Done. Casa Azul confirmed a table for 4 under Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Reserve a table",
-    "name": "Name",
-    "guests": "Guests",
-    "when": "When",
-    "tonight": "Tonight, 7:30 pm",
-    "submit": "Book table",
-    "confirmation": "Table for {guests} booked for {name}. See you tonight!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Publish version 2.0 of Pocket Garden. Ask me before it goes live.",
+    "reply": "Done. Pocket Garden 2.0 is live.",
+    "whatsNew": "What's new",
+    "notes": "Watering reminders",
+    "privacy": "Collects no personal data",
+    "publish": "Publish",
+    "live": "Pocket Garden 2.0 is live"
   },
   "video": {
     "tagline": "Let your AI agent use the browser you already use.",

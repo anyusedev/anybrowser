@@ -38,10 +38,10 @@ interface Timing {
 }
 
 const titleStyles = (languageTag: string) => `
-  .title { position: absolute; inset: 0; overflow: hidden; background: ${TONES.indigo}; color: #fff; }
+  .title { position: absolute; inset: 0; overflow: hidden; background: ${TONES.green}; color: #fff; }
   .title .lockup { position: absolute; inset-inline-start: 72px; top: 64px; direction: ltr; display: flex; align-items: center; gap: 16px; font: 700 42px/1 ${displayStack('en')}; letter-spacing: -0.03em; }
   .title .lockup .mark { width: 40px; height: 48px; }
-  .title .tagline { position: absolute; inset-inline: 72px; top: 150px; height: 420px; display: flex; flex-direction: column; justify-content: center; }
+  .title .tagline { position: absolute; inset-inline: 72px; top: 150px; height: 420px; display: flex; flex-direction: column; justify-content: safe center; }
   .title .tagline h1 { font-family: ${displayStack(languageTag)}; font-size: 98px; line-height: 1.06; max-width: 1060px; text-wrap: balance; }
   .title .wordmark { position: absolute; inset-inline: 72px; top: 176px; direction: ltr; display: flex; align-items: center; justify-content: center; gap: 34px; font: 700 168px/1 ${displayStack('en')}; letter-spacing: -0.045em; }
   .title .wordmark .mark { width: 128px; height: 153px; }

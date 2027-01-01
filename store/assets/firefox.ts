@@ -13,14 +13,14 @@ export async function firefoxSlides(): Promise<Array<Slide & { file: string }>> 
   const session = await startFirefox(locale);
   try {
     return [
-      { file: '1-tabs', tone: 'indigo', caption: captions.tabs, stage: await groupTabs(session) },
+      { file: '1-tabs', tone: 'green', caption: captions.tabs, stage: await groupTabs(session) },
       {
         file: '2-history',
-        tone: 'berry',
+        tone: 'clay',
         caption: { headline: 'Get back to what you were reading', subline: 'Describe the page. Your agent finds it in your history and opens it again.' },
         stage: await findInHistory(session),
       },
-      { file: '3-agents', tone: 'green', caption: captions.agents, stage: await workAtOnce(session) },
+      { file: '3-agents', tone: 'ocean', caption: captions.agents, stage: await workAtOnce(session) },
     ];
   } finally {
     await session.close();

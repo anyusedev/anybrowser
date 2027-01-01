@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Weka nafasi ya meza kwa sentensi moja",
-      "subline": "Wakala wako hujaza fomu kwenye tovuti uliyoingia tayari, kisha hukuuliza kwenye ukurasa kabla ya kuweka nafasi."
+    "release": {
+      "headline": "Toa toleo jipya huku ukifanya jambo lingine",
+      "subline": "Wakala wako hujaza fomu kwenye tovuti uliyoingia tayari, kisha hukuletea kichupo anapohitaji idhini yako."
     },
     "tabs": {
       "headline": "Ruhusu wakala wako wa AI apange vichupo vyako",
@@ -31,18 +31,14 @@
       "recipes": ["Pasta rahisi ya siku za kazi", "Mboga za kuoka kwenye trei"]
     }
   },
-  "booking": {
-    "prompt": "Weka nafasi ya meza ya watu 4 katika Casa Azul leo usiku kwa jina la Ada Lovelace.",
-    "reply": "Nimemaliza. Casa Azul imethibitisha meza ya watu 4 kwa jina la Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Weka nafasi ya meza",
-    "name": "Jina",
-    "guests": "Idadi ya watu",
-    "when": "Lini",
-    "tonight": "Leo usiku, 19:30",
-    "submit": "Weka nafasi",
-    "confirmation": "Meza ya watu {guests} imehifadhiwa kwa jina la {name}. Tuonane leo usiku!",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Chapisha toleo la 2.0 la Pocket Garden. Niulize kabla halijachapishwa.",
+    "reply": "Tayari. Pocket Garden 2.0 imechapishwa.",
+    "whatsNew": "Mambo mapya",
+    "notes": "Vikumbusho vya kumwagilia",
+    "privacy": "Haikusanyi data ya kibinafsi",
+    "publish": "Chapisha",
+    "live": "Pocket Garden 2.0 imechapishwa"
   },
   "video": {
     "tagline": "Ruhusu wakala wako wa AI atumie kivinjari unachotumia tayari.",

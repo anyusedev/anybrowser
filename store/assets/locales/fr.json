@@ -1,8 +1,8 @@
 {
   "captions": {
-    "booking": {
-      "headline": "Réservez une table en une phrase",
-      "subline": "Votre agent remplit le formulaire sur un site où vous êtes connecté, et vous demande votre accord dans la page avant de réserver."
+    "release": {
+      "headline": "Publiez une version pendant que vous faites autre chose",
+      "subline": "Votre agent remplit le formulaire sur un site où vous êtes connecté, et vous amène l'onglet quand il a besoin de votre accord."
     },
     "tabs": {
       "headline": "Laissez votre agent IA ranger vos onglets",
@@ -31,18 +31,14 @@
       "recipes": ["Pâtes faciles pour la semaine", "Légumes rôtis au four"]
     }
   },
-  "booking": {
-    "prompt": "Réserve une table pour 4 au Casa Azul ce soir au nom d'Ada Lovelace.",
-    "reply": "C'est fait. Casa Azul a confirmé une table pour 4 au nom d'Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Réserver une table",
-    "name": "Nom",
-    "guests": "Personnes",
-    "when": "Quand",
-    "tonight": "Ce soir, 19 h 30",
-    "submit": "Réserver",
-    "confirmation": "Table pour {guests} réservée au nom de {name}. À ce soir !",
-    "guestName": "Ada Lovelace"
+  "release": {
+    "prompt": "Publie la version 2.0 de Pocket Garden. Demande-moi avant la mise en ligne.",
+    "reply": "C'est fait. Pocket Garden 2.0 est en ligne.",
+    "whatsNew": "Nouveautés",
+    "notes": "Rappels d'arrosage",
+    "privacy": "Ne collecte aucune donnée personnelle",
+    "publish": "Publier",
+    "live": "Pocket Garden 2.0 est en ligne"
   },
   "video": {
     "tagline": "Laissez votre agent IA utiliser le navigateur que vous utilisez déjà.",
