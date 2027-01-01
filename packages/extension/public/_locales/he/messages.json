@@ -395,6 +395,51 @@
   "auditUnknownAgent": {
     "message": "סוכן לא ידוע"
   },
+  "anyuseTitle": {
+    "message": "שימוש בדפדפן הזה מכל מקום"
+  },
+  "anyuseHint": {
+    "message": "סוכנים באינטרנט או במכשיר אחר יכולים להשתמש בדפדפן הזה דרך anyuse. כל סוכן דורש אישור שלך. מה שהסוכן רואה עובר דרך השרת של anyuse."
+  },
+  "anyuseConnect": {
+    "message": "התחברות ל-anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "ניתוק"
+  },
+  "anyuseCompareCode": {
+    "message": "יש לאשר את הדפדפן הזה בדף שנפתח, אם מופיע בו אותו קוד."
+  },
+  "anyuseOpenApproval": {
+    "message": "פתיחת דף האישור"
+  },
+  "anyuseConnecting": {
+    "message": "מתחבר ל-anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "מחובר ל-anyuse בשם $1"
+  },
+  "anyuseAddAddress": {
+    "message": "יש להוסיף לסוכן שלך את כתובת שרת ה-MCP הזאת:"
+  },
+  "anyuseDeclined": {
+    "message": "הבקשה נדחתה או שתוקף הקוד פג. אפשר להתחבר שוב כדי לקבל קוד חדש."
+  },
+  "anyuseRemoved": {
+    "message": "הדפדפן הזה הוסר מחשבון anyuse שלך."
+  },
+  "anyuseReplaced": {
+    "message": "החיבור כובה, כי עותק של פרופיל הדפדפן הזה התחבר במקומו."
+  },
+  "anyuseOutdated": {
+    "message": "כדי להתחבר ל-anyuse יש לעדכן את הדפדפן ואת התוסף הזה."
+  },
+  "anyuseUnreachable": {
+    "message": "אי אפשר להגיע כרגע ל-anyuse. אפשר לנסות שוב מאוחר יותר."
+  },
+  "anyusePrivacy": {
+    "message": "הדפדפן הזה מחובר ל-anyuse. סוכנים שאישרת שם יכולים לנהל את הכרטיסיות שלך, לקרוא דפי אינטרנט ולפעול בהם. מה שהם מבקשים ורואים עובר דרך השרת של anyuse. ניתוק עוצר את זה מיד."
+  },
   "takeOverActive": {
     "message": "השליטה בידיים שלך. הסוכנים מושהים."
   },

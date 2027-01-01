@@ -383,6 +383,51 @@
   "auditUnknownAgent": {
     "message": "Ukendt agent"
   },
+  "anyuseTitle": {
+    "message": "Brug denne browser overalt fra"
+  },
+  "anyuseHint": {
+    "message": "Agenter på nettet eller på en anden enhed kan bruge denne browser via anyuse. Du godkender hver agent. Det, den ser, går gennem anyuses server."
+  },
+  "anyuseConnect": {
+    "message": "Opret forbindelse til anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Afbryd forbindelsen"
+  },
+  "anyuseCompareCode": {
+    "message": "Godkend denne browser på siden, der åbnede, hvis den viser den samme kode."
+  },
+  "anyuseOpenApproval": {
+    "message": "Åbn godkendelsessiden"
+  },
+  "anyuseConnecting": {
+    "message": "Opretter forbindelse til anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Forbundet til anyuse som $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Føj denne MCP-serveradresse til din agent:"
+  },
+  "anyuseDeclined": {
+    "message": "Anmodningen blev afvist, eller koden er udløbet. Opret forbindelse igen for at få en ny kode."
+  },
+  "anyuseRemoved": {
+    "message": "Denne browser blev fjernet fra din anyuse-konto."
+  },
+  "anyuseReplaced": {
+    "message": "Slået fra, fordi en kopi af denne browserprofil oprettede forbindelse i stedet."
+  },
+  "anyuseOutdated": {
+    "message": "Opdater din browser og denne udvidelse for at oprette forbindelse til anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse kan ikke nås lige nu. Prøv igen senere."
+  },
+  "anyusePrivacy": {
+    "message": "Denne browser er forbundet til anyuse. Agenter, du godkender der, kan administrere dine faner og læse og handle på websider. Det, de beder om og ser, går gennem anyuses server. Når du afbryder forbindelsen, stopper det med det samme."
+  },
   "takeOverActive": {
     "message": "Du har kontrollen. Agenterne er sat på pause."
   },

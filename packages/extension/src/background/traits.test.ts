@@ -11,8 +11,12 @@ describe('browserTraits', () => {
 
   it('leaves Chrome and Safari as they were', () => {
     for (const browser of ['chrome', 'safari'] as const) {
-      expect(browserTraits[browser]).toEqual({ keepAwakeWithApiCalls: false, usageAnalytics: true, unsupportedNotificationOptions: [] });
+      expect(browserTraits[browser]).toMatchObject({ keepAwakeWithApiCalls: false, usageAnalytics: true, unsupportedNotificationOptions: [] });
     }
+  });
+
+  it('connects only Chrome to anyuse, which has no tools for the others yet', () => {
+    expect(browsers.filter((browser) => browserTraits[browser].remoteAccess)).toEqual(['chrome']);
   });
 
   it('sends no usage analytics from Firefox, whose manifest declares none', () => {

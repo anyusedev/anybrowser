@@ -383,6 +383,51 @@
   "auditUnknownAgent": {
     "message": "Tundmatu agent"
   },
+  "anyuseTitle": {
+    "message": "Kasutage seda brauserit kõikjalt"
+  },
+  "anyuseHint": {
+    "message": "Veebis või teises seadmes olevad agendid saavad seda brauserit anyuse'i kaudu kasutada. Teie kiidate iga agendi heaks. See, mida agent näeb, läbib anyuse'i serverit."
+  },
+  "anyuseConnect": {
+    "message": "Ühenda anyuse'iga"
+  },
+  "anyuseDisconnect": {
+    "message": "Katkesta ühendus"
+  },
+  "anyuseCompareCode": {
+    "message": "Kiitke see brauser avanenud lehel heaks, kui seal on sama kood."
+  },
+  "anyuseOpenApproval": {
+    "message": "Ava kinnitusleht"
+  },
+  "anyuseConnecting": {
+    "message": "Ühendamine anyuse'iga …"
+  },
+  "anyuseConnected": {
+    "message": "Ühendatud anyuse'iga nimega $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Lisage see MCP-serveri aadress oma agendile:"
+  },
+  "anyuseDeclined": {
+    "message": "Taotlus lükati tagasi või kood aegus. Uue koodi saamiseks ühendage uuesti."
+  },
+  "anyuseRemoved": {
+    "message": "See brauser eemaldati teie anyuse'i kontolt."
+  },
+  "anyuseReplaced": {
+    "message": "Välja lülitatud, sest selle asemel ühendus selle brauseriprofiili koopia."
+  },
+  "anyuseOutdated": {
+    "message": "Anyuse'iga ühendamiseks värskendage brauserit ja seda laiendust."
+  },
+  "anyuseUnreachable": {
+    "message": "Anyuse pole praegu kättesaadav. Proovige hiljem uuesti."
+  },
+  "anyusePrivacy": {
+    "message": "See brauser on ühendatud anyuse'iga. Seal heaks kiidetud agendid saavad hallata teie vahelehti ning lugeda veebilehti ja neil tegutseda. See, mida nad küsivad ja näevad, läbib anyuse'i serverit. Ühenduse katkestamine peatab selle kohe."
+  },
   "takeOverActive": {
     "message": "Juhtimine on sinu käes. Agendid on peatatud."
   },

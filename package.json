@@ -19,6 +19,7 @@
     "dev:server": "npm run dev -w @anyusedev/anybrowser",
     "typecheck": "tsc -p packages/protocol && tsc -p packages/server && tsc -p packages/server/view && tsc -p packages/extension && tsc -p e2e && tsc -p store && tsc -p integrations && tsc -p site && tsc -p compatibility",
     "test": "vitest run",
+    "docs:tools": "vitest run --project server toolReference --update",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "npm run build && vitest run --config vitest.e2e.config.ts --project npm",

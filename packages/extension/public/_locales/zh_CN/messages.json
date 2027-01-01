@@ -383,6 +383,51 @@
   "auditUnknownAgent": {
     "message": "未知智能体"
   },
+  "anyuseTitle": {
+    "message": "随时随地使用此浏览器"
+  },
+  "anyuseHint": {
+    "message": "网络上或其他设备上的智能体可以通过 anyuse 使用此浏览器。每个智能体都需要您批准。智能体看到的内容会经过 anyuse 的服务器。"
+  },
+  "anyuseConnect": {
+    "message": "连接到 anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "断开连接"
+  },
+  "anyuseCompareCode": {
+    "message": "如果打开的页面显示相同的代码，请在该页面上批准此浏览器。"
+  },
+  "anyuseOpenApproval": {
+    "message": "打开批准页面"
+  },
+  "anyuseConnecting": {
+    "message": "正在连接到 anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "已作为“$1”连接到 anyuse"
+  },
+  "anyuseAddAddress": {
+    "message": "将此 MCP 服务器地址添加到您的智能体："
+  },
+  "anyuseDeclined": {
+    "message": "请求被拒绝，或代码已过期。请重新连接以获取新代码。"
+  },
+  "anyuseRemoved": {
+    "message": "此浏览器已从您的 anyuse 账号中移除。"
+  },
+  "anyuseReplaced": {
+    "message": "已关闭，因为此浏览器配置文件的副本已代替它连接。"
+  },
+  "anyuseOutdated": {
+    "message": "请更新您的浏览器和此扩展程序，以连接到 anyuse。"
+  },
+  "anyuseUnreachable": {
+    "message": "目前无法访问 anyuse。请稍后重试。"
+  },
+  "anyusePrivacy": {
+    "message": "此浏览器已连接到 anyuse。您在那里批准的智能体可以管理您的标签页，并读取和操作网页。它们请求和看到的内容会经过 anyuse 的服务器。断开连接会立即停止这一切。"
+  },
   "takeOverActive": {
     "message": "你正在控制。智能体已暂停。"
   },

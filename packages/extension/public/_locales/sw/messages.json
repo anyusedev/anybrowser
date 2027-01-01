@@ -383,6 +383,51 @@
   "auditUnknownAgent": {
     "message": "Wakala asiyejulikana"
   },
+  "anyuseTitle": {
+    "message": "Tumia kivinjari hiki ukiwa popote"
+  },
+  "anyuseHint": {
+    "message": "Mawakala kwenye wavuti au kwenye kifaa kingine wanaweza kutumia kivinjari hiki kupitia anyuse. Wewe ndiye unayeidhinisha kila wakala. Anachoona hupitia kwenye seva ya anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Unganisha kwenye anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Tenganisha"
+  },
+  "anyuseCompareCode": {
+    "message": "Idhinisha kivinjari hiki kwenye ukurasa uliofunguka ikiwa unaonyesha msimbo huohuo."
+  },
+  "anyuseOpenApproval": {
+    "message": "Fungua ukurasa wa kuidhinisha"
+  },
+  "anyuseConnecting": {
+    "message": "Inaunganisha kwenye anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Kimeunganishwa kwenye anyuse kama $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Ongeza anwani hii ya seva ya MCP kwa wakala wako:"
+  },
+  "anyuseDeclined": {
+    "message": "Ombi lilikataliwa au muda wa msimbo umeisha. Unganisha tena ili upate msimbo mpya."
+  },
+  "anyuseRemoved": {
+    "message": "Kivinjari hiki kiliondolewa kwenye akaunti yako ya anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Kimezimwa kwa sababu nakala ya wasifu huu wa kivinjari iliunganishwa badala yake."
+  },
+  "anyuseOutdated": {
+    "message": "Sasisha kivinjari chako na kiendelezi hiki ili uunganishe kwenye anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse haipatikani kwa sasa. Jaribu tena baadaye."
+  },
+  "anyusePrivacy": {
+    "message": "Kivinjari hiki kimeunganishwa kwenye anyuse. Mawakala unaowaidhinisha huko wanaweza kudhibiti vichupo vyako, na kusoma na kutenda kwenye kurasa za wavuti. Wanachoomba na wanachoona hupitia kwenye seva ya anyuse. Kutenganisha husimamisha hili mara moja."
+  },
   "takeOverActive": {
     "message": "Wewe ndiye unayedhibiti. Mawakala wamesitishwa."
   },

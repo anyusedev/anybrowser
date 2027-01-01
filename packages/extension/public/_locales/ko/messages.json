@@ -383,6 +383,51 @@
   "auditUnknownAgent": {
     "message": "알 수 없는 에이전트"
   },
+  "anyuseTitle": {
+    "message": "어디서나 이 브라우저 사용하기"
+  },
+  "anyuseHint": {
+    "message": "웹이나 다른 기기에 있는 에이전트가 anyuse를 통해 이 브라우저를 사용할 수 있습니다. 에이전트마다 사용자가 승인합니다. 에이전트가 보는 내용은 anyuse 서버를 거칩니다."
+  },
+  "anyuseConnect": {
+    "message": "anyuse에 연결"
+  },
+  "anyuseDisconnect": {
+    "message": "연결 해제"
+  },
+  "anyuseCompareCode": {
+    "message": "열린 페이지에 같은 코드가 표시되면 그 페이지에서 이 브라우저를 승인하세요."
+  },
+  "anyuseOpenApproval": {
+    "message": "승인 페이지 열기"
+  },
+  "anyuseConnecting": {
+    "message": "anyuse에 연결하는 중…"
+  },
+  "anyuseConnected": {
+    "message": "anyuse에 $1(으)로 연결됨"
+  },
+  "anyuseAddAddress": {
+    "message": "에이전트에 이 MCP 서버 주소를 추가하세요."
+  },
+  "anyuseDeclined": {
+    "message": "요청이 거부되었거나 코드가 만료되었습니다. 새 코드를 받으려면 다시 연결하세요."
+  },
+  "anyuseRemoved": {
+    "message": "이 브라우저가 anyuse 계정에서 삭제되었습니다."
+  },
+  "anyuseReplaced": {
+    "message": "이 브라우저 프로필의 복사본이 대신 연결되어 꺼졌습니다."
+  },
+  "anyuseOutdated": {
+    "message": "anyuse에 연결하려면 브라우저와 이 확장 프로그램을 업데이트하세요."
+  },
+  "anyuseUnreachable": {
+    "message": "지금은 anyuse에 연결할 수 없습니다. 나중에 다시 시도하세요."
+  },
+  "anyusePrivacy": {
+    "message": "이 브라우저는 anyuse에 연결되어 있습니다. anyuse에서 승인한 에이전트는 탭을 관리하고 웹페이지를 읽고 조작할 수 있습니다. 에이전트가 요청하고 보는 내용은 anyuse 서버를 거칩니다. 연결을 해제하면 즉시 중단됩니다."
+  },
   "takeOverActive": {
     "message": "직접 제어하는 중입니다. 에이전트가 일시중지되었습니다."
   },

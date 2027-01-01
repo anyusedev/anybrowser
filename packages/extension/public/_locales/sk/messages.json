@@ -407,6 +407,51 @@
   "auditUnknownAgent": {
     "message": "Neznámy agent"
   },
+  "anyuseTitle": {
+    "message": "Používajte tento prehliadač odkiaľkoľvek"
+  },
+  "anyuseHint": {
+    "message": "Agenti na webe alebo v inom zariadení môžu tento prehliadač používať cez anyuse. Každého agenta schvaľujete vy. To, čo agent vidí, prechádza serverom anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Pripojiť k anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Odpojiť"
+  },
+  "anyuseCompareCode": {
+    "message": "Schváľte tento prehliadač na stránke, ktorá sa otvorila, ak zobrazuje rovnaký kód."
+  },
+  "anyuseOpenApproval": {
+    "message": "Otvoriť stránku schválenia"
+  },
+  "anyuseConnecting": {
+    "message": "Pripája sa k anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Pripojené k anyuse ako $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Pridajte túto adresu servera MCP do svojho agenta:"
+  },
+  "anyuseDeclined": {
+    "message": "Žiadosť bola zamietnutá alebo platnosť kódu vypršala. Pripojte sa znova a získajte nový kód."
+  },
+  "anyuseRemoved": {
+    "message": "Tento prehliadač bol odstránený z vášho účtu anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Vypnuté, pretože sa namiesto neho pripojila kópia tohto profilu prehliadača."
+  },
+  "anyuseOutdated": {
+    "message": "Ak sa chcete pripojiť k anyuse, aktualizujte prehliadač a toto rozšírenie."
+  },
+  "anyuseUnreachable": {
+    "message": "K anyuse sa teraz nedá pripojiť. Skúste to neskôr."
+  },
+  "anyusePrivacy": {
+    "message": "Tento prehliadač je pripojený k anyuse. Agenti, ktorých tam schválite, môžu spravovať vaše karty a čítať webové stránky a vykonávať na nich akcie. To, čo požadujú a vidia, prechádza serverom anyuse. Odpojením to okamžite zastavíte."
+  },
   "takeOverActive": {
     "message": "Ovládanie máte vy. Agenti sú pozastavení."
   },

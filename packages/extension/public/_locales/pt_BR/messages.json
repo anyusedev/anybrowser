@@ -395,6 +395,51 @@
   "auditUnknownAgent": {
     "message": "Agente desconhecido"
   },
+  "anyuseTitle": {
+    "message": "Use este navegador de qualquer lugar"
+  },
+  "anyuseHint": {
+    "message": "Agentes na Web ou em outro dispositivo podem usar este navegador pelo anyuse. Você aprova cada agente. O que ele vê passa pelo servidor do anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Conectar ao anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Desconectar"
+  },
+  "anyuseCompareCode": {
+    "message": "Aprove este navegador na página que abriu se ela mostrar o mesmo código."
+  },
+  "anyuseOpenApproval": {
+    "message": "Abrir a página de aprovação"
+  },
+  "anyuseConnecting": {
+    "message": "Conectando ao anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Conectado ao anyuse como $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Adicione este endereço de servidor MCP ao seu agente:"
+  },
+  "anyuseDeclined": {
+    "message": "A solicitação foi recusada ou o código expirou. Conecte de novo para receber um novo código."
+  },
+  "anyuseRemoved": {
+    "message": "Este navegador foi removido da sua conta do anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Desativado porque uma cópia deste perfil do navegador se conectou no lugar dele."
+  },
+  "anyuseOutdated": {
+    "message": "Atualize seu navegador e esta extensão para se conectar ao anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Não é possível acessar o anyuse agora. Tente novamente mais tarde."
+  },
+  "anyusePrivacy": {
+    "message": "Este navegador está conectado ao anyuse. Os agentes que você aprova lá podem gerenciar suas guias, além de ler páginas da Web e agir nelas. O que eles pedem e veem passa pelo servidor do anyuse. Ao desconectar, isso para na hora."
+  },
   "takeOverActive": {
     "message": "Você está no controle. Os agentes estão pausados."
   },

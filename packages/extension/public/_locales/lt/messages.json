@@ -407,6 +407,51 @@
   "auditUnknownAgent": {
     "message": "Nežinomas agentas"
   },
+  "anyuseTitle": {
+    "message": "Naudokite šią naršyklę iš bet kur"
+  },
+  "anyuseHint": {
+    "message": "Agentai žiniatinklyje arba kitame įrenginyje gali naudoti šią naršyklę per „anyuse“. Kiekvieną agentą patvirtinate jūs. Tai, ką jis mato, keliauja per „anyuse“ serverį."
+  },
+  "anyuseConnect": {
+    "message": "Prisijungti prie „anyuse“"
+  },
+  "anyuseDisconnect": {
+    "message": "Atsijungti"
+  },
+  "anyuseCompareCode": {
+    "message": "Patvirtinkite šią naršyklę atsidariusiame puslapyje, jei jame rodomas tas pats kodas."
+  },
+  "anyuseOpenApproval": {
+    "message": "Atidaryti patvirtinimo puslapį"
+  },
+  "anyuseConnecting": {
+    "message": "Jungiamasi prie „anyuse“…"
+  },
+  "anyuseConnected": {
+    "message": "Prisijungta prie „anyuse“ kaip $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Pridėkite šį MCP serverio adresą prie savo agento:"
+  },
+  "anyuseDeclined": {
+    "message": "Užklausa atmesta arba baigėsi kodo galiojimas. Prisijunkite iš naujo, kad gautumėte naują kodą."
+  },
+  "anyuseRemoved": {
+    "message": "Ši naršyklė pašalinta iš jūsų „anyuse“ paskyros."
+  },
+  "anyuseReplaced": {
+    "message": "Išjungta, nes vietoj jos prisijungė šio naršyklės profilio kopija."
+  },
+  "anyuseOutdated": {
+    "message": "Atnaujinkite naršyklę ir šį plėtinį, kad galėtumėte prisijungti prie „anyuse“."
+  },
+  "anyuseUnreachable": {
+    "message": "Šiuo metu „anyuse“ nepasiekiama. Bandykite vėliau."
+  },
+  "anyusePrivacy": {
+    "message": "Ši naršyklė prijungta prie „anyuse“. Ten patvirtinti agentai gali tvarkyti jūsų korteles, skaityti tinklalapius ir juose veikti. Tai, ko jie prašo ir ką mato, keliauja per „anyuse“ serverį. Atsijungus tai iškart sustabdoma."
+  },
   "takeOverActive": {
     "message": "Valdote jūs. Agentai pristabdyti."
   },

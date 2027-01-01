@@ -32,6 +32,16 @@ The log does not contain what a call returned, such as page contents, screenshot
 
 Entries are deleted after 7 days. You can choose 1, 7, 30 or 90 days, export the log to a file, or clear it on the activity log page, which the setup page links to. The log never leaves your device unless you export it, and it is not included in usage analytics. Removing the extension deletes it.
 
+### Connecting to anyuse
+
+Versions with a **Connect to anyuse** button on the setup page can also be used by agents that do not run on your computer. This is off until you press the button and approve the browser in your anyuse account. It is available in Chrome and other Chromium browsers.
+
+To add the browser to your account, the extension sends anyuse (api.anyuse.dev) the name of this browser profile, or the browser's name if you gave it none, your operating system, and a public key. The matching private key stays in the extension's storage and cannot be exported. While connected, the extension also sends its version and the browser user-agent string, and the server sees your IP address, as with any connection.
+
+Agents that you approve in anyuse can then list, open, move and close tabs, and read and act in web pages. For this the extension sends tab titles and URLs, page contents, screenshots and the results of scripts to anyuse's server, which passes them to the agent that asked. The extension refuses every other request on this connection, including history, bookmarks, downloads and raw DevTools Protocol commands. These calls are in the activity log too.
+
+Press **Disconnect** on the setup page, or **Cancel** in the bar Chrome shows while an agent controls a page, to stop this at once. To take the browser out of your account, remove it in anyuse. Removing the extension deletes its key.
+
 ### Safari
 
 In Safari the extension has window and tab tools only. A connected agent can list, open, focus, resize and close windows, and list, open, navigate, switch to, pin, mute, duplicate, move and close tabs, and ask you to confirm something in a popover in a page. For this the extension can send tab titles and URLs, tab and window identifiers, and tab order and state to the local bridge, together with the extension version and browser user-agent string in the connection handshake. Safari gives the extension a tab's title and URL only for websites you have allowed the extension on.
@@ -48,7 +58,7 @@ The Firefox extension sends no usage analytics and sets no uninstall survey, so 
 
 ## Where information goes
 
-The extension connects to a WebSocket server at 127.0.0.1:17373 on your computer. It reads webpage content only when a connected agent calls a page tool for a specific tab, and it does not send advertising data.
+The extension connects to a WebSocket server at 127.0.0.1:17373 on your computer, and to anyuse only if you [connected it](#connecting-to-anyuse). It reads webpage content only when a connected agent calls a page tool for a specific tab, and it does not send advertising data.
 
 The local MCP server passes tool results to the agent you connect. Your chosen agent or its model provider may transmit, process or retain those results under its own privacy policy and settings. Local communication between the extension and bridge does not mean that your agent processes data only on your device. Only connect agents you trust.
 

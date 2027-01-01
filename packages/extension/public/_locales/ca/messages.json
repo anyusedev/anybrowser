@@ -395,6 +395,51 @@
   "auditUnknownAgent": {
     "message": "Agent desconegut"
   },
+  "anyuseTitle": {
+    "message": "Utilitza aquest navegador des de qualsevol lloc"
+  },
+  "anyuseHint": {
+    "message": "Els agents del web o d'un altre dispositiu poden utilitzar aquest navegador a través d'anyuse. Tu aproves cada agent. El que veu passa pel servidor d'anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Connecta't a anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Desconnecta"
+  },
+  "anyuseCompareCode": {
+    "message": "Aprova aquest navegador a la pàgina que s'ha obert, si mostra el mateix codi."
+  },
+  "anyuseOpenApproval": {
+    "message": "Obre la pàgina d'aprovació"
+  },
+  "anyuseConnecting": {
+    "message": "S'està connectant a anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Connectat a anyuse com a $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Afegeix aquesta adreça de servidor MCP al teu agent:"
+  },
+  "anyuseDeclined": {
+    "message": "La sol·licitud s'ha rebutjat o el codi ha caducat. Torna a connectar-te per obtenir un codi nou."
+  },
+  "anyuseRemoved": {
+    "message": "Aquest navegador s'ha suprimit del teu compte d'anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "S'ha desactivat perquè una còpia d'aquest perfil del navegador s'ha connectat en lloc seu."
+  },
+  "anyuseOutdated": {
+    "message": "Actualitza el navegador i aquesta extensió per connectar-te a anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Ara mateix no es pot accedir a anyuse. Torna-ho a provar més tard."
+  },
+  "anyusePrivacy": {
+    "message": "Aquest navegador està connectat a anyuse. Els agents que hi aprovis poden gestionar les teves pestanyes i llegir pàgines web i actuar-hi. El que demanen i el que veuen passa pel servidor d'anyuse. Si et desconnectes, això s'atura a l'instant."
+  },
   "takeOverActive": {
     "message": "Teniu el control. Els agents estan en pausa."
   },

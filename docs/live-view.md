@@ -23,7 +23,7 @@ In Claude Desktop, install the [extension bundle](claude-desktop-extension.md). 
 
 ## What agents notice
 
-While you have control, every browser call from every agent connected to that browser waits for up to 20 seconds. Then it fails with a message saying that you have control and nothing was done. A call that was waiting when you handed back fails too, and tells the agent to look at the page again, because you may have changed it. A call that was already running when you took over is cut off with a message that it may or may not have finished.
+While you have control, every browser call from every agent connected to that browser, on this computer or through [anyuse](anyuse-connection.md), waits for up to 20 seconds. Then it fails with a message saying that you have control and nothing was done. A call that was waiting when you handed back fails too, and tells the agent to look at the page again, because you may have changed it. A call that was already running when you took over is cut off with a message that it may or may not have finished.
 
 The browser chat keeps working, and so does a question the agent already asked with `browser_ask_user`. Control stays with you until you hand it back, also after the extension updates. Restarting the browser gives it back to the agents.
 

@@ -383,6 +383,51 @@
   "auditUnknownAgent": {
     "message": "Ismeretlen ügynök"
   },
+  "anyuseTitle": {
+    "message": "Használja ezt a böngészőt bárhonnan"
+  },
+  "anyuseHint": {
+    "message": "A weben vagy egy másik eszközön futó ügynökök az anyuse szolgáltatáson keresztül használhatják ezt a böngészőt. Minden ügynököt Ön hagy jóvá. Amit az ügynök lát, az anyuse szerverén halad át."
+  },
+  "anyuseConnect": {
+    "message": "Csatlakozás az anyuse-hoz"
+  },
+  "anyuseDisconnect": {
+    "message": "Leválasztás"
+  },
+  "anyuseCompareCode": {
+    "message": "Hagyja jóvá ezt a böngészőt a megnyílt oldalon, ha ugyanaz a kód látható rajta."
+  },
+  "anyuseOpenApproval": {
+    "message": "Jóváhagyási oldal megnyitása"
+  },
+  "anyuseConnecting": {
+    "message": "Csatlakozás az anyuse-hoz…"
+  },
+  "anyuseConnected": {
+    "message": "Csatlakozva az anyuse-hoz mint $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Adja hozzá ezt az MCP-szervercímet az ügynökéhez:"
+  },
+  "anyuseDeclined": {
+    "message": "A kérést elutasították, vagy a kód lejárt. Új kódért csatlakozzon újra."
+  },
+  "anyuseRemoved": {
+    "message": "Ezt a böngészőt eltávolították az anyuse-fiókjából."
+  },
+  "anyuseReplaced": {
+    "message": "Kikapcsolva, mert helyette a böngészőprofil egy másolata csatlakozott."
+  },
+  "anyuseOutdated": {
+    "message": "Az anyuse-hoz való csatlakozáshoz frissítse a böngészőjét és ezt a bővítményt."
+  },
+  "anyuseUnreachable": {
+    "message": "Az anyuse most nem érhető el. Próbálja újra később."
+  },
+  "anyusePrivacy": {
+    "message": "Ez a böngésző csatlakozik az anyuse-hoz. Az ott jóváhagyott ügynökök kezelhetik a lapjait, valamint olvashatják a weboldalakat és műveleteket végezhetnek rajtuk. Amit kérnek és látnak, az anyuse szerverén halad át. A leválasztás ezt azonnal leállítja."
+  },
   "takeOverActive": {
     "message": "Öné az irányítás. Az ügynökök szünetelnek."
   },
