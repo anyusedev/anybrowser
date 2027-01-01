@@ -110,7 +110,7 @@ describe('bookmarks, reading list, downloads, search and notifications', () => {
     expect(await call('chrome_search_query', { text: 'anybrowser e2e' })).toEqual({ searched: 'anybrowser e2e', disposition: 'NEW_TAB' });
     await expect
       .poll(async () => (await call<Tab[]>('chrome_tabs_list')).find((tab) => !before.includes(tab.id))?.url ?? '')
-      .toMatch(/agent(\+|%20)bridge(\+|%20)e2e/);
+      .toMatch(/anybrowser(\+|%20)e2e/);
     const opened = (await call<Tab[]>('chrome_tabs_list')).filter((tab) => !before.includes(tab.id));
     await call('chrome_tabs_close', { tabIds: opened.map((tab) => tab.id) });
   });
