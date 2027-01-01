@@ -1,6 +1,10 @@
 const PROTOCOL_VERSION = '1.3';
 const IDLE_DETACH_MS = 5 * 60_000;
 
+export interface DebuggerSend {
+  <T = Record<string, unknown>>(tabId: number, method: string, params?: Record<string, unknown>): Promise<T>;
+}
+
 type SessionEndedListener = (tabId: number, reason?: string) => void;
 
 const attached = new Set<number>();

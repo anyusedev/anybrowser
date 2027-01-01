@@ -16,7 +16,7 @@ import {
   type LiveUpdate,
   type LiveWatchParams,
 } from '@anybrowser/protocol';
-import type { DebuggerSend } from './ask.ts';
+import type { DebuggerSend } from './debugger.ts';
 import { commandsFor } from './liveInput.ts';
 import { TabStream, type ScreencastFrame, type StreamSize } from './tabStream.ts';
 import type { TakeOver, TakeOverStorage } from './takeOver.ts';

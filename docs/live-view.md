@@ -32,6 +32,7 @@ The browser chat keeps working, and so does a question the agent already asked w
 - Native menus, such as the list of a `<select>`, and dialogs such as `alert()` are drawn outside the page, so the picture does not show them. Arrow keys still work in a `<select>`. A dialog has to be closed in the browser.
 - Chrome's own pages, the Chrome Web Store, unloaded tabs and anybrowser's own pages have no picture.
 - The view has no address bar. Ask the agent to open another page.
+- A question from `browser_ask_user` opens in its own window in Chrome, so answer it there. The live view cannot show or operate that window. See [asking.md](asking.md).
 - The view is in English only.
 - Firefox and Safari have no live view, because it uses Chrome's `debugger` API.
 

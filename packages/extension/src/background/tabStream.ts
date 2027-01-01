@@ -1,5 +1,5 @@
 import { MAX_LIVE_FRAME_CHARACTERS, type LiveFrame, type LivePicture } from '@anybrowser/protocol';
-import type { DebuggerSend } from './ask.ts';
+import type { DebuggerSend } from './debugger.ts';
 
 export type StreamSize = 'tile' | 'focus';
 
