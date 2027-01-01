@@ -19,9 +19,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "npm run build && vitest run --config vitest.e2e.config.ts",
+    "test:e2e": "npm run build && vitest run --config vitest.e2e.config.ts --project npm",
     "store:assets": "npm run build && node store/assets/generate.ts",
-    "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w @anyusedev/anybrowser && E2E_SERVER_ENTRY=packages/server/mcpb-dist/server/index.js vitest run --config vitest.e2e.config.ts",
+    "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w @anyusedev/anybrowser && vitest run --config vitest.e2e.config.ts --project mcpb",
+    "test:e2e:all": "npm run build && npm run pack:mcpb -w @anyusedev/anybrowser && vitest run --config vitest.e2e.config.ts",
     "e2e:manual:chrome": "npm run build && node e2e/manual/chrome.ts"
   },
   "devDependencies": {
