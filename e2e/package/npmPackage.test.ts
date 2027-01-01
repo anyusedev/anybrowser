@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -62,6 +62,18 @@ describe('the packages a release puts on npm', () => {
     const agent = await start({});
     expect(isGoProgram(agent)).toBe(false);
     expect((await agent.call<BridgeStatus>('browser_status')).state).toBeDefined();
+  });
+
+  it('run the install command when sharing is on', () => {
+    const home = join(directory, 'home');
+    mkdirSync(join(home, '.cursor'), { recursive: true });
+    const run = spawnSync(process.execPath, [join(installed(MAIN_PACKAGE), 'dist/index.js'), 'install', 'cursor'], {
+      encoding: 'utf-8',
+      env: { ...SHARED, PATH: home, HOME: home, USERPROFILE: home },
+      timeout: 20_000,
+    });
+    expect(run.status).toBe(0);
+    expect(readFileSync(join(home, '.cursor/mcp.json'), 'utf-8')).toContain(MAIN_PACKAGE);
   });
 
   it('start the Node.js server when npm did not install the program', async () => {

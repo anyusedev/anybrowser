@@ -4,14 +4,14 @@ Claude Desktop users can install the MCP server as a Claude Desktop extension (`
 
 ## How it is built
 
-`npm run pack:mcpb -w @anyusedev/anybrowser [output path]` runs `packages/server/scripts/pack-mcpb.mjs`, which:
+`npm run pack:mcpb -w @anybrowser/integrations [output path]` runs `integrations/claude-desktop/bundle/pack.mjs`, which:
 
-1. bundles the server and all of its npm dependencies into `packages/server/mcpb-dist/server/index.js` with `packages/server/vite.mcpb.config.ts`, starting from `src/standalone.ts`,
-2. writes `manifest.json` from `packages/server/mcpb/manifest.json`, using the version in `packages/server/package.json`,
+1. bundles the server and all of its npm dependencies into `integrations/claude-desktop/dist/server/index.js` with `integrations/claude-desktop/bundle/vite.config.ts`, starting from `packages/server/src/standalone.ts`,
+2. writes `manifest.json` from `integrations/claude-desktop/bundle/manifest.json`, using the version in `packages/server/package.json`,
 3. copies the extension icon and the licence,
 4. validates the manifest and packs the folder with the `mcpb` CLI.
 
-The output defaults to `packages/server/agent-browser-bridge.mcpb`.
+The output defaults to `integrations/claude-desktop/agent-browser-bridge.mcpb`.
 
 The bundle sets `WS_NO_BUFFER_UTIL` and `WS_NO_UTF_8_VALIDATE` at build time. Without them the bundler swaps the optional native `ws` add-ons for empty stubs, and the server crashes on the first message from the browser extension. `npm run test:e2e:mcpb` runs the end-to-end suite against the bundle to catch this kind of problem, and presubmit runs it on every pull request.
 

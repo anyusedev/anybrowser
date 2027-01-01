@@ -66,7 +66,7 @@ jobs:
           VITE_UNINSTALL_SURVEY_URL: https://eu.posthogsurveys.com/external_surveys/01a1eb02-9bf0-0000-54ae-59e3f95e3984
 
       - name: Pack Claude Desktop extension
-        run: npm run pack:mcpb -w @anyusedev/anybrowser -- "$GITHUB_WORKSPACE/agent-browser-bridge.mcpb"
+        run: npm run pack:mcpb -w @anybrowser/integrations -- "$GITHUB_WORKSPACE/agent-browser-bridge.mcpb"
 
       - name: Zip extension
         run: cp LICENSE packages/extension/dist/ && cd packages/extension/dist && zip -r "$GITHUB_WORKSPACE/anybrowser-${{ steps.version.outputs.extension }}.zip" .
