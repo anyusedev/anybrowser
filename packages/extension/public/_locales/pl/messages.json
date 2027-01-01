@@ -451,5 +451,11 @@
   },
   "anyusePrivacy": {
     "message": "Ta przeglądarka jest połączona z anyuse. Zatwierdzeni tam agenci mogą zarządzać Twoimi kartami oraz czytać strony internetowe i wykonywać na nich działania. To, o co proszą i co widzą, przechodzi przez serwer anyuse. Rozłączenie natychmiast to zatrzymuje."
+  },
+  "takeOverActive": {
+    "message": "Masz kontrolę. Agenty są wstrzymane."
+  },
+  "takeOverHandBack": {
+    "message": "Oddaj kontrolę"
   }
 }

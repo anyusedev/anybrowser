@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Este navegador está ligado ao anyuse. Os agentes que aprovar lá podem gerir os seus separadores, bem como ler páginas Web e agir nelas. O que pedem e veem passa pelo servidor do anyuse. Ao desligar, isto para de imediato."
+  },
+  "takeOverActive": {
+    "message": "Tem o controlo. Os agentes estão em pausa."
+  },
+  "takeOverHandBack": {
+    "message": "Devolver o controlo"
   }
 }

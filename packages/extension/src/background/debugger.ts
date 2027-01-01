@@ -1,22 +1,28 @@
 const PROTOCOL_VERSION = '1.3';
 const IDLE_DETACH_MS = 5 * 60_000;
 
+export interface DebuggerSend {
+  <T = Record<string, unknown>>(tabId: number, method: string, params?: Record<string, unknown>): Promise<T>;
+}
+
+type SessionEndedListener = (tabId: number, reason?: string) => void;
+
 const attached = new Set<number>();
 const idleTimers = new Map<number, ReturnType<typeof setTimeout>>();
-const sessionEndedListeners = new Set<(tabId: number) => void>();
+const sessionEndedListeners = new Set<SessionEndedListener>();
 let cancellations = 0;
 
 const isNotAttachedError = (err: unknown) => err instanceof Error && /not attached/i.test(err.message);
 const isAlreadyAttachedError = (err: unknown) => err instanceof Error && /already attached/i.test(err.message);
 
-function forget(tabId: number) {
+function forget(tabId: number, reason?: string) {
   attached.delete(tabId);
   clearTimeout(idleTimers.get(tabId));
   idleTimers.delete(tabId);
-  for (const listener of sessionEndedListeners) listener(tabId);
+  for (const listener of sessionEndedListeners) listener(tabId, reason);
 }
 
-export function onSessionEnded(listener: (tabId: number) => void) {
+export function onSessionEnded(listener: SessionEndedListener) {
   sessionEndedListeners.add(listener);
 }
 
@@ -72,7 +78,7 @@ export function listenForDetach(onCancelledByUser: () => void = () => {}) {
       cancellations++;
       onCancelledByUser();
     }
-    if (source.tabId !== undefined) forget(source.tabId);
+    if (source.tabId !== undefined) forget(source.tabId, reason);
   });
   chrome.tabs.onRemoved.addListener((tabId) => forget(tabId));
 }

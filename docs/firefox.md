@@ -22,6 +22,7 @@ Firefox does not offer these, because it has no API for them:
 - The Reading List.
 - Tabs on other signed-in devices (`sessions_get_devices`).
 - The chat panel, which is built on Chrome's side panel.
+- The live view, which uses Chrome's `debugger` API.
 
 The server does not list a `firefox_` tool for these, and the extension refuses one if it is asked anyway.
 

@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Penyemak imbas ini disambungkan ke anyuse. Ejen yang anda luluskan di sana boleh mengurus tab anda, serta membaca dan bertindak dalam halaman web. Perkara yang diminta dan dilihat oleh ejen melalui pelayan anyuse. Memutuskan sambungan akan menghentikannya serta-merta."
+  },
+  "takeOverActive": {
+    "message": "Anda memegang kawalan. Ejen dijeda."
+  },
+  "takeOverHandBack": {
+    "message": "Kembalikan kawalan"
   }
 }

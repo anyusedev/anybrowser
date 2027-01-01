@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "이 브라우저는 anyuse에 연결되어 있습니다. anyuse에서 승인한 에이전트는 탭을 관리하고 웹페이지를 읽고 조작할 수 있습니다. 에이전트가 요청하고 보는 내용은 anyuse 서버를 거칩니다. 연결을 해제하면 즉시 중단됩니다."
+  },
+  "takeOverActive": {
+    "message": "직접 제어하는 중입니다. 에이전트가 일시중지되었습니다."
+  },
+  "takeOverHandBack": {
+    "message": "제어 돌려주기"
   }
 }

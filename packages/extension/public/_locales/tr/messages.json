@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Bu tarayıcı anyuse'a bağlı. Orada onayladığınız ajanlar sekmelerinizi yönetebilir, web sayfalarını okuyabilir ve bu sayfalarda işlem yapabilir. İstedikleri ve gördükleri anyuse sunucusundan geçer. Bağlantıyı kesmek bunu hemen durdurur."
+  },
+  "takeOverActive": {
+    "message": "Kontrol sizde. Ajanlar duraklatıldı."
+  },
+  "takeOverHandBack": {
+    "message": "Kontrolü geri ver"
   }
 }

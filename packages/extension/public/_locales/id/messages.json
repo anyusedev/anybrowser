@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Browser ini terhubung ke anyuse. Agen yang Anda setujui di sana dapat mengelola tab Anda, serta membaca dan bertindak di halaman web. Yang mereka minta dan lihat melewati server anyuse. Memutuskan koneksi akan langsung menghentikannya."
+  },
+  "takeOverActive": {
+    "message": "Anda memegang kendali. Agen dijeda."
+  },
+  "takeOverHandBack": {
+    "message": "Kembalikan kendali"
   }
 }

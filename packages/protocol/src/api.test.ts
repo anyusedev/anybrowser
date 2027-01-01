@@ -5,6 +5,7 @@ import { apiRpcs, apiServicesNewestFirst, decodeParams, decodeResult, encodePara
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askCancelParams, askShowParams, askWaitParams } from './ask.ts';
 import { browserApis, browserTool, browsers, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatPeekParams, chatReceiveParams, chatSendParams } from './chat.ts';
+import { LIVE_CONTROL_METHOD, LIVE_INPUT_METHOD, LIVE_WATCH_METHOD, liveControlParams, liveInputParams, liveWatchParams } from './live.ts';
 import { lifecycleProblems, markedLifecycle } from './lifecycle.ts';
 import { firefoxDownload, firefoxSamples, samples, tab, window } from './samples.ts';
 import { SET_INSTANCE_NAME_METHOD, setInstanceNameParams, toolDefinitions, type Method } from './tools.ts';
@@ -17,6 +18,9 @@ const schemas: Record<string, z.ZodObject> = {
   [ASK_SHOW_METHOD]: askShowParams,
   [ASK_WAIT_METHOD]: askWaitParams,
   [ASK_CANCEL_METHOD]: askCancelParams,
+  [LIVE_WATCH_METHOD]: liveWatchParams,
+  [LIVE_CONTROL_METHOD]: liveControlParams,
+  [LIVE_INPUT_METHOD]: liveInputParams,
   [SET_INSTANCE_NAME_METHOD]: setInstanceNameParams,
 } as unknown as Record<string, z.ZodObject>;
 
@@ -131,10 +135,10 @@ describe('servicesFor', () => {
     expect(servicesFor('safari')).toEqual(['Windows', 'Tabs', 'Ask', 'Instance'].map((name) => `anybrowser.browser.v1.${name}Service`));
   });
 
-  it('leaves page control, chat, the Reading List and the debugger out of Firefox', () => {
+  it('leaves page control, chat, the live view, the Reading List and the debugger out of Firefox', () => {
     const nameOf = (service: string) => service.split('.').at(-1);
     const inFirefox = new Set(servicesFor('firefox').map(nameOf));
-    expect(servicesFor('chrome').map(nameOf).filter((name) => !inFirefox.has(name)).sort()).toEqual(['ChatService', 'DebuggerService', 'PageService', 'ReadingListService']);
+    expect(servicesFor('chrome').map(nameOf).filter((name) => !inFirefox.has(name)).sort()).toEqual(['ChatService', 'DebuggerService', 'LiveService', 'PageService', 'ReadingListService']);
   });
 
   it.each(browsers)('covers every %s tool', (browser) => {

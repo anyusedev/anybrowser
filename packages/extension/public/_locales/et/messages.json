@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "See brauser on ühendatud anyuse'iga. Seal heaks kiidetud agendid saavad hallata teie vahelehti ning lugeda veebilehti ja neil tegutseda. See, mida nad küsivad ja näevad, läbib anyuse'i serverit. Ühenduse katkestamine peatab selle kohe."
+  },
+  "takeOverActive": {
+    "message": "Juhtimine on sinu käes. Agendid on peatatud."
+  },
+  "takeOverHandBack": {
+    "message": "Anna juhtimine tagasi"
   }
 }

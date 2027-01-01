@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Questo browser è connesso ad anyuse. Gli agenti che approvi lì possono gestire le tue schede, leggere pagine web e agire al loro interno. Ciò che chiedono e vedono passa dal server di anyuse. Se ti disconnetti, tutto si interrompe subito."
+  },
+  "takeOverActive": {
+    "message": "Hai il controllo. Gli agenti sono in pausa."
+  },
+  "takeOverHandBack": {
+    "message": "Restituisci il controllo"
   }
 }

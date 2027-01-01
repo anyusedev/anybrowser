@@ -451,5 +451,11 @@
   },
   "anyusePrivacy": {
     "message": "Tento prehliadač je pripojený k anyuse. Agenti, ktorých tam schválite, môžu spravovať vaše karty a čítať webové stránky a vykonávať na nich akcie. To, čo požadujú a vidia, prechádza serverom anyuse. Odpojením to okamžite zastavíte."
+  },
+  "takeOverActive": {
+    "message": "Ovládanie máte vy. Agenti sú pozastavení."
+  },
+  "takeOverHandBack": {
+    "message": "Vrátiť ovládanie"
   }
 }

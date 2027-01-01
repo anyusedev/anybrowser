@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Ovaj je preglednik povezan s uslugom anyuse. Agenti koje ondje odobrite mogu upravljati vašim karticama te čitati web-stranice i raditi na njima. Ono što traže i vide prolazi kroz poslužitelj usluge anyuse. Prekidom veze to se odmah zaustavlja."
+  },
+  "takeOverActive": {
+    "message": "Vi imate kontrolu. Agenti su pauzirani."
+  },
+  "takeOverHandBack": {
+    "message": "Vrati kontrolu"
   }
 }

@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "此浏览器已连接到 anyuse。您在那里批准的智能体可以管理您的标签页，并读取和操作网页。它们请求和看到的内容会经过 anyuse 的服务器。断开连接会立即停止这一切。"
+  },
+  "takeOverActive": {
+    "message": "你正在控制。智能体已暂停。"
+  },
+  "takeOverHandBack": {
+    "message": "交还控制权"
   }
 }

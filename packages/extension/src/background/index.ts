@@ -1,4 +1,4 @@
-import { DEFAULT_PORT, isAskMethod, isChatMethod, type AgentInfo } from '@anybrowser/protocol';
+import { DEFAULT_PORT, isAskMethod, isChatMethod, isLiveMethod, type AgentInfo } from '@anybrowser/protocol';
 import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from './analytics.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
 import { AskManager, chromeAskNotifier, scriptingPrompt, type PagePrompt } from './ask.ts';
@@ -15,9 +15,11 @@ import { ChatPanel } from './chatPanel.ts';
 import { ToolbarBadge } from './toolbarBadge.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
 import { browserLabel, detectBrowser, INSTANCE_NAME_KEY, instanceName } from './browser.ts';
-import { listenForDetach } from './debugger.ts';
+import { isAttached, listenForDetach, onSessionEnded, send } from './debugger.ts';
+import { LiveView } from './live.ts';
 import { refuseOwnPages } from './ownPages.ts';
 import { listenForPageToolEvents } from './pageTools.ts';
+import { HAND_BACK_MESSAGE, TakeOver } from './takeOver.ts';
 import { applyUpdatesWhenIdle } from './update.ts';
 import { dispatch } from './handlers.ts';
 import { browserTraits, keepAwake, notificationOptions, usageAnalyticsKey } from './traits.ts';
@@ -37,14 +39,19 @@ const statusTitle = ({ state, agents }: ConnectionStatus) => {
   return t('actionTitleConnectedTo', agents.map(sessionTitle).join(', '));
 };
 
-const showStatus = (local: ConnectionStatus, remote: AnyuseStatus | undefined) => {
-  const isLocal = local.state === 'connected';
+const connectionTitle = (local: ConnectionStatus, remote: AnyuseStatus | undefined) => {
   const isRemote = remote?.state === 'connected';
-  const icon = isLocal || isRemote ? 'connected' : 'disconnected';
-  const title = [...(isLocal || !isRemote ? [statusTitle(local)] : []), ...(isRemote ? [t('anyuseConnected', remote.name ?? '')] : [])].join('\n');
+  const showsLocal = local.state === 'connected' || !isRemote;
+  return [...(showsLocal ? [statusTitle(local)] : []), ...(isRemote ? [t('anyuseConnected', remote.name ?? '')] : [])].join('\n');
+};
+
+const showStatus = async (local: ConnectionStatus, remote: AnyuseStatus | undefined) => {
+  const isRemote = remote?.state === 'connected';
+  const icon = local.state === 'connected' || isRemote ? 'connected' : 'disconnected';
   void chrome.action.setIcon({ path: { 16: `icons/${icon}-16.png`, 32: `icons/${icon}-32.png` } });
-  void chrome.action.setTitle({ title });
   toolbarBadge.showRemote(isRemote);
+  const title = (await takeOver?.current()) === 'user' ? t('takeOverActive') : connectionTitle(local, remote);
+  void chrome.action.setTitle({ title });
 };
 
 const analytics = new Analytics({
@@ -68,6 +75,34 @@ const usage = new UsageTracker({
 const carriedOver = restoreAfterReload(chrome.storage.session, chrome.storage.local).catch(() => undefined);
 
 const chatPanel = chrome.sidePanel ? new ChatPanel(carriedOver, toolbarBadge) : undefined;
+
+const takeOver = (chrome as Partial<typeof chrome>).debugger
+  ? new TakeOver(chrome.storage.session, {
+      ready: carriedOver,
+      onChange: () => {
+        liveView?.changed();
+        void showStatus(client.status, remote?.status);
+      },
+    })
+  : undefined;
+
+const liveView = takeOver
+  ? new LiveView({
+      tabs: chrome.tabs,
+      storage: chrome.storage.session,
+      takeOver,
+      send,
+      isAttached,
+      ownOrigin: chrome.runtime.getURL(''),
+      ready: carriedOver,
+    })
+  : undefined;
+if (liveView) {
+  chrome.debugger.onEvent.addListener((source, method, params) => liveView.debuggerEvent(source, method, params));
+  onSessionEnded((tabId, reason) => liveView.sessionEnded(tabId, reason));
+  chrome.tabs.onUpdated.addListener((tabId, change) => liveView.tabChanged(tabId, change));
+  chrome.tabs.onRemoved.addListener((tabId) => liveView.tabClosed(tabId));
+}
 
 const agentsCanOperatePages = (chrome as Partial<typeof chrome>).debugger !== undefined;
 const askWindows = agentsCanOperatePages ? new AskWindows(chrome) : undefined;
@@ -94,13 +129,8 @@ const asks: AskManager = new AskManager({
 });
 chrome.tabs.onRemoved.addListener((tabId) => asks.tabClosed(tabId));
 
-const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo | null) => {
-  await carriedOver;
+const runTool = async (method: string, params: unknown, agent: AgentInfo | null) => {
   if (isAskMethod(method)) return asks.dispatch(method, params, agent);
-  if (isChatMethod(method)) {
-    if (!chatPanel) throw new Error('This browser has no chat panel yet. Continue in your own window.');
-    return chatPanel.store.dispatch(method, params, agent);
-  }
   const started = Date.now();
   try {
     askWindows?.refuse(params);
@@ -112,6 +142,21 @@ const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo
     void usage.toolCalled({ method, params, agent, error, durationMs: Date.now() - started });
     throw error;
   }
+};
+
+const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo | null) => {
+  await carriedOver;
+  if (isLiveMethod(method)) {
+    if (!liveView) throw new Error('This browser has no live view.');
+    return liveView.dispatch(method, params);
+  }
+  if (isChatMethod(method)) {
+    if (!chatPanel) throw new Error('This browser has no chat panel yet. Continue in your own window.');
+    return chatPanel.store.dispatch(method, params, agent);
+  }
+  const run = () => runTool(method, params, agent);
+  if (!takeOver || !liveView) return run();
+  return takeOver.run(method, () => liveView.whileUsing(method, params, agent, run));
 };
 
 const auditLog = new AuditLog({
@@ -136,7 +181,7 @@ const client: BridgeClient = new BridgeClient(
     usage.setConnected(status.state === 'connected');
     chatPanel?.agentsChanged(status.agents);
     if (status.state === 'connected') void usage.milestone('first_connected');
-    showStatus(status, remote?.status);
+    void showStatus(status, remote?.status);
     chrome.runtime.sendMessage({ type: 'STATUS_CHANGED', status }).catch(() => {
       /* no welcome page open */
     });
@@ -159,7 +204,7 @@ const remote: RemoteAccess | undefined = ANYUSE_URL && browserTraits[browser].re
       }),
       openPage: (url) => void chrome.tabs.create({ url }),
       onStatus: (status) => {
-        showStatus(client.status, status);
+        void showStatus(client.status, status);
         chrome.runtime.sendMessage({ type: ANYUSE_CHANGED, status }).catch(() => undefined);
       },
       keepAwake: keepAwake(browser, chrome.runtime),
@@ -233,7 +278,9 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     );
     return true;
   }
-  if (message?.type === ANYUSE_GET_STATUS) {
+  if (message?.type === HAND_BACK_MESSAGE) {
+    void takeOver?.set('agent');
+  } else if (message?.type === ANYUSE_GET_STATUS) {
     respond(remote?.status);
   } else if (message?.type === ANYUSE_CONNECT) {
     void remote?.connect();

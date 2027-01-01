@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Šī pārlūkprogramma ir savienota ar anyuse. Tur apstiprinātie aģenti var pārvaldīt jūsu cilnes, kā arī lasīt tīmekļa lapas un darboties tajās. Tas, ko viņi pieprasa un redz, iet caur anyuse serveri. Atvienošana to nekavējoties aptur."
+  },
+  "takeOverActive": {
+    "message": "Vadība ir jūsu rokās. Aģenti ir apturēti."
+  },
+  "takeOverHandBack": {
+    "message": "Atdot vadību"
   }
 }

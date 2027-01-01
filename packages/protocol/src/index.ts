@@ -4,6 +4,7 @@ export * from './tools.ts';
 export * from './browsers.ts';
 export * from './chat.ts';
 export * from './ask.ts';
+export * from './live.ts';
 export { methodsOfServices, servicesFor } from './api.ts';
 export * from './availability.ts';
 export * from './codec.ts';

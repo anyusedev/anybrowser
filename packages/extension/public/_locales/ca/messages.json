@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Aquest navegador està connectat a anyuse. Els agents que hi aprovis poden gestionar les teves pestanyes i llegir pàgines web i actuar-hi. El que demanen i el que veuen passa pel servidor d'anyuse. Si et desconnectes, això s'atura a l'instant."
+  },
+  "takeOverActive": {
+    "message": "Teniu el control. Els agents estan en pausa."
+  },
+  "takeOverHandBack": {
+    "message": "Torna el control"
   }
 }

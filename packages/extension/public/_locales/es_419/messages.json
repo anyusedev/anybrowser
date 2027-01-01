@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Este navegador está conectado a anyuse. Los agentes que apruebes allí pueden administrar tus pestañas, y leer páginas web y actuar en ellas. Lo que piden y lo que ven pasa por el servidor de anyuse. Al desconectar, esto se detiene de inmediato."
+  },
+  "takeOverActive": {
+    "message": "Tienes el control. Los agentes están en pausa."
+  },
+  "takeOverHandBack": {
+    "message": "Devolver el control"
   }
 }

@@ -1,8 +1,10 @@
 import { CHAT_STORAGE_KEY } from './chat.ts';
+import { LIVE_TABS_STORAGE_KEY } from './live.ts';
 import { PLAN_SNAPSHOT_KEY } from './plan.ts';
+import { CONTROLLER_STORAGE_KEY } from './takeOver.ts';
 
 export const CARRY_OVER_KEY = 'reloadCarryOver';
-export const CARRIED_OVER_KEYS = [CHAT_STORAGE_KEY, PLAN_SNAPSHOT_KEY];
+export const CARRIED_OVER_KEYS = [CHAT_STORAGE_KEY, PLAN_SNAPSHOT_KEY, CONTROLLER_STORAGE_KEY, LIVE_TABS_STORAGE_KEY];
 export const CARRY_OVER_MAX_AGE_MS = 2 * 60_000;
 
 export interface CarryOverStorage {

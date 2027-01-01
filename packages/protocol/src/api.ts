@@ -2,6 +2,7 @@ import { fromBinary, toBinary, type DescMethod, type DescService, type Message }
 import { AskService } from './gen/anybrowser/browser/v1/ask_pb.ts';
 import { ChatService } from './gen/anybrowser/browser/v1/chat_pb.ts';
 import { InstanceService } from './gen/anybrowser/browser/v1/instance_pb.ts';
+import { LiveService } from './gen/anybrowser/browser/v1/live_pb.ts';
 import { PageService } from './gen/anybrowser/browser/v1/page_pb.ts';
 import { PlanService } from './gen/anybrowser/browser/v1/plan_pb.ts';
 import { SearchService } from './gen/anybrowser/browser/v1/search_pb.ts';
@@ -26,6 +27,7 @@ import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askBrowsers } from
 import { browserApis, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatBrowsers } from './chat.ts';
 import { isInRelease } from './lifecycle.ts';
+import { liveBrowsers, liveMethods } from './live.ts';
 import { isFullyKnown, messageFromJson, messageToJson, type ToJsonOptions } from './mapping.ts';
 import { SET_INSTANCE_NAME_METHOD, toolDefinitions } from './tools.ts';
 
@@ -38,6 +40,7 @@ export const apiServicesNewestFirst: readonly DescService[] = [
   SearchService,
   ChatService,
   AskService,
+  LiveService,
   InstanceService,
   ChromeHistoryService,
   ChromeSessionsService,
@@ -124,6 +127,7 @@ export const methodsOf = (browser: Browser): ReadonlySet<string> =>
     SET_INSTANCE_NAME_METHOD,
     ...((chatBrowsers as readonly string[]).includes(browser) ? [CHAT_SEND_METHOD, CHAT_RECEIVE_METHOD, CHAT_PEEK_METHOD] : []),
     ...((askBrowsers as readonly string[]).includes(browser) ? [ASK_SHOW_METHOD, ASK_WAIT_METHOD, ASK_CANCEL_METHOD] : []),
+    ...((liveBrowsers as readonly string[]).includes(browser) ? liveMethods : []),
   ]);
 
 export const methodsOfServices = (services: readonly string[]): string[] =>

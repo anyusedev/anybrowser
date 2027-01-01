@@ -1,0 +1,99 @@
+syntax = "proto3";
+
+package anybrowser.browser.v1;
+
+import "anybrowser/browser/v1/page.proto";
+import "anybrowser/lifecycle/v1/lifecycle.proto";
+
+service LiveService {
+  option (lifecycle.v1.service).since = "0.9.0";
+
+  rpc Watch(LiveServiceWatchRequest) returns (LiveServiceWatchResponse);
+  rpc Control(LiveServiceControlRequest) returns (LiveServiceControlResponse);
+  rpc Input(LiveServiceInputRequest) returns (LiveServiceInputResponse);
+}
+
+enum LiveController {
+  LIVE_CONTROLLER_UNSPECIFIED = 0;
+  LIVE_CONTROLLER_AGENT = 1;
+  LIVE_CONTROLLER_USER = 2;
+}
+
+enum LivePicture {
+  LIVE_PICTURE_UNSPECIFIED = 0;
+  LIVE_PICTURE_STREAMING = 1;
+  LIVE_PICTURE_STOPPED = 2;
+  LIVE_PICTURE_UNAVAILABLE = 3;
+}
+
+enum LiveInputType {
+  LIVE_INPUT_TYPE_UNSPECIFIED = 0;
+  LIVE_INPUT_TYPE_MOUSE_MOVE = 1;
+  LIVE_INPUT_TYPE_MOUSE_DOWN = 2;
+  LIVE_INPUT_TYPE_MOUSE_UP = 3;
+  LIVE_INPUT_TYPE_WHEEL = 4;
+  LIVE_INPUT_TYPE_KEY = 5;
+  LIVE_INPUT_TYPE_TEXT = 6;
+}
+
+message LiveTab {
+  int32 id = 1;
+  string title = 2;
+  string url = 3;
+  LivePicture picture = 4;
+  optional string agent = 5;
+  optional double last_used_at = 6;
+}
+
+message LiveFrame {
+  int32 tab_id = 1;
+  bytes data = 2;
+  double width = 3;
+  double height = 4;
+}
+
+message LiveInputEvent {
+  LiveInputType type = 1;
+  optional double x = 2;
+  optional double y = 3;
+  MouseButton button = 4;
+  optional int32 click_count = 5;
+  optional double delta_x = 6;
+  optional double delta_y = 7;
+  optional string key = 8;
+  optional string text = 9;
+  optional int32 modifiers = 10;
+}
+
+message LiveServiceWatchRequest {
+  string viewer = 1;
+  repeated int32 tab_ids = 2;
+  optional int32 focus_tab_id = 3;
+  optional double after = 4;
+  optional int32 wait_ms = 5;
+  optional int32 restart_tab_id = 6;
+}
+
+message LiveServiceWatchResponse {
+  double cursor = 1;
+  LiveController controller = 2;
+  repeated LiveTab tabs = 3;
+  repeated LiveFrame frames = 4;
+}
+
+message LiveServiceControlRequest {
+  LiveController controller = 1;
+}
+
+message LiveServiceControlResponse {
+  LiveController controller = 1;
+}
+
+message LiveServiceInputRequest {
+  int32 tab_id = 1;
+  repeated LiveInputEvent events = 2;
+}
+
+message LiveServiceInputResponse {
+  int32 delivered = 1;
+}

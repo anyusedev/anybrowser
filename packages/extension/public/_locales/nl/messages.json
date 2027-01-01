@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Deze browser is verbonden met anyuse. Agents die je daar goedkeurt, kunnen je tabbladen beheren en webpagina's lezen en bedienen. Wat ze vragen en zien, gaat via de server van anyuse. Als je de verbinding verbreekt, stopt dit meteen."
+  },
+  "takeOverActive": {
+    "message": "Jij hebt de controle. Agents zijn gepauzeerd."
+  },
+  "takeOverHandBack": {
+    "message": "Controle teruggeven"
   }
 }

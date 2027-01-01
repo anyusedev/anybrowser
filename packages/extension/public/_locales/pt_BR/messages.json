@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Este navegador está conectado ao anyuse. Os agentes que você aprova lá podem gerenciar suas guias, além de ler páginas da Web e agir nelas. O que eles pedem e veem passa pelo servidor do anyuse. Ao desconectar, isso para na hora."
+  },
+  "takeOverActive": {
+    "message": "Você está no controle. Os agentes estão pausados."
+  },
+  "takeOverHandBack": {
+    "message": "Devolver o controle"
   }
 }

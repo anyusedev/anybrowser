@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Denne browser er forbundet til anyuse. Agenter, du godkender der, kan administrere dine faner og læse og handle på websider. Det, de beder om og ser, går gennem anyuses server. Når du afbryder forbindelsen, stopper det med det samme."
+  },
+  "takeOverActive": {
+    "message": "Du har kontrollen. Agenterne er sat på pause."
+  },
+  "takeOverHandBack": {
+    "message": "Giv kontrollen tilbage"
   }
 }

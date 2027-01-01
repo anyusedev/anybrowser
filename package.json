@@ -17,7 +17,7 @@
     "build:site": "node site/main.ts",
     "dev:extension": "npm run dev -w anybrowser-extension",
     "dev:server": "npm run dev -w @anyusedev/anybrowser",
-    "typecheck": "tsc -p packages/protocol && tsc -p packages/server && tsc -p packages/extension && tsc -p e2e && tsc -p store && tsc -p integrations && tsc -p site && tsc -p compatibility",
+    "typecheck": "tsc -p packages/protocol && tsc -p packages/server && tsc -p packages/server/view && tsc -p packages/extension && tsc -p e2e && tsc -p store && tsc -p integrations && tsc -p site && tsc -p compatibility",
     "test": "vitest run",
     "docs:tools": "vitest run --project server toolReference --update",
     "test:watch": "vitest",
@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@mdn/browser-compat-data": "^8.1.10",
+    "@modelcontextprotocol/ext-apps": "^1.7.5",
     "@types/node": "^26.6.6",
     "@vitest/coverage-v8": "^4.1.12",
     "marked": "^18.2.1",

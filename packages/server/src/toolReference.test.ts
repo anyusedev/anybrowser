@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { browserLabels, browsers } from '@anybrowser/protocol';
 import { expect, it } from 'vitest';
-import { surface } from './surface.ts';
+import { liveSurface, surface } from './surface.ts';
 import { replaceSection, toolReference } from './toolReference.ts';
 
 const README = resolve(import.meta.dirname, '../../../README.md');
 
 it('keeps the README in step with the tools; npm run docs:tools updates it', async () => {
-  const { capabilities, extensionApis, mcpTools } = toolReference(await surface());
+  const { capabilities, extensionApis, mcpTools } = toolReference({ ...(await surface()), live: await liveSurface() });
   const withCapabilities = replaceSection(readFileSync(README, 'utf8'), 'What it can do in your browser', capabilities);
   const withTools = replaceSection(withCapabilities, 'MCP tools', mcpTools);
   await expect(replaceSection(withTools, 'Supported extension APIs', extensionApis)).toMatchFileSnapshot(README);
@@ -16,7 +16,7 @@ it('keeps the README in step with the tools; npm run docs:tools updates it', asy
 
 it('defines every tool, and lists each one once for its browser', async () => {
   const { tools, prompts } = await surface();
-  const { capabilities, mcpTools } = toolReference({ tools, prompts });
+  const { capabilities, mcpTools } = toolReference({ tools, prompts, live: await liveSurface() });
   for (const { name } of tools) expect(mcpTools).toContain(`\`${name}\``);
   for (const browser of browsers) {
     const section = capabilities.split('### In ').find((part) => part.startsWith(`${browserLabels[browser]}\n`))!;

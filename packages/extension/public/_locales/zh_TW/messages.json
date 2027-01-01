@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "這個瀏覽器已連線到 anyuse。你在那裡核准的代理程式可以管理你的分頁，並讀取和操作網頁。它們要求和看到的內容會經過 anyuse 的伺服器。中斷連線會立即停止這一切。"
+  },
+  "takeOverActive": {
+    "message": "你正在控制。代理程式已暫停。"
+  },
+  "takeOverHandBack": {
+    "message": "交還控制權"
   }
 }

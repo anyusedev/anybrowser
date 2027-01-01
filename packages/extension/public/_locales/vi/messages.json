@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Trình duyệt này đang kết nối với anyuse. Các tác nhân mà bạn phê duyệt ở đó có thể quản lý thẻ của bạn, đọc và thao tác trên các trang web. Những gì chúng yêu cầu và nhìn thấy sẽ đi qua máy chủ của anyuse. Ngắt kết nối sẽ dừng việc này ngay lập tức."
+  },
+  "takeOverActive": {
+    "message": "Bạn đang điều khiển. Các tác nhân đã tạm dừng."
+  },
+  "takeOverHandBack": {
+    "message": "Trả lại quyền điều khiển"
   }
 }

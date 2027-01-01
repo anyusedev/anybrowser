@@ -4,6 +4,9 @@ node_modules/
 # Generated protobuf code
 packages/protocol/src/gen/
 
+# Generated live view page
+packages/server/src/gen/
+
 # Generated schema for the Go server
 server/internal/schema/gen/
 

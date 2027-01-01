@@ -451,5 +451,11 @@
   },
   "anyusePrivacy": {
     "message": "Ši naršyklė prijungta prie „anyuse“. Ten patvirtinti agentai gali tvarkyti jūsų korteles, skaityti tinklalapius ir juose veikti. Tai, ko jie prašo ir ką mato, keliauja per „anyuse“ serverį. Atsijungus tai iškart sustabdoma."
+  },
+  "takeOverActive": {
+    "message": "Valdote jūs. Agentai pristabdyti."
+  },
+  "takeOverHandBack": {
+    "message": "Grąžinti valdymą"
   }
 }

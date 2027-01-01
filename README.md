@@ -11,10 +11,11 @@ Connect your MCP-compatible agent to the browser you already use, with your exis
 - **Use what your browser keeps for you.** In Chrome and Firefox, search, create and organise bookmarks, find, start and show downloads, see your most visited sites, search with your default search engine, and get a desktop notification when an agent finishes. Chrome adds the Reading List.
 - **Act on Chrome pages.** Inspect page structure, take screenshots, click, type, scroll, navigate and call page-provided WebMCP tools.
 - **Chat with your agent from Chrome's side panel.** Ask your agent to continue in the browser and keep talking to it there, instead of switching back to its window between steps. See [docs/chat.md](docs/chat.md).
+- **Watch and take over without leaving your agent's app.** In Claude Desktop and other apps that support MCP Apps, a live view shows the Chrome tabs your agents use, several at once. Take over to click and type yourself, then hand back. See [docs/live-view.md](docs/live-view.md).
 - **Confirm right where you're looking.** Before the agent submits, sends, buys or deletes something, it can ask you on top of the tab, and your click goes straight back to it. In Chrome, agents cannot click the answer themselves. Works in Chrome, Safari and Firefox; see [docs/asking.md](docs/asking.md).
 - **Share one browser across agents.** Multiple agent processes connect through a shared local bridge, with automatic host failover. The extension lists each agent session with its project, last activity and the browser profiles it used; see [docs/sessions.md](docs/sessions.md).
 - **See what agents did.** An activity log on your device records every call agents make to the browser: which agent, which page, with which parameters and whether it worked. Search or export it if something looks wrong. See [docs/activity-log.md](docs/activity-log.md).
-- **Connect multiple browsers and profiles.** Chrome, Safari and Firefox can connect together; Chromium profiles and instances are addressed separately. Ask your agent to tell your profiles apart and it shows you a few tabs from each, then names them, so "my Work Chrome" just works. Safari supports tabs and windows. Firefox adds tab groups, tab plans, history, sessions, bookmarks, downloads, search and notifications; see [docs/firefox.md](docs/firefox.md). Chrome also supports the Reading List, page control and the chat panel. See [docs/profiles.md](docs/profiles.md).
+- **Connect multiple browsers and profiles.** Chrome, Safari and Firefox can connect together; Chromium profiles and instances are addressed separately. Ask your agent to tell your profiles apart and it shows you a few tabs from each, then names them, so "my Work Chrome" just works. Safari supports tabs and windows. Firefox adds tab groups, tab plans, history, sessions, bookmarks, downloads, search and notifications; see [docs/firefox.md](docs/firefox.md). Chrome also supports the Reading List, page control, the chat panel and the live view. See [docs/profiles.md](docs/profiles.md).
 - **In your language.** The extension's pages follow your browser's language, in every language the Chrome Web Store supports. See [docs/localisation.md](docs/localisation.md).
 - **Choose your agent.** Use Cursor, VS Code, Claude Code or another MCP client. The bridge runs locally. Your chosen agent can receive browser data and act in signed-in pages, so connect only agents you trust. Optional usage analytics can be disabled in extension settings; see the [privacy policy](PRIVACY.md).
 
@@ -45,6 +46,7 @@ Each tool name links to its definition. A full name starts with the browser, so 
 | See your most visited sites and search with your default search engine | [`top_sites_get`](#top_sites_get), [`search_query`](#search_query) |
 | Show you a desktop notification | [`notifications_create`](#notifications_create), [`notifications_clear`](#notifications_clear) |
 | [Ask you to confirm something](docs/asking.md) in the page you are looking at | [`browser_ask_user`](#browser_ask_user) |
+| [Show you its tabs live](docs/live-view.md), and let you take over, in apps that support MCP Apps | [`browser_watch`](#browser_watch) |
 | [Chat with you](docs/chat.md) in the side panel | [`browser_chat_send`](#browser_chat_send), [`browser_chat_receive`](#browser_chat_receive) |
 | Tell your [browsers and profiles](docs/profiles.md) apart by name | [`browser_status`](#browser_status), [`browser_identify_instances`](#browser_identify_instances), [`browser_name_instance`](#browser_name_instance) |
 
@@ -241,6 +243,26 @@ Ask the user to confirm something in the browser, and wait for their answer. The
 | `tabId` | integer, at least 0 | No | The tab to ask in. Defaults to the active tab. |
 | `instance` | string | No | Which instance of this browser, by instanceId from `browser_status` or by name. Only needed when several are connected; later calls stay on the same one. |
 | `timeoutSeconds` | integer, 1 to 600, default `120` | No | How long to wait for an answer before removing the question. |
+
+</details>
+
+### Live view
+
+Only apps that support [MCP Apps](docs/live-view.md) get this tool, so it is not in the count above.
+
+<details>
+<summary>1 tool definition</summary>
+
+#### `browser_watch`
+
+Read-only · In Chrome, calls `tabs.get`, `debugger.attach`, `debugger.sendCommand`
+
+Show the user a live view of the Chrome tabs that agents are using, here in this app. They can watch several tabs at once, open one large, and take over to click and type in it themselves. Call it when the user wants to see or follow what you do in the browser, or when they have to do a step themselves, such as signing in or solving a captcha, without leaving this app. Tabs appear as you use them; pass tabIds to show some right away. The view keeps updating by itself, so call this once and carry on working. While the user has control, your browser tools wait and then report that agents are paused.
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `tabIds` | array of integer, at least 0, at most 6 items | No | Tabs to show right away, as ids from `chrome_tabs_list`. Other tabs appear when an agent uses them. |
+| `instance` | string | No | Which browser instance to use: its instanceId from `browser_status`, or the name the user gave it, such as "Work". Needed when several instances of this browser are connected, such as two profiles or Chrome and Edge. Once given, later calls without it stay on the same instance. |
 
 </details>
 

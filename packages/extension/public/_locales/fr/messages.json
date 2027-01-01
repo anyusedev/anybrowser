@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Ce navigateur est connecté à anyuse. Les agents que vous y approuvez peuvent gérer vos onglets, et lire des pages Web et y agir. Ce qu'ils demandent et ce qu'ils voient passe par le serveur d'anyuse. Se déconnecter arrête tout immédiatement."
+  },
+  "takeOverActive": {
+    "message": "Vous avez le contrôle. Les agents sont en pause."
+  },
+  "takeOverHandBack": {
+    "message": "Rendre le contrôle"
   }
 }

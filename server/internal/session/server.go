@@ -109,7 +109,8 @@ func NewServer(options Options) *Server {
 		offered[tool.Name] = true
 		s.addTool(tool, useBrowser(tool))
 	}
-	s.mcp.AddReceivingMiddleware(s.keepOrder, explainUnknownTools(offered))
+	offerLiveView(s, offered)
+	s.mcp.AddReceivingMiddleware(s.keepOrder, hideLiveView, explainUnknownTools(offered))
 	for _, prompt := range surface.Prompts {
 		s.addPrompt(prompt, surface.ArgumentPlaceholder)
 	}
@@ -143,6 +144,7 @@ func explainUnknownTools(offered map[string]bool) mcp.Middleware {
 func (s *Server) addTool(tool schema.Tool, handle toolHandler) {
 	accepted := parseArguments(tool.InputSchema)
 	s.mcp.AddTool(&mcp.Tool{
+		Meta:        tool.Meta,
 		Name:        tool.Name,
 		Title:       tool.Title,
 		Description: tool.Description,

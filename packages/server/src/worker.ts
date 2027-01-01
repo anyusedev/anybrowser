@@ -57,7 +57,9 @@ export async function runWorker() {
     project = found;
     bridge.agentChanged();
   });
+  const offerLiveView = server.server.oninitialized;
   server.server.oninitialized = () => {
+    offerLiveView?.();
     bridge.agentChanged();
     void refreshProject();
   };

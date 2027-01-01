@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Dieser Browser ist mit anyuse verbunden. Agenten, die Sie dort genehmigen, können Ihre Tabs verwalten sowie Webseiten lesen und bedienen. Was sie anfordern und sehen, läuft über den Server von anyuse. Wenn Sie die Verbindung trennen, endet das sofort."
+  },
+  "takeOverActive": {
+    "message": "Du hast die Kontrolle. Die Agents sind pausiert."
+  },
+  "takeOverHandBack": {
+    "message": "Kontrolle zurückgeben"
   }
 }

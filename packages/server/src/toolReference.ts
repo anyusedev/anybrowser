@@ -13,12 +13,13 @@ import {
   NAME_INSTANCE_TOOL,
   STATUS_TOOL,
   toolOutput,
+  WATCH_TOOL,
   type Browser,
   type Method,
 } from '@anybrowser/protocol';
-import type { surface } from './surface.ts';
+import type { liveSurface, surface } from './surface.ts';
 
-type Surface = Pick<Awaited<ReturnType<typeof surface>>, 'tools' | 'prompts'>;
+type Surface = Pick<Awaited<ReturnType<typeof surface>>, 'tools' | 'prompts'> & { live: Awaited<ReturnType<typeof liveSurface>> };
 type Tool = Surface['tools'][number];
 
 interface Schema {
@@ -112,6 +113,7 @@ const sharedApiCalls: Record<string, Partial<Record<Browser, readonly string[]>>
     safari: ['scripting.executeScript'],
   },
   [CHAT_SEND_TOOL]: { chrome: ['sidePanel.setPanelBehavior', 'sidePanel.open', 'notifications.create', 'notifications.clear'] },
+  [WATCH_TOOL]: { chrome: ['tabs.get', ...DEBUGGER] },
 };
 
 const ownApis = ['storage', 'alarms', 'runtime', 'action'];
@@ -202,6 +204,7 @@ const capabilities: { can: string; methods?: readonly Method[]; shared?: Partial
     can: '[Ask you to confirm something](docs/asking.md) in the page you are looking at',
     shared: { chrome: [ASK_USER_TOOL], firefox: [ASK_USER_TOOL], safari: [ASK_USER_TOOL] },
   },
+  { can: '[Show you its tabs live](docs/live-view.md), and let you take over, in apps that support MCP Apps', shared: { chrome: [WATCH_TOOL] } },
   { can: '[Chat with you](docs/chat.md) in the side panel', shared: { chrome: [CHAT_SEND_TOOL, CHAT_RECEIVE_TOOL] } },
   {
     can: 'Tell your [browsers and profiles](docs/profiles.md) apart by name',
@@ -302,7 +305,7 @@ function differences(browser: Browser, method: Method, chrome: Schema, own: Sche
   return notes;
 }
 
-export function toolReference({ tools, prompts }: Surface) {
+export function toolReference({ tools, prompts, live }: Surface) {
   const toolNamed = (name: string) => {
     const tool = tools.find((candidate) => candidate.name === name);
     if (!tool) throw new Error(`The server has no ${name}.`);
@@ -373,7 +376,7 @@ export function toolReference({ tools, prompts }: Surface) {
     [`#### ${code(tool.name)}`, facts([effect(tool), ...sharedCalls(tool.name)]), prose(tool.description ?? ''), parameters(tool.inputSchema as Schema)].join('\n\n');
 
   const folded = (title: string, covers: string, entries: string[]) =>
-    [`### ${title}`, covers, `<details>\n<summary>${entries.length} tool definitions</summary>`, ...entries, '</details>'].join('\n\n');
+    [`### ${title}`, covers, `<details>\n<summary>${entries.length} tool definition${entries.length === 1 ? '' : 's'}</summary>`, ...entries, '</details>'].join('\n\n');
 
   const counts = columns.map((browser) => `${browserApis[browser].length} for ${browserLabels[browser]}`);
   const instance = (toolNamed('chrome_windows_list').inputSchema as Schema).properties!.instance!;
@@ -393,6 +396,11 @@ export function toolReference({ tools, prompts }: Surface) {
       `Every browser tool also takes the optional string \`instance\`. ${prose(instance.description!)}`,
       `Tools refuse parameters that are not in their definition. Each definition gives the description that agents read, with the Chrome names, and then what differs in the other browsers.`,
       folded('Across browsers', 'See what is connected, tell profiles apart, [ask the user in the page](docs/asking.md) and [chat with them](docs/chat.md).', shared.map(sharedEntry)),
+      folded(
+        'Live view',
+        'Only apps that support [MCP Apps](docs/live-view.md) get this tool, so it is not in the count above.',
+        live.tools.filter(({ name }) => name === WATCH_TOOL).map(sharedEntry),
+      ),
       ...sections.map(({ title, covers, methods: belongs }) => folded(title, covers, methods.filter(belongs).map(browserEntry))),
       '### Prompts',
       table(

@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Nakakonekta ang browser na ito sa anyuse. Mapapamahalaan ng mga agent na inaprubahan mo roon ang iyong mga tab, at makakabasa at makakakilos sila sa mga web page. Dumadaan sa server ng anyuse ang hinihiling at nakikita nila. Agad itong hihinto kapag nagdiskonekta ka."
+  },
+  "takeOverActive": {
+    "message": "Ikaw ang may kontrol. Naka-pause ang mga agent."
+  },
+  "takeOverHandBack": {
+    "message": "Ibalik ang kontrol"
   }
 }

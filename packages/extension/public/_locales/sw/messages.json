@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Kivinjari hiki kimeunganishwa kwenye anyuse. Mawakala unaowaidhinisha huko wanaweza kudhibiti vichupo vyako, na kusoma na kutenda kwenye kurasa za wavuti. Wanachoomba na wanachoona hupitia kwenye seva ya anyuse. Kutenganisha husimamisha hili mara moja."
+  },
+  "takeOverActive": {
+    "message": "Wewe ndiye unayedhibiti. Mawakala wamesitishwa."
+  },
+  "takeOverHandBack": {
+    "message": "Rudisha udhibiti"
   }
 }

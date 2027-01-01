@@ -439,5 +439,11 @@
   },
   "anyusePrivacy": {
     "message": "Acest browser este conectat la anyuse. Agenții pe care îi aprobați acolo vă pot gestiona filele și pot citi pagini web și acționa în ele. Ceea ce cer și văd trece prin serverul anyuse. Deconectarea oprește imediat acest lucru."
+  },
+  "takeOverActive": {
+    "message": "Dețineți controlul. Agenții sunt în pauză."
+  },
+  "takeOverHandBack": {
+    "message": "Redați controlul"
   }
 }

@@ -4,6 +4,8 @@ import WebSocket, { WebSocketServer } from 'ws';
 import {
   browsers,
   CHAT_PEEK_METHOD,
+  isLiveMethod,
+  LIVE_WATCH_METHOD,
   CHAT_RECEIVE_METHOD,
   CHAT_SEND_METHOD,
   chooseSubprotocol,
@@ -100,7 +102,7 @@ const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const sameInstance = (a: AgentInstanceUse, b: AgentInstanceUse) => a.browser === b.browser && a.instanceId === b.instanceId;
 const instanceKey = (instance: { browser: string; instanceId?: string }) => `${instance.browser}:${instance.instanceId ?? ''}`;
 const isRetryable = (method: string) =>
-  method === CHAT_RECEIVE_METHOD || method === CHAT_PEEK_METHOD || (method in toolDefinitions && toolDefinitions[method as Method].readOnly);
+  method === CHAT_RECEIVE_METHOD || method === CHAT_PEEK_METHOD || method === LIVE_WATCH_METHOD || (method in toolDefinitions && toolDefinitions[method as Method].readOnly);
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
 const bytesOf = (raw: WebSocket.RawData) => (Array.isArray(raw) ? Buffer.concat(raw) : new Uint8Array(raw));
 const browserWaitOf = (params: unknown) => {
@@ -325,7 +327,7 @@ export class ExtensionBridge {
   }
 
   private recordActivity(agent: AgentInfo | null, browser: string, method: string, hello: HelloMessage | undefined) {
-    if (agent?.sessionId === undefined || method === CHAT_PEEK_METHOD) return;
+    if (agent?.sessionId === undefined || method === CHAT_PEEK_METHOD || isLiveMethod(method)) return;
     const previous = this.activity.get(agent.sessionId);
     const use: AgentInstanceUse = {
       browser,

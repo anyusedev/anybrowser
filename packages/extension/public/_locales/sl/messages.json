@@ -451,5 +451,11 @@
   },
   "anyusePrivacy": {
     "message": "Ta brskalnik je povezan s storitvijo anyuse. Agenti, ki jih tam odobrite, lahko upravljajo vaše zavihke ter berejo spletne strani in na njih izvajajo dejanja. Kar zahtevajo in vidijo, gre prek strežnika anyuse. Prekinitev povezave to takoj ustavi."
+  },
+  "takeOverActive": {
+    "message": "Nadzor imate vi. Agenti so začasno ustavljeni."
+  },
+  "takeOverHandBack": {
+    "message": "Vrni nadzor"
   }
 }

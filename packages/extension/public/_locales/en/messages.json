@@ -570,5 +570,13 @@
   "anyusePrivacy": {
     "message": "This browser is connected to anyuse. Agents you approve there can manage your tabs, and read and act in web pages. What they ask for and see passes through anyuse's server. Disconnecting stops this at once.",
     "description": "Privacy section of the setup page, while connected to anyuse."
+  },
+  "takeOverActive": {
+    "message": "You have control. Agents are paused.",
+    "description": "Banner in the side panel and title of the toolbar button while the user operates the browser from the live view."
+  },
+  "takeOverHandBack": {
+    "message": "Hand back",
+    "description": "Button that ends the user's control, so that agents can continue."
   }
 }

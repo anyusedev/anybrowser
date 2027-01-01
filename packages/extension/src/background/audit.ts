@@ -3,6 +3,8 @@ import {
   ASK_WAIT_METHOD,
   CHAT_PEEK_METHOD,
   CHAT_RECEIVE_METHOD,
+  LIVE_INPUT_METHOD,
+  LIVE_WATCH_METHOD,
   type AgentInfo,
 } from '@anybrowser/protocol';
 
@@ -97,6 +99,7 @@ export function withoutTypedText(method: string, params: unknown): unknown {
   if (method === 'page.type' && 'text' in fields) return { ...fields, text: hiddenText(fields.text) };
   if (method === 'page.pressKey' && typeof fields.key === 'string' && [...fields.key].length === 1) return { ...fields, key: hiddenText(fields.key) };
   if (method === 'cdp.send' && TYPING_COMMANDS.has(String(fields.method))) return { ...fields, params: hiddenText(fieldsOf(fields.params).text) };
+  if (method === LIVE_INPUT_METHOD) return { tabId: fields.tabId, events: listOf(fields.events).length };
   return params;
 }
 
@@ -151,6 +154,8 @@ const POLLS: Record<string, (result: Fields) => boolean> = {
   [ASK_WAIT_METHOD]: ({ answer }) => answer !== 'pending',
   [CHAT_RECEIVE_METHOD]: ({ messages }) => listOf(messages).length > 0,
   [CHAT_PEEK_METHOD]: () => false,
+  [LIVE_WATCH_METHOD]: () => false,
+  [LIVE_INPUT_METHOD]: () => false,
 };
 
 export class AuditLog {

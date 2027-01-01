@@ -427,5 +427,11 @@
   },
   "anyusePrivacy": {
     "message": "Tämä selain on yhdistetty anyuseen. Siellä hyväksymäsi agentit voivat hallita välilehtiäsi sekä lukea verkkosivuja ja toimia niillä. Se, mitä ne pyytävät ja näkevät, kulkee anyusen palvelimen kautta. Yhteyden katkaiseminen lopettaa tämän heti."
+  },
+  "takeOverActive": {
+    "message": "Ohjaus on sinulla. Agentit on keskeytetty."
+  },
+  "takeOverHandBack": {
+    "message": "Palauta ohjaus"
   }
 }
