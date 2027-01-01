@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Objavite novu verziju dok radite nešto drugo",
+      "subline": "Vaš agent ispunjava obrazac na web-lokaciji na kojoj ste prijavljeni i donosi vam karticu kad treba vaš pristanak."
+    },
     "tabs": {
       "headline": "Neka AI agent pospremi vaše kartice",
       "subline": "Pregledajte plan grupiranja, primijenite ga u jednom koraku i poništite ako se predomislite."
     },
-    "pages": {
-      "headline": "Vaš agent radi na stvarnim web-stranicama",
-      "subline": "Čita stranicu, ispunjava obrasce i klikće gumbe u pregledniku koji već koristite."
-    },
-    "profiles": {
-      "headline": "Dajte nazive profilima preglednika",
-      "subline": "Zatražite preglednik Posao i vaš agent odabire pravi Chrome profil."
-    },
-    "setup": {
-      "headline": "Povežite agenta kojeg već koristite",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop ili bilo koji agent kompatibilan s MCP-om. Sve radi na vašem računalu."
+    "agents": {
+      "headline": "Zaposlite više agenata odjednom",
+      "subline": "Svakom dajte njegov zadatak. Svi rade istodobno u pregledniku koji već koristite."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Brza tjestenina za radne dane", "Pečeno povrće iz pećnice"]
     }
   },
-  "booking": {
-    "prompt": "Rezerviraj večeras stol za 4 osobe u restoranu Casa Azul na ime Ada Lovelace.",
-    "reply": "Gotovo. Restoran Casa Azul potvrdio je stol za 4 osobe na ime Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervirajte stol",
-    "name": "Ime",
-    "guests": "Broj osoba",
-    "when": "Kada",
-    "tonight": "Večeras, 19:30",
-    "submit": "Rezerviraj stol",
-    "confirmation": "Stol za {guests} osobe rezerviran je na ime {name}. Vidimo se večeras!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Ovaj Chrome profil je za posao. Nazovi ga Posao.",
-    "reply": "Gotovo. Kada zatražite preglednik Posao, koristit ću ovaj profil.",
-    "name": "Posao"
+  "release": {
+    "prompt": "Objavi verziju 2.0 aplikacije Pocket Garden. Pitaj me prije objave.",
+    "reply": "Gotovo. Pocket Garden 2.0 je objavljen.",
+    "whatsNew": "Što je novo",
+    "notes": "Podsjetnici za zalijevanje",
+    "privacy": "Ne prikuplja osobne podatke",
+    "publish": "Objavi",
+    "live": "Pocket Garden 2.0 je objavljen"
   },
   "video": {
     "tagline": "Neka vaš AI agent koristi preglednik koji već koristite.",

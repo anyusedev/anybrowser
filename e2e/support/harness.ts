@@ -229,11 +229,12 @@ export function testBridge(): Promise<TestBridge> {
 export interface ServerProcess {
   entry: string;
   env?: Record<string, string>;
+  cwd?: string;
 }
 
 export const withoutInstanceLine = (content: ToolContent[]) => content.filter(({ text }) => !text?.startsWith('Browser instance: '));
 
-const serverUnderTest: ServerProcess = {
+export const serverUnderTest: ServerProcess = {
   entry: SERVER_ENTRY,
   ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
 };
@@ -245,6 +246,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
     command: process.execPath,
     args: [server.entry],
     env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
+    cwd: server.cwd,
     stderr: 'ignore',
   });
   await client.connect(transport);

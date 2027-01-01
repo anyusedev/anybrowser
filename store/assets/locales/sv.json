@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Släpp en ny version medan du gör något annat",
+      "subline": "Din agent fyller i formuläret på en webbplats där du är inloggad och visar dig fliken när den behöver ditt ja."
+    },
     "tabs": {
       "headline": "Låt din AI-agent städa bland dina flikar",
       "subline": "Förhandsgranska en grupperingsplan, tillämpa den i ett steg och ångra den om du ändrar dig."
     },
-    "pages": {
-      "headline": "Din agent arbetar på riktiga webbsidor",
-      "subline": "Den läser sidan, fyller i formulär och klickar på knappar i webbläsaren du redan använder."
-    },
-    "profiles": {
-      "headline": "Namnge dina webbläsarprofiler",
-      "subline": "Be om webbläsaren Jobb så väljer din agent rätt Chrome-profil."
-    },
-    "setup": {
-      "headline": "Anslut agenten du redan använder",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop eller valfri MCP-klient. Allt körs på din dator."
+    "agents": {
+      "headline": "Sätt flera agenter i arbete samtidigt",
+      "subline": "Ge var och en en egen uppgift. Alla arbetar samtidigt i webbläsaren du redan använder."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Enkel vardagspasta", "Ugnsrostade grönsaker i långpanna"]
     }
   },
-  "booking": {
-    "prompt": "Boka ett bord för 4 på Casa Azul i kväll i namnet Ada Lovelace.",
-    "reply": "Klart. Casa Azul har bekräftat ett bord för 4 i namnet Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Boka bord",
-    "name": "Namn",
-    "guests": "Antal gäster",
-    "when": "När",
-    "tonight": "I kväll, 19.30",
-    "submit": "Boka bord",
-    "confirmation": "Bord för {guests} bokat i namnet {name}. Välkommen i kväll!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Den här Chrome-profilen är för jobbet. Kalla den Jobb.",
-    "reply": "Klart. När du ber om webbläsaren Jobb använder jag den här profilen.",
-    "name": "Jobb"
+  "release": {
+    "prompt": "Publicera version 2.0 av Pocket Garden. Fråga mig innan den släpps.",
+    "reply": "Klart. Pocket Garden 2.0 är släppt.",
+    "whatsNew": "Nyheter",
+    "notes": "Påminnelser om vattning",
+    "privacy": "Samlar inte in personuppgifter",
+    "publish": "Publicera",
+    "live": "Pocket Garden 2.0 är släppt"
   },
   "video": {
     "tagline": "Låt din AI-agent använda webbläsaren du redan använder.",

@@ -126,6 +126,8 @@ The extension is not on addons.mozilla.org yet. Before the first submission, dec
 
 The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to each GitHub release. That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
 
+The screenshots and video for the listing are in [`store/listing/firefox/`](../store/listing/firefox); see [Store assets](store-assets.md).
+
 ### Release order
 
 An MCP server from before Firefox support refuses the extension's connection, because it does not accept the `moz-extension://` origin. So for the first Firefox release only, publish the npm package before the Firefox extension reaches users. After that, the two can be released in any order, as [npm-publishing.md](npm-publishing.md#release-order) describes.

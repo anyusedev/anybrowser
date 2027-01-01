@@ -1,200 +1,93 @@
-import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL } from '../../packages/protocol/src/tools.ts';
 import type { Page } from 'playwright';
-import { refOf, type Harness, type Tab, type TabGroup } from '../../e2e/support/harness.ts';
-import type { DemoSite } from './demo.ts';
-import { FULL_WINDOW, popupBody, PRODUCT_NAME, scaled, screenshotBody, SIDE_WINDOW, tabGroupsBody, tabListBody, type ChatMessage, type Size, type Stage } from './frame.ts';
-import { fill, topics, type Locale, type SceneName, type Topic } from './locale.ts';
+import { ASK_USER_TOOL } from '../../packages/protocol/src/ask.ts';
+import { refOf, type Tab } from '../../e2e/support/harness.ts';
+import { RELEASE_TITLE, RELEASE_URL, shownAddress } from './demo.ts';
+import { BESIDE_TABS, PAGE_BESIDE_TABS, pageBody, tabsBody, type ChatMessage, type Point, type Stage, type Tone } from './frame.ts';
+import { textDirection, type Locale, type SceneName } from './locale.ts';
+import { ANSWERED, call, capturePage, captureQuestion, closeDemoTabs, groupTabs, openTabs, pageAt, rowsOf, steadyScreenshot, toolMessage, workAtOnce, type Session } from './session.ts';
 
-export interface SceneContext {
-  harness: Harness;
-  demo: DemoSite;
-  locale: Locale;
-}
+export type SceneCapture = (session: Session) => Promise<Stage>;
 
-export type SceneCapture = (context: SceneContext) => Promise<Stage>;
-
-const PROFILE_CARD_VIEWPORT = 560;
-const PROFILE_CARD_SCALE = 1.2;
-const WELCOME_PAGE_SCALE = 0.8;
-export const TOPIC_COLORS: Record<Topic, string> = { travel: 'blue', work: 'purple', recipes: 'orange' };
-
-const extensionUrl = ({ harness }: SceneContext, path: string) => `chrome-extension://${harness.extensionId}/${path}`;
+export const SCENE_TONES: Record<SceneName, Tone> = { release: 'clay', tabs: 'green', agents: 'ocean' };
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const snapshotLine = (snapshot: string, pattern: RegExp) =>
-  snapshot
-    .split('\n')
-    .find((line) => pattern.test(line))!
-    .replace(/\s*\[ref=e\d+\]/, '')
-    .replace(/^[\s-]+/, '');
+const LABEL_ROOM = 16;
 
-async function closeDemoTabs(context: SceneContext) {
-  const tabs = await context.harness.agent.call<Tab[]>('chrome_tabs_list');
-  const ours = tabs.filter((tab) => tab.url.startsWith(context.demo.url('/')));
-  if (ours.length) await context.harness.agent.call('chrome_tabs_close', { tabIds: ours.map((tab) => tab.id) });
+const readsRightToLeft = (locale: Locale) => textDirection(locale.languageTag) === 'rtl';
+
+const besideTabs = (locale: Locale, { x, y }: Point): Point => ({ x: Math.round(x + (readsRightToLeft(locale) ? 0 : BESIDE_TABS.x)), y: Math.round(y) });
+
+async function pointOn(page: Page, selector: string, locale: Locale, across: number): Promise<Point> {
+  const box = (await page.locator(selector).boundingBox())!;
+  const fromLeft = readsRightToLeft(locale) ? 1 - across : across;
+  return besideTabs(locale, { x: box.x + box.width * fromLeft, y: box.y + box.height * 0.6 });
 }
 
-async function capturePage(context: SceneContext, url: string, size: Size, ready: string) {
-  const page = await context.harness.context.newPage();
-  try {
-    await page.setViewportSize(size);
-    await page.goto(url);
-    await page.waitForSelector(ready);
-    return await page.screenshot();
-  } finally {
-    await page.close();
-  }
-}
+async function release(session: Session): Promise<Stage> {
+  const { locale } = session;
+  const text = locale.strings.release;
+  const reading = { topic: 'recipes' as const, index: 0 };
+  const readingUrl = session.demo.tabUrl(reading.topic, reading.index);
+  const opened = await openTabs(session, [reading, { topic: 'travel', index: 0 }, { topic: 'work', index: 2 }]);
+  const readingTab = [...opened.keys()][0]!;
+  await call(session, 'tabs_update', { tabId: readingTab, active: true });
+  const readingPage = pageBody(await capturePage(session, readingUrl, PAGE_BESIDE_TABS), PAGE_BESIDE_TABS);
 
-async function tabs(context: SceneContext) {
-  const { harness, demo, locale } = context;
-  const text = locale.strings.tabs;
-  const longest = Math.max(...topics.map((topic) => text.pages[topic].length));
-  const order = Array.from({ length: longest }, (_, index) => topics.map((topic) => ({ topic, index }))).flat();
-  const opened = new Map<number, Topic>();
-  for (const { topic, index } of order.filter(({ topic, index }) => index < text.pages[topic].length)) {
-    const tab = await harness.agent.call<Tab>('chrome_tabs_create', { url: demo.url(demo.tabPath(topic, index)), active: false });
-    opened.set(tab.id, topic);
-  }
-  const openedTitles = new Map((await harness.agent.call<Tab[]>('chrome_tabs_list')).map((tab) => [tab.id, tab.title]));
-  const before = tabListBody([...opened.keys()].map((id) => openedTitles.get(id)!));
-
-  const plan = topics.map((topic) => ({
-    title: text.groups[topic],
-    color: TOPIC_COLORS[topic],
-    tabIds: [...opened].filter(([, owner]) => owner === topic).map(([id]) => id),
-  }));
-  await harness.agent.call('chrome_plan_apply', { groups: plan });
-
-  const groups = await harness.agent.call<TabGroup[]>('chrome_tab_groups_list');
-  const titles = new Map((await harness.agent.call<Tab[]>('chrome_tabs_list')).map((tab) => [tab.id, tab.title]));
-  const views = plan.map(({ title }) => {
-    const group = groups.find((candidate) => candidate.title === title)!;
-    return { title: group.title, color: group.color, tabs: group.tabIds.map((id) => titles.get(id)!) };
-  });
-  await closeDemoTabs(context);
-
-  const messages: ChatMessage[] = [
-    { kind: 'user', text: text.prompt },
-    { kind: 'tool', name: 'chrome_tabs_list' },
-    { kind: 'tool', name: 'chrome_plan_apply', detail: views.map((view) => view.title).join(' · ') },
-    { kind: 'agent', text: fill(text.reply, { tabs: opened.size, groups: views.length }) },
-  ];
-  return {
-    messages,
-    window: {
-      size: SIDE_WINDOW,
-      states: [
-        { step: 0, body: before },
-        { step: 2, body: tabGroupsBody(views) },
-      ],
-    },
+  const tab = await call<Tab>(session, 'tabs_create', { url: RELEASE_URL, active: false });
+  const page = await pageAt(session, RELEASE_URL);
+  await page.setViewportSize(PAGE_BESIDE_TABS);
+  const rows = async (active: number) => {
+    const others = await rowsOf(session, opened, active);
+    return [...others.values(), { id: String(tab.id), title: RELEASE_TITLE, color: 'green', active: active === tab.id }];
   };
-}
+  const elsewhere = { address: shownAddress(readingUrl) };
+  const atWork = await rows(readingTab);
+  const before = atWork.slice(0, -1);
 
-async function tabPage({ harness }: SceneContext, url: string) {
-  for (let attempt = 0; attempt < 100; attempt += 1) {
-    const page = harness.context.pages().find((candidate) => candidate.url() === url);
-    if (page) {
-      await page.waitForLoadState();
-      return page;
-    }
-    await new Promise((done) => setTimeout(done, 100));
-  }
-  throw new Error(`The tab for ${url} did not open.`);
-}
-
-async function pageScreenshot(page: Page) {
-  await page.evaluate(() => document.fonts.ready);
-  return screenshotBody(await page.screenshot({ caret: 'initial' }), SIDE_WINDOW);
-}
-
-async function pages(context: SceneContext) {
-  const { harness, demo, locale } = context;
-  const text = locale.strings.booking;
-  const url = demo.url('/booking');
-  const tab = await harness.agent.call<Tab>('chrome_tabs_create', { url });
-  const page = await tabPage(context, url);
-  await page.setViewportSize(SIDE_WINDOW);
-
-  const snapshot = await harness.agent.text('chrome_page_snapshot', { tabId: tab.id });
-  const fields = [
-    { pattern: new RegExp(`textbox "${escapeRegExp(text.name)}"`), value: text.guestName },
-    { pattern: new RegExp(`spinbutton "${escapeRegExp(text.guests)}"`), value: '4' },
-  ];
-  const submit = new RegExp(`button "${escapeRegExp(text.submit)}"`);
+  const snapshot = await session.agent.text('chrome_page_snapshot', { tabId: tab.id });
+  const ref = (role: string, name: string) => refOf(snapshot, new RegExp(`${role} "${escapeRegExp(name)}"`));
+  await call(session, 'page_type', { tabId: tab.id, ref: ref('textbox', text.whatsNew), text: text.notes });
+  await call(session, 'page_click', { tabId: tab.id, ref: ref('checkbox', text.privacy) });
+  if (!(await page.locator('#privacy').isChecked())) throw new Error('The agent did not tick the privacy box.');
 
   const messages: ChatMessage[] = [
     { kind: 'user', text: text.prompt },
-    { kind: 'tool', name: 'chrome_page_snapshot', detail: text.restaurant },
-  ];
-  const states = [{ step: 0, body: await pageScreenshot(page) }];
-  for (const field of fields) {
-    await harness.agent.call('chrome_page_type', { tabId: tab.id, ref: refOf(snapshot, field.pattern), text: field.value });
-    messages.push({ kind: 'tool', name: 'chrome_page_type', detail: `${snapshotLine(snapshot, field.pattern)} ← "${field.value}"` });
-    states.push({ step: messages.length - 1, body: await pageScreenshot(page) });
-  }
-  await harness.agent.call('chrome_page_click', { tabId: tab.id, ref: refOf(snapshot, submit) });
-  messages.push({ kind: 'tool', name: 'chrome_page_click', detail: snapshotLine(snapshot, submit) });
-  await page.waitForSelector('#confirmation:not([hidden])');
-  states.push({ step: messages.length - 1, body: await pageScreenshot(page) });
-  messages.push({ kind: 'agent', text: text.reply });
-  await closeDemoTabs(context);
-
-  return { messages, window: { title: text.restaurant, size: SIDE_WINDOW, states } };
-}
-
-async function profileCard(context: SceneContext, name: string) {
-  const page = await context.harness.context.newPage();
-  try {
-    await page.setViewportSize({ width: PROFILE_CARD_VIEWPORT, height: 800 });
-    await page.goto(extensionUrl(context, 'src/welcome/index.html'));
-    await page.waitForSelector('#status[data-state="connected"] ~ #agents li');
-    await page.waitForFunction((expected) => (document.getElementById('instance-name') as HTMLInputElement | null)?.value === expected, name);
-    const connection = page.locator('section.connection');
-    const box = (await connection.boundingBox())!;
-    return { png: await connection.screenshot(), size: { width: Math.ceil(box.width), height: Math.ceil(box.height) } };
-  } finally {
-    await page.close();
-  }
-}
-
-async function profiles(context: SceneContext) {
-  const { harness, locale } = context;
-  const text = locale.strings.profiles;
-  const unnamed = await profileCard(context, '');
-  const { instances } = await harness.agent.call<{ instances: Array<{ instanceId: string }> }>(IDENTIFY_INSTANCES_TOOL, { sampleSize: 5 });
-  const instance = instances[0]!.instanceId;
-  await harness.agent.call(NAME_INSTANCE_TOOL, { browser: 'chrome', instance, name: text.name });
-  const named = await profileCard(context, text.name);
-
-  const messages: ChatMessage[] = [
-    { kind: 'user', text: text.prompt },
-    { kind: 'tool', name: IDENTIFY_INSTANCES_TOOL },
-    { kind: 'tool', name: NAME_INSTANCE_TOOL, detail: `"${text.name}"` },
+    toolMessage(session, 'tabs_create', RELEASE_TITLE),
+    toolMessage(session, 'page_type', `"${text.whatsNew}" ← "${text.notes}"`),
+    toolMessage(session, 'page_click', `"${text.privacy}"`),
+    { kind: 'tool', name: ASK_USER_TOOL, detail: text.publish },
+    toolMessage(session, 'page_click', `"${text.publish}"`),
     { kind: 'agent', text: text.reply },
   ];
-  const body = (card: { png: Buffer; size: Size }) => popupBody(card.png, scaled(card.size, PROFILE_CARD_SCALE));
+  const [opening, asking, publishing] = [1, 4, 5];
+
+  const question = { title: RELEASE_TITLE, message: `${text.whatsNew}: ${text.notes}\n✓ ${text.privacy}`, confirmLabel: text.publish };
+  const { asked, answered, button } = await captureQuestion(session, page, tab.id, question);
+  const inFront = await rows(tab.id);
+  const submit = await pointOn(page, 'button', locale, 0.8);
+  const front = (step: number, png: Buffer) => ({ step, address: shownAddress(RELEASE_URL), body: tabsBody([{ tabs: inFront }], pageBody(png, PAGE_BESIDE_TABS)) });
+  await call(session, 'page_click', { tabId: tab.id, ref: ref('button', text.publish) });
+  await page.waitForSelector('#live:not([hidden])');
+  const live = await steadyScreenshot(page);
+  await closeDemoTabs(session);
   return {
     messages,
     window: {
-      title: PRODUCT_NAME,
-      size: SIDE_WINDOW,
       states: [
-        { step: 0, body: body(unnamed) },
-        { step: 2, body: body(named) },
+        { step: 0, ...elsewhere, body: tabsBody([{ tabs: before }], readingPage) },
+        { step: opening, ...elsewhere, body: tabsBody([{ tabs: atWork }], readingPage) },
+        front(asking, asked),
+        front(asking + ANSWERED.shown, answered),
+        front(publishing, live),
       ],
     },
+    pointers: [
+      { who: 'you', points: [{ step: asking + ANSWERED.click, click: true, ...besideTabs(locale, { x: button.x - LABEL_ROOM, y: button.y }) }] },
+      { who: 'agent', points: [{ step: publishing, click: true, ...submit }] },
+    ],
+    stillStep: asking + ANSWERED.click,
   };
 }
 
-async function setup(context: SceneContext) {
-  const viewport = scaled(FULL_WINDOW, 1 / WELCOME_PAGE_SCALE);
-  const png = await capturePage(context, extensionUrl(context, 'src/welcome/index.html'), viewport, '#status[data-state="connected"] ~ #agents li');
-  return { messages: [], window: { title: PRODUCT_NAME, size: FULL_WINDOW, states: [{ step: 0, body: screenshotBody(png, FULL_WINDOW) }] } };
-}
-
-export const scenes: Record<SceneName, SceneCapture> = { tabs, pages, profiles, setup };
-
-export const captureOrder: SceneName[] = ['profiles', 'setup', 'tabs', 'pages'];
+export const scenes: Record<SceneName, SceneCapture> = { release, tabs: groupTabs, agents: workAtOnce };

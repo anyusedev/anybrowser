@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Izdodiet jaunu versiju, kamēr darāt ko citu",
+      "subline": "Jūsu aģents aizpilda veidlapu vietnē, kurā esat pierakstījies, un parāda jums cilni, kad vajadzīga jūsu piekrišana."
+    },
     "tabs": {
       "headline": "Ļaujiet MI aģentam sakārtot jūsu cilnes",
       "subline": "Apskatiet grupēšanas plānu, lietojiet to vienā solī un atsauciet, ja pārdomājat."
     },
-    "pages": {
-      "headline": "Jūsu aģents strādā īstās tīmekļa lapās",
-      "subline": "Tas lasa lapu, aizpilda veidlapas un noklikšķina uz pogām pārlūkprogrammā, ko jau izmantojat."
-    },
-    "profiles": {
-      "headline": "Nosauciet savus pārlūkprogrammas profilus",
-      "subline": "Palūdziet pārlūkprogrammu Darbs, un aģents izvēlēsies pareizo Chrome profilu."
-    },
-    "setup": {
-      "headline": "Pievienojiet aģentu, ko jau izmantojat",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop vai jebkurš MCP klients. Viss darbojas jūsu datorā."
+    "agents": {
+      "headline": "Nodarbiniet vairākus aģentus vienlaikus",
+      "subline": "Dodiet katram savu uzdevumu. Visi strādā vienlaikus pārlūkprogrammā, ko jau izmantojat."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Ātri makaroni darba dienas vakaram", "Cepeškrāsnī cepti dārzeņi"]
     }
   },
-  "booking": {
-    "prompt": "Rezervē šovakar galdiņu 4 personām restorānā Casa Azul uz vārda Ada Lovelace.",
-    "reply": "Gatavs. Casa Azul apstiprināja galdiņu 4 personām uz vārda Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervēt galdiņu",
-    "name": "Vārds",
-    "guests": "Viesi",
-    "when": "Kad",
-    "tonight": "Šovakar, 19:30",
-    "submit": "Rezervēt",
-    "confirmation": "Galdiņš {guests} personām rezervēts uz vārda {name}. Tiekamies šovakar!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Šis Chrome profils ir darbam. Dod tam nosaukumu Darbs.",
-    "reply": "Gatavs. Kad lūgsiet pārlūkprogrammu Darbs, izmantošu šo profilu.",
-    "name": "Darbs"
+  "release": {
+    "prompt": "Publicē Pocket Garden versiju 2.0. Pajautā man, pirms tā tiek publicēta.",
+    "reply": "Gatavs. Pocket Garden 2.0 ir publicēta.",
+    "whatsNew": "Jaunumi",
+    "notes": "Laistīšanas atgādinājumi",
+    "privacy": "Nevāc personas datus",
+    "publish": "Publicēt",
+    "live": "Pocket Garden 2.0 ir publicēta"
   },
   "video": {
     "tagline": "Ļaujiet MI aģentam strādāt jūsu ierastajā pārlūkprogrammā.",
