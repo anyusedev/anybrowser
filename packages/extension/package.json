@@ -15,6 +15,7 @@
     "icons": "node scripts/render-icons.mjs"
   },
   "dependencies": {
+    "@anybrowser/integrations": "*",
     "@anybrowser/protocol": "*",
     "zod": "^4.6.7"
   },

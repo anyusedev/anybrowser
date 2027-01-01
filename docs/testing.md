@@ -71,7 +71,7 @@ Some behaviour is covered only by unit tests, because the end-to-end harness can
 - **Handing the bridge over to a newer server version.** Every server in a run is the same build. `bridge.test.ts` covers it, and `e2e/compatibility/servers.test.ts` does it with the released server.
 - **An extension older than the server.** `bridge.test.ts` and `outdated.test.ts` cover the messages. The [compatibility tests](compatibility.md) run the whole suite with the released extension.
 
-`npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`packages/server/mcpb-dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. `npm run test:e2e:all` builds once and runs both, as the Vitest projects `npm` and `mcpb` in `vitest.e2e.config.ts`. Set `E2E_SERVER_ENTRY` with `--project npm` to point the suite at any other server entry.
+`npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`integrations/claude-desktop/dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. `npm run test:e2e:all` builds once and runs both, as the Vitest projects `npm` and `mcpb` in `vitest.e2e.config.ts`. Set `E2E_SERVER_ENTRY` with `--project npm` to point the suite at any other server entry.
 
 ### Bridge port
 

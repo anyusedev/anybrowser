@@ -2,10 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SERVER_NAME, SERVER_PACKAGE, STATUS_TOOL } from '@anybrowser/protocol';
-import { MIN_NODE_VERSION, launch } from '../packages/extension/src/welcome/install.ts';
+import { MIN_NODE_VERSION, launch } from '../launch.ts';
 
-const repoDir = join(import.meta.dirname, '..');
-const pluginDir = join(repoDir, 'plugins/claude');
+const pluginDir = join(import.meta.dirname, 'plugin');
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 
 describe('Claude plugin', () => {
