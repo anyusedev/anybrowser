@@ -1,10 +1,6 @@
 package wire
 
-import (
-	"slices"
-
-	"github.com/anyusedev/anybrowser/server/internal/schema"
-)
+import "github.com/anyusedev/anybrowser/server/internal/schema"
 
 type Frame struct {
 	Data   []byte
@@ -14,16 +10,12 @@ type Frame struct {
 type Codec interface {
 	Encode(ServerMessage) (Frame, error)
 	Decode(Frame) (ExtensionMessage, bool)
+	Forget(id string)
 }
 
-func ChooseSubprotocol(offered []string) string {
+func Subprotocols() []string {
 	manifest := schema.Load()
-	for _, subprotocol := range []string{manifest.ProtobufSubprotocol, manifest.JSONSubprotocol} {
-		if slices.Contains(offered, subprotocol) {
-			return subprotocol
-		}
-	}
-	return ""
+	return []string{manifest.ProtobufSubprotocol, manifest.JSONSubprotocol}
 }
 
 func NewCodec(subprotocol string) Codec {
