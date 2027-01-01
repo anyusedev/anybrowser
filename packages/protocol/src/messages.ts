@@ -10,6 +10,7 @@ export const helloMessage = z.object({
   instanceId: z.string().optional(),
   label: z.string().optional(),
   name: z.string().optional(),
+  services: z.array(z.string()).optional(),
 });
 
 export const agentProject = z.object({ name: z.string(), path: z.string() });

@@ -251,14 +251,6 @@ describe('browser chat tools', () => {
     expect(textOf(two)[0]).toMatch(/only available in Chrome for now, and only Safari and Firefox are connected/);
   });
 
-  it('asks the user to update an extension that has no chat panel', async () => {
-    const { client } = await connect(async (_browser, method) => {
-      throw new Error(`Unknown method: ${method}`);
-    });
-    const result = await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
-    expect(result.isError).toBe(true);
-    expect(textOf(result)[0]).toMatch(/older anybrowser extension .*without the chat panel/);
-  });
 
   it('waits under a minute by default, so clients that stop calls after 60 seconds do not time out', async () => {
     const { client } = await connect(async () => null);

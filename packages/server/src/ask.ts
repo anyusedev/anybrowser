@@ -11,12 +11,12 @@ import {
   browserLabels,
   listOf,
   CHAT_SEND_TOOL,
-  EXTENSION_LABEL,
   MAX_ASK_LABEL_LENGTH,
   MAX_ASK_MESSAGE_LENGTH,
   MAX_ASK_TITLE_LENGTH,
   MAX_ASK_WAIT_MS,
   STATUS_TOOL,
+  strictInput,
   type AskAnswer,
   type AskTab,
 } from '@anybrowser/protocol';
@@ -36,8 +36,6 @@ interface Extra {
 }
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
-
-const OUTDATED_EXTENSION = `This browser runs an older ${EXTENSION_LABEL} that cannot show questions in pages. Ask the user to update the extension, and ask in your own window meanwhile.`;
 
 export const nextSteps: Record<Outcome, string> = {
   confirmed: 'The user confirmed. Go ahead.',
@@ -65,7 +63,7 @@ export class BrowserAsk {
   ): Promise<{ answer: Outcome; tab: AskTab; elapsedMs: number; next: string }> {
     await this.bridge.ready(browser);
     const selected = this.selector.select(browser, instance);
-    const call = (method: string, params: unknown) => this.call(browser, selected.instance, method, params);
+    const call = (method: string, params: unknown) => this.bridge.request(browser, method, params, undefined, selected.instance);
     const started = Date.now();
     const shown = askShown.parse(await call(ASK_SHOW_METHOD, question));
     const deadline = started + timeoutSeconds * 1000;
@@ -93,15 +91,6 @@ export class BrowserAsk {
     await extra
       .sendNotification({ method: 'notifications/progress', params: { progressToken, progress, message: 'Waiting for the user to answer in the browser' } })
       .catch(() => undefined);
-  }
-
-  private async call(browser: string, instance: string | undefined, method: string, params: unknown): Promise<unknown> {
-    try {
-      return await this.bridge.request(browser, method, params, undefined, instance);
-    } catch (err) {
-      if (errorMessage(err).includes(`Unknown method: ${method}`)) throw new Error(OUTDATED_EXTENSION);
-      throw err;
-    }
   }
 }
 
@@ -132,7 +121,7 @@ export function registerAskTool(server: McpServer, ask: BrowserAsk) {
     ASK_USER_TOOL,
     {
       description,
-      inputSchema: askInput,
+      inputSchema: strictInput(askInput),
       ...titled('Ask the user in the browser', { readOnlyHint: false, destructiveHint: false, openWorldHint: false }),
     },
     async (args, extra) => {
