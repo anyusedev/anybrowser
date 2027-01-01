@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Agenttisi voi käyttää tätä selainta. Kokeile jotakin alla olevista kehotteista."
   },
+  "statusAddress": {
+    "message": "Palvelimen osoite: $1"
+  },
   "welcomeStepConnect": {
     "message": "Yhdistä agenttisi"
   },

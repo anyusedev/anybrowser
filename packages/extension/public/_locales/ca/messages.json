@@ -71,6 +71,9 @@
   "statusConnectedHint": {
     "message": "El teu agent pot utilitzar aquest navegador. Prova una de les indicacions de més avall."
   },
+  "statusAddress": {
+    "message": "Adreça del servidor: $1"
+  },
   "welcomeStepConnect": {
     "message": "Connecta el teu agent"
   },

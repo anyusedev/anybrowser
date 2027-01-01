@@ -80,6 +80,9 @@
   "statusConnectedHint": {
     "message": "يمكن للوكيل استخدام هذا المتصفح. جرّب إحدى المطالبات أدناه."
   },
+  "statusAddress": {
+    "message": "عنوان الخادم: $1"
+  },
   "welcomeStepConnect": {
     "message": "اربط الوكيل"
   },

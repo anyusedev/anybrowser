@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "您的智能体可以使用此浏览器了。试试下方的某个提示吧。"
   },
+  "statusAddress": {
+    "message": "服务器地址：$1"
+  },
   "welcomeStepConnect": {
     "message": "连接您的智能体"
   },

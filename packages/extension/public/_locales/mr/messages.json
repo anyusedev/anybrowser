@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "तुमचा एजंट हा ब्राउझर वापरू शकतो. खालीलपैकी एखादा प्रॉम्प्ट वापरून पहा."
   },
+  "statusAddress": {
+    "message": "सर्व्हरचा पत्ता: $1"
+  },
   "welcomeStepConnect": {
     "message": "तुमचा एजंट कनेक्ट करा"
   },

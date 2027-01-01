@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Agen Anda dapat menggunakan browser ini. Coba salah satu prompt di bawah."
   },
+  "statusAddress": {
+    "message": "Alamat server: $1"
+  },
   "welcomeStepConnect": {
     "message": "Hubungkan agen Anda"
   },

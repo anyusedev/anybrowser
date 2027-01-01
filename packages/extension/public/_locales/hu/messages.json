@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Az ügynöke használhatja ezt a böngészőt. Próbálja ki az alábbi promptok egyikét."
   },
+  "statusAddress": {
+    "message": "Kiszolgáló címe: $1"
+  },
   "welcomeStepConnect": {
     "message": "Csatlakoztassa az ügynökét"
   },

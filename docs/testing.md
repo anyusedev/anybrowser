@@ -40,7 +40,7 @@ The tests are grouped by what a user does with the bridge, one folder each, with
 
 | Folder | File | What it covers |
 | --- | --- | --- |
-| `connection/` | `extension.test.ts` | The built manifest and its files, the welcome page, and reconnecting to a new server session. |
+| `connection/` | `extension.test.ts` | The built manifest and its files, the welcome page, the server address it shows with and without a connection, and reconnecting to a new server session. |
 | | `status.test.ts` | The status tool, the full tool list for every browser, addressing the browser by instance id, identifying and naming a profile, and Safari and Firefox reported as not connected. |
 | | `profiles.test.ts` | Two Chrome profiles connected at once: separate instance ids, asking which one to use, routing calls and staying on the chosen one, addressing a profile by name, and dropping a profile whose browser closes. |
 | | `sessions.test.ts` | Several agent sessions sharing one browser: a second session relaying through the first, and the others carrying on when the session hosting the bridge ends. |

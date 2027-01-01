@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Agenten din kan bruke denne nettleseren. Prøv en av promptene nedenfor."
   },
+  "statusAddress": {
+    "message": "Serveradresse: $1"
+  },
   "welcomeStepConnect": {
     "message": "Koble til agenten din"
   },

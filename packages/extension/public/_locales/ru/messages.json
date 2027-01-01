@@ -74,6 +74,9 @@
   "statusConnectedHint": {
     "message": "Ваш агент может использовать этот браузер. Попробуйте один из промптов ниже."
   },
+  "statusAddress": {
+    "message": "Адрес сервера: $1"
+  },
   "welcomeStepConnect": {
     "message": "Подключите своего агента"
   },

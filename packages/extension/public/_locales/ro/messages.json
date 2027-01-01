@@ -71,6 +71,9 @@
   "statusConnectedHint": {
     "message": "Agentul poate folosi acest browser. Încercați unul dintre prompturile de mai jos."
   },
+  "statusAddress": {
+    "message": "Adresa serverului: $1"
+  },
   "welcomeStepConnect": {
     "message": "Conectați agentul"
   },

@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "Ihr Agent kann diesen Browser verwenden. Probieren Sie einen der Prompts unten aus."
   },
+  "statusAddress": {
+    "message": "Serveradresse: $1"
+  },
   "welcomeStepConnect": {
     "message": "Agenten verbinden"
   },

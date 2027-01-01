@@ -68,6 +68,9 @@
   "statusConnectedHint": {
     "message": "エージェントがこのブラウザを使用できます。下のいずれかのプロンプトを試してみてください。"
   },
+  "statusAddress": {
+    "message": "サーバーのアドレス: $1"
+  },
   "welcomeStepConnect": {
     "message": "エージェントを接続する"
   },
