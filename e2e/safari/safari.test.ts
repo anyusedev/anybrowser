@@ -6,6 +6,7 @@ import { openSetupPageAsSafari } from '../support/safari/setupPage.ts';
 import { SAFARI_VERSION, startSimulatedSafari, type SimulatedSafari } from '../support/safari/simulatedSafari.ts';
 
 const PRODUCT_NAME = extensionIsBefore('0.8.0') ? 'Agent Browser Bridge' : 'anybrowser';
+const REPORTS_UPDATED_WINDOW = !extensionIsBefore('0.8.0');
 const NEWS = 'https://news.example.com/today';
 const DOCS = 'https://docs.example.com/guide';
 const SHOP = 'https://shop.example.org/cart';
@@ -200,6 +201,10 @@ describe('the built extension in a simulated Safari', () => {
       { id: original!.id, focused: true, state: 'maximized', left: 0, top: 0, width: 1280, height: 800 },
       { id: opened.id, focused: false, state: 'normal', left: 40, top: 30, width: 900, height: 700 },
     ]);
+
+    expect(await agent.call('safari_windows_update', { windowId: opened.id, state: 'minimized' })).toMatchObject({ state: 'minimized' });
+    const restored = await agent.call('safari_windows_update', { windowId: opened.id, state: 'normal' });
+    if (REPORTS_UPDATED_WINDOW) expect(restored).toMatchObject({ state: 'normal', tabCount: 2 });
 
     const [docs] = await listTabs({ windowId: original!.id });
     const split = await agent.call<WindowSummary & { tabs: Tab[] }>('safari_windows_create', { tabId: docs!.id, focused: false });
