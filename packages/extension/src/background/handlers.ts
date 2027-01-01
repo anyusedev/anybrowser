@@ -32,6 +32,7 @@ import { callPageTool, listPageTools } from './pageTools.ts';
 import { applyPlan, undoLastPlan } from './plan.ts';
 import { serializeDevice, serializeGroup, serializeSession, serializeTab, serializeWindow, serializeWindowWithTabs } from './serialize.ts';
 import { waitForTab } from './tabWait.ts';
+import { updateWindow } from './windowUpdate.ts';
 
 export type Handlers = { [M in Method]: (params: ParamsOf<M>) => Promise<unknown> };
 type NonEmpty = [number, ...number[]];
@@ -63,7 +64,7 @@ export const handlers: Handlers = {
     return serializeWindowWithTabs(win!);
   },
 
-  'windows.update': async ({ windowId, ...update }) => serializeWindow(await chrome.windows.update(windowId, definedOnly(update))),
+  'windows.update': async (p) => serializeWindow(await updateWindow(p)),
 
   'windows.remove': async ({ windowId }) => {
     await chrome.windows.remove(windowId);

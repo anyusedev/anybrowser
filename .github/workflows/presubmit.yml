@@ -124,25 +124,86 @@ jobs:
       - run: npx playwright install --no-shell chromium
       - run: npm run test:e2e:all -- e2e/safari
 
-  compatibility:
-    name: Compatibility / ${{ matrix.name }}
+  compatibility-releases:
+    name: List supported releases
+    runs-on: ubuntu-latest
+    outputs:
+      extension: ${{ steps.releases.outputs.extension }}
+      server: ${{ steps.releases.outputs.server }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - id: releases
+        run: node compatibility/listReleases.ts | tee -a "$GITHUB_OUTPUT"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  compatibility-extension:
+    name: Compatibility with extension ${{ matrix.release }}
+    needs: compatibility-releases
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - name: With the released extension
-            check: extension
-          - name: With the released server
-            check: server
-          - name: API definitions
-            check: api
+        release: ${{ fromJSON(needs.compatibility-releases.outputs.extension) }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/compatibility
         with:
-          check: ${{ matrix.check }}
+          check: extension
+          release: ${{ matrix.release }}
+
+  compatibility-extension-result:
+    name: Compatibility / With the released extension
+    needs: compatibility-extension
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.compatibility-extension.result }}
+
+  compatibility-server:
+    name: Compatibility with server ${{ matrix.release }}
+    needs: compatibility-releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.compatibility-releases.outputs.server) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: server
+          release: ${{ matrix.release }}
+
+  compatibility-server-result:
+    name: Compatibility / With the released server
+    needs: compatibility-server
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.compatibility-server.result }}
+
+  compatibility-api:
+    name: Compatibility / API definitions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: api
 
   safari:
     name: Safari app build

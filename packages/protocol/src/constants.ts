@@ -15,3 +15,5 @@ export const DEFAULT_PORT = 17373;
 export const PROTOCOL_VERSION = 1;
 
 export const REPLACED_CLOSE_CODE = 4000;
+
+export const SUPPORTED_RELEASES = 3;

@@ -4,12 +4,12 @@ The Publish npm package workflow publishes the MCP server from `main` using GitH
 
 ## Release order
 
-The npm package and the extension can be released in any order. The npm package does not wait for a store review, because each side works with the previous release of the other:
+The npm package and the extension can be released in any order. The npm package does not wait for a store review, because each side works with the last three releases of the other:
 
-- The new server still works with the previous extension.
-- The new extension still works with the previous server, which agents keep running until the launcher's next check.
+- The new server still works with the three previous extensions.
+- The new extension still works with the three previous servers, which agents keep running until the launcher's next check.
 
-Keep each change compatible in both directions, and remove the old behaviour one release later at the earliest. Presubmit checks both directions against the released versions, and both publish workflows repeat the check before they publish. See [compatibility.md](compatibility.md).
+Keep each change compatible in both directions, and remove the old behaviour three releases later at the earliest. Presubmit checks both directions against the released versions, and both publish workflows repeat the check before they publish. See [compatibility.md](compatibility.md).
 
 This matters most for the server. A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y @anyusedev/anybrowser@latest`. The extension takes days to get through store review, Chrome rolls updates out gradually, and it disables an extension whose update adds permission warnings until the user accepts them. So a new server always meets older extensions.
 
@@ -17,9 +17,9 @@ Publish npm package publishes whatever is on `main` when it runs. Before running
 
 The first Firefox release is the one exception: the npm package has to come first, because servers from before Firefox support refuse its connection. See [firefox.md](firefox.md#release-order).
 
-Do not bump `PROTOCOL_VERSION` to make a change. The server closes the connection of any extension whose protocol version differs from its own, so a bump disconnects every user still on the previous extension.
+Do not bump `PROTOCOL_VERSION` to make a change. The server closes a JSON connection from an extension whose protocol version differs from its own, so a bump disconnects every user still on 0.7.0.
 
-The extension API has versions of its own, in its Protocol Buffers packages. [protocol.md](protocol.md) describes how to change it without breaking the previous release.
+The extension API has versions of its own, in its Protocol Buffers packages. [protocol.md](protocol.md) describes how to change it without breaking a supported release.
 
 ## Version numbers
 

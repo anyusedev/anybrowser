@@ -92,7 +92,11 @@ func (n *nodeServer) call(tool string) string {
 	if err := json.Unmarshal(n.ask("tools/call", map[string]any{"name": tool, "arguments": map[string]any{}}), &result); err != nil || len(result.Content) == 0 {
 		n.t.Fatalf("%s answered %+v, error %v", tool, result, err)
 	}
-	return result.Content[0].Text
+	texts := make([]string, len(result.Content))
+	for i, content := range result.Content {
+		texts[i] = content.Text
+	}
+	return strings.Join(texts, "\n")
 }
 
 func (n *nodeServer) waitForRole(role Role, state string) {

@@ -149,6 +149,17 @@ describe('createMcpServer', () => {
     expect(annotations('chrome_cdp_send')).toMatchObject({ destructiveHint: true, openWorldHint: true });
   });
 
+  it('gives every tool its own title', async () => {
+    const { client } = await connect();
+    const { tools } = await client.listTools();
+    for (const tool of tools) {
+      expect(tool.title, tool.name).toBeTruthy();
+      expect(tool.annotations?.title, tool.name).toBe(tool.title);
+    }
+    expect(new Set(tools.map(({ title }) => title)).size).toBe(tools.length);
+    expect(tools.find(({ name }) => name === 'firefox_tabs_list')!.title).toBe('Firefox: List tabs');
+  });
+
   it('reports the bridge status as JSON', async () => {
     const { client } = await connect();
     const result = await client.callTool({ name: STATUS_TOOL, arguments: {} });
@@ -254,7 +265,7 @@ describe('createMcpServer', () => {
     it('tags each result with the instance that answered and stays on it', async () => {
       const { client, bridge, setConnected } = await connectTo([hello('aaaa1111', { name: 'Work' })]);
       const first = await client.callTool({ name: 'chrome_tabs_list', arguments: {} });
-      expect(contentOf(first).at(-1)).toEqual({ type: 'text', text: 'Browser instance: "Work" (Chrome, aaaa1111)' });
+      expect(contentOf(first)[0]).toEqual({ type: 'text', text: 'Browser instance: "Work" (Chrome, aaaa1111)' });
       expect(bridge.request).toHaveBeenLastCalledWith('chrome', 'tabs.list', {}, undefined, 'aaaa1111');
 
       setConnected([hello('bbbb2222')]);
@@ -301,12 +312,19 @@ describe('createMcpServer', () => {
       expect(bridge.request).toHaveBeenLastCalledWith('chrome', 'windows.list', {}, undefined, undefined);
     });
 
+    it('never starts a result with bare JSON, which Gemini CLI turns into structured content', async () => {
+      const { client } = await connectTo([hello('aaaa1111')], async () => [{ id: 7 }]);
+      const content = contentOf(await client.callTool({ name: 'chrome_tabs_list', arguments: {} }));
+      expect(() => JSON.parse(content[0]!.text!)).toThrow();
+      expect(JSON.parse(content[1]!.text!)).toEqual([{ id: 7 }]);
+    });
+
     it('asks for a browser restart when the extension cannot update itself while connected', async () => {
       const notice =
         'The Chrome extension is version 0.3.0, which cannot install updates while it is connected to an agent. Tell the user to quit and reopen Chrome to install the latest version.';
       const { client } = await connectTo([hello('aaaa1111', { extensionVersion: '0.3.0' })]);
       const result = await client.callTool({ name: 'chrome_tabs_list', arguments: {} });
-      expect(contentOf(result).at(-1)).toEqual({ type: 'text', text: `Browser instance: aaaa1111 (Chrome)\n${notice}` });
+      expect(contentOf(result)[0]).toEqual({ type: 'text', text: `Browser instance: aaaa1111 (Chrome)\n${notice}` });
       const status = await client.callTool({ name: STATUS_TOOL, arguments: {} });
       expect(JSON.parse(contentOf(status)[0]!.text!).browsers).toEqual([expect.objectContaining({ instanceId: 'aaaa1111', extensionVersion: '0.3.0', notice })]);
     });

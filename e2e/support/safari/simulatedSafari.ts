@@ -396,8 +396,9 @@ export function startSimulatedSafari(options: SimulatedSafariOptions): Simulated
 
   const updateWindow = (id: number, change: WindowChange) => {
     const window = findWindow(id);
+    const wasMinimized = window.state === 'minimized';
     changeWindow(window, change);
-    return describeWindow(window, false);
+    return { ...describeWindow(window, false), ...(wasMinimized && { state: 'minimized' as const }) };
   };
 
   const removeWindow = (id: number) => {
@@ -497,6 +498,7 @@ export function startSimulatedSafari(options: SimulatedSafariOptions): Simulated
     },
     windows: {
       getAll: async ({ populate = false }: { populate?: boolean } = {}) => windows.map((window) => describeWindow(window, populate)),
+      get: async (id: number, { populate = false }: { populate?: boolean } = {}) => describeWindow(findWindow(id), populate),
       create: async (properties?: WindowCreation) => createWindow(properties),
       update: async (id: number, change: WindowChange) => updateWindow(id, change),
       remove: async (id: number) => removeWindow(id),
