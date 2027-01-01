@@ -1,0 +1,35 @@
+name: Compatibility
+description: Test this checkout with the released versions of the extension and the server
+
+inputs:
+  check:
+    description: extension, server or api
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: '.nvmrc'
+        cache: 'npm'
+
+    - run: npm ci
+      shell: bash
+
+    - if: inputs.check != 'api'
+      run: npx playwright install --no-shell chromium firefox
+      shell: bash
+
+    - if: inputs.check != 'api'
+      run: npm run test:compatibility -- "$CHECK"
+      shell: bash
+      env:
+        CHECK: ${{ inputs.check }}
+        GH_TOKEN: ${{ github.token }}
+
+    - if: inputs.check == 'api'
+      run: npm run test:compatibility:api
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}

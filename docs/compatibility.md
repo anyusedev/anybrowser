@@ -23,6 +23,8 @@ To promise more, raise `SUPPORTED_RELEASES` in `compatibility/releases.ts`. It i
 | Compatibility / With the released server | `npm run test:compatibility -- server` | Runs them with the released server and this checkout's extension |
 | Compatibility / API definitions | `npm run test:compatibility:api` | Compares the [extension API](protocol.md) with the one in each release |
 
+The jobs are part of `.github/workflows/presubmit.yml`. Both publish workflows have the same jobs, and share their steps through `.github/actions/compatibility`. The rules of `main` require the three by name, so update the rules when you rename one.
+
 `npm run test:compatibility` runs both end-to-end directions. Add a test file's path to run only that file. The commands need the [GitHub CLI](https://cli.github.com), signed in, to list the releases.
 
 The released extension is the zip attached to the GitHub release, which is what the Chrome Web Store gets. The only change is the port: the harness replaces 17373 in `background.js` with the test's own port. The released server is the npm package. It runs without its launcher, so it does not update itself during a test.
