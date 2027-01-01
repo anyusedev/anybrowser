@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "不明なエージェント"
+  },
+  "takeOverActive": {
+    "message": "あなたが操作中です。エージェントは一時停止しています。"
+  },
+  "takeOverHandBack": {
+    "message": "操作を戻す"
   }
 }

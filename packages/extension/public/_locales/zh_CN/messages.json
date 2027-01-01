@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "未知智能体"
+  },
+  "takeOverActive": {
+    "message": "你正在控制。智能体已暂停。"
+  },
+  "takeOverHandBack": {
+    "message": "交还控制权"
   }
 }

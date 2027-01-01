@@ -1,4 +1,4 @@
-import { DEFAULT_PORT, isAskMethod, isChatMethod, type AgentInfo } from '@anybrowser/protocol';
+import { DEFAULT_PORT, isAskMethod, isChatMethod, isLiveMethod, type AgentInfo } from '@anybrowser/protocol';
 import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from './analytics.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
 import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type PagePrompt } from './ask.ts';
@@ -9,9 +9,11 @@ import { BridgeClient, type ConnectionStatus } from './bridgeClient.ts';
 import { ChatPanel } from './chatPanel.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
 import { detectBrowser, INSTANCE_NAME_KEY } from './browser.ts';
-import { listenForDetach, send } from './debugger.ts';
+import { isAttached, listenForDetach, onSessionEnded, send } from './debugger.ts';
+import { LiveView } from './live.ts';
 import { refuseOwnPages } from './ownPages.ts';
 import { listenForPageToolEvents } from './pageTools.ts';
+import { HAND_BACK_MESSAGE, TakeOver } from './takeOver.ts';
 import { applyUpdatesWhenIdle } from './update.ts';
 import { dispatch } from './handlers.ts';
 import { keepAwake, notificationOptions, usageAnalyticsKey } from './traits.ts';
@@ -29,10 +31,11 @@ const statusTitle = ({ state, agents }: ConnectionStatus) => {
   return t('actionTitleConnectedTo', agents.map(sessionTitle).join(', '));
 };
 
-const showStatus = (status: ConnectionStatus) => {
+const showStatus = async (status: ConnectionStatus) => {
   const icon = status.state === 'connected' ? 'connected' : 'disconnected';
   void chrome.action.setIcon({ path: { 16: `icons/${icon}-16.png`, 32: `icons/${icon}-32.png` } });
-  void chrome.action.setTitle({ title: statusTitle(status) });
+  const title = (await takeOver?.current()) === 'user' ? t('takeOverActive') : statusTitle(status);
+  void chrome.action.setTitle({ title });
 };
 
 const analytics = new Analytics({
@@ -57,6 +60,34 @@ const carriedOver = restoreAfterReload(chrome.storage.session, chrome.storage.lo
 
 const chatPanel = chrome.sidePanel ? new ChatPanel(carriedOver) : undefined;
 
+const takeOver = (chrome as Partial<typeof chrome>).debugger
+  ? new TakeOver(chrome.storage.session, {
+      ready: carriedOver,
+      onChange: () => {
+        liveView?.changed();
+        void showStatus(client.status);
+      },
+    })
+  : undefined;
+
+const liveView = takeOver
+  ? new LiveView({
+      tabs: chrome.tabs,
+      storage: chrome.storage.session,
+      takeOver,
+      send,
+      isAttached,
+      ownOrigin: chrome.runtime.getURL(''),
+      ready: carriedOver,
+    })
+  : undefined;
+if (liveView) {
+  chrome.debugger.onEvent.addListener((source, method, params) => liveView.debuggerEvent(source, method, params));
+  onSessionEnded((tabId, reason) => liveView.sessionEnded(tabId, reason));
+  chrome.tabs.onUpdated.addListener((tabId, change) => liveView.tabChanged(tabId, change));
+  chrome.tabs.onRemoved.addListener((tabId) => liveView.tabClosed(tabId));
+}
+
 const pagePrompt = (): PagePrompt | undefined => {
   const extension = chrome as Partial<typeof chrome>;
   if (extension.debugger) return debuggerPrompt(send);
@@ -79,13 +110,8 @@ const asks: AskManager = new AskManager({
 });
 chrome.tabs.onRemoved.addListener((tabId) => asks.tabClosed(tabId));
 
-const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo | null) => {
-  await carriedOver;
+const runTool = async (method: string, params: unknown, agent: AgentInfo | null) => {
   if (isAskMethod(method)) return asks.dispatch(method, params, agent);
-  if (isChatMethod(method)) {
-    if (!chatPanel) throw new Error('This browser has no chat panel yet. Continue in your own window.');
-    return chatPanel.store.dispatch(method, params, agent);
-  }
   const started = Date.now();
   try {
     await refuseOwnPages(method, params, { origin: chrome.runtime.getURL(''), getTab: (tabId) => chrome.tabs.get(tabId) });
@@ -96,6 +122,21 @@ const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo
     void usage.toolCalled({ method, params, agent, error, durationMs: Date.now() - started });
     throw error;
   }
+};
+
+const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo | null) => {
+  await carriedOver;
+  if (isLiveMethod(method)) {
+    if (!liveView) throw new Error('This browser has no live view.');
+    return liveView.dispatch(method, params);
+  }
+  if (isChatMethod(method)) {
+    if (!chatPanel) throw new Error('This browser has no chat panel yet. Continue in your own window.');
+    return chatPanel.store.dispatch(method, params, agent);
+  }
+  const run = () => runTool(method, params, agent);
+  if (!takeOver || !liveView) return run();
+  return takeOver.run(method, () => liveView.whileUsing(method, params, agent, run));
 };
 
 const auditLog = new AuditLog({
@@ -117,7 +158,7 @@ const client = new BridgeClient(
     usage.setConnected(status.state === 'connected');
     chatPanel?.agentsChanged(status.agents);
     if (status.state === 'connected') void usage.milestone('first_connected');
-    showStatus(status);
+    void showStatus(status);
     chrome.runtime.sendMessage({ type: 'STATUS_CHANGED', status }).catch(() => {
       /* no welcome page open */
     });
@@ -184,7 +225,9 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     );
     return true;
   }
-  if (message?.type === 'GET_STATUS') {
+  if (message?.type === HAND_BACK_MESSAGE) {
+    void takeOver?.set('agent');
+  } else if (message?.type === 'GET_STATUS') {
     respond(client.status);
   } else if (message?.type === 'RECONNECT') {
     client.connect();

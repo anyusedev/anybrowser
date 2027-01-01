@@ -510,5 +510,13 @@
   "auditUnknownAgent": {
     "message": "Unknown agent",
     "description": "Shown in place of the agent name when a call did not say which agent sent it"
+  },
+  "takeOverActive": {
+    "message": "You have control. Agents are paused.",
+    "description": "Banner in the side panel and title of the toolbar button while the user operates the browser from the live view."
+  },
+  "takeOverHandBack": {
+    "message": "Hand back",
+    "description": "Button that ends the user's control, so that agents can continue."
   }
 }

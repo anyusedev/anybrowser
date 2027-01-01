@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Ismeretlen ügynök"
+  },
+  "takeOverActive": {
+    "message": "Öné az irányítás. Az ügynökök szünetelnek."
+  },
+  "takeOverHandBack": {
+    "message": "Irányítás visszaadása"
   }
 }

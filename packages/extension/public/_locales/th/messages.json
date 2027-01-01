@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "เอเจนต์ที่ไม่รู้จัก"
+  },
+  "takeOverActive": {
+    "message": "คุณกำลังควบคุมอยู่ เอเจนต์หยุดชั่วคราว"
+  },
+  "takeOverHandBack": {
+    "message": "คืนการควบคุม"
   }
 }

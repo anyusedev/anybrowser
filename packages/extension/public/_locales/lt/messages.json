@@ -406,5 +406,11 @@
   },
   "auditUnknownAgent": {
     "message": "Nežinomas agentas"
+  },
+  "takeOverActive": {
+    "message": "Valdote jūs. Agentai pristabdyti."
+  },
+  "takeOverHandBack": {
+    "message": "Grąžinti valdymą"
   }
 }

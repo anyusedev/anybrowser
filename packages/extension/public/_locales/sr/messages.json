@@ -394,5 +394,11 @@
   },
   "auditUnknownAgent": {
     "message": "Непознат агент"
+  },
+  "takeOverActive": {
+    "message": "Ви имате контролу. Агенти су паузирани."
+  },
+  "takeOverHandBack": {
+    "message": "Врати контролу"
   }
 }

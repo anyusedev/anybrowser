@@ -394,5 +394,11 @@
   },
   "auditUnknownAgent": {
     "message": "Agent necunoscut"
+  },
+  "takeOverActive": {
+    "message": "Dețineți controlul. Agenții sunt în pauză."
+  },
+  "takeOverHandBack": {
+    "message": "Redați controlul"
   }
 }

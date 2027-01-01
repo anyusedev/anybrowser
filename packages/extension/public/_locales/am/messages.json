@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "ያልታወቀ ወኪል"
+  },
+  "takeOverActive": {
+    "message": "መቆጣጠሪያው በእርስዎ እጅ ነው። ወኪሎች ቆመዋል።"
+  },
+  "takeOverHandBack": {
+    "message": "መልስ"
   }
 }

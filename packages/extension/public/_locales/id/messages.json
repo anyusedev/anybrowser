@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Agen tidak dikenal"
+  },
+  "takeOverActive": {
+    "message": "Anda memegang kendali. Agen dijeda."
+  },
+  "takeOverHandBack": {
+    "message": "Kembalikan kendali"
   }
 }

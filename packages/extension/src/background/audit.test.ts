@@ -124,6 +124,8 @@ describe('AuditLog', () => {
     await record('ask.wait', { askId: 'a' }, () => ({ answer: 'pending' }));
     await record('chat.receive', {}, () => ({ messages: [] }));
     await record('chat.peek', {}, () => ({ unread: 0 }));
+    await record('live.watch', { viewer: 'v' }, () => ({ frames: [{ data: 'x' }] }));
+    await record('live.input', { tabId: 1, events: [] }, () => ({ delivered: 1 }));
     expect(writes).toEqual([]);
     await record('ask.wait', { askId: 'a' }, () => ({ answer: 'confirmed' }));
     await record('chat.receive', {}, () => ({ messages: [{ text: 'my reply' }] }));
@@ -181,6 +183,7 @@ describe('withoutTypedText', () => {
       method: 'Input.insertText',
       params: '[7 characters not recorded]',
     });
+    expect(withoutTypedText('live.input', { tabId: 1, events: [{ type: 'text', text: 'hunter2' }] })).toEqual({ tabId: 1, events: 1 });
   });
 
   it('keeps everything else', () => {

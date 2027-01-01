@@ -113,7 +113,7 @@ The Go server tells agents [the same](compatibility.md#what-agents-are-told) as 
 
 ## MCP sessions
 
-`internal/session` does the same as `mcp.ts`, `chat.ts`, `ask.ts`, `naming.ts` and `session.ts` in `packages/server/src`. `Server.Serve` runs one session over any MCP transport and returns when the agent leaves. All sessions share one list of tools, so a further session costs little memory.
+`internal/session` does the same as `mcp.ts`, `chat.ts`, `ask.ts`, `live.ts`, `naming.ts` and `session.ts` in `packages/server/src`. `Server.Serve` runs one session over any MCP transport and returns when the agent leaves. All sessions share one list of tools, so a further session costs little memory. The tools and the page of the [live view](live-view.md) are left out of the lists for agents that cannot show it.
 
 Each session keeps its own browser instance, its own browser chats and its own project folder. A session that switches to the "Work" profile does not move the others there. The project is the one the connector reports, until the agent lists its own workspace folders.
 
@@ -126,13 +126,14 @@ It differs from the Node.js server in these ways:
 
 ## Generated schema
 
-Nothing about a tool or a message is written twice. `npm run generate`, which `npm ci` also runs, writes four files to `server/internal/schema/gen/`:
+Nothing about a tool or a message is written twice. `npm run generate`, which `npm ci` also runs, writes five files to `server/internal/schema/gen/`:
 
 | File | Holds |
 | --- | --- |
 | `api.binpb` | The descriptors of every `.proto` file |
 | `manifest.json` | Each browser tool with its name, title, description, input schema and annotations, plus the conversion rules from `api.ts` and `mapping.ts`. Built by `packages/protocol/src/manifest.ts` |
-| `surface.json` | The version of the npm package, the server's instructions, its two prompts, and the `browser_*` tools. `packages/server/src/surface.ts` reads them from the Node.js server through an MCP client |
+| `surface.json` | The version of the npm package, the server's instructions, its two prompts, the `browser_*` tools, and the tools and resource of the live view. `packages/server/src/surface.ts` reads them from the Node.js server through an MCP client |
+| `live.html` | The page of the live view. Built by `packages/server/view/build.ts` |
 | `fixtures.json` | The samples from `packages/protocol/src/samples.ts` with their encoded bytes, used only by tests. Built by `packages/protocol/src/fixtures.ts` |
 
 The files are not committed, so run `npm ci` before building the Go server. The server reads the descriptors when it starts instead of using generated Go types, so generating needs no Go tools and a new browser tool needs no Go code. A new `browser_*` tool does.

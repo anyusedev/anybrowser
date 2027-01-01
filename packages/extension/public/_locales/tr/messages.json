@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Bilinmeyen ajan"
+  },
+  "takeOverActive": {
+    "message": "Kontrol sizde. Ajanlar duraklatıldı."
+  },
+  "takeOverHandBack": {
+    "message": "Kontrolü geri ver"
   }
 }

@@ -2,6 +2,7 @@ import type { AgentSession, ChatTab } from '@anybrowser/protocol';
 import type { ConnectionStatus } from '../background/bridgeClient.ts';
 import { CHAT_STORAGE_KEY, type Conversations } from '../background/chat.ts';
 import { CHAT_PANEL_PORT, type ChatPanelMessage } from '../background/chatPanel.ts';
+import { CONTROLLER_STORAGE_KEY, HAND_BACK_MESSAGE } from '../background/takeOver.ts';
 import { canSubmit, panelView, type ButtonView, type ConversationOption, type MessageView, type PanelView } from './view.ts';
 import { t } from '../i18n/messages.ts';
 import { localizePage } from '../i18n/page.ts';
@@ -27,6 +28,7 @@ const endButton = $<HTMLButtonElement>('end');
 const removeButton = $<HTMLButtonElement>('remove');
 const sendButton = $<HTMLButtonElement>('send');
 const errorText = $('error');
+const takeOverBanner = $('take-over');
 
 let conversations: Conversations = {};
 let agents: AgentSession[] = [];
@@ -225,9 +227,14 @@ removeButton.addEventListener('click', () => {
   void post({ type: 'CHAT_REMOVE', key: removing }).catch(showError);
 });
 
+$('hand-back').addEventListener('click', () => void chrome.runtime.sendMessage({ type: HAND_BACK_MESSAGE }).catch(showError));
+
+const showController = (controller: unknown) => (takeOverBanner.hidden = controller !== 'user');
+
 document.addEventListener('visibilitychange', markSeen);
 
 chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'session' && CONTROLLER_STORAGE_KEY in changes) showController(changes[CONTROLLER_STORAGE_KEY].newValue);
   if (area !== 'session' || !(CHAT_STORAGE_KEY in changes)) return;
   conversations = (changes[CHAT_STORAGE_KEY].newValue ?? {}) as Conversations;
   render();
@@ -245,6 +252,7 @@ void Promise.all([
   chrome.storage.session.get(CHAT_STORAGE_KEY).then((items) => {
     conversations = (items[CHAT_STORAGE_KEY] ?? {}) as Conversations;
   }),
+  chrome.storage.session.get(CONTROLLER_STORAGE_KEY).then((items) => showController(items[CONTROLLER_STORAGE_KEY])),
   chrome.runtime.sendMessage({ type: 'GET_STATUS' }).then((current: ConnectionStatus | undefined) => {
     agents = current?.agents ?? [];
   }),

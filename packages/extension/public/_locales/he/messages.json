@@ -394,5 +394,11 @@
   },
   "auditUnknownAgent": {
     "message": "סוכן לא ידוע"
+  },
+  "takeOverActive": {
+    "message": "השליטה בידיים שלך. הסוכנים מושהים."
+  },
+  "takeOverHandBack": {
+    "message": "החזרת השליטה"
   }
 }

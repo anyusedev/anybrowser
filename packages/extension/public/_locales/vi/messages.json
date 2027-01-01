@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Tác nhân không xác định"
+  },
+  "takeOverActive": {
+    "message": "Bạn đang điều khiển. Các tác nhân đã tạm dừng."
+  },
+  "takeOverHandBack": {
+    "message": "Trả lại quyền điều khiển"
   }
 }

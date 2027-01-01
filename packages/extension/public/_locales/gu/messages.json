@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "અજાણ્યો એજન્ટ"
+  },
+  "takeOverActive": {
+    "message": "નિયંત્રણ તમારી પાસે છે. એજન્ટો થોભાવેલા છે."
+  },
+  "takeOverHandBack": {
+    "message": "નિયંત્રણ પાછું આપો"
   }
 }

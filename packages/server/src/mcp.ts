@@ -28,6 +28,7 @@ import { BrowserAsk, registerAskTool } from './ask.ts';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { BrowserChat, registerChatTools } from './chat.ts';
 import { describeInstance, InstanceSelector } from './instances.ts';
+import { registerLiveView } from './live.ts';
 import { registerNamingTools } from './naming.ts';
 import { describeForAgent, gapsNote, updateNotice } from './outdated.ts';
 import { titled } from './titled.ts';
@@ -108,6 +109,7 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
   const chat = new BrowserChat(bridge, selector, connected);
   registerChatTools(server, chat);
   registerAskTool(server, new BrowserAsk(bridge, selector));
+  registerLiveView(server, bridge, selector, answeredBy);
   const withChatNote = async <T extends { content: unknown[] }>(result: T): Promise<T> => {
     if (!chat.active) return result;
     const note = await chat.pendingNote();

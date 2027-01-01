@@ -406,5 +406,11 @@
   },
   "auditUnknownAgent": {
     "message": "Невідомий агент"
+  },
+  "takeOverActive": {
+    "message": "Керуєте ви. Агентів призупинено."
+  },
+  "takeOverHandBack": {
+    "message": "Повернути керування"
   }
 }

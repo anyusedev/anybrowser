@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Hindi kilalang agent"
+  },
+  "takeOverActive": {
+    "message": "Ikaw ang may kontrol. Naka-pause ang mga agent."
+  },
+  "takeOverHandBack": {
+    "message": "Ibalik ang kontrol"
   }
 }

@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "不明的代理程式"
+  },
+  "takeOverActive": {
+    "message": "你正在控制。代理程式已暫停。"
+  },
+  "takeOverHandBack": {
+    "message": "交還控制權"
   }
 }

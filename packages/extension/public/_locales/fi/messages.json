@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Tuntematon agentti"
+  },
+  "takeOverActive": {
+    "message": "Ohjaus on sinulla. Agentit on keskeytetty."
+  },
+  "takeOverHandBack": {
+    "message": "Palauta ohjaus"
   }
 }

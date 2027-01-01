@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "अज्ञात एजंट"
+  },
+  "takeOverActive": {
+    "message": "नियंत्रण तुमच्याकडे आहे. एजंट थांबवले आहेत."
+  },
+  "takeOverHandBack": {
+    "message": "नियंत्रण परत द्या"
   }
 }

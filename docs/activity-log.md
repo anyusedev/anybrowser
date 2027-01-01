@@ -25,6 +25,7 @@ An entry is written when the call arrives, before it runs, and completed when it
 - **Typed text.** Text sent with the typing tools or DevTools input commands is replaced by its length, because it can be a password. Text inside a script or another parameter is recorded.
 - **Private windows.** For a call that acts only in an incognito or private window, the log keeps the tool, agent, time and outcome, but no title, URL, parameters or error message.
 - **Empty polling.** While an agent waits for your chat reply or your answer to a question, it asks again every few seconds. Those checks are recorded only when they bring something back or fail.
+- **The live view.** Pictures sent to the [live view](live-view.md) and what you click or type in it are not recorded, except when it fails, and then without the text. Taking over and handing back are recorded, and so are agents' calls that failed because you had control.
 
 ## Investigating a suspected breach
 

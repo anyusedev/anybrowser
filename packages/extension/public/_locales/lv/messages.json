@@ -394,5 +394,11 @@
   },
   "auditUnknownAgent": {
     "message": "Nezināms aģents"
+  },
+  "takeOverActive": {
+    "message": "Vadība ir jūsu rokās. Aģenti ir apturēti."
+  },
+  "takeOverHandBack": {
+    "message": "Atdot vadību"
   }
 }

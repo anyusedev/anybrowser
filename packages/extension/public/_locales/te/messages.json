@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "తెలియని ఏజెంట్"
+  },
+  "takeOverActive": {
+    "message": "నియంత్రణ మీ చేతిలో ఉంది. ఏజెంట్‌లు పాజ్ అయ్యాయి."
+  },
+  "takeOverHandBack": {
+    "message": "నియంత్రణను తిరిగి ఇవ్వండి"
   }
 }

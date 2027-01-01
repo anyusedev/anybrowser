@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Άγνωστος πράκτορας"
+  },
+  "takeOverActive": {
+    "message": "Έχετε τον έλεγχο. Οι πράκτορες είναι σε παύση."
+  },
+  "takeOverHandBack": {
+    "message": "Επιστροφή ελέγχου"
   }
 }

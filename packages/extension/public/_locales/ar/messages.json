@@ -430,5 +430,11 @@
   },
   "auditUnknownAgent": {
     "message": "وكيل غير معروف"
+  },
+  "takeOverActive": {
+    "message": "أنت تتحكم الآن. الوكلاء متوقفون مؤقتًا."
+  },
+  "takeOverHandBack": {
+    "message": "إعادة التحكم"
   }
 }

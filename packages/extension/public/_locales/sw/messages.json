@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Wakala asiyejulikana"
+  },
+  "takeOverActive": {
+    "message": "Wewe ndiye unayedhibiti. Mawakala wamesitishwa."
+  },
+  "takeOverHandBack": {
+    "message": "Rudisha udhibiti"
   }
 }

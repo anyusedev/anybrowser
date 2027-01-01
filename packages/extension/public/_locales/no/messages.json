@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Ukjent agent"
+  },
+  "takeOverActive": {
+    "message": "Du har kontrollen. Agentene er satt på pause."
+  },
+  "takeOverHandBack": {
+    "message": "Gi kontrollen tilbake"
   }
 }

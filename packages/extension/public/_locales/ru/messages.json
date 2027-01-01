@@ -406,5 +406,11 @@
   },
   "auditUnknownAgent": {
     "message": "Неизвестный агент"
+  },
+  "takeOverActive": {
+    "message": "Управление у вас. Агенты приостановлены."
+  },
+  "takeOverHandBack": {
+    "message": "Вернуть управление"
   }
 }

@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Ejen tidak diketahui"
+  },
+  "takeOverActive": {
+    "message": "Anda memegang kawalan. Ejen dijeda."
+  },
+  "takeOverHandBack": {
+    "message": "Kembalikan kawalan"
   }
 }

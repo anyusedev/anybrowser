@@ -394,5 +394,11 @@
   },
   "auditUnknownAgent": {
     "message": "Agente desconhecido"
+  },
+  "takeOverActive": {
+    "message": "Você está no controle. Os agentes estão pausados."
+  },
+  "takeOverHandBack": {
+    "message": "Devolver o controle"
   }
 }

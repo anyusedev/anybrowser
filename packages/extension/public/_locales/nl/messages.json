@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Onbekende agent"
+  },
+  "takeOverActive": {
+    "message": "Jij hebt de controle. Agents zijn gepauzeerd."
+  },
+  "takeOverHandBack": {
+    "message": "Controle teruggeven"
   }
 }

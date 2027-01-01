@@ -406,5 +406,11 @@
   },
   "auditUnknownAgent": {
     "message": "Neznámy agent"
+  },
+  "takeOverActive": {
+    "message": "Ovládanie máte vy. Agenti sú pozastavení."
+  },
+  "takeOverHandBack": {
+    "message": "Vrátiť ovládanie"
   }
 }

@@ -4,6 +4,7 @@ import { ASK_USER_TOOL, isAskMethod } from './ask.ts';
 import { browserSupports, browserTool, browserToolName, isBrowser, type Browser } from './browsers.ts';
 import { CHAT_SEND_METHOD, chatSendToolArguments, chatToolNames, isChatMethod } from './chat.ts';
 import { isInRelease, laterRelease } from './lifecycle.ts';
+import { isLiveMethod, WATCH_TOOL } from './live.ts';
 import { enumValueOf } from './mapping.ts';
 import type { HelloMessage } from './messages.ts';
 import { NAME_INSTANCE_TOOL, SET_INSTANCE_NAME_METHOD, toolDefinitions, type Method } from './tools.ts';
@@ -49,6 +50,7 @@ export function toolNameOf(browser: string, method: string): string {
   if (method === SET_INSTANCE_NAME_METHOD) return NAME_INSTANCE_TOOL;
   if (isChatMethod(method)) return chatToolNames[method];
   if (isAskMethod(method)) return ASK_USER_TOOL;
+  if (isLiveMethod(method)) return WATCH_TOOL;
   return isBrowser(browser) && method in toolDefinitions ? browserToolName(browser, method as Method) : method;
 }
 
@@ -66,7 +68,7 @@ export function gapsOf(extension: Extension): Gaps {
   const { browser, extensionVersion } = extension;
   if (!isBrowser(browser)) return { missingTools: [], missingArguments: [] };
   const rpcs = rpcsOf(extension);
-  const methods = [...methodsOf(browser)];
+  const methods = [...methodsOf(browser)].filter((method) => !isLiveMethod(method));
   const missingTools = new Set(methods.filter((method) => !rpcs.has(method)).map((method) => toolNameOf(browser, method)));
   const missingArguments = methods.flatMap((method) => {
     const rpc = rpcs.get(method);

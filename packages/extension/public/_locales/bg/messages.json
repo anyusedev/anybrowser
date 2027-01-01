@@ -382,5 +382,11 @@
   },
   "auditUnknownAgent": {
     "message": "Неизвестен агент"
+  },
+  "takeOverActive": {
+    "message": "Вие управлявате. Агентите са на пауза."
+  },
+  "takeOverHandBack": {
+    "message": "Върни управлението"
   }
 }
