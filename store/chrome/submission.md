@@ -99,16 +99,17 @@ Extension scripts and dependencies are bundled in the package. PostHog is used f
 
 ## Data Usage Disclosures
 
-Select Web history, User activity, Website content and Personal communications:
+Select Location, Web history, User activity, Website content and Personal communications:
 
+- Location: PostHog looks up the country and continent from the IP address of each usage event and stores them with it. The IP address and anything more precise are not stored.
 - Web history: tab titles, URLs and window/tab metadata are returned to the connected agent through the local bridge.
 - User activity: release builds send usage events, tool names, success/failure, timing and counts to PostHog EU. Analytics excludes tab titles, URLs, page contents and tool parameters/results.
 - Website content: page tools return accessibility trees, form values, screenshots, JavaScript results and DevTools Protocol results to the connected agent.
 - Personal communications: agent chat messages are kept in Chrome session storage, and the user's replies are returned to the connected agent through the local bridge. Chat text is excluded from analytics.
 
-Since the activity log was added, 0.8.0 also keeps tool names, parameters (which can include chat messages), tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere. It holds the same kinds of data as the four selections, so it adds no category.
+Since the activity log was added, 0.8.0 also keeps tool names, parameters (which can include chat messages), tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere. It holds the same kinds of data as the other selections, so it adds no category.
 
-Review additional categories before the next submission: analytics uses a persistent random installation identifier and the service receives an IP address. Page tools can also return account details, financial or health information, authentication information and other sensitive data present in the requested page. The four selections above are not a claim that other categories can never be processed.
+Review additional categories before the next submission: analytics uses a persistent random installation identifier and the service receives an IP address. Page tools can also return account details, financial or health information, authentication information and other sensitive data present in the requested page. The selections above are not a claim that other categories can never be processed.
 
 Analytics is on by default in configured release builds and can be disabled on the setup page. Browser information goes to the local bridge and the user's chosen agent; that agent or its model provider may transmit or retain it under its own policies.
 

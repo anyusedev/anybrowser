@@ -7,7 +7,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 | Field | Value |
 | --- | --- |
 | Name (30 characters) | anybrowser: empower your agent |
-| Subtitle (30 characters) | Let AI agents use Safari tabs |
+| Subtitle (30 characters) | Give AI agents your Safari |
 | Bundle ID | dev.anyuse.anybrowser |
 | SKU | anybrowser |
 | Primary category | Developer Tools |
@@ -61,11 +61,12 @@ Answer **Yes, we collect data from this app**, and declare only the usage analyt
 
 | Data type | Use | Linked to the user | Used for tracking |
 | --- | --- | --- | --- |
+| Location: Coarse Location | Analytics | No | No |
 | Usage Data: Product Interaction | Analytics | No | No |
 | Diagnostics: Performance Data | Analytics | No | No |
 | Diagnostics: Other Diagnostic Data | Analytics | No | No |
 
-Product interaction covers setup page events, tool names and counts. Performance data covers tool call durations. Other diagnostic data covers the fixed error categories. The random install identifier only links events to each other, not to a person or account, so the data is not linked to the user.
+Coarse location covers the country and continent that PostHog looks up from the IP address; nothing more precise is stored. Product interaction covers setup page events, tool names and counts. Performance data covers tool call durations. Other diagnostic data covers the fixed error categories. The random install identifier only links events to each other, not to a person or account, so the data is not linked to the user.
 
 ## Age rating
 
