@@ -1,4 +1,4 @@
-import type { ParamsOf } from '@agent-browser-bridge/protocol';
+import type { ParamsOf } from '@anybrowser/protocol';
 import { onSessionEnded, send } from './debugger.ts';
 
 interface PageTool {

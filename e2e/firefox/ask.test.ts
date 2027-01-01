@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
-import { ASK_USER_TOOL } from '@agent-browser-bridge/protocol';
+import { ASK_USER_TOOL } from '@anybrowser/protocol';
 import { sleep, type Tab } from '../support/harness.ts';
 import { answerWithKeyboard, POPOVER } from '../support/firefox/askPopover.ts';
 import { startFirefoxHarness, type FirefoxHarness } from '../support/firefox/harness.ts';
@@ -91,7 +91,7 @@ describe('asking the user in a Firefox page', () => {
     const seenByPage = await page.evaluate(`(() => {
       const host = document.querySelector('${POPOVER}');
       host?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-      return { shadowRoot: host?.shadowRoot ?? null, state: globalThis.__agentBrowserBridgeAsk ?? null };
+      return { shadowRoot: host?.shadowRoot ?? null, state: globalThis.__anybrowserAsk ?? null };
     })()`);
     expect(seenByPage).toEqual({ shadowRoot: null, state: null });
 

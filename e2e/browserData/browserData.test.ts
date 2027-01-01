@@ -85,7 +85,7 @@ describe('bookmarks, reading list, downloads, search and notifications', () => {
   it('downloads a file, finds it, shows it and erases it from the list', async () => {
     const { downloadId } = await call<{ downloadId: number }>('chrome_downloads_download', {
       url: harness.fixture('second.html'),
-      filename: 'agent-bridge-download.html',
+      filename: 'anybrowser-download.html',
     });
     const find = async () => (await call<DownloadItem[]>('chrome_downloads_search', { id: downloadId }))[0];
     await expect.poll(async () => (await find())?.state).toBe('complete');
@@ -107,7 +107,7 @@ describe('bookmarks, reading list, downloads, search and notifications', () => {
 
   it('searches with the default search engine in a new tab', async () => {
     const before = (await call<Tab[]>('chrome_tabs_list')).map((tab) => tab.id);
-    expect(await call('chrome_search_query', { text: 'agent bridge e2e' })).toEqual({ searched: 'agent bridge e2e', disposition: 'NEW_TAB' });
+    expect(await call('chrome_search_query', { text: 'anybrowser e2e' })).toEqual({ searched: 'anybrowser e2e', disposition: 'NEW_TAB' });
     await expect
       .poll(async () => (await call<Tab[]>('chrome_tabs_list')).find((tab) => !before.includes(tab.id))?.url ?? '')
       .toMatch(/agent(\+|%20)bridge(\+|%20)e2e/);

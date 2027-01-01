@@ -108,4 +108,4 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
-      - run: npm run test:safari-app -w agent-browser-bridge-extension
+      - run: npm run test:safari-app -w anybrowser-extension

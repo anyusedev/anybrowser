@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AgentInfo, AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentInfo, AgentSession } from '@anybrowser/protocol';
 import { CHAT_PANEL_PORT, ChatPanel } from './chatPanel.ts';
 import { englishI18n } from '../test/englishI18n.ts';
 
@@ -97,7 +97,7 @@ describe('ChatPanel', () => {
     await panel.store.agentSays(agent('a'), 'x'.repeat(300));
     expect(chrome.fake.notifications.create).toHaveBeenCalledTimes(1);
     expect(chrome.fake.notifications.create).toHaveBeenCalledWith(
-      'agent-browser-bridge-chat',
+      'anybrowser-chat',
       expect.objectContaining({ title: 'claude-code 2.0.0', message: `${'x'.repeat(199)}…` }),
     );
     const port = chrome.openPanel();
@@ -110,11 +110,11 @@ describe('ChatPanel', () => {
 
   it('opens the side panel when the notification is clicked, or focuses the window if Chrome refuses', async () => {
     new ChatPanel();
-    chrome.clickNotification('agent-browser-bridge-chat');
+    chrome.clickNotification('anybrowser-chat');
     await settle();
     expect(chrome.fake.sidePanel.open).toHaveBeenCalledWith({ windowId: 7 });
     chrome.fake.sidePanel.open.mockRejectedValueOnce(new Error('sidePanel.open() may only be called in response to a user gesture.'));
-    chrome.clickNotification('agent-browser-bridge-chat');
+    chrome.clickNotification('anybrowser-chat');
     await settle();
     await settle();
     expect(chrome.fake.windows.update).toHaveBeenCalledWith(7, { focused: true });

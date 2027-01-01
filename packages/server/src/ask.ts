@@ -11,6 +11,7 @@ import {
   browserLabels,
   listOf,
   CHAT_SEND_TOOL,
+  EXTENSION_LABEL,
   MAX_ASK_LABEL_LENGTH,
   MAX_ASK_MESSAGE_LENGTH,
   MAX_ASK_TITLE_LENGTH,
@@ -18,7 +19,7 @@ import {
   STATUS_TOOL,
   type AskAnswer,
   type AskTab,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import type { InstanceSelector } from './instances.ts';
 
@@ -35,7 +36,7 @@ interface Extra {
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
-const OUTDATED_EXTENSION = 'This browser runs an older Agent Browser Bridge extension that cannot show questions in pages. Ask the user to update the extension, and ask in your own window meanwhile.';
+const OUTDATED_EXTENSION = `This browser runs an older ${EXTENSION_LABEL} that cannot show questions in pages. Ask the user to update the extension, and ask in your own window meanwhile.`;
 
 export const nextSteps: Record<Outcome, string> = {
   confirmed: 'The user confirmed. Go ahead.',

@@ -1,10 +1,10 @@
 {
-  "name": "@agent-browser-bridge/protocol",
+  "name": "@anybrowser/protocol",
   "version": "0.0.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "type": "module",
-  "description": "Shared message and tool schemas for the Agent Browser Bridge extension and MCP server. Source-only; bundled into both.",
+  "description": "Shared message and tool schemas for the anybrowser extension and MCP server. Source-only; bundled into both.",
   "exports": {
     ".": "./src/index.ts"
   },

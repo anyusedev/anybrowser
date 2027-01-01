@@ -1,4 +1,4 @@
-import type { AgentSession, ChatTab } from '@agent-browser-bridge/protocol';
+import type { AgentSession, ChatTab } from '@anybrowser/protocol';
 import type { ConnectionStatus } from '../background/bridgeClient.ts';
 import { CHAT_STORAGE_KEY, type Conversations } from '../background/chat.ts';
 import { CHAT_PANEL_PORT, type ChatPanelMessage } from '../background/chatPanel.ts';

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { toolDefinitions, type Method, type ParamsOf } from '@agent-browser-bridge/protocol';
+import { toolDefinitions, type Method, type ParamsOf } from '@anybrowser/protocol';
 import { installFakeChrome } from '../../test/fakeChrome.ts';
 import type { Handlers } from '../handlers.ts';
 import { firefoxHandlers } from './handlers.ts';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentSession } from '@anybrowser/protocol';
 import { agentLabel, sessionTitle, sessionViews } from './sessionList.ts';
 
 const NOW = 10 * 24 * 60 * 60_000;

@@ -14,7 +14,7 @@ import {
   type AskShown,
   type AskState,
   type AskWaitParams,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { t, textDirection } from '../i18n/messages.ts';
 import theme from '../theme.css?raw';
 import { readPopover, removePopover, showPopover, type PopoverAnswer, type PopoverContent } from './popover.ts';
@@ -34,7 +34,7 @@ interface EvaluateResult {
   exceptionDetails?: { text: string; exception?: { description?: string } };
 }
 
-const WORLD_NAME = 'agent-browser-bridge-ask';
+const WORLD_NAME = 'anybrowser-ask';
 const isGoneContext = (err: unknown) => err instanceof Error && /context/i.test(err.message);
 const callOf = (fn: (arg: never) => unknown, arg: unknown) => `(${fn.toString()})(${JSON.stringify(arg)})`;
 
@@ -260,7 +260,7 @@ export class AskManager {
   }
 }
 
-const NOTIFICATION_PREFIX = 'agent-browser-bridge-ask:';
+const NOTIFICATION_PREFIX = 'anybrowser-ask:';
 const NOTIFICATION_ICON = 'icons/icon-128.png';
 
 const hostOf = (url: string) => {

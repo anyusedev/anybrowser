@@ -41,8 +41,8 @@ Configure the package's Trusted publishing section on npm with:
 | Field | Value |
 | --- | --- |
 | Provider | GitHub Actions |
-| Organization or user | lx223 |
-| Repository | agent-bridge-browser-extension |
+| Organization or user | anyusedev |
+| Repository | anybrowser |
 | Workflow filename | publish-npm.yml |
 | Environment name | Leave empty |
 | Allowed action | npm publish |

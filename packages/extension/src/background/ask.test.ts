@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, type AgentInfo } from '@agent-browser-bridge/protocol';
+import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, type AgentInfo } from '@anybrowser/protocol';
 import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type AskNotifier, type AskTabs, type PagePrompt } from './ask.ts';
 import type { PopoverAnswer, PopoverContent } from './popover.ts';
 import { notificationOptions } from './traits.ts';
@@ -197,7 +197,7 @@ describe('debuggerPrompt', () => {
     const prompt = debuggerPrompt(send as never);
 
     await prompt.show(5, content);
-    expect(send).toHaveBeenCalledWith(5, 'Page.createIsolatedWorld', { frameId: 'main', worldName: 'agent-browser-bridge-ask' });
+    expect(send).toHaveBeenCalledWith(5, 'Page.createIsolatedWorld', { frameId: 'main', worldName: 'anybrowser-ask' });
     const shownWith = send.mock.calls.find(([, method]) => method === 'Runtime.evaluate')![2]!;
     expect(shownWith).toMatchObject({ contextId: 42, returnByValue: true });
     expect(shownWith.expression).toContain(JSON.stringify(content));
@@ -266,7 +266,7 @@ describe('chromeAskNotifier', () => {
     const notifier = chromeAskNotifier(notifications as unknown as typeof chrome.notifications, reveal);
 
     notifier.show('ask-1', 'claude-code', { title: 'Submit?', message: 'This sends the form.', url: 'https://shop.example/checkout' });
-    expect(notifications.create).toHaveBeenCalledWith('agent-browser-bridge-ask:ask-1', {
+    expect(notifications.create).toHaveBeenCalledWith('anybrowser-ask:ask-1', {
       type: 'basic',
       iconUrl: 'chrome-extension://id/icons/icon-128.png',
       title: 'claude-code needs your answer',
@@ -277,11 +277,11 @@ describe('chromeAskNotifier', () => {
 
     clicked?.('someone-else');
     expect(reveal).not.toHaveBeenCalled();
-    clicked?.('agent-browser-bridge-ask:ask-1');
+    clicked?.('anybrowser-ask:ask-1');
     expect(reveal).toHaveBeenCalledWith('ask-1');
 
     notifier.clear('ask-1');
-    expect(notifications.clear).toHaveBeenLastCalledWith('agent-browser-bridge-ask:ask-1');
+    expect(notifications.clear).toHaveBeenLastCalledWith('anybrowser-ask:ask-1');
     vi.unstubAllGlobals();
   });
 
@@ -292,7 +292,7 @@ describe('chromeAskNotifier', () => {
 
     notifier.show('ask-1', 'claude-code', { message: 'This sends the form.', url: 'https://shop.example/checkout' });
 
-    expect(notifications.create).toHaveBeenCalledWith('agent-browser-bridge-ask:ask-1', {
+    expect(notifications.create).toHaveBeenCalledWith('anybrowser-ask:ask-1', {
       type: 'basic',
       iconUrl: 'moz-extension://id/icons/icon-128.png',
       title: 'claude-code needs your answer',
@@ -313,7 +313,7 @@ describe('chromeAskNotifier', () => {
 
     expect(() => notifier.show('ask-1', 'claude-code', { message: 'Go?', url: 'not a url' })).not.toThrow();
     expect(() => notifier.clear('ask-1')).not.toThrow();
-    expect(() => clicked?.('agent-browser-bridge-ask:ask-1')).not.toThrow();
+    expect(() => clicked?.('anybrowser-ask:ask-1')).not.toThrow();
     expect(reveal).toHaveBeenCalledWith('ask-1');
     expect(notifications.create).toHaveBeenCalledTimes(1);
     vi.unstubAllGlobals();

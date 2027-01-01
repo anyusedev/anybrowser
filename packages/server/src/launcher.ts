@@ -53,7 +53,7 @@ interface Worker {
   onInitialized?: (ok: boolean) => void;
 }
 
-export const LAUNCHER_INIT_ID = 'agent-browser-bridge-launcher-initialize';
+export const LAUNCHER_INIT_ID = 'anybrowser-launcher-initialize';
 const LIST_CHANGED_NOTIFICATIONS = ['notifications/tools/list_changed', 'notifications/prompts/list_changed'];
 const INTERNAL_ERROR = -32603;
 const UPDATED_MESSAGE = 'The browser bridge server was updated while handling this request; please retry.';

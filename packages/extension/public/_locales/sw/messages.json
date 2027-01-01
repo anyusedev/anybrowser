@@ -6,19 +6,19 @@
     "message": "Dhibiti kivinjari chako ukitumia wakala yeyote wa AI unayempenda: panga vichupo na utumie kurasa za wavuti kupitia MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: mipangilio na hali"
+    "message": "anybrowser: mipangilio na hali"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: hakuna wakala aliyeunganishwa"
+    "message": "anybrowser: hakuna wakala aliyeunganishwa"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: wakala ameunganishwa"
+    "message": "anybrowser: wakala ameunganishwa"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: imeunganishwa na $1"
+    "message": "anybrowser: imeunganishwa na $1"
   },
   "notificationReply": {
-    "message": "Bofya kitufe cha Agent Browser Bridge kwenye upau wa vidhibiti ili ujibu"
+    "message": "Bofya kitufe cha anybrowser kwenye upau wa vidhibiti ili ujibu"
   },
   "statusChecking": {
     "message": "Inakagua muunganisho…"

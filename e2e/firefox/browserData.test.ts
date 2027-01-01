@@ -158,13 +158,13 @@ describe('bookmarks, downloads, search and notifications in Firefox', () => {
   it('downloads a file, finds it, shows it and erases it from the list', async () => {
     const { downloadId } = await call<{ downloadId: number }>('firefox_downloads_download', {
       url: harness.fixture('second.html'),
-      filename: 'agent-bridge-download.html',
+      filename: 'anybrowser-download.html',
       conflictAction: 'overwrite',
     });
     const find = async () => (await call<DownloadItem[]>('firefox_downloads_search', { id: downloadId }))[0];
     await expect.poll(async () => (await find())?.state).toBe('complete');
     const item = (await find())!;
-    expect(item).toMatchObject({ url: harness.fixture('second.html'), exists: true, filename: join(harness.downloads, 'agent-bridge-download.html'), cookieStoreId: 'firefox-default' });
+    expect(item).toMatchObject({ url: harness.fixture('second.html'), exists: true, filename: join(harness.downloads, 'anybrowser-download.html'), cookieStoreId: 'firefox-default' });
     expect(existsSync(item.filename)).toBe(true);
 
     const byUrl = await call<DownloadItem[]>('firefox_downloads_search', { urlRegex: 'second\\.html$', state: 'complete' });
@@ -189,7 +189,7 @@ describe('bookmarks, downloads, search and notifications in Firefox', () => {
 
   it('searches with the default search engine in a new tab', async () => {
     const before = (await tabs()).map((tab) => tab.id);
-    expect(await call('firefox_search_query', { text: 'agent bridge e2e' })).toEqual({ searched: 'agent bridge e2e', disposition: 'NEW_TAB' });
+    expect(await call('firefox_search_query', { text: 'anybrowser e2e' })).toEqual({ searched: 'anybrowser e2e', disposition: 'NEW_TAB' });
     await expect.poll(async () => (await tabs()).find((tab) => !before.includes(tab.id))?.url ?? '').toMatch(/agent(\+|%20)bridge(\+|%20)e2e/);
     const opened = (await tabs()).filter((tab) => !before.includes(tab.id));
     await call('firefox_tabs_close', { tabIds: opened.map((tab) => tab.id) });

@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package anybrowser.chrome.v1;
+
+import "anybrowser/lifecycle/v1/lifecycle.proto";
+
+service NotificationsService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Create(NotificationsServiceCreateRequest) returns (NotificationsServiceCreateResponse);
+  rpc Clear(NotificationsServiceClearRequest) returns (NotificationsServiceClearResponse);
+}
+
+message NotificationsServiceCreateRequest {
+  string title = 1;
+  string message = 2;
+  optional string context_message = 3;
+  optional bool require_interaction = 4;
+  optional bool silent = 5;
+}
+
+message NotificationsServiceCreateResponse {
+  string notification_id = 1;
+}
+
+message NotificationsServiceClearRequest {
+  string notification_id = 1;
+}
+
+message NotificationsServiceClearResponse {
+  bool cleared = 1;
+}

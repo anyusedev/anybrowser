@@ -6,19 +6,19 @@
     "message": "ഇഷ്ടമുള്ള ഏത് AI ഏജന്റ് ഉപയോഗിച്ചും സ്വന്തം ബ്രൗസർ നിയന്ത്രിക്കുക: MCP വഴി ടാബുകൾ ഓർഗനൈസ് ചെയ്യുക, വെബ് പേജുകൾ പ്രവർത്തിപ്പിക്കുക."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: സജ്ജീകരണവും നിലയും"
+    "message": "anybrowser: സജ്ജീകരണവും നിലയും"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ഏജന്റൊന്നും കണക്റ്റ് ചെയ്തിട്ടില്ല"
+    "message": "anybrowser: ഏജന്റൊന്നും കണക്റ്റ് ചെയ്തിട്ടില്ല"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ഏജന്റ് കണക്റ്റ് ചെയ്തു"
+    "message": "anybrowser: ഏജന്റ് കണക്റ്റ് ചെയ്തു"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1 എന്നതിലേക്ക് കണക്റ്റ് ചെയ്തു"
+    "message": "anybrowser: $1 എന്നതിലേക്ക് കണക്റ്റ് ചെയ്തു"
   },
   "notificationReply": {
-    "message": "മറുപടി നൽകാൻ ടൂൾബാറിലെ Agent Browser Bridge ബട്ടൺ ക്ലിക്ക് ചെയ്യുക"
+    "message": "മറുപടി നൽകാൻ ടൂൾബാറിലെ anybrowser ബട്ടൺ ക്ലിക്ക് ചെയ്യുക"
   },
   "statusChecking": {
     "message": "കണക്ഷൻ പരിശോധിക്കുന്നു…"

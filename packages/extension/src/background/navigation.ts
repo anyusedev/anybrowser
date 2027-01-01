@@ -1,4 +1,4 @@
-import type { ParamsOf } from '@agent-browser-bridge/protocol';
+import type { ParamsOf } from '@anybrowser/protocol';
 import { stepHistory, type HistoryStep } from './history.ts';
 import { serializeTab } from './serialize.ts';
 

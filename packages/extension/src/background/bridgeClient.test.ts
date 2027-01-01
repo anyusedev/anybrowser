@@ -8,7 +8,7 @@ import {
   REPLACED_CLOSE_CODE,
   serverCodec,
   type ExtensionToServer,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { BridgeClient, type ConnectionState } from './bridgeClient.ts';
 
 type Dispatch = ConstructorParameters<typeof BridgeClient>[1];

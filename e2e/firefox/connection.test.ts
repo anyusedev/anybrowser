@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { browserApis, browserToolName, IDENTIFY_INSTANCES_TOOL, methods, NAME_INSTANCE_TOOL, PROTOCOL_VERSION } from '@agent-browser-bridge/protocol';
+import { browserApis, browserToolName, IDENTIFY_INSTANCES_TOOL, methods, NAME_INSTANCE_TOOL, PROTOCOL_VERSION } from '@anybrowser/protocol';
 import { EXTENSION_VERSION, sleep, type Tab } from '../support/harness.ts';
 import { startFirefoxHarness, type FirefoxHarness } from '../support/firefox/harness.ts';
 import { encodePacket, PacketReader } from '../support/firefox/remoteDebugging.ts';
@@ -34,7 +34,7 @@ describe('connecting an agent to Firefox', () => {
 
   it('opens the setup page when the extension is installed', async () => {
     const opened = await harness.agent.call<Tab[]>('firefox_tabs_list', { url: `${harness.origin}/*` });
-    expect(opened.map((tab) => ({ url: tab.url, title: tab.title }))).toEqual([{ url: welcomePage(), title: 'Agent Browser Bridge' }]);
+    expect(opened.map((tab) => ({ url: tab.url, title: tab.title }))).toEqual([{ url: welcomePage(), title: 'anybrowser' }]);
   });
 
   it('offers the Firefox tools under their own names and nothing Firefox cannot do', async () => {

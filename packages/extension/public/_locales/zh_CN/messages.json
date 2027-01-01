@@ -6,19 +6,19 @@
     "message": "用您喜欢的任意 AI 智能体控制自己的浏览器：通过 MCP 整理标签页、操作网页。"
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge：设置和状态"
+    "message": "anybrowser：设置和状态"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge：未连接智能体"
+    "message": "anybrowser：未连接智能体"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge：已连接智能体"
+    "message": "anybrowser：已连接智能体"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge：已连接到 $1"
+    "message": "anybrowser：已连接到 $1"
   },
   "notificationReply": {
-    "message": "点击工具栏中的 Agent Browser Bridge 按钮即可回复"
+    "message": "点击工具栏中的 anybrowser 按钮即可回复"
   },
   "statusChecking": {
     "message": "正在检查连接…"

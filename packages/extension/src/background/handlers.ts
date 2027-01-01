@@ -9,7 +9,7 @@ import {
   type GroupColor,
   type Method,
   type ParamsOf,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { instanceId, saveInstanceName } from './browser.ts';
 import { toChromeColor } from './color.ts';
 import { definedOnly } from './definedOnly.ts';

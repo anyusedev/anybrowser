@@ -1,16 +1,16 @@
 # Claude plugin
 
-`plugins/claude` is a Claude plugin, `agent-browser-bridge`, published through Anthropic's plugin directory. Installing it gives Claude the MCP server and a setup skill in one step. The same plugin works in Claude Code, Cowork and claude.ai.
+`plugins/claude` is a Claude plugin, `anybrowser`, published through Anthropic's plugin directory. Installing it gives Claude the MCP server and a setup skill in one step. The same plugin works in Claude Code, Cowork and claude.ai.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `plugins/claude/.claude-plugin/plugin.json` | The plugin manifest: name, version, description and the hosts the plugin reaches. |
-| `plugins/claude/.claude-plugin/icon.png` | The 512 px listing icon. `npm run icons -w agent-browser-bridge-extension` renders it from the same drawing as the extension icons. |
+| `plugins/claude/.claude-plugin/icon.png` | The 512 px listing icon. `npm run icons -w anybrowser-extension` renders it from the same drawing as the extension icons. |
 | `plugins/claude/.mcp.json` | Starts the MCP server with `npx -y agent-browser-bridge-mcp@<version>`. The version is exact because Anthropic's plugin directory rejects `@latest`. |
 | `plugins/claude/README.md` | The listing text. The plugin directory requires a README in the plugin folder and scans it for a description of everything the plugin runs, sends and fetches. |
-| `plugins/claude/skills/setup/SKILL.md` | The `/agent-browser-bridge:setup` skill. It checks `browser_status` and walks the user through installing the browser extension, which a plugin cannot do for them. |
+| `plugins/claude/skills/setup/SKILL.md` | The `/anybrowser:setup` skill. It checks `browser_status` and walks the user through installing the browser extension, which a plugin cannot do for them. |
 | `plugins/plugins.test.ts` | Checks that the plugin starts the server package at an exact version, that the README is long enough for the plugin directory, that the manifest has a version and an icon, and that the setup skill names the current status tool and Node.js version. |
 
 `plugins/` holds one folder per agent ecosystem. A plugin for another agent goes in its own folder next to `plugins/claude`.
@@ -19,11 +19,11 @@ The plugin adds no tools or instructions of its own. Browser tools and the guida
 
 ## Installing
 
-Once the plugin is listed, users add it in Claude under **Customize > Plugins > Discover**. Claude Code loads it for the same account as `agent-browser-bridge@synced` the next time it starts.
+Once the plugin is listed, users add it in Claude under **Customize > Plugins > Discover**. Claude Code loads it for the same account as `anybrowser@synced` the next time it starts.
 
-The repository is deliberately not a plugin marketplace of its own: there is no `.claude-plugin/marketplace.json`, so `/plugin marketplace add lx223/agent-bridge-browser-extension` does not work. The directory is the only place the plugin is published. Claude Code users who do not want the plugin can still add the server with `claude mcp add`, as the README shows.
+The repository is deliberately not a plugin marketplace of its own: there is no `.claude-plugin/marketplace.json`, so `/plugin marketplace add anyusedev/anybrowser` does not work. The directory is the only place the plugin is published. Claude Code users who do not want the plugin can still add the server with `claude mcp add`, as the README shows.
 
-Someone who earlier ran `claude mcp add agent-browser-bridge` and then adds the plugin has two copies of the server. Both work and share one bridge; `claude mcp remove agent-browser-bridge` removes the manual one.
+Someone who earlier ran `claude mcp add anybrowser` and then adds the plugin has two copies of the server. Both work and share one bridge; `claude mcp remove anybrowser` removes the manual one. A server added before the product was renamed is called `agent-browser-bridge` instead.
 
 ## Versions
 
@@ -43,13 +43,13 @@ claude --plugin-dir plugins/claude
 
 ## Publishing
 
-The directory is the catalog in claude.ai under **Customize > Plugins > Discover**. A plugin added there also loads in Claude Code for the same account, as `agent-browser-bridge@synced`.
+The directory is the catalog in claude.ai under **Customize > Plugins > Discover**. A plugin added there also loads in Claude Code for the same account, as `anybrowser@synced`.
 
 Submit through the developer portal at https://claude.ai/directory/manage. It needs a paid claude.ai plan and a GitHub account connected to claude.ai with push access to this repository. On the Source step enter:
 
 | Field | Value |
 | --- | --- |
-| Repository | `lx223/agent-bridge-browser-extension` |
+| Repository | `anyusedev/anybrowser` |
 | Plugin path | `plugins/claude` |
 | Branch or tag | Leave empty to follow `main` |
 

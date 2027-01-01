@@ -1,4 +1,4 @@
-import { browserToolName, type GroupColor, type Method, type ParamsOf } from '@agent-browser-bridge/protocol';
+import { browserToolName, type GroupColor, type Method, type ParamsOf } from '@anybrowser/protocol';
 import { toChromeColor } from './color.ts';
 
 type PlanParams = ParamsOf<'plan.apply'>;

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "agent-browser-bridge": {
+    "anybrowser": {
       "command": "npx",
       "args": [
         "-y",

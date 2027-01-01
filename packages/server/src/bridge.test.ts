@@ -10,7 +10,7 @@ import {
   servicesFor,
   type Browser,
   type ServerToExtension,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { ExtensionBridge } from './bridge.ts';
 
 const EXT_ORIGIN = 'chrome-extension://abcdefghijklmnopabcdefghijklmnop';

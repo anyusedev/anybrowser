@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROTOCOL_VERSION, type HelloMessage } from '@agent-browser-bridge/protocol';
+import { PROTOCOL_VERSION, type HelloMessage } from '@anybrowser/protocol';
 import { describeInstance, findInstance, InstanceSelector } from './instances.ts';
 
 const hello = (instanceId: string | undefined, extra: Partial<HelloMessage> = {}): HelloMessage => ({

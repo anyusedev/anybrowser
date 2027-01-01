@@ -6,19 +6,19 @@
     "message": "পছন্দের যেকোনো AI এজেন্ট দিয়ে নিজের ব্রাউজার নিয়ন্ত্রণ করুন: MCP-এর মাধ্যমে ট্যাব সাজান ও ওয়েবপেজ চালান।"
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: সেটআপ ও স্ট্যাটাস"
+    "message": "anybrowser: সেটআপ ও স্ট্যাটাস"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: কোনো এজেন্ট কানেক্ট করা নেই"
+    "message": "anybrowser: কোনো এজেন্ট কানেক্ট করা নেই"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: এজেন্ট কানেক্ট করা আছে"
+    "message": "anybrowser: এজেন্ট কানেক্ট করা আছে"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1-এর সাথে কানেক্ট করা আছে"
+    "message": "anybrowser: $1-এর সাথে কানেক্ট করা আছে"
   },
   "notificationReply": {
-    "message": "উত্তর দিতে টুলবারে Agent Browser Bridge বোতামে ক্লিক করুন"
+    "message": "উত্তর দিতে টুলবারে anybrowser বোতামে ক্লিক করুন"
   },
   "statusChecking": {
     "message": "কানেকশন চেক করা হচ্ছে…"

@@ -6,19 +6,19 @@
     "message": "Управляйте своим браузером с помощью любого ИИ-агента: упорядочивайте вкладки и работайте с веб-страницами через MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: настройка и статус"
+    "message": "anybrowser: настройка и статус"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: агент не подключен"
+    "message": "anybrowser: агент не подключен"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: агент подключен"
+    "message": "anybrowser: агент подключен"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge, подключено: $1"
+    "message": "anybrowser, подключено: $1"
   },
   "notificationReply": {
-    "message": "Чтобы ответить, нажмите кнопку Agent Browser Bridge на панели инструментов"
+    "message": "Чтобы ответить, нажмите кнопку anybrowser на панели инструментов"
   },
   "statusChecking": {
     "message": "Проверка подключения…"

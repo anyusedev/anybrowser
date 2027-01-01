@@ -6,19 +6,19 @@
     "message": "Điều khiển trình duyệt của bạn bằng bất kỳ tác nhân AI nào bạn thích: sắp xếp thẻ và thao tác trên trang web qua MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: thiết lập và trạng thái"
+    "message": "anybrowser: thiết lập và trạng thái"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: chưa có tác nhân nào kết nối"
+    "message": "anybrowser: chưa có tác nhân nào kết nối"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: tác nhân đã kết nối"
+    "message": "anybrowser: tác nhân đã kết nối"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: đã kết nối với $1"
+    "message": "anybrowser: đã kết nối với $1"
   },
   "notificationReply": {
-    "message": "Nhấp vào nút Agent Browser Bridge trên thanh công cụ để trả lời"
+    "message": "Nhấp vào nút anybrowser trên thanh công cụ để trả lời"
   },
   "statusChecking": {
     "message": "Đang kiểm tra kết nối…"

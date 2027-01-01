@@ -6,7 +6,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 
 | Field | Value |
 | --- | --- |
-| Name (30 characters) | Agent Browser Bridge |
+| Name (30 characters) | anybrowser |
 | Subtitle (30 characters) | Let AI agents use Safari tabs |
 | Bundle ID | dev.agentbrowserbridge.app |
 | SKU | agent-browser-bridge |
@@ -16,9 +16,9 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 | Availability | Every country or region except China mainland, which needs AI-generated content and security filings |
 | EU trader status | Not a trader under the Digital Services Act |
 | Content rights | Does not contain, show or access third-party content |
-| Privacy policy URL | https://github.com/lx223/agent-bridge-browser-extension/blob/main/PRIVACY.md |
-| Support URL | https://github.com/lx223/agent-bridge-browser-extension/issues |
-| Marketing URL | https://github.com/lx223/agent-bridge-browser-extension |
+| Privacy policy URL | https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md |
+| Support URL | https://github.com/anyusedev/anybrowser/issues |
+| Marketing URL | https://github.com/anyusedev/anybrowser |
 | Copyright | 2026 Lan Xiao |
 
 ## Promotional text (170 characters)
@@ -35,7 +35,7 @@ mcp,ai agent,model context protocol,tabs,windows,automation,llm,assistant,develo
 
 Control your own browser with any AI agent you like.
 
-Agent Browser Bridge connects your everyday Safari to an AI agent through the Model Context Protocol (MCP). Ask your agent to find the tab you had open, open a set of pages for a task, tidy tabs between windows or close what you no longer need.
+anybrowser connects your everyday Safari to an AI agent through the Model Context Protocol (MCP). Ask your agent to find the tab you had open, open a set of pages for a task, tidy tabs between windows or close what you no longer need.
 
 A connected agent can:
 • list your Safari windows and tabs, with their titles and URLs
@@ -43,7 +43,7 @@ A connected agent can:
 • move tabs within and between windows
 • close tabs you ask it to close
 
-Agent Browser Bridge works with Claude Code, Claude Desktop, Cursor, VS Code and other MCP-compatible agents. It needs the free Agent Browser Bridge MCP server, which your agent runs on your Mac with Node.js. The app's setup page shows the one-line configuration for each agent and turns green when an agent connects. Several agents can share one Safari at once, and Chrome can connect alongside it.
+anybrowser works with Claude Code, Claude Desktop, Cursor, VS Code and other MCP-compatible agents. It needs the free anybrowser MCP server, which your agent runs on your Mac with Node.js. The app's setup page shows the one-line configuration for each agent and turns green when an agent connects. Several agents can share one Safari at once, and Chrome can connect alongside it.
 
 Your tabs stay between Safari and the agent you choose. The extension talks only to the bridge on your own Mac; the agent you connect may send what it receives to its model provider under its own privacy policy, so connect only agents you trust. Safari only lets the extension read the titles and URLs of websites you allow.
 
@@ -78,11 +78,11 @@ Sign-in required: No.
 Notes:
 
 ```
-Agent Browser Bridge is a Safari web extension that lets an AI agent the user runs on their Mac (an MCP client such as Claude Code, Cursor or VS Code) list, open, navigate, move and close Safari tabs. The app itself only shows how to turn the extension on.
+anybrowser is a Safari web extension that lets an AI agent the user runs on their Mac (an MCP client such as Claude Code, Cursor or VS Code) list, open, navigate, move and close Safari tabs. The app itself only shows how to turn the extension on.
 
 The extension connects to a local MCP server on 127.0.0.1:17373, which the user's agent starts. To test without an AI agent, use the official MCP Inspector, which needs Node.js 20 or later:
 
-1. Open the app, click the button, and turn on Agent Browser Bridge in Safari Settings > Extensions. Allow it on all websites so it can read tab titles and URLs.
+1. Open the app, click the button, and turn on anybrowser in Safari Settings > Extensions. Allow it on all websites so it can read tab titles and URLs.
 2. In Terminal, run:
    npx -y @modelcontextprotocol/inspector npx -y agent-browser-bridge-mcp@latest
 3. In the Inspector page that opens, click Connect, then Tools > List Tools.

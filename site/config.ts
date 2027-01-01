@@ -1,12 +1,12 @@
 export { CHROME_WEB_STORE_URL } from '../packages/protocol/src/constants.ts';
 
-export const PRODUCT_NAME = 'Agent Browser Bridge';
-export const SITE_URL = 'https://lanxiao.dev/agent-bridge-browser-extension/';
-export const REPO_URL = 'https://github.com/lx223/agent-bridge-browser-extension';
+export const PRODUCT_NAME = 'anybrowser';
+export const SITE_URL = 'https://anyusedev.github.io/anybrowser/';
+export const REPO_URL = 'https://github.com/anyusedev/anybrowser';
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const NPM_URL = 'https://www.npmjs.com/package/agent-browser-bridge-mcp';
 export const SITE_APP_TAG = 'agent-browser-bridge-site';
-export const HOME_TITLE = 'Agent Browser Bridge: control your own browser with any AI agent';
+export const HOME_TITLE = 'anybrowser: control your own browser with any AI agent';
 
 export interface AnalyticsConfig {
   key: string;
@@ -40,6 +40,6 @@ export const PAGES: PageConfig[] = [
     slug: 'privacy/',
     label: 'Privacy policy',
     description:
-      'What browser information Agent Browser Bridge sends to the bridge on your computer, what your agent can receive, and how optional usage analytics work.',
+      'What browser information anybrowser sends to the bridge on your computer, what your agent can receive, and how optional usage analytics work.',
   },
 ];

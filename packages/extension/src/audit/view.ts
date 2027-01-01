@@ -13,7 +13,7 @@ import {
   toolDefinitions,
   type Browser,
   type Method,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { LOG_CLEARED_METHOD, type AuditEntry, type AuditTab } from '../background/audit.ts';
 import { t, uiLocale } from '../i18n/messages.ts';
 import { agentLabel } from '../settings/sessionList.ts';

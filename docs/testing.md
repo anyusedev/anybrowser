@@ -7,7 +7,7 @@ There are four layers. Presubmit runs all of them on every pull request.
 | Unit and contract | `npm test` | Logic in each package, in Node, with fakes for `chrome.*` |
 | Coverage gate | `npm run test:coverage` | The same tests, failing if coverage drops below the thresholds |
 | End-to-end | `npm run test:e2e` | The built extension and the built MCP server working together in real Chromium, in real [Firefox](#firefox), and in a [simulated Safari](#safari) |
-| Safari app build | `npm run test:safari-app -w agent-browser-bridge-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
+| Safari app build | `npm run test:safari-app -w anybrowser-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
 
 ## Unit and contract tests
 
@@ -80,7 +80,7 @@ This keeps the tests away from a real agent session on the same machine in both 
 The same two variables run a development build beside a released one by hand:
 
 ```bash
-VITE_BRIDGE_PORT=17374 npm run build -w agent-browser-bridge-extension
+VITE_BRIDGE_PORT=17374 npm run build -w anybrowser-extension
 ```
 
 ```bash
@@ -170,7 +170,7 @@ The extension copy and the browser profile live in `.manual/chrome/`, which git 
 The script prints the command to add an agent on the same port, for example:
 
 ```bash
-claude mcp add agent-browser-bridge-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node /path/to/checkout/packages/server/dist/index.js
+claude mcp add anybrowser-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node /path/to/checkout/packages/server/dist/index.js
 ```
 
 `AGENT_BROWSER_BRIDGE_WORKER=1` runs the local server directly instead of through the [self-updating launcher](updates.md#launcher-and-worker), which would otherwise swap to a newer published version. Rerun the script after a change to rebuild, then restart the agent session so it loads the new server.
@@ -212,7 +212,7 @@ What the simulation does not prove: that real Safari behaves the way MDN and the
 
 ### Safari app build
 
-`npm run test:safari-app -w agent-browser-bridge-extension` needs macOS with Xcode. Presubmit runs it on a macOS runner. `packages/extension/scripts/check-safari-app.mjs`:
+`npm run test:safari-app -w anybrowser-extension` needs macOS with Xcode. Presubmit runs it on a macOS runner. `packages/extension/scripts/check-safari-app.mjs`:
 
 1. builds the extension and generates the Xcode project through `npm run build:safari`, without opening Xcode,
 2. builds the generated Xcode project with `xcodebuild`, without code signing,
@@ -224,7 +224,7 @@ On GitHub the job summary shows the converter's output, including any manifest k
 
 `npm run build:safari` runs `packages/extension/scripts/build-safari.mjs`. Apple's `safari-web-extension-converter` gives the app a bundle identifier made from its name, which does not match the extension's `dev.agentbrowserbridge.app.Extension`, and Xcode refuses to build an extension whose identifier does not start with its app's. The script sets the app's identifier to `dev.agentbrowserbridge.app` after converting, and fails if the project holds any other identifier. It also sets the version, build number, minimum macOS version and App Store keys the release needs; see [Mac App Store releases](safari-app-store.md#how-the-app-is-built).
 
-The converter also builds the app icon by enlarging the extension's 128 pixel icon. The script replaces it with the icon set in `packages/extension/safari-app/AppIcon.appiconset`, which follows the macOS icon shape and has every size up to 1024 pixels, and uses the same artwork for the icon shown in the app's window. `npm run icons -w agent-browser-bridge-extension` draws that set, along with the extension's own icons, from `packages/extension/scripts/render-icons.mjs`. It needs Chrome; set `CHROME_PATH` if it is not in the default macOS location.
+The converter also builds the app icon by enlarging the extension's 128 pixel icon. The script replaces it with the icon set in `packages/extension/safari-app/AppIcon.appiconset`, which follows the macOS icon shape and has every size up to 1024 pixels, and uses the same artwork for the icon shown in the app's window. `npm run icons -w anybrowser-extension` draws that set, along with the extension's own icons, from `packages/extension/scripts/render-icons.mjs`. It needs Chrome; set `CHROME_PATH` if it is not in the default macOS location.
 
 This proves the app can be built from a clean checkout. It does not sign, notarise or install the app.
 

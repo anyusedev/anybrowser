@@ -6,19 +6,19 @@
     "message": "원하는 AI 에이전트로 내 브라우저를 제어하세요. MCP로 탭을 정리하고 웹페이지를 조작할 수 있습니다."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: 설정 및 상태"
+    "message": "anybrowser: 설정 및 상태"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: 연결된 에이전트 없음"
+    "message": "anybrowser: 연결된 에이전트 없음"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: 에이전트 연결됨"
+    "message": "anybrowser: 에이전트 연결됨"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: $1에 연결됨"
+    "message": "anybrowser: $1에 연결됨"
   },
   "notificationReply": {
-    "message": "답장하려면 툴바의 Agent Browser Bridge 버튼을 클릭하세요"
+    "message": "답장하려면 툴바의 anybrowser 버튼을 클릭하세요"
   },
   "statusChecking": {
     "message": "연결 확인 중…"

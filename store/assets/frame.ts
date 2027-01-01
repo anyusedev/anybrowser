@@ -26,7 +26,7 @@ export interface Size {
 
 export const scaled = (size: Size, factor: number): Size => ({ width: Math.round(size.width * factor), height: Math.round(size.height * factor) });
 
-export const PRODUCT_NAME = 'Agent Browser Bridge';
+export const PRODUCT_NAME = 'anybrowser';
 
 const ICON = readFileSync(join(import.meta.dirname, '../../packages/extension/icons/icon.svg'));
 export const ICON_URI = `data:image/svg+xml;base64,${ICON.toString('base64')}`;

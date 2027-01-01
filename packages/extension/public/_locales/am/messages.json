@@ -6,19 +6,19 @@
     "message": "የራስዎን አሳሽ በመረጡት ማንኛውም የAI ወኪል ይቆጣጠሩ፦ ትሮችን ያደራጁ እና ድረ-ገጾችን በMCP በኩል ይጠቀሙ።"
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: ማዋቀር እና ሁኔታ"
+    "message": "anybrowser: ማዋቀር እና ሁኔታ"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ምንም ወኪል አልተገናኘም"
+    "message": "anybrowser: ምንም ወኪል አልተገናኘም"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ወኪል ተገናኝቷል"
+    "message": "anybrowser: ወኪል ተገናኝቷል"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: ከ$1 ጋር ተገናኝቷል"
+    "message": "anybrowser: ከ$1 ጋር ተገናኝቷል"
   },
   "notificationReply": {
-    "message": "ምላሽ ለመስጠት በመሣሪያ አሞሌው ላይ ያለውን የAgent Browser Bridge አዝራር ጠቅ ያድርጉ"
+    "message": "ምላሽ ለመስጠት በመሣሪያ አሞሌው ላይ ያለውን የanybrowser አዝራር ጠቅ ያድርጉ"
   },
   "statusChecking": {
     "message": "ግንኙነትን በመፈተሽ ላይ…"

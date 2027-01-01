@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package anybrowser.browser.v1;
+
+import "anybrowser/lifecycle/v1/lifecycle.proto";
+
+service InstanceService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc SetName(InstanceServiceSetNameRequest) returns (InstanceServiceSetNameResponse);
+}
+
+message InstanceServiceSetNameRequest {
+  string name = 1;
+}
+
+message InstanceServiceSetNameResponse {
+  string instance_id = 1;
+  optional string name = 2;
+}

@@ -1,4 +1,4 @@
-import { browserLabels, browserOfExtensionUrl, MAX_INSTANCE_NAME_LENGTH, type Browser } from '@agent-browser-bridge/protocol';
+import { browserLabels, browserOfExtensionUrl, MAX_INSTANCE_NAME_LENGTH, type Browser } from '@anybrowser/protocol';
 
 export const INSTANCE_KEY = 'bridgeInstanceId';
 export const INSTANCE_NAME_KEY = 'bridgeInstanceName';

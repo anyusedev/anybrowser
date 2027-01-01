@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package anybrowser.chrome.v1;
+
+import "anybrowser/lifecycle/v1/lifecycle.proto";
+import "google/protobuf/struct.proto";
+
+service DebuggerService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc SendCommand(DebuggerServiceSendCommandRequest) returns (DebuggerServiceSendCommandResponse);
+  rpc Detach(DebuggerServiceDetachRequest) returns (DebuggerServiceDetachResponse);
+}
+
+message DebuggerServiceSendCommandRequest {
+  int32 tab_id = 1;
+  string method = 2;
+  google.protobuf.Struct params = 3;
+}
+
+message DebuggerServiceSendCommandResponse {
+  google.protobuf.Struct result = 1;
+}
+
+message DebuggerServiceDetachRequest {
+  int32 tab_id = 1;
+}
+
+message DebuggerServiceDetachResponse {
+  bool detached = 1;
+}

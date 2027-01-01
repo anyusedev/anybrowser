@@ -6,19 +6,19 @@
     "message": "Contrôlez votre navigateur avec l'agent IA de votre choix : organisez vos onglets et utilisez des pages web via MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge : configuration et état"
+    "message": "anybrowser : configuration et état"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge : aucun agent connecté"
+    "message": "anybrowser : aucun agent connecté"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge : agent connecté"
+    "message": "anybrowser : agent connecté"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge : connecté à $1"
+    "message": "anybrowser : connecté à $1"
   },
   "notificationReply": {
-    "message": "Cliquez sur le bouton Agent Browser Bridge dans la barre d'outils pour répondre"
+    "message": "Cliquez sur le bouton anybrowser dans la barre d'outils pour répondre"
   },
   "statusChecking": {
     "message": "Vérification de la connexion…"

@@ -6,19 +6,19 @@
     "message": "Kendalikan browser Anda sendiri dengan agen AI pilihan Anda: atur tab dan operasikan halaman web melalui MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: penyiapan dan status"
+    "message": "anybrowser: penyiapan dan status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: tidak ada agen yang terhubung"
+    "message": "anybrowser: tidak ada agen yang terhubung"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agen terhubung"
+    "message": "anybrowser: agen terhubung"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: terhubung ke $1"
+    "message": "anybrowser: terhubung ke $1"
   },
   "notificationReply": {
-    "message": "Klik tombol Agent Browser Bridge di toolbar untuk membalas"
+    "message": "Klik tombol anybrowser di toolbar untuk membalas"
   },
   "statusChecking": {
     "message": "Memeriksa koneksi…"

@@ -3,7 +3,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { firefox, type BrowserContext } from 'playwright';
-import { extensionOrigin } from '@agent-browser-bridge/protocol';
+import { extensionOrigin } from '@anybrowser/protocol';
 import { FIREFOX_ADDON_ID } from '../../../packages/extension/src/firefoxManifest.ts';
 import { freePort, removeProfile } from '../harness.ts';
 import { evaluateInExtensionPage } from './extensionPages.ts';
@@ -36,7 +36,7 @@ export function remoteInstallPreferences(extensionUuid: string): Preferences {
 }
 
 export async function launchFirefoxWithExtension(extensionDir: string): Promise<FirefoxProfile> {
-  const profile = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-firefox-'));
+  const profile = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-firefox-'));
   const extensionUuid = randomUUID();
   const debuggerPort = await freePort();
   let context: BrowserContext | undefined;

@@ -44,7 +44,7 @@ if (!project) fail(`The converter did not create an Xcode project under ${projec
 const { schemes } = JSON.parse(execFileSync('xcodebuild', ['-list', '-json', '-project', project], { encoding: 'utf-8' })).project;
 if (!schemes?.length) fail(`The Xcode project ${project} has no scheme to build.`);
 
-const derivedData = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-safari-'));
+const derivedData = mkdtempSync(join(tmpdir(), 'anybrowser-safari-'));
 try {
   execFileSync(
     'xcodebuild',

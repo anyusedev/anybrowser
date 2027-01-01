@@ -6,19 +6,19 @@
     "message": "Valdykite savo naršyklę bet kuriuo DI agentu: tvarkykite skirtukus ir veikite tinklalapiuose per MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: sąranka ir būsena"
+    "message": "anybrowser: sąranka ir būsena"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: neprijungtas joks agentas"
+    "message": "anybrowser: neprijungtas joks agentas"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agentas prijungtas"
+    "message": "anybrowser: agentas prijungtas"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: prijungta ($1)"
+    "message": "anybrowser: prijungta ($1)"
   },
   "notificationReply": {
-    "message": "Norėdami atsakyti, įrankių juostoje spustelėkite mygtuką Agent Browser Bridge"
+    "message": "Norėdami atsakyti, įrankių juostoje spustelėkite mygtuką anybrowser"
   },
   "statusChecking": {
     "message": "Tikrinamas ryšys…"

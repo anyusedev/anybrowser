@@ -1,4 +1,4 @@
-# Agent Browser Bridge
+# anybrowser
 
 **Control your own browser with any AI agent you like.**
 
@@ -22,13 +22,15 @@ Connect your MCP-compatible agent to the browser you already use, with your exis
 
 Node.js 20 or later is required for the MCP server.
 
+anybrowser was called Agent Browser Bridge before version 0.8.0, so your browser may show that name until the extension updates. The npm package keeps its old name, `agent-browser-bridge-mcp`, and an agent you set up under the old name keeps working. See [docs/naming.md](docs/naming.md).
+
 ### 1. Install the Chrome extension
 
-Add [Agent Browser Bridge from the Chrome Web Store](https://chromewebstore.google.com/detail/agent-browser-bridge/kmhcfgambmbglmgdjmdlkhcfkfpkddgb). Edge, Brave and other Chromium browsers install it from the same listing; Edge first asks you to allow extensions from other stores.
+Add [anybrowser from the Chrome Web Store](https://chromewebstore.google.com/detail/anybrowser/kmhcfgambmbglmgdjmdlkhcfkfpkddgb). Edge, Brave and other Chromium browsers install it from the same listing; Edge first asks you to allow extensions from other stores.
 
 The setup page opens automatically. To reopen it, click the toolbar icon to open the side panel, then click the gear button.
 
-To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/lx223/agent-bridge-browser-extension/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version.
+To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/anyusedev/anybrowser/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version.
 
 ### 2. Connect your agent
 
@@ -39,17 +41,17 @@ Or copy the setup page's **agent setup prompt** and paste it into your agent. It
 For **Claude Code**, run:
 
 ```bash
-claude mcp add agent-browser-bridge -- npx -y agent-browser-bridge-mcp@latest
+claude mcp add anybrowser -- npx -y agent-browser-bridge-mcp@latest
 ```
 
-For **Claude Desktop**, download [`agent-browser-bridge.mcpb`](https://github.com/lx223/agent-bridge-browser-extension/releases/latest/download/agent-browser-bridge.mcpb) from the latest release and open it. Claude Desktop installs it as an extension and runs it with its built-in Node.js, so you do not need Node.js installed.
+For **Claude Desktop**, download [`agent-browser-bridge.mcpb`](https://github.com/anyusedev/anybrowser/releases/latest/download/agent-browser-bridge.mcpb) from the latest release and open it. Claude Desktop installs it as an extension and runs it with its built-in Node.js, so you do not need Node.js installed.
 
 For **another MCP client**, add this to its MCP configuration and restart the client:
 
 ```json
 {
   "mcpServers": {
-    "agent-browser-bridge": {
+    "anybrowser": {
       "command": "npx",
       "args": ["-y", "agent-browser-bridge-mcp@latest"]
     }
@@ -66,23 +68,23 @@ The extension and the server update themselves while running, so you don't need 
 The Safari extension is being prepared for the Mac App Store; see [docs/safari-app-store.md](docs/safari-app-store.md). Until it is published, build the macOS app from source with Xcode installed:
 
 ```bash
-git clone https://github.com/lx223/agent-bridge-browser-extension.git
-cd agent-bridge-browser-extension
+git clone https://github.com/anyusedev/anybrowser.git
+cd anybrowser
 npm ci
-npm run build:safari -w agent-browser-bridge-extension
+npm run build:safari -w anybrowser-extension
 ```
 
-Open the generated project in `packages/extension/safari/` with Xcode, select the macOS scheme and run it. In Safari, enable **Settings > Advanced > Show features for web developers**, choose **Develop > Allow Unsigned Extensions**, and enable Agent Browser Bridge under **Settings > Extensions**. Allow website access so Safari can read tab titles and URLs, then connect your agent as above.
+Open the generated project in `packages/extension/safari/` with Xcode, select the macOS scheme and run it. In Safari, enable **Settings > Advanced > Show features for web developers**, choose **Develop > Allow Unsigned Extensions**, and enable anybrowser under **Settings > Extensions**. Allow website access so Safari can read tab titles and URLs, then connect your agent as above.
 
 ### Firefox
 
 The Firefox extension is not on addons.mozilla.org yet. Until it is, build it from source. It needs Firefox 140 or later:
 
 ```bash
-git clone https://github.com/lx223/agent-bridge-browser-extension.git
-cd agent-bridge-browser-extension
+git clone https://github.com/anyusedev/anybrowser.git
+cd anybrowser
 npm ci
-npm run build:firefox -w agent-browser-bridge-extension
+npm run build:firefox -w anybrowser-extension
 ```
 
 In Firefox, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `packages/extension/dist-firefox/manifest.json`. Firefox removes a temporary add-on when it quits. Then connect your agent as above. [docs/firefox.md](docs/firefox.md) lists what works in Firefox and what does not.

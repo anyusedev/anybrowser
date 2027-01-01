@@ -1,12 +1,12 @@
 import { homedir } from 'node:os';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { DEFAULT_PORT, type AgentProject } from '@agent-browser-bridge/protocol';
+import { DEFAULT_PORT, type AgentProject } from '@anybrowser/protocol';
 import { ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
 import { projectFromPath, sessionIdentity, trackProject } from './session.ts';
 import pkg from '../package.json' with { type: 'json' };
 
-const log = (msg: string) => process.stderr.write(`[agent-browser-bridge] ${msg}\n`);
+const log = (msg: string) => process.stderr.write(`[anybrowser] ${msg}\n`);
 
 const TAKES_OVER_SESSION = new Set(['update', 'restart']);
 const TAKE_OVER_GRACE_MS = 10_000;
