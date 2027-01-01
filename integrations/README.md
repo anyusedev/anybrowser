@@ -4,7 +4,7 @@ One folder per agent, holding everything that is specific to it. What agents hav
 
 | Folder | Agent | `install.ts` changes | Also there |
 | --- | --- | --- | --- |
-| `claude-code/` | Claude Code | The user scope of `~/.claude.json`, through `claude mcp add` | The `claude mcp add` command on the setup page, and `plugin/`, the [Claude plugin](../docs/claude-plugin.md) |
+| `claude-code/` | Claude Code | The user scope of `~/.claude.json`, through `claude mcp add` when that command exists | The `claude mcp add` command on the setup page, and `plugin/`, the [Claude plugin](../docs/claude-plugin.md) |
 | `claude-desktop/` | Claude Desktop | `claude_desktop_config.json` | `bundle/`, which builds the [Claude Desktop extension](../docs/claude-desktop-extension.md) |
 | `codex/` | Codex CLI, IDE extension and desktop app | `~/.codex/config.toml` | |
 | `cursor/` | Cursor, called Grok Build since late 2026 | `~/.cursor/mcp.json` | The install link on the setup page |

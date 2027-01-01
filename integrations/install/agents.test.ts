@@ -36,6 +36,16 @@ describe('Claude Code', () => {
     expect(machine.ran).toEqual([]);
   });
 
+  it('is set up without its command, which the Claude desktop app does not put on the PATH', () => {
+    const machine = testMachine();
+    const settings = { numStartups: 3, projects: { '/work': { mcpServers: {} } } };
+    machine.write('.claude.json', JSON.stringify(settings, null, 2));
+    expect(claudeCode.isFound(machine)).toBe(true);
+    expect(claudeCode.install(machine)).toEqual({ status: 'added', where: join(machine.home, '.claude.json') });
+    expect(JSON.parse(machine.read('.claude.json'))).toEqual({ ...settings, mcpServers: { anybrowser: { type: 'stdio', ...entry } } });
+    expect(machine.ran).toEqual([]);
+  });
+
   it('reports what its command said when it fails', () => {
     const machine = testMachine({ run: () => ({ ok: false, output: 'blocked by policy' }) });
     machine.addCommand('claude');

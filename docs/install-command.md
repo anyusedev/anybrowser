@@ -15,7 +15,7 @@ An agent can run it for itself by naming itself. When nobody can answer a questi
 
 | Agent | Name | File |
 | --- | --- | --- |
-| Claude Code | `claude-code` | `~/.claude.json`, through `claude mcp add --scope user`, so it works in every project |
+| Claude Code | `claude-code` | `~/.claude.json`, for every project. It runs `claude mcp add --scope user`, or edits the file when there is no `claude` command, as with the Claude desktop app alone |
 | Claude Desktop | `claude-desktop` | `claude_desktop_config.json` in `~/Library/Application Support/Claude` (macOS), `%APPDATA%\Claude` or the Microsoft Store app's folder (Windows), or `~/.config/Claude` (Linux) |
 | Codex | `codex` | `~/.codex/config.toml`, or the folder in `CODEX_HOME` |
 | Cursor | `cursor` | `~/.cursor/mcp.json` |
@@ -29,7 +29,7 @@ It adds one entry and leaves the rest of the file as it was, including comments 
 
 Codex gives a server 10 seconds to start by default, which `npx` can exceed when it downloads a new release, so its entry sets `startup_timeout_sec` to 60.
 
-VS Code also has a profile `mcp.json`, which its documentation now calls deprecated. An entry there is not detected, so a user who added the server through the setup page's VS Code link can end up with two. Both work and share one bridge.
+VS Code reads `~/.copilot/mcp-config.json` for its Copilot sessions, in the Chat view and the Agents window. It also has a profile `mcp.json`, which its documentation now calls deprecated. An entry there is not detected, so a user who added the server through the setup page's VS Code link can end up with two. Both work and share one bridge.
 
 Claude Desktop needs to find `npx`. If it cannot, use the Claude Desktop extension, which brings its own Node.js.
 
