@@ -7,7 +7,8 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { chromium, type BrowserContext } from 'playwright';
 import { build } from 'vite';
-import { DEFAULT_PORT, STATUS_TOOL } from '@agent-browser-bridge/protocol';
+import { DEFAULT_PORT } from '../../packages/protocol/src/constants.ts';
+import { STATUS_TOOL } from '../../packages/protocol/src/tools.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const EXTENSION_ROOT = join(ROOT, 'packages/extension');
@@ -71,9 +72,9 @@ export interface Agent {
   close(): Promise<void>;
 }
 
-const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+export const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
-function freePort(): Promise<number> {
+export function freePort(): Promise<number> {
   return new Promise((done, fail) => {
     const server = createNetServer();
     server.once('error', fail);
@@ -204,7 +205,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0'): Promise<Agent
   return { client, raw, call, text, waitUntilConnected, serverPid: () => transport.pid, close: () => client.close() };
 }
 
-function serveFixtures(): Promise<Server> {
+export function serveFixtures(): Promise<Server> {
   const server = createServer((request, response) => {
     const name = new URL(request.url ?? '/', 'http://localhost').pathname.replace(/^\/+/, '');
     const path = join(FIXTURES, name);
@@ -241,7 +242,7 @@ export interface HarnessOptions {
   agentVersion?: string;
 }
 
-const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 
 async function launchProfile(extensionDir: string, options: HarnessOptions): Promise<BrowserProfile> {
   const profile = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-'));

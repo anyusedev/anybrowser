@@ -1,8 +1,9 @@
 import type { PageEvent, Properties } from '../background/analytics.ts';
 import type { ConnectionStatus } from '../background/bridgeClient.ts';
 import { detectBrowser } from '../background/browser.ts';
+import { usageAnalyticsKey } from '../background/traits.ts';
 import { renderSessionList } from '../settings/sessionList.ts';
-import { analyticsAvailable, bindAnalyticsToggle } from '../settings/analyticsToggle.ts';
+import { bindAnalyticsToggle } from '../settings/analyticsToggle.ts';
 import { showContentFor } from '../settings/browserContent.ts';
 import { bindInstanceName } from '../settings/instanceName.ts';
 import { t } from '../i18n/messages.ts';
@@ -16,7 +17,8 @@ import { describeStatus } from './status.ts';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 localizePage();
-showContentFor(detectBrowser(chrome.runtime.getURL('')), document.querySelectorAll<HTMLElement>('[data-browser]'));
+const browser = detectBrowser(chrome.runtime.getURL(''));
+showContentFor(browser, document.querySelectorAll<HTMLElement>('[data-browser]'));
 document.querySelectorAll('[data-pkg]').forEach((el) => (el.textContent = LAUNCH_SPEC));
 $('claude-code-cmd').textContent = claudeCodeCommand;
 $('json-config').textContent = mcpJsonConfig;
@@ -103,6 +105,8 @@ function render(status: ConnectionStatus | undefined) {
   $('status').dataset.state = state;
   $('status-text').textContent = headline;
   $('status-hint').textContent = hint;
+  $('status-address').textContent = status?.url ?? '';
+  $('status-address-line').hidden = !status?.url;
   setup.dataset.done = String(state === 'connected');
   renderSessionList($('agents'), status?.agents ?? [], status?.instanceId);
   if (status && state !== 'connecting' && !setupPlaced) {
@@ -119,7 +123,7 @@ const poll = () => chrome.runtime.sendMessage({ type: 'RECONNECT' }).then(render
 void poll();
 setInterval(poll, 3000);
 
-if (analyticsAvailable) {
+if (usageAnalyticsKey(browser, import.meta.env.VITE_POSTHOG_KEY)) {
   bindAnalyticsToggle($<HTMLInputElement>('analytics-enabled'));
 } else {
   $('analytics-setting').hidden = true;

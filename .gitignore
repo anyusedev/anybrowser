@@ -1,9 +1,13 @@
 # Dependencies
 node_modules/
 
+# Generated protobuf code
+packages/protocol/src/gen/
+
 # Build output
 dist/
 packages/extension/safari/
+packages/extension/dist-firefox/
 packages/extension/safari-release/
 *.zip
 

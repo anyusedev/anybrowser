@@ -1,0 +1,67 @@
+syntax = "proto3";
+
+package agent_browser_bridge.browser.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service ChatService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Send(ChatServiceSendRequest) returns (ChatServiceSendResponse);
+  rpc Receive(ChatServiceReceiveRequest) returns (ChatServiceReceiveResponse);
+  rpc Peek(ChatServicePeekRequest) returns (ChatServicePeekResponse);
+}
+
+message ChatAgentSession {
+  string id = 1;
+  optional string name = 2;
+}
+
+message ChatTab {
+  string title = 1;
+  string url = 2;
+}
+
+message ChatUserMessage {
+  int32 seq = 1;
+  string text = 2;
+  double sent_at = 3;
+  ChatTab tab = 4;
+}
+
+message ChatServiceSendRequest {
+  string text = 1;
+  optional int32 after = 2;
+  optional string conversation = 3;
+  ChatAgentSession agent_session = 4;
+}
+
+message ChatServiceSendResponse {
+  int32 seq = 1;
+  optional string conversation = 2;
+}
+
+message ChatServiceReceiveRequest {
+  optional int32 wait_ms = 1;
+  optional int32 after = 2;
+  optional string conversation = 3;
+  ChatAgentSession agent_session = 4;
+}
+
+message ChatServiceReceiveResponse {
+  repeated ChatUserMessage messages = 1;
+  bool ended = 2;
+  optional string conversation = 3;
+}
+
+message ChatServicePeekRequest {
+  optional int32 after = 1;
+  optional string conversation = 2;
+  ChatAgentSession agent_session = 3;
+}
+
+message ChatServicePeekResponse {
+  int32 unread = 1;
+  bool ended = 2;
+  optional string conversation = 3;
+}

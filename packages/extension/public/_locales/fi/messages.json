@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Anna tekoälyagenttisi etsiä, avata, siirtää ja sulkea Safari-välilehtiäsi."
   },
+  "welcomeLedeFirefox": {
+    "message": "Anna tekoälyagenttisi järjestää Firefox-välilehtesi ja etsiä asioita historiastasi ja kirjanmerkeistäsi."
+  },
   "profileLabel": {
     "message": "Tämä profiili"
   },
@@ -64,6 +67,9 @@
   },
   "statusConnectedHint": {
     "message": "Agenttisi voi käyttää tätä selainta. Kokeile jotakin alla olevista kehotteista."
+  },
+  "statusAddress": {
+    "message": "Palvelimen osoite: $1"
   },
   "welcomeStepConnect": {
     "message": "Yhdistä agenttisi"
@@ -110,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "Safarissa agenttisi voi avata, järjestää ja sulkea ikkunoita sekä avata välilehtiä, siirtyä niissä sivulta toiselle, vaihtaa niiden välillä, kiinnittää, mykistää, monistaa, siirtää ja sulkea niitä. Välilehtiryhmät, historia, kirjanmerkit ja sivujen ohjaus ovat käytettävissä Chromessa. Jos välilehtien otsikot ja osoitteet puuttuvat, anna laajennukselle verkkosivustojen käyttöoikeus Safarissa kohdassa Asetukset > Laajennukset."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Firefoxissa agenttisi voi järjestää välilehtiä, välilehtiryhmiä ja ikkunoita, avata äskettäin suljettuja välilehtiä uudelleen sekä hakea historiastasi, kirjanmerkeistäsi ja latauksistasi. Sivujen ohjaus ja keskustelupaneeli ovat käytettävissä Chromessa."
+  },
   "welcomeAnalyticsHint": {
     "message": "Käytetyt ominaisuudet ja laajennuksen versio laajennuksen kehittämiseksi."
   },
@@ -152,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Järjestä Safari-välilehteni sivuston mukaan."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Kun Firefox on auki, pyydä agenttiasi:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Etsi artikkeli, jota luin eilen Firefoxissa, ja avaa se uudelleen."
+  },
   "welcomePrivacyHeading": {
     "message": "Tietosuoja"
   },
@@ -160,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Selaustietosi pysyvät tietokoneellasi: laajennus on yhteydessä vain osoitteeseen $1. Agenttisi voi lukea välilehtien otsikoita ja URL-osoitteita sekä avata, järjestää tai sulkea ikkunoita ja välilehtiä, kun pyydät. Se ei voi lukea verkkosivuja eikä toimia niillä Safarissa. Tämä laajennus ei koskaan lähetä välilehtien otsikoita tai URL-osoitteita minnekään muualle."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Selaustietosi pysyvät tietokoneellasi: laajennus on yhteydessä vain osoitteeseen $1. Agenttisi voi lukea välilehtien otsikoita ja URL-osoitteita, järjestellä, ryhmitellä tai sulkea välilehtiä sekä hakea historiastasi, kirjanmerkeistäsi ja latauksistasi, kun pyydät. Se ei voi lukea verkkosivuja eikä toimia niillä Firefoxissa. Tämä laajennus ei koskaan lähetä välilehtien otsikoita, URL-osoitteita, historiaa tai kirjanmerkkejä minnekään muualle."
   },
   "analyticsTitle": {
     "message": "Jaa nimettömiä käyttötilastoja"
@@ -319,5 +337,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 tarvitsee vastauksesi"
+  },
+  "auditTitle": {
+    "message": "Toimintaloki"
+  },
+  "auditHint": {
+    "message": "Kaikki agenttiesi kutsut tähän selaimeen. Loki pysyy tällä laitteella."
+  },
+  "auditKeepFor": {
+    "message": "Säilytä merkinnät"
+  },
+  "auditSearch": {
+    "message": "Hae"
+  },
+  "auditExport": {
+    "message": "Vie"
+  },
+  "auditClear": {
+    "message": "Tyhjennä loki"
+  },
+  "auditClearConfirm": {
+    "message": "Poista kaikki merkinnät napsauttamalla uudelleen"
+  },
+  "auditCleared": {
+    "message": "Loki tyhjennetty"
+  },
+  "auditEmpty": {
+    "message": "Kutsuja ei ole vielä tallennettu."
+  },
+  "auditNoMatch": {
+    "message": "Mikään kutsu ei vastaa hakuasi."
+  },
+  "auditShowOlder": {
+    "message": "Näytä vanhemmat"
+  },
+  "auditFailed": {
+    "message": "Epäonnistui"
+  },
+  "auditUnfinished": {
+    "message": "Kesken"
+  },
+  "auditPrivate": {
+    "message": "Yksityinen ikkuna"
+  },
+  "auditUnknownAgent": {
+    "message": "Tuntematon agentti"
   }
 }

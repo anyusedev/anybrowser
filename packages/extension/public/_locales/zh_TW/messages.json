@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "讓 AI 代理程式幫你尋找、開啟、移動和關閉 Safari 分頁。"
   },
+  "welcomeLedeFirefox": {
+    "message": "讓 AI 代理程式幫你整理 Firefox 分頁，並在歷史記錄和書籤中尋找內容。"
+  },
   "profileLabel": {
     "message": "這個設定檔"
   },
@@ -64,6 +67,9 @@
   },
   "statusConnectedHint": {
     "message": "你的代理程式可以使用這個瀏覽器了。試試下方的其中一個提示吧。"
+  },
+  "statusAddress": {
+    "message": "伺服器位址：$1"
   },
   "welcomeStepConnect": {
     "message": "連線你的代理程式"
@@ -110,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "在 Safari 中，你的代理程式可以開啟、排列和關閉視窗，也可以開啟、瀏覽、切換、固定、靜音、複製、移動和關閉分頁。分頁群組、歷史記錄、書籤和網頁控制功能僅適用於 Chrome。如果看不到分頁標題和網址，請在 Safari 的「設定」>「延伸功能」中允許這個延伸功能存取網站。"
   },
+  "welcomeFirefoxFootnote": {
+    "message": "在 Firefox 中，你的代理程式可以整理分頁、分頁群組和視窗，重新開啟最近關閉的分頁，還可以搜尋歷史記錄、書籤和下載項目。網頁控制功能和聊天面板僅適用於 Chrome。"
+  },
   "welcomeAnalyticsHint": {
     "message": "使用了哪些功能以及擴充功能版本，用於協助改善這個擴充功能。"
   },
@@ -152,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "把我的 Safari 分頁依網站排好。"
   },
+  "welcomeTryIntroFirefox": {
+    "message": "開啟 Firefox 後，對你的代理程式說："
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "找出我昨天在 Firefox 看的那篇文章，再幫我打開。"
+  },
   "welcomePrivacyHeading": {
     "message": "隱私權"
   },
@@ -160,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "你的瀏覽資料只會留在你的電腦上：這個擴充功能只會與 $1 通訊。在你提出要求時，代理程式可以讀取分頁標題和網址，以及開啟、排列或關閉視窗和分頁。在 Safari 中，代理程式無法讀取網頁內容或在網頁中操作。這個擴充功能絕不會將分頁標題和網址傳送到其他地方。"
+  },
+  "welcomePrivacyFirefox": {
+    "message": "你的瀏覽資料只會留在你的電腦上：這個擴充功能只會與 $1 通訊。在你提出要求時，代理程式可以讀取分頁標題和網址、重新排列分頁、將分頁分組或關閉，以及搜尋歷史記錄、書籤和下載項目。在 Firefox 中，代理程式無法讀取網頁內容或在網頁中操作。這個擴充功能絕不會將分頁標題、網址、歷史記錄和書籤傳送到其他地方。"
   },
   "analyticsTitle": {
     "message": "分享匿名使用統計資料"
@@ -319,5 +337,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 需要你的回覆"
+  },
+  "auditTitle": {
+    "message": "活動記錄"
+  },
+  "auditHint": {
+    "message": "你的代理程式對這個瀏覽器發出的每次呼叫。記錄只會保留在這部裝置上。"
+  },
+  "auditKeepFor": {
+    "message": "記錄保留時間"
+  },
+  "auditSearch": {
+    "message": "搜尋"
+  },
+  "auditExport": {
+    "message": "匯出"
+  },
+  "auditClear": {
+    "message": "清除記錄"
+  },
+  "auditClearConfirm": {
+    "message": "再按一下即可刪除所有項目"
+  },
+  "auditCleared": {
+    "message": "記錄已清除"
+  },
+  "auditEmpty": {
+    "message": "尚未記錄任何呼叫。"
+  },
+  "auditNoMatch": {
+    "message": "沒有符合搜尋的呼叫。"
+  },
+  "auditShowOlder": {
+    "message": "顯示較舊的項目"
+  },
+  "auditFailed": {
+    "message": "失敗"
+  },
+  "auditUnfinished": {
+    "message": "未完成"
+  },
+  "auditPrivate": {
+    "message": "私密視窗"
+  },
+  "auditUnknownAgent": {
+    "message": "不明的代理程式"
   }
 }

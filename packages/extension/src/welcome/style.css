@@ -73,6 +73,8 @@ code { background: var(--subtle); padding: 1px 5px; border-radius: 4px; }
   background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); animation: none;
 }
 #status-text { font-size: 16px; }
+#status-address-line { margin-top: 4px; font-size: 13px; }
+#status-address { background: none; padding: 0; overflow-wrap: anywhere; }
 @keyframes pulse { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) { .status .dot { animation: none; } }
 

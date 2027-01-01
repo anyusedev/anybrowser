@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Deixe o seu agente de IA encontrar, abrir, mover e fechar os seus separadores do Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Deixe o seu agente de IA organizar os seus separadores do Firefox e encontrar coisas no seu histórico e nos seus marcadores."
+  },
   "profileLabel": {
     "message": "Este perfil"
   },
@@ -67,6 +70,9 @@
   },
   "statusConnectedHint": {
     "message": "O seu agente pode utilizar este navegador. Experimente um dos prompts abaixo."
+  },
+  "statusAddress": {
+    "message": "Endereço do servidor: $1"
   },
   "welcomeStepConnect": {
     "message": "Ligue o seu agente"
@@ -113,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "No Safari, o seu agente pode abrir, organizar e fechar janelas, bem como abrir separadores, navegar neles, alternar entre eles, fixá-los, silenciá-los, duplicá-los, movê-los e fechá-los. Os grupos de separadores, o histórico, os marcadores e o controlo de páginas estão disponíveis no Chrome. Se faltarem os títulos e os endereços dos separadores, dê à extensão acesso a sites no Safari, em Definições > Extensões."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "No Firefox, o seu agente pode organizar separadores, grupos de separadores e janelas, reabrir separadores fechados recentemente e pesquisar no histórico, nos marcadores e nas transferências. O controlo de páginas e o painel de chat estão disponíveis no Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Que funcionalidades são utilizadas e a versão da extensão, para ajudar a melhorar a extensão."
   },
@@ -155,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordena os meus separadores do Safari por site."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Com o Firefox aberto, peça ao seu agente:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Encontra o artigo que eu estava a ler ontem no Firefox e volta a abri-lo."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacidade"
   },
@@ -163,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Os seus dados de navegação ficam no seu computador: a extensão só comunica com $1. O seu agente pode ler os títulos e os URLs dos separadores, bem como abrir, organizar ou fechar janelas e separadores quando lho pedir. No Safari, não consegue ler nem agir em páginas Web. Esta extensão nunca envia os títulos nem os URLs dos separadores para qualquer outro lado."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Os seus dados de navegação ficam no seu computador: a extensão só comunica com $1. O seu agente pode ler os títulos e os URLs dos separadores, reorganizar, agrupar ou fechar separadores, e pesquisar no histórico, nos marcadores e nas transferências quando lho pedir. No Firefox, não consegue ler nem agir em páginas Web. Esta extensão nunca envia os títulos dos separadores, os URLs, o histórico nem os marcadores para qualquer outro lado."
   },
   "analyticsTitle": {
     "message": "Partilhar estatísticas de utilização anónimas"
@@ -331,5 +349,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 precisa da sua resposta"
+  },
+  "auditTitle": {
+    "message": "Registo de atividade"
+  },
+  "auditHint": {
+    "message": "Todas as chamadas que os seus agentes fazem a este navegador. O registo fica neste dispositivo."
+  },
+  "auditKeepFor": {
+    "message": "Manter entradas durante"
+  },
+  "auditSearch": {
+    "message": "Pesquisar"
+  },
+  "auditExport": {
+    "message": "Exportar"
+  },
+  "auditClear": {
+    "message": "Limpar registo"
+  },
+  "auditClearConfirm": {
+    "message": "Clique novamente para eliminar todas as entradas"
+  },
+  "auditCleared": {
+    "message": "Registo limpo"
+  },
+  "auditEmpty": {
+    "message": "Ainda não foram registadas chamadas."
+  },
+  "auditNoMatch": {
+    "message": "Nenhuma chamada corresponde à sua pesquisa."
+  },
+  "auditShowOlder": {
+    "message": "Mostrar mais antigas"
+  },
+  "auditFailed": {
+    "message": "Falhou"
+  },
+  "auditUnfinished": {
+    "message": "Não concluída"
+  },
+  "auditPrivate": {
+    "message": "Janela privada"
+  },
+  "auditUnknownAgent": {
+    "message": "Agente desconhecido"
   }
 }

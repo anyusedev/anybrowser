@@ -43,6 +43,10 @@
     "message": "Let your AI agent find, open, move and close your Safari tabs.",
     "description": "Subtitle of the setup page in Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Let your AI agent organise your Firefox tabs and find things in your history and bookmarks.",
+    "description": "Subtitle of the setup page in Firefox."
+  },
   "profileLabel": {
     "message": "This profile",
     "description": "Setup page: label above the name of this browser profile."
@@ -86,6 +90,10 @@
   "statusConnectedHint": {
     "message": "Your agent can use this browser. Try one of the prompts below.",
     "description": "Setup page: next step under the headline once an agent is connected."
+  },
+  "statusAddress": {
+    "message": "Server address: $1",
+    "description": "Setup page: under the connection status. $1 is the address the extension connects to, such as ws://127.0.0.1:17373."
   },
   "welcomeStepConnect": {
     "message": "Connect your agent",
@@ -141,11 +149,15 @@
   },
   "welcomeUndoFootnote": {
     "message": "Changed your mind? Changes made with $1 can be reverted by asking the agent to undo.",
-    "description": "Setup page: $1 is the tool name chrome_plan_apply."
+    "description": "Setup page: $1 is a tool name such as chrome_plan_apply."
   },
   "welcomeSafariFootnote": {
     "message": "In Safari your agent can open, arrange and close windows, and open, navigate, switch, pin, mute, duplicate, move and close tabs. Tab groups, history, bookmarks and page control are available in Chrome. If tab titles and addresses are missing, give the extension website access in Safari under Settings > Extensions.",
     "description": "Setup page in Safari: what the agent can do there. \"Settings > Extensions\" is the path in Safari's settings."
+  },
+  "welcomeFirefoxFootnote": {
+    "message": "In Firefox your agent can organise tabs, tab groups and windows, reopen recently closed tabs, and search your history, bookmarks and downloads. Page control and the chat panel are available in Chrome.",
+    "description": "Setup page in Firefox: what the agent can do there."
   },
   "welcomeAnalyticsHint": {
     "message": "Which features are used and the extension version, to help improve the extension.",
@@ -203,6 +215,14 @@
     "message": "Put my Safari tabs in order by site.",
     "description": "Example prompt the user can send to the agent."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "With Firefox open, ask your agent:",
+    "description": "Introduces example prompts in Firefox."
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Find the article I was reading in Firefox yesterday and open it again.",
+    "description": "Example prompt the user can send to the agent."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacy",
     "description": "Section heading."
@@ -213,6 +233,10 @@
   },
   "welcomePrivacySafari": {
     "message": "Your browsing data stays on your computer: the extension only talks to $1. Your agent can read tab titles and URLs, and open, arrange or close windows and tabs when you ask it to. It cannot read or act in web pages in Safari. Tab titles and URLs are never sent anywhere else by this extension.",
+    "description": "$1 is the local address 127.0.0.1."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Your browsing data stays on your computer: the extension only talks to $1. Your agent can read tab titles and URLs, rearrange, group or close tabs, and search your history, bookmarks and downloads when you ask it to. It cannot read or act in web pages in Firefox. Tab titles, URLs, history and bookmarks are never sent anywhere else by this extension.",
     "description": "$1 is the local address 127.0.0.1."
   },
   "analyticsTitle": {
@@ -426,5 +450,65 @@
   "askNotificationTitle": {
     "message": "$1 needs your answer",
     "description": "Title of the desktop notification shown while an agent waits for an answer in a page. $1 is the agent name, such as claude-code, or \"Your agent\"."
+  },
+  "auditTitle": {
+    "message": "Activity log",
+    "description": "Title of the page that lists every call agents made, and the link to it on the setup page"
+  },
+  "auditHint": {
+    "message": "Every call your agents make to this browser. The log stays on this device.",
+    "description": "Under the activity log title, on the page and the setup page"
+  },
+  "auditKeepFor": {
+    "message": "Keep entries for",
+    "description": "Label before a menu of durations, such as \"7 days\""
+  },
+  "auditSearch": {
+    "message": "Search",
+    "description": "Placeholder of the search box on the activity log"
+  },
+  "auditExport": {
+    "message": "Export",
+    "description": "Button that downloads the activity log as a file"
+  },
+  "auditClear": {
+    "message": "Clear log",
+    "description": "Button that deletes every activity log entry"
+  },
+  "auditClearConfirm": {
+    "message": "Click again to delete every entry",
+    "description": "Replaces the clear button text until it is clicked a second time"
+  },
+  "auditCleared": {
+    "message": "Log cleared",
+    "description": "Entry left in the activity log after it was cleared"
+  },
+  "auditEmpty": {
+    "message": "No calls recorded yet.",
+    "description": "Shown when the activity log has no entries"
+  },
+  "auditNoMatch": {
+    "message": "No calls match your search.",
+    "description": "Shown when a search finds no activity log entries"
+  },
+  "auditShowOlder": {
+    "message": "Show older",
+    "description": "Button that shows more, earlier activity log entries"
+  },
+  "auditFailed": {
+    "message": "Failed",
+    "description": "Marks a call that returned an error"
+  },
+  "auditUnfinished": {
+    "message": "Not finished",
+    "description": "Marks a call that has no result yet, or was cut off"
+  },
+  "auditPrivate": {
+    "message": "Private window",
+    "description": "Marks a call that acted in an incognito or private window"
+  },
+  "auditUnknownAgent": {
+    "message": "Unknown agent",
+    "description": "Shown in place of the agent name when a call did not say which agent sent it"
   }
 }

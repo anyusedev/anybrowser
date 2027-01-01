@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Ļaujiet savam MI aģentam atrast, atvērt, pārvietot un aizvērt jūsu Safari cilnes."
   },
+  "welcomeLedeFirefox": {
+    "message": "Ļaujiet savam MI aģentam kārtot jūsu Firefox cilnes un atrast vajadzīgo jūsu vēsturē un grāmatzīmēs."
+  },
   "profileLabel": {
     "message": "Šis profils"
   },
@@ -67,6 +70,9 @@
   },
   "statusConnectedHint": {
     "message": "Jūsu aģents var izmantot šo pārlūkprogrammu. Izmēģiniet kādu no tālāk norādītajām uzvednēm."
+  },
+  "statusAddress": {
+    "message": "Servera adrese: $1"
   },
   "welcomeStepConnect": {
     "message": "Pievienojiet savu aģentu"
@@ -113,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "Safari jūsu aģents var atvērt, izkārtot un aizvērt logus, kā arī atvērt cilnes, pāriet tajās uz citām lapām, pārslēgties starp tām, piespraust, izslēgt skaņu, dublēt, pārvietot un aizvērt tās. Ciļņu grupas, vēsture, grāmatzīmes un lapu vadība ir pieejama pārlūkprogrammā Chrome. Ja trūkst ciļņu nosaukumu un adrešu, piešķiriet paplašinājumam piekļuvi vietnēm Safari sadaļā Settings > Extensions."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "Pārlūkprogrammā Firefox jūsu aģents var kārtot cilnes, ciļņu grupas un logus, atkārtoti atvērt nesen aizvērtas cilnes, kā arī meklēt jūsu vēsturē, grāmatzīmēs un lejupielādēs. Lapu vadība un tērzēšanas panelis ir pieejami pārlūkprogrammā Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Kuras funkcijas tiek izmantotas un paplašinājuma versija, lai palīdzētu uzlabot paplašinājumu."
   },
@@ -155,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Sakārto manas Safari cilnes pēc vietnes."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Kad Firefox ir atvērts, uzrakstiet savam aģentam:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Atrodi rakstu, ko vakar lasīju pārlūkprogrammā Firefox, un atver to vēlreiz."
+  },
   "welcomePrivacyHeading": {
     "message": "Konfidencialitāte"
   },
@@ -163,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Jūsu pārlūkošanas dati paliek jūsu datorā: paplašinājums sazinās tikai ar $1. Jūsu aģents var lasīt ciļņu nosaukumus un URL, kā arī atvērt, izkārtot vai aizvērt logus un cilnes, kad jūs to lūdzat. Safari tas nevar lasīt tīmekļa lapas vai darboties tajās. Šis paplašinājums nekad nekur citur nesūta ciļņu nosaukumus vai URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Jūsu pārlūkošanas dati paliek jūsu datorā: paplašinājums sazinās tikai ar $1. Jūsu aģents var lasīt ciļņu nosaukumus un URL, pārkārtot, grupēt vai aizvērt cilnes, kā arī meklēt jūsu vēsturē, grāmatzīmēs un lejupielādēs, kad jūs to lūdzat. Pārlūkprogrammā Firefox tas nevar lasīt tīmekļa lapas vai darboties tajās. Šis paplašinājums nekad nekur citur nesūta ciļņu nosaukumus, URL, vēsturi vai grāmatzīmes."
   },
   "analyticsTitle": {
     "message": "Kopīgot anonīmu lietojuma statistiku"
@@ -331,5 +349,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 gaida jūsu atbildi"
+  },
+  "auditTitle": {
+    "message": "Darbību žurnāls"
+  },
+  "auditHint": {
+    "message": "Visi jūsu aģentu izsaukumi šajā pārlūkprogrammā. Žurnāls paliek šajā ierīcē."
+  },
+  "auditKeepFor": {
+    "message": "Ierakstu glabāšanas ilgums"
+  },
+  "auditSearch": {
+    "message": "Meklēt"
+  },
+  "auditExport": {
+    "message": "Eksportēt"
+  },
+  "auditClear": {
+    "message": "Notīrīt žurnālu"
+  },
+  "auditClearConfirm": {
+    "message": "Noklikšķiniet vēlreiz, lai dzēstu visus ierakstus"
+  },
+  "auditCleared": {
+    "message": "Žurnāls notīrīts"
+  },
+  "auditEmpty": {
+    "message": "Vēl nav reģistrēts neviens izsaukums."
+  },
+  "auditNoMatch": {
+    "message": "Neviens izsaukums neatbilst meklējumam."
+  },
+  "auditShowOlder": {
+    "message": "Rādīt vecākus"
+  },
+  "auditFailed": {
+    "message": "Neizdevās"
+  },
+  "auditUnfinished": {
+    "message": "Nav pabeigts"
+  },
+  "auditPrivate": {
+    "message": "Privāts logs"
+  },
+  "auditUnknownAgent": {
+    "message": "Nezināms aģents"
   }
 }

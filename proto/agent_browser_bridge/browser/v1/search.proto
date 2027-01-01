@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package agent_browser_bridge.browser.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service SearchService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Query(SearchServiceQueryRequest) returns (SearchServiceQueryResponse);
+}
+
+enum Disposition {
+  DISPOSITION_UNSPECIFIED = 0;
+  DISPOSITION_CURRENT_TAB = 1;
+  DISPOSITION_NEW_TAB = 2;
+  DISPOSITION_NEW_WINDOW = 3;
+}
+
+message SearchServiceQueryRequest {
+  string text = 1;
+  Disposition disposition = 2;
+  optional int32 tab_id = 3;
+}
+
+message SearchServiceQueryResponse {
+  string searched = 1;
+  Disposition disposition = 2;
+  optional int32 tab_id = 3;
+}

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import WebSocketClient from 'ws';
 import { safariManifest } from '../../../packages/extension/src/safariManifest.ts';
 import { describeSafariSupport } from './apiSupport.ts';
-import { defaultLocaleMessages, getMessage } from './i18n.ts';
+import { defaultLocaleMessages, getMessage } from '../extensionMessages.ts';
 
 export const SAFARI_VERSION = '27.0';
 
@@ -217,8 +217,8 @@ export function startSimulatedSafari(options: SimulatedSafariOptions): Simulated
   };
 
   class ExtensionSocket extends WebSocketClient {
-    constructor(url: string) {
-      super(url, { origin });
+    constructor(url: string, protocols?: string | string[]) {
+      super(url, protocols, { origin });
       this.on('error', () => {});
       sockets.add(this);
     }

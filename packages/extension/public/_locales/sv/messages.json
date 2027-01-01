@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Låt din AI-agent hitta, öppna, flytta och stänga dina Safari-flikar."
   },
+  "welcomeLedeFirefox": {
+    "message": "Låt din AI-agent organisera dina Firefox-flikar och hitta saker i din historik och dina bokmärken."
+  },
   "profileLabel": {
     "message": "Den här profilen"
   },
@@ -64,6 +67,9 @@
   },
   "statusConnectedHint": {
     "message": "Din agent kan använda den här webbläsaren. Testa någon av prompterna nedan."
+  },
+  "statusAddress": {
+    "message": "Serveradress: $1"
   },
   "welcomeStepConnect": {
     "message": "Anslut din agent"
@@ -110,6 +116,9 @@
   "welcomeSafariFootnote": {
     "message": "I Safari kan agenten öppna, ordna och stänga fönster samt öppna flikar, läsa in sidor i dem, växla mellan dem och fästa, stänga av ljudet för, duplicera, flytta och stänga dem. Flikgrupper, historik, bokmärken och sidstyrning finns i Chrome. Om flikarnas titlar och adresser saknas ger du tillägget åtkomst till webbplatser i Safari under Inställningar > Tillägg."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "I Firefox kan agenten ordna flikar, flikgrupper och fönster, öppna nyligen stängda flikar igen samt söka i historik, bokmärken och nedladdningar. Sidstyrning och chattpanelen finns i Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Vilka funktioner som används och tilläggets version, för att hjälpa till att förbättra tillägget."
   },
@@ -152,6 +161,12 @@
   "welcomeTrySortSafari": {
     "message": "Sortera mina Safari-flikar efter webbplats."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Öppna Firefox och be din agent:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Hitta artikeln jag läste i Firefox i går och öppna den igen."
+  },
   "welcomePrivacyHeading": {
     "message": "Integritet"
   },
@@ -160,6 +175,9 @@
   },
   "welcomePrivacySafari": {
     "message": "Din webbinformation stannar på datorn: tillägget kommunicerar bara med $1. Agenten kan läsa fliktitlar och webbadresser samt öppna, ordna eller stänga fönster och flikar när du ber den om det. I Safari kan den inte läsa eller agera på webbsidor. Det här tillägget skickar aldrig fliktitlar eller webbadresser någon annanstans."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "Din webbinformation stannar på datorn: tillägget kommunicerar bara med $1. Agenten kan läsa fliktitlar och webbadresser, ordna om, gruppera eller stänga flikar samt söka i historik, bokmärken och nedladdningar när du ber den om det. I Firefox kan den inte läsa eller agera på webbsidor. Det här tillägget skickar aldrig fliktitlar, webbadresser, historik eller bokmärken någon annanstans."
   },
   "analyticsTitle": {
     "message": "Dela anonym användningsstatistik"
@@ -319,5 +337,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 behöver ditt svar"
+  },
+  "auditTitle": {
+    "message": "Aktivitetslogg"
+  },
+  "auditHint": {
+    "message": "Alla anrop som dina agenter gör till den här webbläsaren. Loggen stannar på den här enheten."
+  },
+  "auditKeepFor": {
+    "message": "Behåll poster i"
+  },
+  "auditSearch": {
+    "message": "Sök"
+  },
+  "auditExport": {
+    "message": "Exportera"
+  },
+  "auditClear": {
+    "message": "Rensa loggen"
+  },
+  "auditClearConfirm": {
+    "message": "Klicka igen för att radera alla poster"
+  },
+  "auditCleared": {
+    "message": "Loggen har rensats"
+  },
+  "auditEmpty": {
+    "message": "Inga anrop har registrerats än."
+  },
+  "auditNoMatch": {
+    "message": "Inga anrop matchar din sökning."
+  },
+  "auditShowOlder": {
+    "message": "Visa äldre"
+  },
+  "auditFailed": {
+    "message": "Misslyckades"
+  },
+  "auditUnfinished": {
+    "message": "Inte slutfört"
+  },
+  "auditPrivate": {
+    "message": "Privat fönster"
+  },
+  "auditUnknownAgent": {
+    "message": "Okänd agent"
   }
 }

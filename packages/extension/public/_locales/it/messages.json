@@ -32,6 +32,9 @@
   "welcomeLedeSafari": {
     "message": "Lascia che il tuo agente IA trovi, apra, sposti e chiuda le tue schede di Safari."
   },
+  "welcomeLedeFirefox": {
+    "message": "Lascia che il tuo agente IA organizzi le tue schede di Firefox e trovi ciò che cerchi nella cronologia e nei preferiti."
+  },
   "profileLabel": {
     "message": "Questo profilo"
   },
@@ -67,6 +70,9 @@
   },
   "statusConnectedHint": {
     "message": "Il tuo agente può usare questo browser. Prova uno dei prompt qui sotto."
+  },
+  "statusAddress": {
+    "message": "Indirizzo del server: $1"
   },
   "welcomeStepConnect": {
     "message": "Connetti il tuo agente"
@@ -113,6 +119,9 @@
   "welcomeSafariFootnote": {
     "message": "In Safari il tuo agente può aprire, disporre e chiudere finestre, e aprire schede, caricarvi pagine, passare dall'una all'altra, fissarle, disattivarne l'audio, duplicarle, spostarle e chiuderle. Gruppi di schede, cronologia, preferiti e controllo delle pagine sono disponibili in Chrome. Se i titoli e gli indirizzi delle schede non compaiono, concedi all'estensione l'accesso ai siti web in Safari, in Impostazioni > Estensioni."
   },
+  "welcomeFirefoxFootnote": {
+    "message": "In Firefox il tuo agente può organizzare schede, gruppi di schede e finestre, riaprire le schede chiuse di recente e cercare nella cronologia, nei preferiti e nei download. Il controllo delle pagine e il pannello della chat sono disponibili in Chrome."
+  },
   "welcomeAnalyticsHint": {
     "message": "Quali funzionalità vengono usate e la versione dell'estensione, per contribuire a migliorare l'estensione."
   },
@@ -155,6 +164,12 @@
   "welcomeTrySortSafari": {
     "message": "Ordina le mie schede di Safari per sito."
   },
+  "welcomeTryIntroFirefox": {
+    "message": "Con Firefox aperto, chiedi al tuo agente:"
+  },
+  "welcomeTryReopenFirefox": {
+    "message": "Trova l'articolo che stavo leggendo ieri in Firefox e riaprilo."
+  },
   "welcomePrivacyHeading": {
     "message": "Privacy"
   },
@@ -163,6 +178,9 @@
   },
   "welcomePrivacySafari": {
     "message": "I tuoi dati di navigazione restano sul tuo computer: l'estensione comunica solo con $1. Il tuo agente può leggere titoli e URL delle schede, e aprire, disporre o chiudere finestre e schede quando glielo chiedi. In Safari non può leggere le pagine web né agire al loro interno. Questa estensione non invia mai altrove titoli delle schede o URL."
+  },
+  "welcomePrivacyFirefox": {
+    "message": "I tuoi dati di navigazione restano sul tuo computer: l'estensione comunica solo con $1. Il tuo agente può leggere titoli e URL delle schede, riordinare, raggruppare o chiudere schede, e cercare nella cronologia, nei preferiti e nei download quando glielo chiedi. In Firefox non può leggere le pagine web né agire al loro interno. Questa estensione non invia mai altrove titoli delle schede, URL, cronologia o preferiti."
   },
   "analyticsTitle": {
     "message": "Condividi statistiche di utilizzo anonime"
@@ -331,5 +349,50 @@
   },
   "askNotificationTitle": {
     "message": "$1 attende la tua risposta"
+  },
+  "auditTitle": {
+    "message": "Registro attività"
+  },
+  "auditHint": {
+    "message": "Tutte le chiamate dei tuoi agenti a questo browser. Il registro resta su questo dispositivo."
+  },
+  "auditKeepFor": {
+    "message": "Conserva le voci per"
+  },
+  "auditSearch": {
+    "message": "Cerca"
+  },
+  "auditExport": {
+    "message": "Esporta"
+  },
+  "auditClear": {
+    "message": "Cancella registro"
+  },
+  "auditClearConfirm": {
+    "message": "Fai di nuovo clic per eliminare tutte le voci"
+  },
+  "auditCleared": {
+    "message": "Registro cancellato"
+  },
+  "auditEmpty": {
+    "message": "Nessuna chiamata ancora registrata."
+  },
+  "auditNoMatch": {
+    "message": "Nessuna chiamata corrisponde alla ricerca."
+  },
+  "auditShowOlder": {
+    "message": "Mostra precedenti"
+  },
+  "auditFailed": {
+    "message": "Non riuscita"
+  },
+  "auditUnfinished": {
+    "message": "Non completata"
+  },
+  "auditPrivate": {
+    "message": "Finestra privata"
+  },
+  "auditUnknownAgent": {
+    "message": "Agente sconosciuto"
   }
 }

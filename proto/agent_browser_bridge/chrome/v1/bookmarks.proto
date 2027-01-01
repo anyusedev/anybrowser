@@ -1,0 +1,115 @@
+syntax = "proto3";
+
+package agent_browser_bridge.chrome.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service BookmarksService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Search(BookmarksServiceSearchRequest) returns (BookmarksServiceSearchResponse);
+  rpc GetRecent(BookmarksServiceGetRecentRequest) returns (BookmarksServiceGetRecentResponse);
+  rpc GetChildren(BookmarksServiceGetChildrenRequest) returns (BookmarksServiceGetChildrenResponse);
+  rpc GetSubTree(BookmarksServiceGetSubTreeRequest) returns (BookmarksServiceGetSubTreeResponse);
+  rpc Create(BookmarksServiceCreateRequest) returns (BookmarksServiceCreateResponse);
+  rpc Update(BookmarksServiceUpdateRequest) returns (BookmarksServiceUpdateResponse);
+  rpc Move(BookmarksServiceMoveRequest) returns (BookmarksServiceMoveResponse);
+  rpc Remove(BookmarksServiceRemoveRequest) returns (BookmarksServiceRemoveResponse);
+  rpc RemoveTree(BookmarksServiceRemoveTreeRequest) returns (BookmarksServiceRemoveTreeResponse);
+}
+
+message BookmarkTreeNode {
+  string id = 1;
+  optional string parent_id = 2;
+  optional int32 index = 3;
+  string title = 4;
+  optional string url = 5;
+  optional double date_added = 6;
+  optional double date_group_modified = 7;
+  optional double date_last_used = 8;
+  optional string folder_type = 9;
+  optional bool syncing = 10;
+  optional string unmodifiable = 11;
+  repeated BookmarkTreeNode children = 12;
+}
+
+message BookmarksServiceSearchRequest {
+  optional string query = 1;
+  optional string url = 2;
+  optional string title = 3;
+}
+
+message BookmarksServiceSearchResponse {
+  repeated BookmarkTreeNode nodes = 1;
+}
+
+message BookmarksServiceGetRecentRequest {
+  optional int32 number_of_items = 1;
+}
+
+message BookmarksServiceGetRecentResponse {
+  repeated BookmarkTreeNode nodes = 1;
+}
+
+message BookmarksServiceGetChildrenRequest {
+  string id = 1;
+}
+
+message BookmarksServiceGetChildrenResponse {
+  repeated BookmarkTreeNode nodes = 1;
+}
+
+message BookmarksServiceGetSubTreeRequest {
+  string id = 1;
+}
+
+message BookmarksServiceGetSubTreeResponse {
+  repeated BookmarkTreeNode nodes = 1;
+}
+
+message BookmarksServiceCreateRequest {
+  optional string parent_id = 1;
+  optional int32 index = 2;
+  optional string title = 3;
+  optional string url = 4;
+}
+
+message BookmarksServiceCreateResponse {
+  BookmarkTreeNode node = 1;
+}
+
+message BookmarksServiceUpdateRequest {
+  string id = 1;
+  optional string title = 2;
+  optional string url = 3;
+}
+
+message BookmarksServiceUpdateResponse {
+  BookmarkTreeNode node = 1;
+}
+
+message BookmarksServiceMoveRequest {
+  string id = 1;
+  optional string parent_id = 2;
+  optional int32 index = 3;
+}
+
+message BookmarksServiceMoveResponse {
+  BookmarkTreeNode node = 1;
+}
+
+message BookmarksServiceRemoveRequest {
+  string id = 1;
+}
+
+message BookmarksServiceRemoveResponse {
+  string removed = 1;
+}
+
+message BookmarksServiceRemoveTreeRequest {
+  string id = 1;
+}
+
+message BookmarksServiceRemoveTreeResponse {
+  string removed = 1;
+}

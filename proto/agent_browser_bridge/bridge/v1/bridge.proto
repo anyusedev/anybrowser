@@ -1,0 +1,96 @@
+syntax = "proto3";
+
+package agent_browser_bridge.bridge.v1;
+
+message ExtensionMessage {
+  oneof message {
+    Hello hello = 1;
+    Response response = 2;
+    Ping ping = 3;
+    Reloading reloading = 4;
+  }
+}
+
+message ServerMessage {
+  oneof message {
+    Request request = 1;
+    Pong pong = 2;
+    Agents agents = 3;
+  }
+}
+
+message Hello {
+  string extension_version = 1;
+  string user_agent = 2;
+  string browser = 3;
+  optional string instance_id = 4;
+  optional string label = 5;
+  optional string name = 6;
+  repeated string services = 7;
+}
+
+message Request {
+  string id = 1;
+  string method = 2;
+  bytes payload = 3;
+  AgentInfo agent = 4;
+}
+
+message Response {
+  string id = 1;
+  oneof outcome {
+    bytes payload = 2;
+    Error error = 3;
+  }
+}
+
+message Error {
+  string message = 1;
+}
+
+message Ping {}
+
+message Pong {}
+
+message Reloading {}
+
+message Agents {
+  repeated AgentSession agents = 1;
+}
+
+message AgentInfo {
+  string server_version = 1;
+  AgentClient client = 2;
+  optional string session_id = 3;
+  optional double started_at = 4;
+  AgentProject project = 5;
+}
+
+message AgentClient {
+  string name = 1;
+  string version = 2;
+}
+
+message AgentProject {
+  string name = 1;
+  string path = 2;
+}
+
+message AgentSession {
+  AgentInfo agent = 1;
+  AgentActivity activity = 2;
+}
+
+message AgentActivity {
+  double last_used_at = 1;
+  string last_tool = 2;
+  int32 calls = 3;
+  repeated AgentInstanceUse instances = 4;
+}
+
+message AgentInstanceUse {
+  string browser = 1;
+  optional string instance_id = 2;
+  optional string label = 3;
+  optional string name = 4;
+}

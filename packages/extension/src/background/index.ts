@@ -3,19 +3,25 @@ import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from '
 import { sessionTitle } from '../settings/sessionList.ts';
 import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type PagePrompt } from './ask.ts';
 import { t } from '../i18n/messages.ts';
+import { AuditLog, AUDIT_CHANGED, AUDIT_RETENTION_KEY, retentionDays } from './audit.ts';
+import { AuditStore } from './auditStore.ts';
 import { BridgeClient, type ConnectionStatus } from './bridgeClient.ts';
 import { ChatPanel } from './chatPanel.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
-import { INSTANCE_NAME_KEY } from './browser.ts';
+import { detectBrowser, INSTANCE_NAME_KEY } from './browser.ts';
 import { listenForDetach, send } from './debugger.ts';
+import { refuseOwnPages } from './ownPages.ts';
 import { listenForPageToolEvents } from './pageTools.ts';
 import { applyUpdatesWhenIdle } from './update.ts';
 import { dispatch } from './handlers.ts';
+import { keepAwake, notificationOptions, usageAnalyticsKey } from './traits.ts';
 import { UsageTracker } from './usage.ts';
 
 const WELCOME_PAGE = 'src/welcome/index.html';
 const RECONNECT_ALARM = 'agent-browser-bridge-reconnect';
+const AUDIT_PRUNE_ALARM = 'agent-browser-bridge-audit-prune';
 const BRIDGE_PORT = Number(import.meta.env.VITE_BRIDGE_PORT || DEFAULT_PORT);
+const browser = detectBrowser(chrome.runtime.getURL(''));
 
 const statusTitle = ({ state, agents }: ConnectionStatus) => {
   if (state !== 'connected') return t('actionTitleDisconnected');
@@ -30,7 +36,7 @@ const showStatus = (status: ConnectionStatus) => {
 };
 
 const analytics = new Analytics({
-  apiKey: import.meta.env.VITE_POSTHOG_KEY,
+  apiKey: usageAnalyticsKey(browser, import.meta.env.VITE_POSTHOG_KEY),
   host: import.meta.env.VITE_POSTHOG_HOST ?? 'https://eu.i.posthog.com',
   version: chrome.runtime.getManifest().version,
   storage: chrome.storage.local,
@@ -63,7 +69,13 @@ const asks: AskManager = new AskManager({
   prompt: pagePrompt(),
   tabs: chrome.tabs,
   focusWindow: (windowId) => chrome.windows.update(windowId, { focused: true }),
-  ...(notifications && { notifier: chromeAskNotifier(notifications, (askId) => void asks.reveal(askId)) }),
+  ...(notifications && {
+    notifier: chromeAskNotifier(
+      notifications,
+      (askId) => void asks.reveal(askId),
+      (options) => notificationOptions(browser, options),
+    ),
+  }),
 });
 chrome.tabs.onRemoved.addListener((tabId) => asks.tabClosed(tabId));
 
@@ -76,7 +88,8 @@ const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo
   }
   const started = Date.now();
   try {
-    const result = await dispatch(method, params);
+    await refuseOwnPages(method, params, { origin: chrome.runtime.getURL(''), getTab: (tabId) => chrome.tabs.get(tabId) });
+    const result = await dispatch(method, params, browser);
     void usage.toolCalled({ method, params, agent, result, durationMs: Date.now() - started });
     return result;
   } catch (error) {
@@ -85,9 +98,21 @@ const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo
   }
 };
 
+const auditLog = new AuditLog({
+  store: new AuditStore(),
+  browser: {
+    getTab: (tabId) => chrome.tabs.get(tabId),
+    windowTabs: (windowId) => chrome.tabs.query({ windowId }),
+    windows: () => chrome.windows.getAll(),
+  },
+  retentionDays: async () => retentionDays((await chrome.storage.local.get(AUDIT_RETENTION_KEY))[AUDIT_RETENTION_KEY]),
+  onChange: () => void chrome.runtime.sendMessage({ type: AUDIT_CHANGED }).catch(() => undefined),
+});
+void auditLog.prune();
+
 const client = new BridgeClient(
   `ws://127.0.0.1:${BRIDGE_PORT}`,
-  trackedDispatch,
+  (method, params, agent) => auditLog.record({ method, params, agent }, () => trackedDispatch(method, params, agent)),
   (status) => {
     usage.setConnected(status.state === 'connected');
     chatPanel?.agentsChanged(status.agents);
@@ -97,6 +122,7 @@ const client = new BridgeClient(
       /* no welcome page open */
     });
   },
+  { keepAwake: keepAwake(browser, chrome.runtime) },
 );
 
 const syncUninstallSurvey = async () => {
@@ -112,6 +138,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (ANALYTICS_ENABLED_KEY in changes) void syncUninstallSurvey();
   if (INSTANCE_NAME_KEY in changes) client.reintroduce();
+  if (AUDIT_RETENTION_KEY in changes) void auditLog.prune();
 });
 
 listenForDetach();
@@ -140,7 +167,9 @@ chrome.action.onClicked.addListener(() => {
 // The service worker may be stopped while no agent is running; the alarm wakes it
 // periodically so it notices when an MCP server appears.
 chrome.alarms.create(RECONNECT_ALARM, { periodInMinutes: 0.5 });
+chrome.alarms.create(AUDIT_PRUNE_ALARM, { periodInMinutes: 60 });
 chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === AUDIT_PRUNE_ALARM) void auditLog.prune();
   if (alarm.name !== RECONNECT_ALARM) return;
   client.connect();
   void usage.dailyActive();

@@ -1,9 +1,12 @@
 import {
+  EXTENSION_SUBPROTOCOLS,
+  extensionCodec,
   PROTOCOL_VERSION,
   REPLACED_CLOSE_CODE,
-  serverToExtension,
+  servicesFor,
   type AgentInfo,
   type AgentSession,
+  type ExtensionCodec,
   type ExtensionToServer,
 } from '@agent-browser-bridge/protocol';
 import { browserLabel, detectBrowser, instanceId, instanceName, newInstanceId, storeInstanceId } from './browser.ts';
@@ -18,6 +21,10 @@ export interface ConnectionStatus {
   instanceId?: string;
 }
 
+export interface BridgeClientOptions {
+  keepAwake?: () => void;
+}
+
 const KEEPALIVE_MS = 20_000; // < 30s idle limit for MV3 service workers
 const MAX_BACKOFF_MS = 10_000;
 const RELOAD_ANNOUNCE_WAIT_MS = 500;
@@ -28,6 +35,7 @@ const RELOAD_ANNOUNCE_WAIT_MS = 500;
  */
 export class BridgeClient {
   private ws?: WebSocket;
+  private codec?: ExtensionCodec;
   private keepalive?: ReturnType<typeof setInterval>;
   private retry?: ReturnType<typeof setTimeout>;
   private backoff = 1000;
@@ -40,6 +48,7 @@ export class BridgeClient {
     private readonly url: string,
     private readonly dispatch: (method: string, params: unknown, agent: AgentInfo | null) => Promise<unknown>,
     private readonly onStatus: (status: ConnectionStatus) => void = () => {},
+    private readonly options: BridgeClientOptions = {},
   ) {
     this._status = { state: 'disconnected', url, since: Date.now(), agents: [] };
   }
@@ -67,17 +76,23 @@ export class BridgeClient {
     if (this.ws && this.ws.readyState <= WebSocket.OPEN) return;
     clearTimeout(this.retry);
     this.setState('connecting');
-    const ws = new WebSocket(this.url);
+    const ws = new WebSocket(this.url, EXTENSION_SUBPROTOCOLS);
+    ws.binaryType = 'arraybuffer';
     this.ws = ws;
+    this.codec = undefined;
 
     ws.onopen = () => {
       this.backoff = 1000;
+      const codec = extensionCodec(ws.protocol, servicesFor(detectBrowser(chrome.runtime.getURL(''))));
+      this.codec = codec;
+      ws.onmessage = (event) => void this.handle(ws, codec, event.data);
       void this.sendHello();
-      this.keepalive = setInterval(() => this.send({ type: 'ping' }), KEEPALIVE_MS);
+      this.keepalive = setInterval(() => {
+        this.send({ type: 'ping' });
+        this.options.keepAwake?.();
+      }, KEEPALIVE_MS);
       this.setState('connected');
     };
-
-    ws.onmessage = (event) => void this.handle(event.data);
 
     ws.onclose = (event) => {
       clearInterval(this.keepalive);
@@ -114,25 +129,24 @@ export class BridgeClient {
     void storeInstanceId(chrome.storage.local, this.instance).catch(() => undefined);
   }
 
-  private async handle(raw: unknown) {
-    let msg;
-    try {
-      msg = serverToExtension.parse(JSON.parse(String(raw)));
-    } catch {
-      return;
-    }
+  private async handle(ws: WebSocket, codec: ExtensionCodec, frame: string | ArrayBuffer) {
+    const msg = codec.decode(typeof frame === 'string' ? frame : new Uint8Array(frame));
+    if (!msg) return;
     if (msg.type === 'agents') {
       this._status = { ...this._status, agents: msg.agents };
       this.onStatus(this.status);
       return;
     }
     if (msg.type !== 'request') return;
+    const answer = (message: ExtensionToServer) => {
+      if (ws.readyState === WebSocket.OPEN) ws.send(codec.encode(message));
+    };
     this.inFlight++;
     try {
       const result = await this.dispatch(msg.method, msg.params, msg.agent ?? null);
-      this.send({ type: 'response', id: msg.id, ok: true, result: result ?? null });
+      answer({ type: 'response', id: msg.id, ok: true, result: result ?? null });
     } catch (err) {
-      this.send({ type: 'response', id: msg.id, ok: false, error: err instanceof Error ? err.message : String(err) });
+      answer({ type: 'response', id: msg.id, ok: false, error: err instanceof Error ? err.message : String(err) });
     } finally {
       this.inFlight--;
       if (this.inFlight === 0) this.idleWaiters.splice(0).forEach((resolve) => resolve());
@@ -140,7 +154,7 @@ export class BridgeClient {
   }
 
   private send(msg: ExtensionToServer) {
-    if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
+    if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(this.codec!.encode(msg));
   }
 
   private setState(state: ConnectionState) {
