@@ -4,7 +4,7 @@ The extension can connect directly to [anyuse](https://anyuse.dev), a cloud serv
 
 This page is the contract between the extension and anyuse's server. Everything here is off until the user presses **Connect to anyuse** and approves the browser in their anyuse account.
 
-> The contract comes first, so that both sides can be built against it. No release of the extension has it yet.
+> Release builds do not have it yet. [Turning it on](#turning-it-on) says what is left.
 
 ## Who does what
 
@@ -50,7 +50,7 @@ The answer is the same as for the connector:
 { "code": "ABCD-EFGH", "secret": "au_pair_...", "url": "https://app.anyuse.dev/pair?code=ABCD-EFGH", "expiresInMs": 600000, "pollEveryMs": 2000 }
 ```
 
-The extension opens `url` in a new tab, and shows `code` on its setup page for the user to compare. It opens the address only if it starts with `https://`. Meanwhile it asks for the outcome every `pollEveryMs`:
+The extension opens `url` in a new tab, and shows `code` on its setup page for the user to compare. It opens the address only if it starts with `https://`, like the server's own. Meanwhile it asks for the outcome every `pollEveryMs`:
 
 `POST https://api.anyuse.dev/connect/pair/poll` with `{ "secret": "au_pair_..." }`
 
@@ -154,12 +154,48 @@ These stay the same from the first release that has them, so that a test can dri
 
 | `data-testid` | Element |
 | --- | --- |
-| `anyuse-connect` | The **Connect to anyuse** button. Hidden while connected or connecting |
-| `anyuse-disconnect` | The button that turns remote access off. Hidden while off |
+| `anyuse-connect` | The **Connect to anyuse** button. Visible only while off |
+| `anyuse-disconnect` | The button that turns remote access off, or cancels pairing. Hidden while off |
 | `anyuse-code` | The code to compare. Visible while pairing, also if the tab with the approval page did not open |
 | `anyuse-state` | Has `data-state`: `off`, `pairing`, `connecting` or `connected` |
 
-There is no setting for the server's address. A build can set it with `VITE_ANYUSE_URL`, for development only.
+There is no setting for the server's address. It is fixed when the extension is built.
+
+## In the extension
+
+The code is in `packages/extension/src/background/anyuse/`, and the addresses, limits and message checks are in `packages/protocol/src/anyuse.ts`.
+
+| File | What it does |
+| --- | --- |
+| `remoteAccess.ts` | Pairing, connecting, turning off, and what to do after each close code. It also refuses every method outside the two services |
+| `greeting.ts` | The greeting |
+| `pairing.ts` | The two HTTPS requests |
+| `keyStore.ts` | The key pair, in IndexedDB |
+
+After the greeting, `BridgeClient` runs the connection, the same class as for the local server. Calls go through the same handlers and the same activity log, where the agent is shown as "in anyuse".
+
+- The key is an Ed25519 key that WebCrypto made without the right to export it. Chrome and Edge have this from version 137. In an older one, the page asks the user to update.
+- The device's id, name and whether it is on are in `chrome.storage.local`. An open pairing is in `chrome.storage.session`, so it survives a stopped service worker but not a closed browser.
+- While connected, the toolbar button's tooltip says so, and its badge is `↗` unless it shows the number of unread chat messages.
+- Removing the extension deletes the key. The browser stays in the anyuse account, offline, until the user removes it there.
+
+The unit tests and `e2e/anyuse/anyuse.test.ts` run against `packages/extension/src/test/fakeAnyuse.ts`, a stand-in for the server that checks the signature and follows this page.
+
+## Trying it
+
+`VITE_ANYUSE_URL` is the server's address at build time. Without it, the extension has no button for anyuse and never contacts it.
+
+```bash
+VITE_ANYUSE_URL=https://api.anyuse.dev npm run build -w anybrowser-extension
+```
+
+## Turning it on
+
+Release builds leave `VITE_ANYUSE_URL` out, so that no release offers a service that is not there. Once anyuse's server is live and works with a build that has it:
+
+1. Set `VITE_ANYUSE_URL` to `https://api.anyuse.dev` in `.github/workflows/publish.yml`, and where the store submissions take their package from.
+2. Run [anyuse's compatibility test](npm-publishing.md#the-direct-connection-to-anyuse) against the built zip.
+3. Update the store answers: the extension no longer sends browser data only to this computer. That concerns the description, the `alarms` and `debugger` permissions, and the data disclosures.
 
 ## What comes later
 

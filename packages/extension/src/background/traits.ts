@@ -3,15 +3,17 @@ import type { Browser } from '@anybrowser/protocol';
 export interface BrowserTraits {
   keepAwakeWithApiCalls: boolean;
   usageAnalytics: boolean;
+  remoteAccess: boolean;
   unsupportedNotificationOptions: readonly string[];
 }
 
 export const browserTraits: Record<Browser, BrowserTraits> = {
-  chrome: { keepAwakeWithApiCalls: false, usageAnalytics: true, unsupportedNotificationOptions: [] },
-  safari: { keepAwakeWithApiCalls: false, usageAnalytics: true, unsupportedNotificationOptions: [] },
+  chrome: { keepAwakeWithApiCalls: false, usageAnalytics: true, remoteAccess: true, unsupportedNotificationOptions: [] },
+  safari: { keepAwakeWithApiCalls: false, usageAnalytics: true, remoteAccess: false, unsupportedNotificationOptions: [] },
   firefox: {
     keepAwakeWithApiCalls: true,
     usageAnalytics: false,
+    remoteAccess: false,
     unsupportedNotificationOptions: ['contextMessage', 'requireInteraction', 'silent'],
   },
 };

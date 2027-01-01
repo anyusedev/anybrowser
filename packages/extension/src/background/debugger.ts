@@ -4,6 +4,7 @@ const IDLE_DETACH_MS = 5 * 60_000;
 const attached = new Set<number>();
 const idleTimers = new Map<number, ReturnType<typeof setTimeout>>();
 const sessionEndedListeners = new Set<(tabId: number) => void>();
+let cancellations = 0;
 
 const isNotAttachedError = (err: unknown) => err instanceof Error && /not attached/i.test(err.message);
 const isAlreadyAttachedError = (err: unknown) => err instanceof Error && /already attached/i.test(err.message);
@@ -53,10 +54,11 @@ export async function detach(tabId: number): Promise<boolean> {
 export async function send<T = Record<string, unknown>>(tabId: number, method: string, params: Record<string, unknown> = {}): Promise<T> {
   if (!attached.has(tabId)) await attach(tabId);
   scheduleIdleDetach(tabId);
+  const cancellationsBefore = cancellations;
   try {
     return (await chrome.debugger.sendCommand({ tabId }, method, params)) as T;
   } catch (err) {
-    if (!isNotAttachedError(err)) throw err;
+    if (!isNotAttachedError(err) || cancellations !== cancellationsBefore) throw err;
     forget(tabId);
     await attach(tabId);
     scheduleIdleDetach(tabId);
@@ -64,8 +66,12 @@ export async function send<T = Record<string, unknown>>(tabId: number, method: s
   }
 }
 
-export function listenForDetach() {
-  chrome.debugger?.onDetach.addListener((source) => {
+export function listenForDetach(onCancelledByUser: () => void = () => {}) {
+  chrome.debugger?.onDetach.addListener((source, reason) => {
+    if (reason === 'canceled_by_user') {
+      cancellations++;
+      onCancelledByUser();
+    }
     if (source.tabId !== undefined) forget(source.tabId);
   });
   chrome.tabs.onRemoved.addListener((tabId) => forget(tabId));

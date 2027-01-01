@@ -50,6 +50,27 @@
         <ul id="agents" class="agents" hidden></ul>
       </section>
 
+      <section id="anyuse" class="anyuse" data-testid="anyuse-state" data-state="off" hidden>
+        <div class="anyuse-head">
+          <div>
+            <h2 data-i18n="anyuseTitle">Use this browser from anywhere</h2>
+            <p class="hint" data-i18n="anyuseHint">Agents on the web or on another device can use this browser through anyuse. You approve each agent. What it sees passes through anyuse's server.</p>
+          </div>
+          <button id="anyuse-connect" data-testid="anyuse-connect" data-i18n="anyuseConnect">Connect to anyuse</button>
+          <button id="anyuse-disconnect" data-testid="anyuse-disconnect" class="secondary" data-i18n="anyuseDisconnect" hidden>Disconnect</button>
+        </div>
+        <p id="anyuse-status" class="anyuse-status" role="status"></p>
+        <div id="anyuse-pairing" class="anyuse-pairing" hidden>
+          <output id="anyuse-code" class="anyuse-code" data-testid="anyuse-code" dir="ltr"></output>
+          <p class="hint" data-i18n="anyuseCompareCode">Approve this browser on the page that opened, if it shows the same code.</p>
+          <a id="anyuse-approval" target="_blank" rel="noopener" data-i18n="anyuseOpenApproval">Open the approval page</a>
+        </div>
+        <div id="anyuse-address" class="anyuse-address" hidden>
+          <p class="hint" data-i18n="anyuseAddAddress">Add this MCP server address to your agent:</p>
+          <div class="snippet"><code id="anyuse-mcp-url" dir="ltr"></code><button class="secondary" data-copy="anyuse-mcp-url" data-i18n="copy">Copy</button></div>
+        </div>
+      </section>
+
       <details id="setup" class="step" open>
         <summary>
           <span class="step-number" aria-hidden="true">1</span>
@@ -160,7 +181,11 @@
           <p class="hint" data-i18n="auditHint">Every call your agents make to this browser. The log stays on this device.</p>
         </div>
         <div class="setting privacy">
-          <p class="hint" data-browser="chrome" data-i18n="welcomePrivacy">
+          <p id="anyuse-privacy" class="hint" data-i18n="anyusePrivacy" hidden>
+            This browser is connected to anyuse. Agents you approve there can manage your tabs, and read and act in web pages. What they ask for and
+            see passes through anyuse's server. Disconnecting stops this at once.
+          </p>
+          <p id="local-privacy" class="hint" data-browser="chrome" data-i18n="welcomePrivacy">
             Your browsing data stays on your computer: the extension only talks to <code>127.0.0.1</code>. Your agent can read tab titles and URLs,
             rearrange, group or close tabs, and read and act in web pages when you ask it to. Chrome shows a debugging banner while it works in a page.
             Tab titles, URLs and page contents are never sent anywhere else by this extension.

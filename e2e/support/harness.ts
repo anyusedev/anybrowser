@@ -134,13 +134,16 @@ function replaceReleasedPort(extensionDir: string, port: number) {
   writeFileSync(path, background.replace(String(DEFAULT_PORT), String(port)));
 }
 
-async function buildBackgroundForPort(extensionDir: string, port: number, extensionRoot = EXTENSION_ROOT) {
+async function buildBackgroundForPort(extensionDir: string, port: number, extensionRoot = EXTENSION_ROOT, anyuseUrl?: string) {
   await build({
     configFile: join(extensionRoot, 'vite.background.config.ts'),
     root: extensionRoot,
     logLevel: 'error',
     build: { outDir: extensionDir },
-    define: { 'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)) },
+    define: {
+      'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)),
+      ...(anyuseUrl && { 'import.meta.env.VITE_ANYUSE_URL': JSON.stringify(anyuseUrl) }),
+    },
   });
 }
 
@@ -158,6 +161,12 @@ export async function useChangedExtension(extensionRoot: string): Promise<() => 
   await buildBackgroundForPort(bridge.extensionDir, bridge.port, extensionRoot);
   requireOnlyTestPort(bridge);
   return () => copyExtensionForPort(bridge, EXTENSION_DIST);
+}
+
+export async function createExtensionForAnyuse(anyuseUrl: string): Promise<TestBridge> {
+  const bridge = await createTestBridge();
+  await buildBackgroundForPort(bridge.extensionDir, bridge.port, EXTENSION_ROOT, anyuseUrl);
+  return bridge;
 }
 
 export const updateToBuiltExtension = (bridge: TestBridge) => copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
