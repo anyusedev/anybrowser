@@ -10,6 +10,7 @@ export default defineConfig({
       { test: { name: 'integrations', root: 'integrations', environment: 'node' } },
       { test: { name: 'compatibility', root: 'compatibility', environment: 'node' } },
       { test: { name: 'site', root: 'site', environment: 'node' } },
+      { test: { name: 'promises', root: 'promises', environment: 'node' } },
     ],
     coverage: {
       provider: 'v8',
