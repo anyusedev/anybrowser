@@ -176,7 +176,7 @@ After the greeting, `BridgeClient` runs the connection, the same class as for th
 
 - The key is an Ed25519 key that WebCrypto made without the right to export it. Chrome and Edge have this from version 137. In an older one, the page asks the user to update.
 - The device's id, name and whether it is on are in `chrome.storage.local`. An open pairing is in `chrome.storage.session`, so it survives a stopped service worker but not a closed browser.
-- While connected, the toolbar button has a badge and its tooltip says so.
+- While connected, the toolbar button's tooltip says so, and its badge is `↗` unless it shows the number of unread chat messages.
 - Removing the extension deletes the key. The browser stays in the anyuse account, offline, until the user removes it there.
 
 The unit tests and `e2e/anyuse/anyuse.test.ts` run against `packages/extension/src/test/fakeAnyuse.ts`, a stand-in for the server that checks the signature and follows this page.

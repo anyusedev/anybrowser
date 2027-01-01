@@ -11,6 +11,7 @@ import { AuditLog, AUDIT_CHANGED, AUDIT_RETENTION_KEY, retentionDays } from './a
 import { AuditStore } from './auditStore.ts';
 import { BridgeClient, type ConnectionStatus } from './bridgeClient.ts';
 import { ChatPanel } from './chatPanel.ts';
+import { ToolbarBadge } from './toolbarBadge.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
 import { browserLabel, detectBrowser, INSTANCE_NAME_KEY, instanceName } from './browser.ts';
 import { listenForDetach, send } from './debugger.ts';
@@ -26,7 +27,7 @@ const RECONNECT_ALARM = 'agent-browser-bridge-reconnect';
 const AUDIT_PRUNE_ALARM = 'anybrowser-audit-prune';
 const BRIDGE_PORT = Number(import.meta.env.VITE_BRIDGE_PORT || DEFAULT_PORT);
 const ANYUSE_URL = import.meta.env.VITE_ANYUSE_URL;
-const REMOTE_BADGE = '↗';
+const toolbarBadge = new ToolbarBadge();
 const browser = detectBrowser(chrome.runtime.getURL(''));
 
 const statusTitle = ({ state, agents }: ConnectionStatus) => {
@@ -42,7 +43,7 @@ const showStatus = (local: ConnectionStatus, remote: AnyuseStatus | undefined) =
   const title = [...(isLocal || !isRemote ? [statusTitle(local)] : []), ...(isRemote ? [t('anyuseConnected', remote.name ?? '')] : [])].join('\n');
   void chrome.action.setIcon({ path: { 16: `icons/${icon}-16.png`, 32: `icons/${icon}-32.png` } });
   void chrome.action.setTitle({ title });
-  void chrome.action.setBadgeText({ text: isRemote ? REMOTE_BADGE : '' });
+  toolbarBadge.showRemote(isRemote);
 };
 
 const analytics = new Analytics({
@@ -65,7 +66,7 @@ const usage = new UsageTracker({
 
 const carriedOver = restoreAfterReload(chrome.storage.session, chrome.storage.local).catch(() => undefined);
 
-const chatPanel = chrome.sidePanel ? new ChatPanel(carriedOver) : undefined;
+const chatPanel = chrome.sidePanel ? new ChatPanel(carriedOver, toolbarBadge) : undefined;
 
 const pagePrompt = (): PagePrompt | undefined => {
   const extension = chrome as Partial<typeof chrome>;

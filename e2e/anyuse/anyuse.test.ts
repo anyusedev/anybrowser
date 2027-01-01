@@ -60,10 +60,8 @@ describe.skipIf(RELEASED_EXTENSION_VERSION)('the direct connection to anyuse', (
   it('stays off until the user presses Connect, then shows the code and opens the approval page', async () => {
     expect(await state()).toBe('off');
     expect(anyuse.pairRequests).toEqual([]);
-    const approval = context.waitForEvent('page');
     await setup.getByTestId('anyuse-connect').click();
-    const approvalPage = await approval;
-    await expect.poll(() => approvalPage.url()).toBe(`${anyuse.url}/pair?code=ABCD-EFGH`);
+    await expect.poll(() => context.pages().map((page) => page.url())).toContain(`${anyuse.url}/pair?code=ABCD-EFGH`);
     await expect.poll(state).toBe('pairing');
     expect(await setup.getByTestId('anyuse-code').textContent()).toBe('ABCD-EFGH');
     expect(anyuse.pairRequests[0]).toMatchObject({ name: 'Chrome', kind: 'browser', api: 'anybrowser.bridge.v1' });
