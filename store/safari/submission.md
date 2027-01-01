@@ -23,7 +23,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 
 ## Promotional text (170 characters)
 
-Connect any AI agent to Safari through MCP. Ask your agent to find, open, move or close tabs in the Safari you already use.
+Too many tabs? Let your AI agent sort them out. It finds the one you lost, opens what you need and closes the rest, right in your own Safari. Works with any MCP agent.
 
 ## Keywords (100 characters)
 
