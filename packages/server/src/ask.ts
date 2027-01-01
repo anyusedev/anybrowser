@@ -22,6 +22,7 @@ import {
 } from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import type { InstanceSelector } from './instances.ts';
+import { titled } from './titled.ts';
 
 export const DEFAULT_ASK_WAIT_SECONDS = 120;
 export const MAX_ASK_WAIT_SECONDS = 600;
@@ -132,7 +133,7 @@ export function registerAskTool(server: McpServer, ask: BrowserAsk) {
     {
       description,
       inputSchema: askInput,
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      ...titled('Ask the user in the browser', { readOnlyHint: false, destructiveHint: false, openWorldHint: false }),
     },
     async (args, extra) => {
       try {

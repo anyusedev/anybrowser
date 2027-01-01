@@ -18,7 +18,7 @@ Nothing about a tool or a message is written twice. `npm run generate`, which `n
 | File | Holds |
 | --- | --- |
 | `api.binpb` | The descriptors of every `.proto` file |
-| `manifest.json` | Each browser tool with its name, description, input schema and annotations, plus the conversion rules from `api.ts` and `mapping.ts`. Built by `packages/protocol/src/manifest.ts` |
+| `manifest.json` | Each browser tool with its name, title, description, input schema and annotations, plus the conversion rules from `api.ts` and `mapping.ts`. Built by `packages/protocol/src/manifest.ts` |
 | `fixtures.json` | The samples from `packages/protocol/src/samples.ts` with their encoded bytes, used only by tests. Built by `packages/protocol/src/fixtures.ts` |
 
 The files are not committed, so run `npm ci` before building the Go server. The server reads the descriptors when it starts instead of using generated Go types, so generating needs no Go tools and a new tool needs no Go code.

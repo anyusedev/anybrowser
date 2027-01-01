@@ -24,6 +24,7 @@ import {
 } from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import type { InstanceSelector } from './instances.ts';
+import { titled } from './titled.ts';
 
 export const DEFAULT_CHAT_WAIT_SECONDS = 50;
 export const MAX_CHAT_WAIT_SECONDS = 600;
@@ -291,7 +292,7 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
         timeoutSeconds: timeoutParam,
         instance: instanceParam,
       },
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      ...titled('Send a browser chat message', { readOnlyHint: false, destructiveHint: false, openWorldHint: false }),
     },
     async ({ text, agentSessionId, agentSessionName, waitForReply, timeoutSeconds, instance }, extra) => {
       try {
@@ -310,7 +311,7 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     {
       description: receiveDescription,
       inputSchema: { agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, instance: instanceParam },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      ...titled('Wait for a browser chat message', { readOnlyHint: true, openWorldHint: false }),
     },
     async ({ agentSessionId, agentSessionName, timeoutSeconds, instance }, extra) => {
       try {
