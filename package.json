@@ -28,7 +28,9 @@
     "test:e2e:all": "npm run build && npm run build:go && npm run pack:mcpb -w @anybrowser/integrations && vitest run --config vitest.e2e.config.ts",
     "test:compatibility": "npm run build && npm run build:go && node compatibility/endToEnd.ts",
     "test:compatibility:api": "node compatibility/api.ts",
-    "e2e:manual:chrome": "npm run build && node e2e/manual/chrome.ts"
+    "e2e:manual:chrome": "npm run build && node e2e/manual/chrome.ts",
+    "e2e:manual:safari": "npm run build && node e2e/manual/safari.ts",
+    "e2e:manual:safari:remove": "node e2e/manual/safari.ts --remove"
   },
   "devDependencies": {
     "@mdn/browser-compat-data": "^8.1.10",
