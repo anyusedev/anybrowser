@@ -11,7 +11,7 @@ export interface GeckoSettings {
   data_collection_permissions: { required: string[]; optional?: string[] };
 }
 
-export const FIREFOX_ADDON_ID = 'anybrowser@lanxiao.dev';
+export const FIREFOX_ADDON_ID = 'anybrowser@anyuse.dev';
 export const FIREFOX_MIN_VERSION = '140.0';
 export const FIREFOX_UNSUPPORTED_PERMISSIONS = ['debugger', 'readingList', 'sidePanel'];
 export const FIREFOX_EXTRA_PERMISSIONS = ['scripting'];

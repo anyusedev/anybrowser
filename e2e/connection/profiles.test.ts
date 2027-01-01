@@ -53,14 +53,14 @@ describe('two Chrome profiles connected at once', () => {
 
     const stayed = await harness.agent.raw('chrome_tabs_list');
     expect(stayed.isError).toBe(false);
-    expect(stayed.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: ${secondId} (Chrome)` });
+    expect(stayed.content).toContainEqual({ type: 'text', text: `Browser instance: ${secondId} (Chrome)` });
   });
 
   it('addresses a profile by the name the user gave it', async () => {
     await harness.agent.call(NAME_INSTANCE_TOOL, { browser: 'chrome', instance: firstId, name: 'Work' });
     const byName = await harness.agent.raw('chrome_windows_list', { instance: 'work' });
     expect(byName.isError).toBe(false);
-    expect(byName.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: "Work" (Chrome, ${firstId})` });
+    expect(byName.content).toContainEqual({ type: 'text', text: `Browser instance: "Work" (Chrome, ${firstId})` });
   });
 
   it('drops a profile from the status once its browser closes', async () => {

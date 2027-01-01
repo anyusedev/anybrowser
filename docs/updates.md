@@ -30,7 +30,7 @@ Both storage areas allow 10 MB, so whatever fits in `storage.session` fits in th
 Versions before 0.4.0 have no `onUpdateAvailable` listener. While an agent is connected their service worker never stops, so Chrome keeps the downloaded update waiting until the browser restarts. The server cannot reload them, so it tells the agent to ask the user instead (`packages/server/src/outdated.ts`):
 
 - `browser_status` adds a `notice` to such a browser, and each tool result it answers ends with the same notice.
-- When an extension answers `Unknown method` for a tool the server offers, the server replaces the error with one that names both versions and the missing tool, and asks the user to restart the browser. Safari users are sent to the Mac App Store instead.
+- What the server says when an extension lacks a tool or an argument is described in [compatibility.md](compatibility.md#what-agents-are-told).
 
 Quitting and reopening the browser, or turning the extension off and on in `chrome://extensions`, installs the waiting update.
 
