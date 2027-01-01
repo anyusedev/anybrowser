@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -16,10 +17,14 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
 	"github.com/anyusedev/anybrowser/server/internal/schema"
+	"github.com/anyusedev/anybrowser/server/internal/version"
+	"github.com/anyusedev/anybrowser/server/internal/versions/versionstest"
 )
 
 const (
 	versionVariable = "AGENT_BROWSER_BRIDGE_TEST_VERSION"
+	crashVariable   = "AGENT_BROWSER_BRIDGE_TEST_CRASH"
+	checkVariable   = "AGENT_BROWSER_BRIDGE_TEST_CHECK"
 	patience        = 30 * time.Second
 )
 
@@ -27,14 +32,34 @@ var serverProcess = regexp.MustCompile(`anybrowser server (\S+) is running in pr
 
 func TestMain(m *testing.M) {
 	if release = os.Getenv(versionVariable); release != "" {
+		behaveLikeARelease()
 		main()
 		return
 	}
 	os.Exit(m.Run())
 }
 
+func behaveLikeARelease() {
+	if executable, err := os.Executable(); err == nil {
+		if folder := filepath.Base(filepath.Dir(executable)); version.IsRelease(folder) {
+			release = folder
+		}
+	}
+	firstCheck, _ = time.ParseDuration(os.Getenv(checkVariable))
+	if crashing, after, found := strings.Cut(os.Getenv(crashVariable), "="); found && crashing == release {
+		delay, _ := time.ParseDuration(after)
+		switch {
+		case delay == 0:
+			os.Exit(3)
+		case slices.Contains(os.Args, serveCommand):
+			time.AfterFunc(delay, func() { os.Exit(3) })
+		}
+	}
+}
+
 type setup struct {
 	t    *testing.T
+	env  []string
 	dir  string
 	port int
 }
@@ -50,7 +75,7 @@ func prepare(t *testing.T) setup {
 		t.Fatal(err)
 	}
 	defer free.Close()
-	s := setup{t, dir, free.Addr().(*net.TCPAddr).Port}
+	s := setup{t, nil, dir, free.Addr().(*net.TCPAddr).Port}
 	t.Cleanup(func() {
 		for _, started := range s.started() {
 			if process, err := os.FindProcess(started.pid); err == nil {
@@ -66,6 +91,7 @@ func (s setup) command(version string, arguments ...string) *exec.Cmd {
 	command := exec.Command(os.Args[0], arguments...)
 	command.Env = append(os.Environ(),
 		versionVariable+"="+version, dirVariable+"="+s.dir, portVariable+"="+strconv.Itoa(s.port), idleVariable+"=2", "XDG_RUNTIME_DIR=")
+	command.Env = append(command.Env, s.env...)
 	return command
 }
 
@@ -74,13 +100,25 @@ type startedServer struct {
 	pid     int
 }
 
-func (s setup) started() []startedServer {
-	log, err := os.ReadFile(filepath.Join(s.dir, fmt.Sprintf("server-%d.log", s.port)))
-	if err != nil {
-		return nil
+func (s setup) log() string {
+	log, _ := os.ReadFile(filepath.Join(s.dir, fmt.Sprintf("server-%d.log", s.port)))
+	return string(log)
+}
+
+func (s setup) kill(server startedServer) {
+	s.t.Helper()
+	process, err := os.FindProcess(server.pid)
+	if err == nil {
+		err = process.Kill()
 	}
+	if err != nil {
+		s.t.Fatal(err)
+	}
+}
+
+func (s setup) started() []startedServer {
 	var servers []startedServer
-	for _, match := range serverProcess.FindAllStringSubmatch(string(log), -1) {
+	for _, match := range serverProcess.FindAllStringSubmatch(s.log(), -1) {
 		pid, _ := strconv.Atoi(match[2])
 		servers = append(servers, startedServer{match[1], pid})
 	}
@@ -92,7 +130,7 @@ func (s setup) eventually(what string, holds func() bool) {
 	deadline := time.Now().Add(patience)
 	for !holds() {
 		if time.Now().After(deadline) {
-			s.t.Fatalf("still waiting: %s", what)
+			s.t.Fatalf("still waiting: %s\n%s", what, s.log())
 		}
 		time.Sleep(20 * time.Millisecond)
 	}
@@ -152,10 +190,7 @@ func TestTheServerOutlivesAgentsAndThenStops(t *testing.T) {
 func TestTheServerStopsWhenNobodyUsesIt(t *testing.T) {
 	s := prepare(t)
 	_ = s.agent("0.9.0").Close()
-	s.eventually("the server to stop", func() bool {
-		log, _ := os.ReadFile(filepath.Join(s.dir, fmt.Sprintf("server-%d.log", s.port)))
-		return strings.Contains(string(log), "so it stops")
-	})
+	s.eventually("the server to stop", func() bool { return strings.Contains(s.log(), "so it stops") })
 	s.works(s.agent("0.9.0"))
 	if servers := s.started(); len(servers) != 2 {
 		t.Errorf("started %v", servers)
@@ -165,13 +200,7 @@ func TestTheServerStopsWhenNobodyUsesIt(t *testing.T) {
 func TestAgentsRecoverWhenTheServerIsKilled(t *testing.T) {
 	s := prepare(t)
 	first, second := s.agent("0.9.0"), s.agent("0.9.0")
-	process, err := os.FindProcess(s.started()[0].pid)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := process.Kill(); err != nil {
-		t.Fatal(err)
-	}
+	s.kill(s.started()[0])
 	s.eventually("a new server", func() bool { return len(s.started()) == 2 })
 	s.works(first)
 	s.works(second)
@@ -194,6 +223,70 @@ func TestTheNewestServerServesEveryAgent(t *testing.T) {
 	if len(servers) != 2 || servers[0].version != "0.9.0" || servers[1].version != "0.10.0" {
 		t.Errorf("started %v", servers)
 	}
+}
+
+func (s setup) publishes(release string) setup {
+	s.t.Helper()
+	program, err := os.ReadFile(os.Args[0])
+	if err != nil {
+		s.t.Fatal(err)
+	}
+	registry := versionstest.Serve(s.t, schema.Load().ServerPackage, versionstest.Release{Version: release, Program: program})
+	s.env = append(s.env, "npm_config_registry="+registry.URL, checkVariable+"=500ms")
+	return s
+}
+
+func (s setup) runs(versions ...string) bool {
+	var started []string
+	for _, server := range s.started() {
+		started = append(started, server.version)
+	}
+	return slices.Equal(started, versions)
+}
+
+func TestUpdatesUnderTwoOpenSessions(t *testing.T) {
+	s := prepare(t).publishes("0.10.0")
+	first, second := s.agent("0.9.0"), s.agent("0.9.0")
+	s.eventually("the new version", func() bool { return s.runs("0.9.0", "0.10.0") })
+	for range 20 {
+		for _, agent := range []*mcp.ClientSession{first, second} {
+			if result, err := agent.CallTool(t.Context(), &mcp.CallToolParams{Name: "browser_status"}); err != nil || result.IsError {
+				t.Fatalf("got %v, %v", result, err)
+			}
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	s.eventually("the sessions to move", func() bool {
+		result, err := first.CallTool(t.Context(), &mcp.CallToolParams{Name: "browser_status"})
+		return err == nil && strings.Contains(result.Content[0].(*mcp.TextContent).Text, `"role": "host"`)
+	})
+	s.works(s.agent("0.9.0"))
+	if !s.runs("0.9.0", "0.10.0") {
+		t.Errorf("started %v", s.started())
+	}
+}
+
+func TestReturnsFromAVersionThatKeepsCrashing(t *testing.T) {
+	s := prepare(t).publishes("0.10.0")
+	s.env = append(s.env, crashVariable+"=0.10.0=1s")
+	agent := s.agent("0.9.0")
+	s.eventually("the previous version to return", func() bool { return s.runs("0.9.0", "0.10.0", "0.10.0", "0.9.0") })
+	s.works(agent)
+	time.Sleep(time.Second)
+	s.works(agent)
+	if servers := s.started(); len(servers) != 4 {
+		t.Errorf("started %v", servers)
+	}
+}
+
+func TestNeverSwitchesToAVersionThatDoesNotRun(t *testing.T) {
+	s := prepare(t).publishes("0.10.0")
+	s.env = append(s.env, crashVariable+"=0.10.0=0s")
+	agent := s.agent("0.9.0")
+	s.eventually("the new version to be refused", func() bool { return strings.Contains(s.log(), "version 0.10.0 does not run here") })
+	s.kill(s.started()[0])
+	s.eventually("the same version to return", func() bool { return s.runs("0.9.0", "0.9.0") })
+	s.works(agent)
 }
 
 func TestRunsItsOwnServerWhenItCannotStartTheSharedOne(t *testing.T) {

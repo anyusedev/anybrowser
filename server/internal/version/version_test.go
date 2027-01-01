@@ -23,3 +23,11 @@ func TestIsNewer(t *testing.T) {
 		}
 	}
 }
+
+func TestIsRelease(t *testing.T) {
+	for candidate, want := range map[string]bool{"0.9.0": true, "10.20.30": true, "v0.9.0": false, "0.9": false, "0.9.0-beta.1": false, "0.9.0/../..": false, "00.9.0": false, "": false} {
+		if got := IsRelease(candidate); got != want {
+			t.Errorf("%q: got %t", candidate, got)
+		}
+	}
+}

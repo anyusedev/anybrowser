@@ -31,6 +31,13 @@ func Environment(own []string) []string {
 
 func commandOf(command []string) *exec.Cmd { return exec.Command(command[0], command[1:]...) }
 
+func Output(command ...string) ([]byte, error) {
+	quiet := commandOf(command)
+	hideWindow(quiet)
+	quiet.Stderr = os.Stderr
+	return quiet.Output()
+}
+
 func openLog(path string) (*os.File, error) {
 	flags := os.O_CREATE | os.O_WRONLY | os.O_APPEND
 	if info, err := os.Stat(path); err == nil && info.Size() > maxLogSize {

@@ -7,6 +7,10 @@ import (
 	"golang.org/x/sys/windows"
 )
 
+func hideWindow(command *exec.Cmd) {
+	command.SysProcAttr = &syscall.SysProcAttr{CreationFlags: windows.CREATE_NO_WINDOW, HideWindow: true}
+}
+
 func attempts(command []string) []*exec.Cmd {
 	const detached = windows.DETACHED_PROCESS | windows.CREATE_NEW_PROCESS_GROUP
 	commands := make([]*exec.Cmd, 0, 2)

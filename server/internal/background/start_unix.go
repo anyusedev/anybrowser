@@ -15,6 +15,8 @@ func detached(command []string) *exec.Cmd {
 	return attempt
 }
 
+func hideWindow(*exec.Cmd) {}
+
 func hasUserManager() bool {
 	runtimeDir := os.Getenv("XDG_RUNTIME_DIR")
 	if runtimeDir == "" {

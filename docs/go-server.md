@@ -6,7 +6,7 @@ The MCP server is being rewritten in Go, in `server/`, as one shared background 
 
 | Package | Holds |
 | --- | --- |
-| `cmd/anybrowser` | The program: the connector without arguments, the shared server with `serve` |
+| `cmd/anybrowser` | The program: the connector without arguments, the shared server with `serve`. The server runs `update` and `version` itself |
 | `internal/connector` | The connector that each agent runs |
 | `internal/shared` | The shared server: its sessions, when it stops, and how a newer one replaces it |
 | `internal/link` | The private socket between the two, the lock and the greeting |
@@ -18,6 +18,7 @@ The MCP server is being rewritten in Go, in `server/`, as one shared background 
 | `internal/session` | The MCP sessions: every tool and prompt, and what each session keeps for itself |
 | `internal/instances` | Which browser instance a session uses, and how messages to the agent describe it |
 | `internal/version` | Comparing versions |
+| `internal/versions` | The downloaded versions: getting a newer one from npm, and which one to start |
 
 `internal/wire` does the same as `api.ts`, `mapping.ts` and the server half of `codec.ts` in `packages/protocol/src`. Results stay raw JSON with their fields in schema order, as agents get them from the Node.js server. The one difference is that objects whose shape the page decides, such as a value from `page.evaluate`, come back with their keys sorted.
 
@@ -32,6 +33,7 @@ The two meet in `~/.anybrowser`, which only the user can open:
 | `server-17373.sock` | The Unix socket that connectors join. Windows 10 and later have these too, so there is no separate code for named pipes |
 | `server-17373.lock` | Locked by the running server, so that there is only one. The system frees the lock if the server crashes |
 | `server-17373.log` | What the server reports, emptied at the next start once it is over 1 MB |
+| `versions/0.9.0/` | The program of one version, and in `stops` how often it just crashed |
 
 A connector can stay old for days, so it knows little. It sends one line with its version, session id, start time and project folder. The server answers with one line that has its own version and whether it accepts the session. After that, the agent's MCP messages pass through unchanged, except for the cases below.
 
@@ -44,6 +46,18 @@ A connector can stay old for days, so it knows little. It sends one line with it
 **Crashes.** When the connection breaks, the connector joins or starts a server again and repeats the agent's `initialize` message. Requests that were running are sent again, except tool calls: for those the agent gets an error saying that the tool may or may not have taken effect. Repeated crashes make the connector wait longer, up to 30 seconds.
 
 **Different versions.** The newest version serves everyone. An older connector joins a newer server. A newer connector starts its own server, which asks the older one to make way. The older one frees the lock, waits until the newer one answers, and then sends its connectors `anybrowser/move`. They join the newer server for new requests, and keep the old connection until what is running there has finished or a minute has passed. If the newer server does not appear within 15 seconds, the older one carries on.
+
+**Updates.** A minute after it starts and then every hour, the shared server asks npm for the latest version of `@anyusedev/anybrowser`. It uses the registry npm is configured with. If there is a newer one, it:
+
+1. downloads the package with the program for this system, such as `@anyusedev/anybrowser-darwin-arm64`, and compares it with the SHA-512 checksum in the registry;
+2. runs the new program once to see that it works on this computer;
+3. starts it as the next server, which replaces the running one as described above.
+
+The check and the download run in a process of their own, so their memory is free again afterwards.
+
+Connectors start servers from the `versions` folder and not from the npm cache, because `npx` can delete a version there while it is running. A connector copies its own version there first. It starts the newest version in the folder that works, or its own if that is newer.
+
+**Bad updates.** A version that crashes within a minute of starting, twice in a row, is not used for a day. The same goes for one that does not run at all. Until then connectors start the version before it. Once a version has run for a minute, all older ones but one are deleted.
 
 | Variable | Changes |
 | --- | --- |

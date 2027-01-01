@@ -16,11 +16,13 @@ import (
 )
 
 const (
-	startupGrace     = 10 * time.Second
-	defaultIdle      = 10 * time.Minute
-	defaultSuccessor = 15 * time.Second
-	defaultDrain     = time.Minute
-	pollInterval     = 50 * time.Millisecond
+	startupGrace      = 10 * time.Second
+	defaultIdle       = 10 * time.Minute
+	defaultSuccessor  = 15 * time.Second
+	defaultDrain      = time.Minute
+	defaultFirstCheck = time.Minute
+	defaultCheckEvery = time.Hour
+	pollInterval      = 50 * time.Millisecond
 )
 
 var ErrAlreadyRunning = errors.New("another server is already running")
@@ -34,6 +36,9 @@ type Options struct {
 	Idle         time.Duration
 	SuccessorMax time.Duration
 	DrainMax     time.Duration
+	FirstCheck   time.Duration
+	CheckEvery   time.Duration
+	Update       func(ctx context.Context) error
 	Log          func(string)
 }
 
@@ -51,6 +56,8 @@ func New(options Options) *Server {
 	setDefault(&options.Idle, defaultIdle)
 	setDefault(&options.SuccessorMax, defaultSuccessor)
 	setDefault(&options.DrainMax, defaultDrain)
+	setDefault(&options.FirstCheck, defaultFirstCheck)
+	setDefault(&options.CheckEvery, defaultCheckEvery)
 	if options.Log == nil {
 		options.Log = func(string) {}
 	}
@@ -132,6 +139,9 @@ func (s *Server) Run(ctx context.Context) error {
 	s.StartBridge()
 	defer s.bridge.Stop()
 	s.logf("anybrowser server %s is running in process %d", s.options.Version, os.Getpid())
+	if s.options.Update != nil {
+		attached.Go(func() { s.checkForUpdates(ctx) })
+	}
 	for {
 		replaced := s.serve(ctx, listener, &attached)
 		_ = listener.Close()
@@ -147,6 +157,22 @@ func (s *Server) Run(ctx context.Context) error {
 		if lock, listener, err = s.claim(ctx); err != nil {
 			s.drain(ctx)
 			return nil
+		}
+	}
+}
+
+func (s *Server) checkForUpdates(ctx context.Context) {
+	next := time.NewTimer(s.options.FirstCheck)
+	defer next.Stop()
+	for {
+		select {
+		case <-next.C:
+			if err := s.options.Update(ctx); err != nil && ctx.Err() == nil {
+				s.logf("Could not update: %v", err)
+			}
+			next.Reset(s.options.CheckEvery)
+		case <-ctx.Done():
+			return
 		}
 	}
 }
