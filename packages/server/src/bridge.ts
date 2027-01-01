@@ -5,6 +5,7 @@ import {
   browsers,
   CHAT_PEEK_METHOD,
   CHAT_RECEIVE_METHOD,
+  CHAT_SEND_METHOD,
   chooseSubprotocol,
   CHROME_WEB_STORE_URL,
   extensionOrigin,
@@ -217,7 +218,7 @@ export class ExtensionBridge {
   private async explained(hello: HelloMessage | undefined, method: string, params: unknown, send: () => Promise<unknown>): Promise<unknown> {
     if (!hello) return send();
     const tool = toolNameOf(hello.browser, method);
-    const unsupported = method in toolDefinitions ? unsupportedArguments(hello, method, params) : [];
+    const unsupported = method in toolDefinitions || method === CHAT_SEND_METHOD ? unsupportedArguments(hello, method, params) : [];
     if (unsupported.length) throw new Error(unsupportedArgumentsMessage(hello, tool, unsupported, this.opts.version));
     try {
       return await send();

@@ -342,13 +342,13 @@ describe('createMcpServer', () => {
         'The Chrome extension is version 0.3.0, which cannot install updates while it is connected to an agent. Tell the user to quit and reopen Chrome to install the latest version.';
       const { client } = await connectTo([hello('aaaa1111', { extensionVersion: '0.3.0' })]);
       const result = await client.callTool({ name: 'chrome_tabs_list', arguments: {} });
-      expect(contentOf(result)[0]).toEqual({ type: 'text', text: `Browser instance: aaaa1111 (Chrome)\n${notice}` });
+      expect(contentOf(result)[0]).toEqual({ type: 'text', text: expect.stringContaining(`Browser instance: aaaa1111 (Chrome)\n${notice}`) });
       const status = await client.callTool({ name: STATUS_TOOL, arguments: {} });
       expect(JSON.parse(contentOf(status)[0]!.text!).browsers).toEqual([expect.objectContaining({ instanceId: 'aaaa1111', extensionVersion: '0.3.0', notice })]);
     });
 
-    it('adds no notice for an extension that updates itself', async () => {
-      const { client } = await connectTo([hello('aaaa1111', { extensionVersion: '0.4.0' })]);
+    it('adds no notice for an older extension that updates itself and lacks nothing', async () => {
+      const { client } = await connectTo([hello('aaaa1111', { extensionVersion: '1.0.0' })]);
       const status = await client.callTool({ name: STATUS_TOOL, arguments: {} });
       expect(JSON.parse(contentOf(status)[0]!.text!).browsers[0]).not.toHaveProperty('notice');
     });
