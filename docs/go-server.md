@@ -1,6 +1,6 @@
 # Go server
 
-The MCP server is being rewritten in Go, in `server/`, as one shared background server with a small connector for each agent. Until it can replace the Node.js server in `packages/server`, it is not published and no agent uses it.
+The MCP server is being rewritten in Go, in `server/`, as one shared background server with a small connector for each agent. Agents still get the Node.js server in `packages/server`, unless they [ask for this one](#starting-from-npm).
 
 ## What is there
 
@@ -69,6 +69,30 @@ Connectors start servers from the `versions` folder and not from the npm cache, 
 The server uses the variables of the connector that started it.
 
 On Linux with no browser connected, one session uses 19 MB, three use 25 MB and five use 31 MB, server included. Each connector adds 4 to 7 MB. Three sessions of the Node.js server use 287 MB. These figures count shared memory once and leave out `npx`.
+
+## Starting from npm
+
+Agents keep running `npx -y @anyusedev/anybrowser@latest`. The package has a small Node.js entry point, `packages/server/src/index.ts`. With `AGENT_BROWSER_BRIDGE_SHARED=1` in the agent's MCP configuration, it starts the Go program. Without it, it starts the Node.js server as before.
+
+```json
+{
+  "mcpServers": {
+    "anybrowser": {
+      "command": "npx",
+      "args": ["-y", "@anyusedev/anybrowser@latest"],
+      "env": { "AGENT_BROWSER_BRIDGE_SHARED": "1" }
+    }
+  }
+}
+```
+
+The program comes in one package for each system, such as `@anyusedev/anybrowser-darwin-arm64`. The main package lists all six as optional dependencies, and npm installs only the one that fits. If the program is missing or cannot start, for example because npm was told to leave out optional dependencies, the entry point says so on standard error and starts the Node.js server.
+
+- **macOS and Linux:** the program replaces the Node.js process, so that process needs no memory afterwards. Node.js can do this since 22.15. On older versions, and on Windows, the entry point stays and waits for the program to end. `npx` itself stays on every system.
+- **Time:** on Linux, the first answer to an agent takes about 40 ms from the entry point, compared with 350 to 450 ms for the Node.js server. `npx` adds about 600 ms to both, because it asks the registry for the latest version.
+- **Updates from a Node.js session:** a launcher with `AGENT_BROWSER_BRIDGE_SHARED=1` that [updates](updates.md#launcher-and-worker) to a version with the Go program runs it as its worker. The session keeps its id and start time.
+
+`packages/server/npm/` builds the packages and publishes them; see [npm-publishing.md](npm-publishing.md#packages). `e2e/package/` installs them with npm and starts them.
 
 ## Browser connection
 
