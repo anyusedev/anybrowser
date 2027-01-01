@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package agent_browser_bridge.firefox.v1;
+
+import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
+
+service HistoryService {
+  option (lifecycle.v1.service).since = "0.8.0";
+
+  rpc Search(HistoryServiceSearchRequest) returns (HistoryServiceSearchResponse);
+  rpc GetVisits(HistoryServiceGetVisitsRequest) returns (HistoryServiceGetVisitsResponse);
+}
+
+enum TransitionType {
+  TRANSITION_TYPE_UNSPECIFIED = 0;
+  TRANSITION_TYPE_LINK = 1;
+  TRANSITION_TYPE_TYPED = 2;
+  TRANSITION_TYPE_AUTO_BOOKMARK = 3;
+  TRANSITION_TYPE_AUTO_SUBFRAME = 4;
+  TRANSITION_TYPE_MANUAL_SUBFRAME = 5;
+  TRANSITION_TYPE_GENERATED = 6;
+  TRANSITION_TYPE_AUTO_TOPLEVEL = 7;
+  TRANSITION_TYPE_FORM_SUBMIT = 8;
+  TRANSITION_TYPE_RELOAD = 9;
+  TRANSITION_TYPE_KEYWORD = 10;
+  TRANSITION_TYPE_KEYWORD_GENERATED = 11;
+}
+
+message HistoryItem {
+  string id = 1;
+  optional string url = 2;
+  optional string title = 3;
+  optional double last_visit_time = 4;
+  optional int32 visit_count = 5;
+}
+
+message VisitItem {
+  string id = 1;
+  string visit_id = 2;
+  optional double visit_time = 3;
+  string referring_visit_id = 4;
+  TransitionType transition = 5;
+}
+
+message HistoryServiceSearchRequest {
+  optional string text = 1;
+  optional double start_time = 2;
+  optional double end_time = 3;
+  optional int32 max_results = 4;
+}
+
+message HistoryServiceSearchResponse {
+  repeated HistoryItem items = 1;
+}
+
+message HistoryServiceGetVisitsRequest {
+  string url = 1;
+}
+
+message HistoryServiceGetVisitsResponse {
+  repeated VisitItem visits = 1;
+}

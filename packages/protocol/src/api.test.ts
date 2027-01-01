@@ -3,10 +3,10 @@ import type { z } from 'zod';
 import extensionPackage from '../../extension/package.json' with { type: 'json' };
 import { apiRpcs, apiServicesNewestFirst, decodeParams, decodeResult, encodeParams, encodeResult, findRpc, methodOf, rpcForMethod, rpcNameOf, servicesFor } from './api.ts';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askCancelParams, askShowParams, askWaitParams } from './ask.ts';
-import { browserApis, browsers } from './browsers.ts';
+import { browserApis, browserTool, browsers, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatPeekParams, chatReceiveParams, chatSendParams } from './chat.ts';
 import { lifecycleProblems } from './lifecycle.ts';
-import { SET_INSTANCE_NAME_METHOD, setInstanceNameParams, toolDefinitions } from './tools.ts';
+import { SET_INSTANCE_NAME_METHOD, setInstanceNameParams, toolDefinitions, type Method } from './tools.ts';
 
 const schemas: Record<string, z.ZodObject> = {
   ...Object.fromEntries(Object.entries(toolDefinitions).map(([method, { params }]) => [method, params])),
@@ -113,7 +113,7 @@ const samples: Record<string, { params: unknown; results: unknown[] }> = {
   'readingList.removeEntry': { params: { url: 'https://example.com/' }, results: [{ removed: 'https://example.com/' }] },
   'bookmarks.search': { params: { query: 'docs', url: 'https://example.com/', title: 'Docs' }, results: [[node]] },
   'bookmarks.getRecent': { params: { numberOfItems: 5 }, results: [[node]] },
-  'bookmarks.getChildren': { params: { id: '0' }, results: [[node, { ...node, type: 'separator' }]] },
+  'bookmarks.getChildren': { params: { id: '0' }, results: [[node]] },
   'bookmarks.getSubTree': { params: { id: '1' }, results: [[{ id: '1', title: 'Bar', folderType: 'bookmarks-bar', children: [node] }]] },
   'bookmarks.create': { params: { parentId: '1', index: 0, title: '', url: 'https://example.com/' }, results: [node] },
   'bookmarks.update': { params: { id: '5', title: '', url: 'https://example.com/' }, results: [node] },
@@ -183,13 +183,79 @@ const samples: Record<string, { params: unknown; results: unknown[] }> = {
   'instance.setName': { params: { name: '' }, results: [{ instanceId: 'abc', name: 'Work' }, { instanceId: 'abc', name: null }] },
 };
 
+const firefoxTab = { ...tab, lastAccessed: 1798761772136 };
+const firefoxSession = { lastModified: 1798761772139, tab: { ...firefoxTab, sessionId: '0' } };
+const firefoxNode = {
+  id: 'lAFALSnrJL5e',
+  title: 'Docs',
+  index: 1,
+  dateAdded: 1798761773819,
+  type: 'bookmark',
+  url: 'https://example.com/',
+  parentId: 'unfiled_____',
+};
+const firefoxSeparator = { ...firefoxNode, title: '', type: 'separator', url: 'data:' };
+const firefoxFolder = { id: 'unfiled_____', title: 'Other Bookmarks', index: 3, dateGroupModified: 1798761773819, type: 'folder', parentId: 'root________' };
+const firefoxDownload = {
+  id: 1,
+  url: 'https://example.com/a.html',
+  filename: '/home/me/a.html',
+  incognito: false,
+  cookieStoreId: 'firefox-default',
+  danger: 'safe',
+  mime: 'text/html',
+  startTime: '2027-01-01T00:02:52.166Z',
+  state: 'complete',
+  paused: false,
+  canResume: false,
+  bytesReceived: 209,
+  totalBytes: -1,
+  fileSize: 209,
+  exists: true,
+  byExtensionId: 'agent-browser-bridge@lanxiao.dev',
+  byExtensionName: 'Agent Browser Bridge',
+};
+
+const firefoxSamples: typeof samples = {
+  ...Object.fromEntries(Object.entries(samples).filter(([method]) => method.startsWith('bookmarks.') || method.startsWith('downloads.'))),
+  'history.search': {
+    params: samples['history.search']!.params,
+    results: [[{ id: 'OAsam5VT3dPU', url: 'https://example.com/', title: 'Docs', lastVisitTime: 1798761772166, visitCount: 1 }]],
+  },
+  'history.getVisits': {
+    params: samples['history.getVisits']!.params,
+    results: [[{ id: 'OAsam5VT3dPU', visitId: '2', visitTime: 1798761772166, referringVisitId: '0', transition: 'link' }]],
+  },
+  'sessions.getRecentlyClosed': { params: { maxResults: 25 }, results: [[firefoxSession]] },
+  'sessions.restore': { params: { sessionId: '0' }, results: [firefoxSession] },
+  'bookmarks.search': { params: { query: 'docs', url: 'https://example.com/', title: 'Docs' }, results: [[firefoxNode]] },
+  'bookmarks.getRecent': { params: { numberOfItems: 5 }, results: [[firefoxNode]] },
+  'bookmarks.getChildren': { params: { id: 'unfiled_____' }, results: [[firefoxSeparator, firefoxNode]] },
+  'bookmarks.getSubTree': { params: { id: 'unfiled_____' }, results: [[{ ...firefoxFolder, children: [firefoxSeparator, firefoxNode] }]] },
+  'bookmarks.create': { params: { parentId: 'unfiled_____', index: 0, title: '', url: 'https://example.com/' }, results: [firefoxNode] },
+  'bookmarks.update': { params: { id: 'lAFALSnrJL5e', title: '', url: 'https://example.com/' }, results: [firefoxNode] },
+  'bookmarks.move': { params: { id: 'lAFALSnrJL5e', parentId: 'menu________', index: 0 }, results: [firefoxNode] },
+  'downloads.search': {
+    params: samples['downloads.search']!.params,
+    results: [[firefoxDownload, { ...firefoxDownload, state: 'interrupted', error: 'USER_CANCELED', endTime: '2027-01-01T00:03:00.000Z' }]],
+  },
+  'topSites.get': { params: {}, results: [[{ url: 'https://example.com/', title: 'Docs', type: 'url' }, { url: 'https://search.example/', type: 'search' }]] },
+  'notifications.create': { params: { title: 'Done', message: '' }, results: [{ notificationId: 'n1' }] },
+  'notifications.clear': { params: { notificationId: 'n1' }, results: [{ cleared: false }] },
+};
+
 const allServices = new Set(apiServicesNewestFirst.map(({ typeName }) => typeName));
-const rpcOf = (method: string) => rpcForMethod(method, allServices)!;
+const servicesOf = (browser: Browser): ReadonlySet<string> => new Set(servicesFor(browser));
+const firefoxRpcOf = (method: string) => rpcForMethod(method, servicesOf('firefox'))!;
+const rpcOf = (method: string) => rpcForMethod(method, servicesOf('chrome'))!;
 const jsonOf = (value: unknown) => JSON.parse(JSON.stringify(value));
+const packageOf = (service: string) => service.split('.')[1]!;
+const firefoxOwnMethods = apiRpcs.filter((rpc) => packageOf(rpc.parent.typeName) === 'firefox').map((rpc) => methodOf(rpcNameOf(rpc)));
 
 describe('the typed extension API', () => {
-  it('has one rpc for every bridge method and no others', () => {
-    expect(apiRpcs.map((rpc) => methodOf(rpcNameOf(rpc))).sort()).toEqual(Object.keys(schemas).sort());
+  it('has one rpc in Chrome for every bridge method and no others', () => {
+    const methods = apiRpcs.filter((rpc) => servicesOf('chrome').has(rpc.parent.typeName)).map((rpc) => methodOf(rpcNameOf(rpc)));
+    expect(methods.sort()).toEqual(Object.keys(schemas).sort());
     expect(Object.keys(samples).sort()).toEqual(Object.keys(schemas).sort());
   });
 
@@ -203,6 +269,31 @@ describe('the typed extension API', () => {
     expect(jsonOf(decodeParams(rpc, encodeParams(rpc, params)))).toEqual(params);
     expect(schemas[method]!.safeParse(params).error).toBeUndefined();
     for (const result of results) expect(jsonOf(decodeResult(rpc, encodeResult(rpc, result)))).toEqual(result);
+  });
+
+  it('has a Firefox rpc only for what Firefox offers', () => {
+    expect(firefoxOwnMethods.filter((method) => !(browserApis.firefox as readonly string[]).includes(method))).toEqual([]);
+    expect(Object.keys(firefoxSamples).sort()).toEqual([...firefoxOwnMethods].sort());
+  });
+
+  it.each(Object.entries(firefoxSamples))('%s in Firefox has its tool’s parameters and carries every value unchanged', (method, { params, results }) => {
+    const rpc = firefoxRpcOf(method);
+    expect(packageOf(rpc.parent.typeName)).toBe('firefox');
+    expect(rpc.input.fields.map((field) => field.jsonName).sort()).toEqual(Object.keys(browserTool('firefox', method as Method).params).sort());
+    expect(jsonOf(decodeParams(rpc, encodeParams(rpc, params)))).toEqual(params);
+    for (const result of results) expect(jsonOf(decodeResult(rpc, encodeResult(rpc, result)))).toEqual(result);
+  });
+
+  it('leaves out what Firefox reports as null', () => {
+    const rpc = firefoxRpcOf('downloads.search');
+    expect(decodeResult(rpc, encodeResult(rpc, [{ ...firefoxDownload, endTime: null, error: null }]))).toEqual([firefoxDownload]);
+  });
+
+  it('accepts only the conflict actions Firefox has', () => {
+    const rpc = firefoxRpcOf('downloads.download');
+    const carried = (conflictAction: string) => decodeParams(rpc, encodeParams(rpc, { url: 'https://example.com/', conflictAction }));
+    expect(carried('overwrite')).toMatchObject({ conflictAction: 'overwrite' });
+    expect(carried('prompt')).not.toHaveProperty('conflictAction');
   });
 
   it.each(Object.entries(toolDefinitions))('%s accepts every value of its choices', (method, { params }) => {
@@ -251,17 +342,23 @@ describe('the typed extension API', () => {
 });
 
 describe('servicesFor', () => {
-  it('offers every service in Chrome', () => {
-    expect(new Set(servicesFor('chrome'))).toEqual(allServices);
+  it.each(browsers)('offers in %s only shared services and its own', (browser) => {
+    const packages = servicesFor(browser).map(packageOf);
+    expect(packages.filter((name) => name !== 'browser' && name !== browser)).toEqual([]);
+  });
+
+  it('leaves no service unused', () => {
+    expect(new Set(browsers.flatMap(servicesFor))).toEqual(allServices);
   });
 
   it('offers only what Safari implements', () => {
     expect(servicesFor('safari')).toEqual(['Windows', 'Tabs', 'Ask', 'Instance'].map((name) => `agent_browser_bridge.browser.v1.${name}Service`));
   });
 
-  it('offers Firefox everything but page control, chat, the Reading List and the debugger', () => {
-    const missing = [...allServices].filter((service) => !servicesFor('firefox').includes(service));
-    expect(missing.map((service) => service.split('.').at(-1)).sort()).toEqual(['ChatService', 'DebuggerService', 'PageService', 'ReadingListService']);
+  it('leaves page control, chat, the Reading List and the debugger out of Firefox', () => {
+    const nameOf = (service: string) => service.split('.').at(-1);
+    const inFirefox = new Set(servicesFor('firefox').map(nameOf));
+    expect(servicesFor('chrome').map(nameOf).filter((name) => !inFirefox.has(name)).sort()).toEqual(['ChatService', 'DebuggerService', 'PageService', 'ReadingListService']);
   });
 
   it.each(browsers)('covers every %s tool', (browser) => {

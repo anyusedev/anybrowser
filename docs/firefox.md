@@ -46,6 +46,8 @@ Each difference below was seen in Firefox 155 and has a test. The tool descripti
 | `bookmarks_*` | Each entry has a `type`: `bookmark`, `folder` or `separator`. | Passes it on. |
 | `bookmarks_*` | Folder ids are `root________`, `menu________`, `toolbar_____`, `unfiled_____` and `mobile______`. A bookmark created without a parent goes to Other Bookmarks. | The description lists the ids. |
 | `downloads_download` | `conflictAction: "prompt"` is not implemented. | The parameter accepts only `uniquify` and `overwrite`. |
+| `downloads_search` | Entries have a `cookieStoreId` (the container) and no `finalUrl`. | Passes them on. |
+| `top_sites_get` | Each entry has a `type`, `url` or `search`, and may have no title. | Passes them on. |
 | `notifications_create` | `contextMessage`, `requireInteraction` and `silent` make the call fail. | The tool does not have these parameters, and the question notification is sent without them. |
 | `windows_create` | `focused: false` is ignored. | The tool does not have the parameter. |
 
@@ -56,6 +58,7 @@ Shared code does not ask which browser it runs in. Each difference has one home:
 | What differs | Where |
 | --- | --- |
 | Which tools a browser has, what their descriptions and parameters say | `packages/protocol/src/browsers.ts` |
+| What history, sessions, bookmarks, downloads, top sites and notifications look like in the [extension API](protocol.md) | `proto/agent_browser_bridge/firefox/v1`, modelled on Firefox's own API |
 | Which extension origin belongs to which browser | `extensionSchemes` in the same file; the server accepts only these |
 | Calls that need different handling in Firefox | `packages/extension/src/background/firefox/handlers.ts`, layered over the shared handlers by `handlersFor(browser)` |
 | Match patterns with ports | `packages/extension/src/background/firefox/urlPatterns.ts` |
@@ -66,7 +69,7 @@ Shared code does not ask which browser it runs in. Each difference has one home:
 
 `dispatch` in `handlers.ts` refuses a method the browser's list in `browsers.ts` does not have, before any handler runs. A test in `handlers.test.ts` fails when a Firefox override is added for a method Firefox does not offer.
 
-To add a tool to Firefox, add its method to `browserApis.firefox`, try it in real Firefox, and add a variant in `browsers.ts` or an override in `firefox/handlers.ts` for anything that behaves differently. The contract tests in `browsers.test.ts` fail if a Firefox description still names a Chrome tool.
+To add a tool to Firefox, add its method to `browserApis.firefox`, describe it in `firefox/v1` unless it is in the shared `browser/v1`, try it in real Firefox, and add a variant in `browsers.ts` or an override in `firefox/handlers.ts` for anything that behaves differently. The contract tests in `browsers.test.ts` fail if a Firefox description still names a Chrome tool.
 
 ### Manifest
 

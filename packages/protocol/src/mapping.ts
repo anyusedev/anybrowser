@@ -18,10 +18,14 @@ const enumText: Record<string, string> = {
   WINDOW_STATE_LOCKED_FULLSCREEN: 'locked-fullscreen',
 };
 
-const omittedWhenEmpty = new Set(['agent_browser_bridge.chrome.v1.BookmarkTreeNode.children', 'agent_browser_bridge.browser.v1.Window.tabs']);
+const omittedWhenEmpty = new Set([
+  'agent_browser_bridge.browser.v1.Window.tabs',
+  'agent_browser_bridge.chrome.v1.BookmarkTreeNode.children',
+  'agent_browser_bridge.firefox.v1.BookmarkTreeNode.children',
+]);
 const omittedWhenEmptyWithout: Record<string, string> = {
-  'agent_browser_bridge.chrome.v1.PlanServiceApplyResponse.actions': 'dryRun',
-  'agent_browser_bridge.chrome.v1.PlanServiceApplyResponse.groups': 'applied',
+  'agent_browser_bridge.browser.v1.PlanServiceApplyResponse.actions': 'dryRun',
+  'agent_browser_bridge.browser.v1.PlanServiceApplyResponse.groups': 'applied',
 };
 const nullWhenUnset = new Set(['agent_browser_bridge.browser.v1.InstanceServiceSetNameResponse.name']);
 const groupIdOfTab = 'agent_browser_bridge.browser.v1.Tab.group_id';

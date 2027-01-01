@@ -1,22 +1,27 @@
 import { fromBinary, toBinary, type DescMethod, type DescService, type Message } from '@bufbuild/protobuf';
 import { AskService } from './gen/agent_browser_bridge/browser/v1/ask_pb.ts';
-import { BookmarksService } from './gen/agent_browser_bridge/chrome/v1/bookmarks_pb.ts';
 import { ChatService } from './gen/agent_browser_bridge/browser/v1/chat_pb.ts';
-import { DownloadsService } from './gen/agent_browser_bridge/chrome/v1/downloads_pb.ts';
-import { HistoryService } from './gen/agent_browser_bridge/chrome/v1/history_pb.ts';
 import { InstanceService } from './gen/agent_browser_bridge/browser/v1/instance_pb.ts';
-import { NotificationsService } from './gen/agent_browser_bridge/chrome/v1/notifications_pb.ts';
 import { PageService } from './gen/agent_browser_bridge/browser/v1/page_pb.ts';
-import { SearchService } from './gen/agent_browser_bridge/chrome/v1/search_pb.ts';
-import { SessionsService } from './gen/agent_browser_bridge/chrome/v1/sessions_pb.ts';
+import { PlanService } from './gen/agent_browser_bridge/browser/v1/plan_pb.ts';
+import { SearchService } from './gen/agent_browser_bridge/browser/v1/search_pb.ts';
+import { TabGroupsService } from './gen/agent_browser_bridge/browser/v1/tab_groups_pb.ts';
 import { TabsService } from './gen/agent_browser_bridge/browser/v1/tabs_pb.ts';
-import { TopSitesService } from './gen/agent_browser_bridge/chrome/v1/top_sites_pb.ts';
 import { WindowsService } from './gen/agent_browser_bridge/browser/v1/windows_pb.ts';
+import { BookmarksService as ChromeBookmarksService } from './gen/agent_browser_bridge/chrome/v1/bookmarks_pb.ts';
 import { DebuggerService } from './gen/agent_browser_bridge/chrome/v1/debugger_pb.ts';
-import { PlanService } from './gen/agent_browser_bridge/chrome/v1/plan_pb.ts';
+import { DownloadsService as ChromeDownloadsService } from './gen/agent_browser_bridge/chrome/v1/downloads_pb.ts';
+import { HistoryService as ChromeHistoryService } from './gen/agent_browser_bridge/chrome/v1/history_pb.ts';
+import { NotificationsService as ChromeNotificationsService } from './gen/agent_browser_bridge/chrome/v1/notifications_pb.ts';
 import { ReadingListService } from './gen/agent_browser_bridge/chrome/v1/reading_list_pb.ts';
-import { TabGroupsService } from './gen/agent_browser_bridge/chrome/v1/tab_groups_pb.ts';
-import { TabsService as ChromeTabsService } from './gen/agent_browser_bridge/chrome/v1/tabs_pb.ts';
+import { SessionsService as ChromeSessionsService } from './gen/agent_browser_bridge/chrome/v1/sessions_pb.ts';
+import { TopSitesService as ChromeTopSitesService } from './gen/agent_browser_bridge/chrome/v1/top_sites_pb.ts';
+import { BookmarksService as FirefoxBookmarksService } from './gen/agent_browser_bridge/firefox/v1/bookmarks_pb.ts';
+import { DownloadsService as FirefoxDownloadsService } from './gen/agent_browser_bridge/firefox/v1/downloads_pb.ts';
+import { HistoryService as FirefoxHistoryService } from './gen/agent_browser_bridge/firefox/v1/history_pb.ts';
+import { NotificationsService as FirefoxNotificationsService } from './gen/agent_browser_bridge/firefox/v1/notifications_pb.ts';
+import { SessionsService as FirefoxSessionsService } from './gen/agent_browser_bridge/firefox/v1/sessions_pb.ts';
+import { TopSitesService as FirefoxTopSitesService } from './gen/agent_browser_bridge/firefox/v1/top_sites_pb.ts';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askBrowsers } from './ask.ts';
 import { browserApis, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatBrowsers } from './chat.ts';
@@ -26,22 +31,27 @@ import { SET_INSTANCE_NAME_METHOD } from './tools.ts';
 export const apiServicesNewestFirst: readonly DescService[] = [
   WindowsService,
   TabsService,
-  HistoryService,
-  SessionsService,
-  BookmarksService,
-  DownloadsService,
-  TopSitesService,
-  SearchService,
-  NotificationsService,
+  TabGroupsService,
+  PlanService,
   PageService,
+  SearchService,
   ChatService,
   AskService,
   InstanceService,
-  ChromeTabsService,
-  TabGroupsService,
-  PlanService,
+  ChromeHistoryService,
+  ChromeSessionsService,
+  ChromeBookmarksService,
+  ChromeDownloadsService,
+  ChromeTopSitesService,
+  ChromeNotificationsService,
   ReadingListService,
   DebuggerService,
+  FirefoxHistoryService,
+  FirefoxSessionsService,
+  FirefoxBookmarksService,
+  FirefoxDownloadsService,
+  FirefoxTopSitesService,
+  FirefoxNotificationsService,
 ];
 
 const methodAliases: Record<string, string> = {
@@ -115,9 +125,13 @@ const methodsOf = (browser: Browser): ReadonlySet<string> =>
     ...((askBrowsers as readonly string[]).includes(browser) ? [ASK_SHOW_METHOD, ASK_WAIT_METHOD, ASK_CANCEL_METHOD] : []),
   ]);
 
+const SHARED_PACKAGE = 'browser';
+const packageOf = ({ typeName }: DescService) => typeName.split('.')[1];
+
 export function servicesFor(browser: Browser): string[] {
   const methods = methodsOf(browser);
   return apiServicesNewestFirst
+    .filter((service) => [SHARED_PACKAGE, browser].includes(packageOf(service)!))
     .filter((service) => service.methods.some((rpc) => methods.has(methodOf(rpcNameOf(rpc)))))
     .map(({ typeName }) => typeName);
 }

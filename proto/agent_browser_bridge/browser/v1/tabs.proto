@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package agent_browser_bridge.browser.v1;
 
+import "agent_browser_bridge/browser/v1/tab_groups.proto";
 import "agent_browser_bridge/lifecycle/v1/lifecycle.proto";
 
 service TabsService {
@@ -15,6 +16,9 @@ service TabsService {
   rpc Duplicate(TabsServiceDuplicateRequest) returns (TabsServiceDuplicateResponse);
   rpc Navigate(TabsServiceNavigateRequest) returns (TabsServiceNavigateResponse);
   rpc WaitFor(TabsServiceWaitForRequest) returns (TabsServiceWaitForResponse);
+  rpc Group(TabsServiceGroupRequest) returns (TabsServiceGroupResponse);
+  rpc Ungroup(TabsServiceUngroupRequest) returns (TabsServiceUngroupResponse);
+  rpc Discard(TabsServiceDiscardRequest) returns (TabsServiceDiscardResponse);
 }
 
 message Tab {
@@ -120,4 +124,39 @@ message TabsServiceWaitForRequest {
 message TabsServiceWaitForResponse {
   Tab tab = 1;
   int32 elapsed_ms = 2;
+}
+
+message DiscardFailure {
+  int32 tab_id = 1;
+  string error = 2;
+}
+
+message TabsServiceGroupRequest {
+  repeated int32 tab_ids = 1;
+  optional int64 group_id = 2;
+  optional int32 window_id = 3;
+  optional string title = 4;
+  GroupColor color = 5;
+  optional bool collapsed = 6;
+}
+
+message TabsServiceGroupResponse {
+  TabGroup group = 1;
+}
+
+message TabsServiceUngroupRequest {
+  repeated int32 tab_ids = 1;
+}
+
+message TabsServiceUngroupResponse {
+  repeated int32 ungrouped = 1;
+}
+
+message TabsServiceDiscardRequest {
+  repeated int32 tab_ids = 1;
+}
+
+message TabsServiceDiscardResponse {
+  repeated Tab discarded = 1;
+  repeated DiscardFailure failed = 2;
 }
