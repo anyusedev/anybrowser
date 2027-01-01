@@ -19,6 +19,10 @@ type RelayAgent struct {
 	Agent AgentInfo `json:"agent"`
 }
 
+type RelayProof struct {
+	Proof string `json:"proof"`
+}
+
 type ReconnectingInstance struct {
 	Browser    string  `json:"browser"`
 	InstanceID string  `json:"instanceId,omitempty"`
@@ -34,6 +38,7 @@ type Handover struct{}
 
 func (RelayRequest) relayMessage() {}
 func (RelayAgent) relayMessage()   {}
+func (RelayProof) relayMessage()   {}
 
 func (Response) hostMessage() {}
 func (Status) hostMessage()   {}
@@ -63,6 +68,11 @@ func EncodeForHost(message RelayMessage) (Frame, error) {
 			Type string `json:"type"`
 			RelayAgent
 		}{"agent", message})
+	case RelayProof:
+		return textFrame(struct {
+			Type string `json:"type"`
+			RelayProof
+		}{"proof", message})
 	}
 	return Frame{}, fmt.Errorf("cannot send %T", message)
 }
@@ -128,6 +138,10 @@ func DecodeFromRelay(frame Frame) (RelayMessage, bool) {
 			return nil, false
 		}
 		return RelayAgent{*message.Agent}, true
+	case "proof":
+		var message RelayProof
+		err := json.Unmarshal(frame.Data, &message)
+		return message, err == nil && message.Proof != ""
 	}
 	return nil, false
 }

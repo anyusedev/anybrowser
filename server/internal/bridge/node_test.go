@@ -9,9 +9,11 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
+	"github.com/anyusedev/anybrowser/server/internal/link"
 	"github.com/anyusedev/anybrowser/server/internal/wire"
 )
 
@@ -20,10 +22,36 @@ type nodeServer struct {
 	input   io.WriteCloser
 	answers *json.Decoder
 	process *exec.Cmd
+	dir     string
+	log     *lines
 	calls   int
 }
 
+type lines struct {
+	mu   sync.Mutex
+	text strings.Builder
+}
+
+func (l *lines) Write(data []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.text.Write(data)
+}
+
+func (l *lines) add(line string) { _, _ = l.Write([]byte(line + "\n")) }
+
+func (l *lines) String() string {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.text.String()
+}
+
 func startNodeServer(t *testing.T, port int) *nodeServer {
+	t.Helper()
+	return startNodeServerIn(t, port, t.TempDir())
+}
+
+func startNodeServerIn(t *testing.T, port int, dir string) *nodeServer {
 	t.Helper()
 	entry, err := filepath.Abs("../../../packages/server/dist/index.js")
 	if err != nil {
@@ -33,7 +61,9 @@ func startNodeServer(t *testing.T, port int) *nodeServer {
 		t.Fatalf("build the Node.js server first with npm run build -w packages/server: %v", err)
 	}
 	process := exec.Command("node", entry)
-	process.Env = append(os.Environ(), "AGENT_BROWSER_BRIDGE_WORKER=1", fmt.Sprintf("AGENT_BROWSER_BRIDGE_PORT=%d", port))
+	process.Env = append(os.Environ(), "AGENT_BROWSER_BRIDGE_WORKER=1", fmt.Sprintf("AGENT_BROWSER_BRIDGE_PORT=%d", port), "AGENT_BROWSER_BRIDGE_DIR="+dir)
+	log := new(lines)
+	process.Stderr = log
 	input, err := process.StdinPipe()
 	if err != nil {
 		t.Fatal(err)
@@ -45,7 +75,7 @@ func startNodeServer(t *testing.T, port int) *nodeServer {
 	if err := process.Start(); err != nil {
 		t.Fatal(err)
 	}
-	node := &nodeServer{t: t, input: input, answers: json.NewDecoder(bufio.NewReader(output)), process: process}
+	node := &nodeServer{t: t, input: input, answers: json.NewDecoder(bufio.NewReader(output)), process: process, dir: dir, log: log}
 	t.Cleanup(node.stop)
 	node.ask("initialize", map[string]any{"protocolVersion": "2025-06-18", "capabilities": map[string]any{}, "clientInfo": map[string]any{"name": "node-agent", "version": "1.0"}})
 	node.write(map[string]any{"jsonrpc": "2.0", "method": "notifications/initialized"})
@@ -197,4 +227,41 @@ func TestNodeServerHostsOnlyWhenItIsNewer(t *testing.T) {
 	node.waitForRole(RoleRelay, StateConnected)
 	node.listsTabs()
 	listTabs(t, newer)
+}
+
+func TestNodeServerProvesItselfToThisOne(t *testing.T) {
+	dir := t.TempDir()
+	secret, err := link.Endpoint{Dir: dir}.Secret()
+	if err != nil {
+		t.Fatal(err)
+	}
+	log := new(lines)
+	host := startBridge(t, func(options *Options) { options.Secret = secret; options.Log = log.add })
+	startNodeServerIn(t, host.Status().Port, dir).waitForRole(RoleRelay, StateListening)
+	eventually(t, "the session is listed", func() bool { host.mu.Lock(); defer host.mu.Unlock(); return len(host.sessions()) == 1 })
+	startNodeServer(t, host.Status().Port).waitForRole(RoleRelay, StateListening)
+	eventually(t, "the session with another secret is noted", func() bool { return strings.Contains(log.String(), "did not prove") })
+	if noted := strings.Count(log.String(), "did not prove"); noted != 1 {
+		t.Errorf("noted %d times: %s", noted, log.String())
+	}
+}
+
+func TestThisServerProvesItselfToNodeJS(t *testing.T) {
+	free := startBridge(t, nil)
+	port := free.Status().Port
+	free.Stop()
+	node := startNodeServer(t, port)
+	node.waitForRole(RoleHost, StateListening)
+	secret, err := link.Endpoint{Dir: node.dir}.Secret()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, joining := range []struct{ secret, id string }{{secret, "proven"}, {"another", "unproven"}} {
+		session := startBridge(t, func(options *Options) { options.Port = port; options.Secret = joining.secret })
+		session.SetAgents([]wire.AgentInfo{{ServerVersion: "0.0.1-" + joining.id, SessionID: joining.id}})
+	}
+	eventually(t, "the session with another secret is noted", func() bool { return strings.Contains(node.log.String(), "0.0.1-unproven did not prove") })
+	if strings.Contains(node.log.String(), "0.0.1-proven did not prove") {
+		t.Errorf("got %s", node.log)
+	}
 }

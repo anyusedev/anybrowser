@@ -33,6 +33,7 @@ The two meet in `~/.anybrowser`, which only the user can open:
 | `server-17373.sock` | The Unix socket that connectors join. Windows 10 and later have these too, so there is no separate code for named pipes |
 | `server-17373.lock` | Locked by the running server, so that there is only one. The system frees the lock if the server crashes |
 | `server-17373.log` | What the server reports, emptied at the next start once it is over 1 MB |
+| `secret` | What servers use to [prove that they run as this user](sessions.md#who-may-join). Node.js servers use it too |
 | `versions/0.9.0/` | The program of one version, and in `stops` how often it just crashed |
 
 A connector can stay old for days, so it knows little. It sends one line with its version, session id, start time and project folder. The server answers with one line that has its own version and whether it accepts the session. After that, the agent's MCP messages pass through unchanged, except for the cases below.
@@ -63,7 +64,7 @@ Connectors start servers from the `versions` folder and not from the npm cache, 
 | --- | --- |
 | `AGENT_BROWSER_BRIDGE_PORT` | The port for the browser extension |
 | `AGENT_BROWSER_BRIDGE_EXTENSION_ID` | The only Chrome extension that may connect |
-| `AGENT_BROWSER_BRIDGE_DIR` | The folder used instead of `~/.anybrowser` |
+| `AGENT_BROWSER_BRIDGE_DIR` | The folder used instead of `~/.anybrowser`. Node.js servers use it for the secret |
 | `AGENT_BROWSER_BRIDGE_IDLE_SECONDS` | How long the server waits without sessions before it stops |
 
 The server uses the variables of the connector that started it.

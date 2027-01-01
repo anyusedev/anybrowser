@@ -58,6 +58,7 @@ type Options struct {
 	Port        int
 	ExtensionID string
 	Version     string
+	Secret      string
 	Timing      Timing
 	Log         func(string)
 }
@@ -96,7 +97,9 @@ type extension struct {
 
 type relay struct {
 	*socket
-	agent *wire.AgentInfo
+	agent     *wire.AgentInfo
+	challenge string
+	proven    bool
 }
 
 type Bridge struct {
