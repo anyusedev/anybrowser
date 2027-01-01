@@ -3,17 +3,16 @@ import { join, resolve } from 'node:path';
 import { argv } from 'node:process';
 import { chromium } from 'playwright';
 import { createTestBridge } from '../support/harness.ts';
+import { MANUAL_PORT, connectAgentCommand } from './agent.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const MANUAL_DIR = join(ROOT, '.manual/chrome');
 const EXTENSION_DIR = join(MANUAL_DIR, 'extension');
 const PROFILE_DIR = join(MANUAL_DIR, 'profile');
-const SERVER_ENTRY = join(ROOT, 'packages/server/dist/index.js');
-const PORT = 17374;
 
 if (argv.includes('--fresh')) rmSync(PROFILE_DIR, { recursive: true, force: true });
 
-const { port, extensionDir } = await createTestBridge({ port: PORT, extensionDir: EXTENSION_DIR });
+const { port, extensionDir } = await createTestBridge({ port: MANUAL_PORT, extensionDir: EXTENSION_DIR });
 
 const context = await chromium.launchPersistentContext(PROFILE_DIR, {
   channel: 'chromium',
@@ -33,7 +32,7 @@ Profile: ${PROFILE_DIR} (kept between runs; pass --fresh to start empty)
 
 Point an agent at the same port, for example:
 
-  claude mcp add anybrowser-dev -e AGENT_BROWSER_BRIDGE_PORT=${port} -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node ${SERVER_ENTRY}
+  ${connectAgentCommand}
 
 Close the browser window or press Ctrl+C to stop.
 `);
