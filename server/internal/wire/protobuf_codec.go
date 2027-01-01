@@ -129,6 +129,12 @@ func (c *protobufCodec) Decode(frame Frame) (ExtensionMessage, bool) {
 	return nil, false
 }
 
+func (c *protobufCodec) Forget(id string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	delete(c.calls, id)
+}
+
 func (c *protobufCodec) decodeHello(source protoreflect.Message) (ExtensionMessage, bool) {
 	services := source.Get(field(source, "services")).List()
 	offered := make(map[string]bool, services.Len())

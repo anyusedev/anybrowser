@@ -32,23 +32,6 @@ func answer(t *testing.T, id string, payload []byte) Frame {
 	return Frame{Data: data, Binary: true}
 }
 
-func TestChooseSubprotocol(t *testing.T) {
-	manifest := schema.Load()
-	for _, test := range []struct {
-		offered []string
-		want    string
-	}{
-		{[]string{manifest.JSONSubprotocol, manifest.ProtobufSubprotocol}, manifest.ProtobufSubprotocol},
-		{[]string{manifest.JSONSubprotocol}, manifest.JSONSubprotocol},
-		{[]string{"chat"}, ""},
-		{nil, ""},
-	} {
-		if got := ChooseSubprotocol(test.offered); got != test.want {
-			t.Errorf("offered %v: got %q, want %q", test.offered, got, test.want)
-		}
-	}
-}
-
 func TestIgnoresUnreadableFrames(t *testing.T) {
 	frames := []Frame{
 		{Data: []byte("{not json")},

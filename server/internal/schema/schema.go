@@ -44,6 +44,8 @@ type Tool struct {
 type Manifest struct {
 	ServerName              string            `json:"serverName"`
 	ServerPackage           string            `json:"serverPackage"`
+	ExtensionLabel          string            `json:"extensionLabel"`
+	ChromeWebStoreURL       string            `json:"chromeWebStoreUrl"`
 	DefaultPort             int               `json:"defaultPort"`
 	ProtocolVersion         int               `json:"protocolVersion"`
 	ReplacedCloseCode       int               `json:"replacedCloseCode"`
@@ -51,6 +53,9 @@ type Manifest struct {
 	ProtobufSubprotocol     string            `json:"protobufSubprotocol"`
 	Browsers                []Browser         `json:"browsers"`
 	Services                []string          `json:"services"`
+	IdentifyInstancesTool   string            `json:"identifyInstancesTool"`
+	NameInstanceTool        string            `json:"nameInstanceTool"`
+	SharedTools             map[string]string `json:"sharedTools"`
 	MethodAliases           map[string]string `json:"methodAliases"`
 	BareResults             map[string]string `json:"bareResults"`
 	InlinedResults          map[string]string `json:"inlinedResults"`
