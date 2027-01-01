@@ -1,6 +1,6 @@
 # Chrome Web Store Submission
 
-Copy for the dashboard. The data usage disclosures are the ones for 0.8.0. Review against the package and [privacy policy](../../PRIVACY.md) before each submission. Release procedure: [Chrome Web Store releases](../../docs/chrome-web-store.md).
+Copy for the dashboard. Review against the package and [privacy policy](../../PRIVACY.md) before each submission. Release procedure: [Chrome Web Store releases](../../docs/chrome-web-store.md).
 
 ## Description (16,000 char limit)
 
@@ -107,13 +107,19 @@ Select Location, Web history, User activity, Website content and Personal commun
 - Website content: page tools return accessibility trees, form values, screenshots, JavaScript results and DevTools Protocol results to the connected agent.
 - Personal communications: agent chat messages are kept in Chrome session storage, and the user's replies are returned to the connected agent through the local bridge. Chat text is excluded from analytics.
 
-Since the activity log was added, 0.8.0 also keeps tool names, parameters (which can include chat messages), tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere. It holds the same kinds of data as the other selections, so it adds no category.
+The activity log keeps tool names, parameters (which can include chat messages), tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere. It holds the same kinds of data as the other selections, so it adds no category.
 
 Review additional categories before the next submission: analytics uses a persistent random installation identifier and the service receives an IP address. Page tools can also return account details, financial or health information, authentication information and other sensitive data present in the requested page. The selections above are not a claim that other categories can never be processed.
 
 Analytics is on by default in configured release builds and can be disabled on the setup page. Browser information goes to the local bridge and the user's chosen agent; that agent or its model provider may transmit or retain it under its own policies.
 
+Category: Workflow & Planning
+
 Privacy policy URL: https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md
+
+Homepage URL: https://anyuse.dev/anybrowser/
+
+Support URL: https://github.com/anyusedev/anybrowser/issues
 
 The dashboard declarations state that data is not sold or transferred outside approved use cases, used for unrelated purposes, or used to determine creditworthiness or for lending. Verify these statements against current behaviour before submitting.
 

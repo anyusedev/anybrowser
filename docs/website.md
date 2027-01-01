@@ -22,7 +22,9 @@ The list lives in `site/config.ts`. Maintainer docs such as release and testing 
 
 Each page carries a canonical URL, a meta description, Open Graph tags and schema.org JSON-LD (`SoftwareApplication` on the home page, `TechArticle` on the others). Headings get the same anchors GitHub gives them, so links such as `PRIVACY.md#safari` keep working.
 
-For agents and AI search, every page also has a Markdown copy at `index.md` next to its `index.html`, advertised with `<link rel="alternate" type="text/markdown">`, with links made absolute. `llms.txt` at the site root lists every page with its description, and `sitemap.xml` lists the HTML pages.
+For agents and AI search, every page also has a Markdown copy at `index.md` next to its `index.html`, advertised with `<link rel="alternate" type="text/markdown">`, with links made absolute. `sitemap.xml` lists the HTML pages.
+
+`llms.txt` at the site root tells an agent when to use anybrowser, how to set itself up and where each page is. `site/llmsTxt.ts` writes it, taking the commands from `integrations/` so they match the setup page. Agents mostly open such a file when something points to it, so every HTML page links to it with `<link rel="describedby">`, as the [llms.txt format](https://llmstxt.org/) recommends, and the README and the npm page mention it. The one at <https://anyuse.dev/llms.txt> covers the whole domain and points here; it is in `anyusedev/anyusedev.github.io`.
 
 `robots.txt` is only read from the root of a domain, so it belongs in `anyusedev/anyusedev.github.io` rather than here. No `robots.txt` there means crawlers may index everything.
 

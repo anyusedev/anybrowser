@@ -71,6 +71,7 @@ export function renderPage(view: PageView): string {
   <meta name="description" content="${escapeHtml(view.description)}">
   <link rel="canonical" href="${view.canonical}">
   <link rel="alternate" type="text/markdown" href="index.md" title="Markdown version">
+  <link rel="describedby" type="text/plain" href="${root}llms.txt" title="llms.txt">
   <link rel="icon" href="${root}icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}style.css">
   <meta name="color-scheme" content="light dark">

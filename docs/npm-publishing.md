@@ -32,6 +32,16 @@ done
 
 Choose to skip two-factor authentication for five minutes when npm offers it. Do this on the day of a release, because a trusted publisher expires after two days without a publish.
 
+## MCP Registry listing
+
+The Publish MCP Registry listing workflow lists each release in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.anyusedev/anybrowser`. Some MCP directories copy from that registry. Others, such as Glama, need the repository added by hand. It starts by itself after Publish npm package succeeds.
+
+`packages/server/npm/listing.ts` holds the listing, and takes the name and version from `packages/server/package.json`. The registry accepts a version only if the npm package carries the same `mcpName`, so a name change needs an npm release first. It never renames a listing or changes a published version, and it allows 100 characters for the description.
+
+The workflow signs in with GitHub Actions OIDC and needs no secret. It is a separate file from `publish-npm.yml` because npm trusts that filename, and the registry's publishing tool should not run with permission to publish to npm. If it fails, re-run the failed run rather than starting a new one, so that it uses the commit that was released.
+
+`glama.json` names who may manage the listing on [Glama](https://glama.ai/mcp/servers).
+
 ## Release order
 
 The npm package and the extension can be released in any order. The npm package does not wait for a store review, because each side works with the last three releases of the other:

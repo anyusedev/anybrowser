@@ -36,7 +36,7 @@ To try a release before it reaches the store, download the extension ZIP from [G
 
 Use the setup page's install buttons for **Cursor** or **VS Code**.
 
-Or copy the setup page's **agent setup prompt** and paste it into your agent. It checks for Node.js and then adds the MCP server to the agent's own configuration.
+Or copy the setup page's **agent setup prompt** and paste it into your agent. It checks for Node.js and then adds the MCP server to the agent's own configuration. An agent can also set itself up from <https://anyuse.dev/anybrowser/llms.txt>.
 
 For **Claude Code**, run:
 

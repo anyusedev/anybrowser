@@ -2,7 +2,7 @@
 
 The MCP server that lets Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients use the browser you already have open, with your existing tabs and signed-in sessions.
 
-It needs Node.js 20 or later, and the anybrowser extension in your browser. [Add the extension from the Chrome Web Store](https://chromewebstore.google.com/detail/anybrowser/kmhcfgambmbglmgdjmdlkhcfkfpkddgb), or see the [project README](https://github.com/anyusedev/anybrowser#install) for Safari and Firefox.
+It needs Node.js 20 or later, and the anybrowser extension in your browser. [Add the extension from the Chrome Web Store](https://chromewebstore.google.com/detail/anybrowser/kmhcfgambmbglmgdjmdlkhcfkfpkddgb), or see the [project README](https://github.com/anyusedev/anybrowser#install) for Safari and Firefox. Agents can start from <https://anyuse.dev/anybrowser/llms.txt>.
 
 ## Connect your agent
 
