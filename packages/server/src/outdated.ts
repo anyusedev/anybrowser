@@ -1,4 +1,4 @@
-import { browserLabels, type Browser, type HelloMessage } from '@agent-browser-bridge/protocol';
+import { browserLabels, type Browser, type HelloMessage } from '@anybrowser/protocol';
 import { isNewerVersion } from './version.ts';
 
 export const SELF_UPDATING_EXTENSION_VERSION = '0.4.0';
@@ -6,7 +6,7 @@ export const SELF_UPDATING_EXTENSION_VERSION = '0.4.0';
 const labelOf = (hello: HelloMessage) => hello.label ?? browserLabels[hello.browser as Browser] ?? hello.browser;
 
 function howToUpdate(hello: HelloMessage) {
-  if (hello.browser === 'safari') return 'Ask the user to update Agent Browser Bridge from the Mac App Store.';
+  if (hello.browser === 'safari') return 'Ask the user to update anybrowser from the Mac App Store.';
   return `Ask the user to quit and reopen ${labelOf(hello)}, which installs the waiting extension update.`;
 }
 

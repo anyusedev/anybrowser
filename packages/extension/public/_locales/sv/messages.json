@@ -6,19 +6,19 @@
     "message": "Styr din egen webbläsare med valfri AI-agent: organisera flikar och använd webbsidor via MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: konfiguration och status"
+    "message": "anybrowser: konfiguration och status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ingen agent ansluten"
+    "message": "anybrowser: ingen agent ansluten"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent ansluten"
+    "message": "anybrowser: agent ansluten"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: ansluten till $1"
+    "message": "anybrowser: ansluten till $1"
   },
   "notificationReply": {
-    "message": "Klicka på knappen Agent Browser Bridge i verktygsfältet för att svara"
+    "message": "Klicka på knappen anybrowser i verktygsfältet för att svara"
   },
   "statusChecking": {
     "message": "Kontrollerar anslutningen…"

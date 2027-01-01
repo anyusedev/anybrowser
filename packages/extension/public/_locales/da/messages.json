@@ -6,19 +6,19 @@
     "message": "Styr din egen browser med den AI-agent, du foretrækker: Organiser faner, og betjen websider via MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: opsætning og status"
+    "message": "anybrowser: opsætning og status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ingen agent forbundet"
+    "message": "anybrowser: ingen agent forbundet"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent forbundet"
+    "message": "anybrowser: agent forbundet"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: forbundet med $1"
+    "message": "anybrowser: forbundet med $1"
   },
   "notificationReply": {
-    "message": "Klik på knappen Agent Browser Bridge på værktøjslinjen for at svare"
+    "message": "Klik på knappen anybrowser på værktøjslinjen for at svare"
   },
   "statusChecking": {
     "message": "Tjekker forbindelsen…"

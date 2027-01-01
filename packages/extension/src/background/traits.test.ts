@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { browsers } from '@agent-browser-bridge/protocol';
+import { browsers } from '@anybrowser/protocol';
 import { browserTraits, keepAwake, notificationOptions, usageAnalyticsKey } from './traits.ts';
 
 describe('browserTraits', () => {

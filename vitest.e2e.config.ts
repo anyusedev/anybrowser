@@ -1,13 +1,19 @@
 import { defineConfig } from 'vitest/config';
 
+const suite = {
+  include: ['e2e/**/*.test.ts'],
+  environment: 'node' as const,
+  testTimeout: 30_000,
+  hookTimeout: 60_000,
+};
+
 export default defineConfig({
   test: {
-    name: 'e2e',
-    include: ['e2e/**/*.test.ts'],
-    environment: 'node',
+    maxWorkers: 4,
     globalSetup: ['e2e/support/globalSetup.ts'],
-    fileParallelism: false,
-    testTimeout: 30_000,
-    hookTimeout: 60_000,
+    projects: [
+      { test: { ...suite, name: 'npm' } },
+      { test: { ...suite, name: 'mcpb', env: { E2E_SERVER_ENTRY: 'packages/server/mcpb-dist/server/index.js' } } },
+    ],
   },
 });

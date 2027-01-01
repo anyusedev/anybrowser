@@ -43,20 +43,20 @@ jobs:
           VITE_UNINSTALL_SURVEY_URL: https://eu.posthogsurveys.com/external_surveys/01a1eb02-9bf0-0000-54ae-59e3f95e3984
 
       - name: Pack Claude Desktop extension
-        run: npm run pack:mcpb -w agent-browser-bridge-mcp -- "$GITHUB_WORKSPACE/agent-browser-bridge.mcpb"
+        run: npm run pack:mcpb -w @anyusedev/anybrowser -- "$GITHUB_WORKSPACE/agent-browser-bridge.mcpb"
 
       - name: Zip extension
-        run: cp LICENSE packages/extension/dist/ && cd packages/extension/dist && zip -r "$GITHUB_WORKSPACE/agent-browser-bridge-${{ steps.version.outputs.extension }}.zip" .
+        run: cp LICENSE packages/extension/dist/ && cd packages/extension/dist && zip -r "$GITHUB_WORKSPACE/anybrowser-${{ steps.version.outputs.extension }}.zip" .
 
       - name: Zip Firefox extension
-        run: node packages/extension/scripts/build-firefox.mjs && cd packages/extension/dist-firefox && zip -r "$GITHUB_WORKSPACE/agent-browser-bridge-firefox-${{ steps.version.outputs.extension }}.zip" .
+        run: node packages/extension/scripts/build-firefox.mjs && cd packages/extension/dist-firefox && zip -r "$GITHUB_WORKSPACE/anybrowser-firefox-${{ steps.version.outputs.extension }}.zip" .
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.extension }}
           name: Release v${{ steps.version.outputs.extension }}
           files: |
-            agent-browser-bridge-${{ steps.version.outputs.extension }}.zip
-            agent-browser-bridge-firefox-${{ steps.version.outputs.extension }}.zip
+            anybrowser-${{ steps.version.outputs.extension }}.zip
+            anybrowser-firefox-${{ steps.version.outputs.extension }}.zip
             agent-browser-bridge.mcpb
           generate_release_notes: true

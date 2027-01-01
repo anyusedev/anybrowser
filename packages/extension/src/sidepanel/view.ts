@@ -1,4 +1,4 @@
-import type { AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentSession } from '@anybrowser/protocol';
 import { isListening, isReconnecting, unseenCount, type ChatMessage, type Conversation, type Conversations } from '../background/chat.ts';
 import { clockTime, plural, relativeTime, t, type MessageKey } from '../i18n/messages.ts';
 

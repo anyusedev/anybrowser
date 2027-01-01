@@ -6,19 +6,19 @@
     "message": "Juhtige oma brauserit mis tahes AI-agendiga: korraldage vahelehti ja kasutage veebilehti MCP kaudu."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: seadistus ja olek"
+    "message": "anybrowser: seadistus ja olek"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ühtegi agenti pole ühendatud"
+    "message": "anybrowser: ühtegi agenti pole ühendatud"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent on ühendatud"
+    "message": "anybrowser: agent on ühendatud"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: ühendatud ($1)"
+    "message": "anybrowser: ühendatud ($1)"
   },
   "notificationReply": {
-    "message": "Vastamiseks klõpsake tööriistaribal nuppu Agent Browser Bridge"
+    "message": "Vastamiseks klõpsake tööriistaribal nuppu anybrowser"
   },
   "statusChecking": {
     "message": "Ühenduse kontrollimine …"

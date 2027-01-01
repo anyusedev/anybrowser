@@ -12,5 +12,5 @@ export default defineConfig({
       output: { entryFileNames: 'index.js', banner: '#!/usr/bin/env node' },
     },
   },
-  ssr: { noExternal: ['@agent-browser-bridge/protocol'] },
+  ssr: { noExternal: ['@anybrowser/protocol'] },
 });

@@ -1,6 +1,6 @@
 import { LOG_CLEARED_METHOD, type AuditEntry, type AuditWriter } from './audit.ts';
 
-const DATABASE = 'agent-browser-bridge-audit';
+const DATABASE = 'anybrowser-audit';
 const VERSION = 1;
 const CALLS = 'calls';
 

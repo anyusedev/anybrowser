@@ -38,7 +38,7 @@ describe('site build', () => {
     expect(html).toContain(`<link rel="canonical" href="${SITE_URL}">`);
     expect(html).toContain('<meta name="description" content="Control your own browser with any AI agent you like.');
     expect(html).toContain('"@type": "SoftwareApplication"');
-    expect(html).toContain('<h1>Agent Browser Bridge</h1>');
+    expect(html).toContain('<h1>anybrowser</h1>');
     expect(html.match(/<h1[ >]/g)).toHaveLength(1);
   });
 
@@ -106,7 +106,7 @@ describe('site build', () => {
     const html = await read('index.html');
     expect(html).toContain('<header class="site-header" data-area="header">');
     expect(html).toContain('<footer class="site-footer" data-area="footer">');
-    expect(html).toContain('data-track="claude_desktop_extension" href="https://github.com/lx223/agent-bridge-browser-extension/releases/latest/download/agent-browser-bridge.mcpb"');
+    expect(html).toContain('data-track="claude_desktop_extension" href="https://github.com/anyusedev/anybrowser/releases/latest/download/agent-browser-bridge.mcpb"');
     expect(html).toContain('<pre data-snippet="claude-code-cmd">');
     expect(html).toContain('<pre data-snippet="json-config">');
     expect(html).toContain('<pre data-snippet="safari-build">');
@@ -124,7 +124,7 @@ describe('site build', () => {
   it('lists every page in llms.txt and the sitemap', async () => {
     const llms = await read('llms.txt');
     const sitemap = await read('sitemap.xml');
-    expect(llms.startsWith('# Agent Browser Bridge\n\n> ')).toBe(true);
+    expect(llms.startsWith('# anybrowser\n\n> ')).toBe(true);
     for (const page of PAGES) {
       expect(llms).toContain(`(${SITE_URL}${page.slug}index.md)`);
       expect(sitemap).toContain(`<loc>${SITE_URL}${page.slug}</loc>`);
@@ -177,9 +177,9 @@ describe('tracking', () => {
   });
 
   it('names snippets the way the setup page does', () => {
-    expect(snippetName('claude mcp add agent-browser-bridge -- npx -y agent-browser-bridge-mcp@latest')).toBe('claude-code-cmd');
+    expect(snippetName('claude mcp add anybrowser -- npx -y @anyusedev/anybrowser@latest')).toBe('claude-code-cmd');
     expect(snippetName('{ "mcpServers": {} }')).toBe('json-config');
-    expect(snippetName('npm run build:safari -w agent-browser-bridge-extension')).toBe('safari-build');
+    expect(snippetName('npm run build:safari -w anybrowser-extension')).toBe('safari-build');
     expect(snippetName('npm run build:site')).toBe('other');
   });
 

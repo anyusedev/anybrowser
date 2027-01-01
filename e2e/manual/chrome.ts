@@ -33,7 +33,7 @@ Profile: ${PROFILE_DIR} (kept between runs; pass --fresh to start empty)
 
 Point an agent at the same port, for example:
 
-  claude mcp add agent-browser-bridge-dev -e AGENT_BROWSER_BRIDGE_PORT=${port} -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node ${SERVER_ENTRY}
+  claude mcp add anybrowser-dev -e AGENT_BROWSER_BRIDGE_PORT=${port} -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node ${SERVER_ENTRY}
 
 Close the browser window or press Ctrl+C to stop.
 `);

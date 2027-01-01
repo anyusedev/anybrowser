@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AgentSession } from '@agent-browser-bridge/protocol';
+import type { AgentSession } from '@anybrowser/protocol';
 import type { Conversation } from '../background/chat.ts';
 import { canSubmit, chooseConversation, panelView } from './view.ts';
 

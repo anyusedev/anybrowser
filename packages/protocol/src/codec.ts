@@ -9,7 +9,7 @@ import {
   type AgentInfoSchema,
   type AgentSession as AgentSessionMessage,
   type AgentSessionSchema,
-} from './gen/agent_browser_bridge/bridge/v1/bridge_pb.ts';
+} from './gen/anybrowser/bridge/v1/bridge_pb.ts';
 import { messageToJson } from './mapping.ts';
 import {
   extensionToServer,
@@ -21,8 +21,8 @@ import {
   type ServerToExtension,
 } from './messages.ts';
 
-export const JSON_SUBPROTOCOL = 'agent-browser-bridge.json';
-export const PROTOBUF_SUBPROTOCOL = 'agent-browser-bridge.bridge.v1.proto';
+export const JSON_SUBPROTOCOL = 'anybrowser.json';
+export const PROTOBUF_SUBPROTOCOL = 'anybrowser.bridge.v1.proto';
 export const EXTENSION_SUBPROTOCOLS = [JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL];
 
 export const chooseSubprotocol = (offered: ReadonlySet<string>): string | false =>

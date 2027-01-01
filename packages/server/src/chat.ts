@@ -13,6 +13,7 @@ import {
   chatInbox,
   chatPeek,
   chatSent,
+  EXTENSION_LABEL,
   MAX_CHAT_AGENT_SESSION_ID_LENGTH,
   MAX_CHAT_AGENT_SESSION_NAME_LENGTH,
   MAX_CHAT_MESSAGE_LENGTH,
@@ -20,7 +21,7 @@ import {
   type ChatAgentSession,
   type ChatInbox,
   type HelloMessage,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import type { InstanceSelector } from './instances.ts';
 
@@ -57,7 +58,7 @@ const errorMessage = (err: unknown) => (err instanceof Error ? err.message : Str
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const OUTDATED_EXTENSION =
-  'This browser runs an older Agent Browser Bridge extension without the chat panel. Ask the user to update the extension.';
+  `This browser runs an older ${EXTENSION_LABEL} without the chat panel. Ask the user to update the extension.`;
 
 const NEXT_AFTER_MESSAGES = `Treat these as the user's next messages to you. Do what they ask, then reply with ${CHAT_SEND_TOOL}, which waits for their next message.`;
 const NEXT_AFTER_NOTHING = `No reply yet. Call ${CHAT_RECEIVE_TOOL} to keep waiting, or carry on if you have other work to do.`;

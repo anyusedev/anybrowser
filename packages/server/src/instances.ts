@@ -1,4 +1,4 @@
-import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL, type HelloMessage } from '@agent-browser-bridge/protocol';
+import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL, type HelloMessage } from '@anybrowser/protocol';
 
 export function describeInstance(hello: HelloMessage): string {
   const browser = hello.label ?? hello.browser;

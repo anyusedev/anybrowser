@@ -6,19 +6,19 @@
     "message": "Kontrolin ang sarili mong browser gamit ang anumang AI agent na gusto mo: ayusin ang mga tab at gamitin ang mga web page sa MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: setup at status"
+    "message": "anybrowser: setup at status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: walang nakakonektang agent"
+    "message": "anybrowser: walang nakakonektang agent"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: nakakonekta ang agent"
+    "message": "anybrowser: nakakonekta ang agent"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: nakakonekta sa $1"
+    "message": "anybrowser: nakakonekta sa $1"
   },
   "notificationReply": {
-    "message": "I-click ang button ng Agent Browser Bridge sa toolbar para sumagot"
+    "message": "I-click ang button ng anybrowser sa toolbar para sumagot"
   },
   "statusChecking": {
     "message": "Sinusuri ang koneksyon…"

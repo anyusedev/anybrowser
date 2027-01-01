@@ -1,4 +1,4 @@
-import type { Browser } from '@agent-browser-bridge/protocol';
+import type { Browser } from '@anybrowser/protocol';
 
 export interface BrowserTraits {
   keepAwakeWithApiCalls: boolean;

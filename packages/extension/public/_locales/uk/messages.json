@@ -6,19 +6,19 @@
     "message": "Керуйте власним браузером за допомогою будь-якого ШІ-агента: упорядковуйте вкладки й працюйте з вебсторінками через MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: налаштування і стан"
+    "message": "anybrowser: налаштування і стан"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: агента не підключено"
+    "message": "anybrowser: агента не підключено"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: агента підключено"
+    "message": "anybrowser: агента підключено"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge, підключено: $1"
+    "message": "anybrowser, підключено: $1"
   },
   "notificationReply": {
-    "message": "Щоб відповісти, натисніть кнопку Agent Browser Bridge на панелі інструментів"
+    "message": "Щоб відповісти, натисніть кнопку anybrowser на панелі інструментів"
   },
   "statusChecking": {
     "message": "Перевірка з’єднання…"

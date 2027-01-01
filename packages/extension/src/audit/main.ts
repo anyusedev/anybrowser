@@ -92,7 +92,7 @@ $('export').addEventListener('click', async () => {
   const entries = (await store.all()).map((entry) => exported(entry, browser));
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' }));
-  link.download = `agent-browser-bridge-activity-${new Date().toISOString().slice(0, 10)}.json`;
+  link.download = `anybrowser-activity-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 });

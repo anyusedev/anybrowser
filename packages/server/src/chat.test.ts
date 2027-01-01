@@ -13,7 +13,7 @@ import {
   type ChatInbox,
   type Browser,
   type HelloMessage,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
 
@@ -257,7 +257,7 @@ describe('browser chat tools', () => {
     });
     const result = await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
     expect(result.isError).toBe(true);
-    expect(textOf(result)[0]).toMatch(/older Agent Browser Bridge extension without the chat panel/);
+    expect(textOf(result)[0]).toMatch(/older anybrowser extension .*without the chat panel/);
   });
 
   it('waits under a minute by default, so clients that stop calls after 60 seconds do not time out', async () => {

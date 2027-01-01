@@ -6,19 +6,19 @@
     "message": "Kendi tarayıcınızı istediğiniz yapay zeka ajanıyla kontrol edin: MCP üzerinden sekmeleri düzenleyin ve web sayfalarını kullanın."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: kurulum ve durum"
+    "message": "anybrowser: kurulum ve durum"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: bağlı ajan yok"
+    "message": "anybrowser: bağlı ajan yok"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ajan bağlı"
+    "message": "anybrowser: ajan bağlı"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: bağlı ($1)"
+    "message": "anybrowser: bağlı ($1)"
   },
   "notificationReply": {
-    "message": "Yanıtlamak için araç çubuğundaki Agent Browser Bridge düğmesini tıklayın"
+    "message": "Yanıtlamak için araç çubuğundaki anybrowser düğmesini tıklayın"
   },
   "statusChecking": {
     "message": "Bağlantı kontrol ediliyor…"

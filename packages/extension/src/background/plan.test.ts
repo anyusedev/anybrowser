@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toolDefinitions } from '@agent-browser-bridge/protocol';
+import { toolDefinitions } from '@anybrowser/protocol';
 import { installFakeChrome } from '../test/fakeChrome.ts';
 import { applyPlan, undoLastPlan } from './plan.ts';
 

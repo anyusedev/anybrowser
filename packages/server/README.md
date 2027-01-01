@@ -1,0 +1,34 @@
+# anybrowser
+
+The MCP server that lets Claude Code, Claude Desktop, Cursor, VS Code and other MCP clients use the browser you already have open, with your existing tabs and signed-in sessions.
+
+It needs Node.js 20 or later, and the anybrowser extension in your browser. [Add the extension from the Chrome Web Store](https://chromewebstore.google.com/detail/anybrowser/kmhcfgambmbglmgdjmdlkhcfkfpkddgb), or see the [project README](https://github.com/anyusedev/anybrowser#install) for Safari and Firefox.
+
+## Connect your agent
+
+For Claude Code, run:
+
+```bash
+claude mcp add anybrowser -- npx -y @anyusedev/anybrowser@latest
+```
+
+For another MCP client, add this to its MCP configuration and restart the client:
+
+```json
+{
+  "mcpServers": {
+    "anybrowser": {
+      "command": "npx",
+      "args": ["-y", "@anyusedev/anybrowser@latest"]
+    }
+  }
+}
+```
+
+The server listens on `127.0.0.1` only and sends no analytics. It [updates itself](https://github.com/anyusedev/anybrowser/blob/main/docs/updates.md) while it runs.
+
+## Package names
+
+`@anyusedev/anybrowser` and `agent-browser-bridge-mcp` are the same server. The second is the name it had while the product was called Agent Browser Bridge, and it still gets every release.
+
+Source code, documentation and the [privacy policy](https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md) are at https://github.com/anyusedev/anybrowser. Licensed under AGPL-3.0-only.

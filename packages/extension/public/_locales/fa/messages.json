@@ -6,19 +6,19 @@
     "message": "مرورگرتان را با هر عامل هوش مصنوعی دلخواه کنترل کنید: برگه‌ها را مرتب کنید و صفحه‌های وب را از طریق MCP به کار بگیرید."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: راه‌اندازی و وضعیت"
+    "message": "anybrowser: راه‌اندازی و وضعیت"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: هیچ عاملی متصل نیست"
+    "message": "anybrowser: هیچ عاملی متصل نیست"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: عامل متصل است"
+    "message": "anybrowser: عامل متصل است"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: متصل به $1"
+    "message": "anybrowser: متصل به $1"
   },
   "notificationReply": {
-    "message": "برای پاسخ دادن، روی دکمه Agent Browser Bridge در نوار ابزار کلیک کنید"
+    "message": "برای پاسخ دادن، روی دکمه anybrowser در نوار ابزار کلیک کنید"
   },
   "statusChecking": {
     "message": "در حال بررسی اتصال…"

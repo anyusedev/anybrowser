@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { browserApis, browsers, methods } from '@agent-browser-bridge/protocol';
+import { browserApis, browsers, methods } from '@anybrowser/protocol';
 import { dispatch, handlers, handlersFor } from './handlers.ts';
 
 let stored: Record<string, unknown>;

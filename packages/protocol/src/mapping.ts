@@ -19,16 +19,16 @@ const enumText: Record<string, string> = {
 };
 
 const omittedWhenEmpty = new Set([
-  'agent_browser_bridge.browser.v1.Window.tabs',
-  'agent_browser_bridge.chrome.v1.BookmarkTreeNode.children',
-  'agent_browser_bridge.firefox.v1.BookmarkTreeNode.children',
+  'anybrowser.browser.v1.Window.tabs',
+  'anybrowser.chrome.v1.BookmarkTreeNode.children',
+  'anybrowser.firefox.v1.BookmarkTreeNode.children',
 ]);
 const omittedWhenEmptyWithout: Record<string, string> = {
-  'agent_browser_bridge.browser.v1.PlanServiceApplyResponse.actions': 'dryRun',
-  'agent_browser_bridge.browser.v1.PlanServiceApplyResponse.groups': 'applied',
+  'anybrowser.browser.v1.PlanServiceApplyResponse.actions': 'dryRun',
+  'anybrowser.browser.v1.PlanServiceApplyResponse.groups': 'applied',
 };
-const nullWhenUnset = new Set(['agent_browser_bridge.browser.v1.InstanceServiceSetNameResponse.name']);
-const groupIdOfTab = 'agent_browser_bridge.browser.v1.Tab.group_id';
+const nullWhenUnset = new Set(['anybrowser.browser.v1.InstanceServiceSetNameResponse.name']);
+const groupIdOfTab = 'anybrowser.browser.v1.Tab.group_id';
 
 const keyOf = (field: DescField) => `${field.parent.typeName}.${field.name}`;
 const isStruct = (message: DescMessage) => message.typeName === STRUCT;

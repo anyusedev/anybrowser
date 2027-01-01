@@ -1,4 +1,4 @@
-import { DEFAULT_PORT, isAskMethod, isChatMethod, type AgentInfo } from '@agent-browser-bridge/protocol';
+import { DEFAULT_PORT, isAskMethod, isChatMethod, type AgentInfo } from '@anybrowser/protocol';
 import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from './analytics.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
 import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type PagePrompt } from './ask.ts';
@@ -19,7 +19,7 @@ import { UsageTracker } from './usage.ts';
 
 const WELCOME_PAGE = 'src/welcome/index.html';
 const RECONNECT_ALARM = 'agent-browser-bridge-reconnect';
-const AUDIT_PRUNE_ALARM = 'agent-browser-bridge-audit-prune';
+const AUDIT_PRUNE_ALARM = 'anybrowser-audit-prune';
 const BRIDGE_PORT = Number(import.meta.env.VITE_BRIDGE_PORT || DEFAULT_PORT);
 const browser = detectBrowser(chrome.runtime.getURL(''));
 

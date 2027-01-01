@@ -12,7 +12,7 @@ Each language has one file, `packages/extension/public/_locales/<code>/messages.
 
 | Used from | How |
 | --- | --- |
-| `manifest.json` | `__MSG_extDescription__` and `__MSG_actionTitle__`. `default_locale` is `en`. The name, Agent Browser Bridge, is not translated. |
+| `manifest.json` | `__MSG_extDescription__` and `__MSG_actionTitle__`. `default_locale` is `en`. The name, anybrowser, is not translated. |
 | HTML pages | `data-i18n="key"` replaces the element's text. `data-i18n-placeholder`, `data-i18n-aria-label` and `data-i18n-title` set those attributes. `data-i18n-arg` passes one fixed value as `$1`, such as an app name. |
 | TypeScript | `t(key, ...values)` and `plural(base, count, ...values)` from `packages/extension/src/i18n/messages.ts`. Keys are checked against `en/messages.json` at compile time. |
 

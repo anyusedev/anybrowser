@@ -6,19 +6,19 @@
     "message": "Irányítsa saját böngészőjét bármely MI-ügynökkel: rendszerezze a lapokat, és kezelje a weboldalakat MCP-n keresztül."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: beállítás és állapot"
+    "message": "anybrowser: beállítás és állapot"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: nincs csatlakoztatott ügynök"
+    "message": "anybrowser: nincs csatlakoztatott ügynök"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: ügynök csatlakoztatva"
+    "message": "anybrowser: ügynök csatlakoztatva"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: csatlakoztatva ($1)"
+    "message": "anybrowser: csatlakoztatva ($1)"
   },
   "notificationReply": {
-    "message": "A válaszadáshoz kattintson az eszköztár Agent Browser Bridge gombjára"
+    "message": "A válaszadáshoz kattintson az eszköztár anybrowser gombjára"
   },
   "statusChecking": {
     "message": "Kapcsolat ellenőrzése…"

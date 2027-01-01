@@ -53,7 +53,7 @@ interface Worker {
   onInitialized?: (ok: boolean) => void;
 }
 
-export const LAUNCHER_INIT_ID = 'agent-browser-bridge-launcher-initialize';
+export const LAUNCHER_INIT_ID = 'anybrowser-launcher-initialize';
 const LIST_CHANGED_NOTIFICATIONS = ['notifications/tools/list_changed', 'notifications/prompts/list_changed'];
 const INTERNAL_ERROR = -32603;
 const UPDATED_MESSAGE = 'The browser bridge server was updated while handling this request; please retry.';
@@ -121,10 +121,10 @@ export class Launcher {
     this.updating = true;
     let switched = false;
     try {
-      this.log(`Starting agent-browser-bridge-mcp ${version} alongside ${this.active.version}`);
+      this.log(`Starting anybrowser server ${version} alongside ${this.active.version}`);
       const next = this.startWorker(version, version, 'warming', 'update');
       if (!(await this.warmUp(next))) {
-        this.log(`agent-browser-bridge-mcp ${version} did not start; staying on ${this.active.version}`);
+        this.log(`anybrowser server ${version} did not start; staying on ${this.active.version}`);
         next.state = 'gone';
         next.process.kill();
         return false;
@@ -133,7 +133,7 @@ export class Launcher {
       this.activate(next);
       if (previous.state === 'active') this.drain(previous);
       this.announceListsChanged();
-      this.log(`Switched to agent-browser-bridge-mcp ${version}`);
+      this.log(`Switched to anybrowser server ${version}`);
       switched = true;
       return true;
     } finally {
@@ -168,7 +168,7 @@ export class Launcher {
         }
         const spawnVersion = failures < 2 ? crashed.spawnVersion : null;
         const version = spawnVersion ?? this.opts.version;
-        this.log(`Restarting agent-browser-bridge-mcp ${version}`);
+        this.log(`Restarting anybrowser server ${version}`);
         if (!this.initializeRequest || this.queued.some((line) => parse(line)?.method === 'initialize')) {
           this.activate(this.startWorker(spawnVersion, version, 'active', 'restart'));
           return;
@@ -177,12 +177,12 @@ export class Launcher {
         if (await this.warmUp(next)) {
           this.activate(next);
           if (version !== crashed.version) this.announceListsChanged();
-          this.log(`Restarted agent-browser-bridge-mcp ${version}`);
+          this.log(`Restarted anybrowser server ${version}`);
           return;
         }
         next.state = 'gone';
         next.process.kill();
-        this.log(`agent-browser-bridge-mcp ${version} did not start; trying again`);
+        this.log(`anybrowser server ${version} did not start; trying again`);
         this.rejectQueued(RESTARTING_MESSAGE);
       }
     } finally {
@@ -311,7 +311,7 @@ export class Launcher {
       this.finish(0);
       return;
     }
-    this.log(`agent-browser-bridge-mcp ${worker.version} exited with code ${code}; restarting it`);
+    this.log(`anybrowser server ${worker.version} exited with code ${code}; restarting it`);
     this.requeueOutstanding(worker);
     if (!this.updating) void this.restart(worker);
   }

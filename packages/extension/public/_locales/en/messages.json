@@ -8,23 +8,23 @@
     "description": "Extension description in the Chrome Web Store and on chrome://extensions. At most 132 characters. MCP is Model Context Protocol and stays in English."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: setup and status",
-    "description": "Tooltip of the toolbar button before the extension has checked the connection. Agent Browser Bridge is the product name and is not translated."
+    "message": "anybrowser: setup and status",
+    "description": "Tooltip of the toolbar button before the extension has checked the connection. anybrowser is the product name and is not translated."
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: no agent connected",
+    "message": "anybrowser: no agent connected",
     "description": "Tooltip of the toolbar button when no AI agent is connected."
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent connected",
+    "message": "anybrowser: agent connected",
     "description": "Tooltip of the toolbar button when an AI agent is connected but has not introduced itself."
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: connected to $1",
+    "message": "anybrowser: connected to $1",
     "description": "Tooltip of the toolbar button. $1 is a comma-separated list of agent sessions, such as claude-code 2.1.3 in shop."
   },
   "notificationReply": {
-    "message": "Click the Agent Browser Bridge toolbar button to reply",
+    "message": "Click the anybrowser toolbar button to reply",
     "description": "Small text under a desktop notification that shows a chat message from the agent."
   },
   "statusChecking": {

@@ -23,7 +23,7 @@ const tools = () => page.locator('.call .tool').allTextContents();
 
 async function exportLog(): Promise<ExportedCall[]> {
   const [download] = await Promise.all([page.waitForEvent('download'), page.click('#export')]);
-  expect(download.suggestedFilename()).toMatch(/^agent-browser-bridge-activity-\d{4}-\d\d-\d\d\.json$/);
+  expect(download.suggestedFilename()).toMatch(/^anybrowser-activity-\d{4}-\d\d-\d\d\.json$/);
   return JSON.parse(readFileSync(await download.path(), 'utf-8')) as ExportedCall[];
 }
 
@@ -78,14 +78,14 @@ describe('the activity log', () => {
 
   it('keeps agents out of the log', async () => {
     const own = await harness.agent.call<{ id: number }>('chrome_tabs_create', { url: logUrl() });
-    const direct = await harness.agent.raw('chrome_page_evaluate', { tabId: own.id, expression: 'indexedDB.deleteDatabase("agent-browser-bridge-audit")' });
+    const direct = await harness.agent.raw('chrome_page_evaluate', { tabId: own.id, expression: 'indexedDB.deleteDatabase("anybrowser-audit")' });
     expect(direct).toMatchObject({ isError: true, text: expect.stringContaining('own pages') });
 
     const web = await harness.openFixture('second.html');
     const lingering = await harness.agent.raw('chrome_cdp_send', {
       tabId: web.id,
       method: 'Page.addScriptToEvaluateOnNewDocument',
-      params: { source: 'indexedDB.deleteDatabase("agent-browser-bridge-audit")' },
+      params: { source: 'indexedDB.deleteDatabase("anybrowser-audit")' },
     });
     expect(lingering).toMatchObject({ isError: true, text: expect.stringContaining('not available') });
     await expect.poll(async () => (await tools()).slice(0, 4)).toEqual(['chrome_cdp_send', 'chrome_tabs_create', 'chrome_page_evaluate', 'chrome_tabs_create']);
@@ -96,7 +96,7 @@ describe('the activity log', () => {
     const seed = (days: number) =>
       page.evaluate(
         `new Promise((done) => {
-          const open = indexedDB.open('agent-browser-bridge-audit');
+          const open = indexedDB.open('anybrowser-audit');
           open.onsuccess = () => {
             const transaction = open.result.transaction('calls', 'readwrite');
             transaction.objectStore('calls').put({ id: 'old', at: Date.now() - ${days * DAY}, method: 'old.${days}', agent: null, outcome: 'succeeded', tabs: [] });

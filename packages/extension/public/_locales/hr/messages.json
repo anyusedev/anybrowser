@@ -6,19 +6,19 @@
     "message": "Upravljajte svojim preglednikom pomoću bilo kojeg AI agenta: organizirajte kartice i radite na web-stranicama putem MCP-a."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: postavljanje i status"
+    "message": "anybrowser: postavljanje i status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: nijedan agent nije povezan"
+    "message": "anybrowser: nijedan agent nije povezan"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent je povezan"
+    "message": "anybrowser: agent je povezan"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: povezano ($1)"
+    "message": "anybrowser: povezano ($1)"
   },
   "notificationReply": {
-    "message": "Za odgovor kliknite gumb Agent Browser Bridge na alatnoj traci"
+    "message": "Za odgovor kliknite gumb anybrowser na alatnoj traci"
   },
   "statusChecking": {
     "message": "Provjera veze…"

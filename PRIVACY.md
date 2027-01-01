@@ -1,8 +1,8 @@
-# Agent Browser Bridge privacy policy
+# anybrowser privacy policy
 
 Last updated: 31 December 2026
 
-Agent Browser Bridge connects your browser's tabs, tab groups and web pages to an MCP-compatible agent through a bridge server running on your computer. It runs in Chrome, in other Chromium browsers such as Edge and Brave, in Safari and in Firefox. Safari and Firefox offer fewer tools, so less information is used there; see [Safari](#safari) and [Firefox](#firefox).
+anybrowser connects your browser's tabs, tab groups and web pages to an MCP-compatible agent through a bridge server running on your computer. It runs in Chrome, in other Chromium browsers such as Edge and Brave, in Safari and in Firefox. Safari and Firefox offer fewer tools, so less information is used there; see [Safari](#safari) and [Firefox](#firefox).
 
 ## Information used
 
@@ -67,7 +67,7 @@ Usage analytics are on by default. You can turn them off at any time with the "S
 
 ## Website
 
-The project website at lanxiao.dev/agent-bridge-browser-extension counts visits with PostHog (EU region) in cookieless mode. It sets no cookies and stores nothing in your browser, so it cannot recognise you on a later visit or on another site. It records:
+The project website at anyusedev.github.io/anybrowser counts visits with PostHog (EU region) in cookieless mode. It sets no cookies and stores nothing in your browser, so it cannot recognise you on a later visit or on another site. It records:
 
 - each page view and when you leave the page: the page address, the referring website, campaign tags in the link you followed (such as `utm_source`), and your browser, operating system and screen size;
 - when you reach the install steps on the home page;

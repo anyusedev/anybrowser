@@ -68,7 +68,7 @@ if (!schemes?.length) fail(`The Xcode project ${projectPath} has no scheme to ar
 const output = resolve(options.output);
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
-const archivePath = join(output, 'Agent Browser Bridge.xcarchive');
+const archivePath = join(output, 'anybrowser.xcarchive');
 const exportOptionsPath = join(output, 'ExportOptions.plist');
 
 execFileSync(

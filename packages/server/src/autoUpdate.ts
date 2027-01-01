@@ -1,11 +1,11 @@
 import { spawn } from 'node:child_process';
-import { SERVER_PACKAGE } from '@agent-browser-bridge/protocol';
+import { SERVER_PACKAGE } from '@anybrowser/protocol';
 import { Launcher, type WorkerProcess, type WorkerStartReason } from './launcher.ts';
 import { latestPublishedVersion } from './registry.ts';
 import { newSessionEnv } from './session.ts';
 import pkg from '../package.json' with { type: 'json' };
 
-const log = (msg: string) => process.stderr.write(`[agent-browser-bridge] ${msg}\n`);
+const log = (msg: string) => process.stderr.write(`[anybrowser] ${msg}\n`);
 const describe = (reason: unknown) => (reason instanceof Error ? (reason.stack ?? reason.message) : String(reason));
 const sessionEnv = newSessionEnv();
 

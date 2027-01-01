@@ -1,7 +1,7 @@
 import type { Page } from 'playwright';
 import { sleep } from '../harness.ts';
 
-export const POPOVER = 'agent-browser-bridge-ask';
+export const POPOVER = 'anybrowser-ask';
 const ARMED_AFTER_MS = 500;
 const MAX_TAB_STOPS = 50;
 const TAB_STOPS_TO: Record<PopoverButton, number> = { cancel: 0, confirm: 1 };

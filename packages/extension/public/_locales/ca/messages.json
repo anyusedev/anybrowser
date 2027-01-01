@@ -6,19 +6,19 @@
     "message": "Controla el teu navegador amb l'agent d'IA que vulguis: organitza les pestanyes i actua en pàgines web mitjançant MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: configuració i estat"
+    "message": "anybrowser: configuració i estat"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: cap agent connectat"
+    "message": "anybrowser: cap agent connectat"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agent connectat"
+    "message": "anybrowser: agent connectat"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: connectat a $1"
+    "message": "anybrowser: connectat a $1"
   },
   "notificationReply": {
-    "message": "Fes clic al botó d'Agent Browser Bridge de la barra d'eines per respondre"
+    "message": "Fes clic al botó d'anybrowser de la barra d'eines per respondre"
   },
   "statusChecking": {
     "message": "S'està comprovant la connexió…"

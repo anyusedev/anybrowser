@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { toolDefinitions, type AgentInfo } from '@agent-browser-bridge/protocol';
+import { toolDefinitions, type AgentInfo } from '@anybrowser/protocol';
 import { installFakeChrome } from '../test/fakeChrome.ts';
 import { CARRY_OVER_KEY, CARRY_OVER_MAX_AGE_MS, restoreAfterReload, saveForReload } from './carryOver.ts';
 import { CHAT_STORAGE_KEY, ChatStore } from './chat.ts';

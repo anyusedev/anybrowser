@@ -1,8 +1,8 @@
-import { SERVER_NAME, SERVER_PACKAGE } from '@agent-browser-bridge/protocol';
+import { SERVER_NAME, SERVER_PACKAGE } from '@anybrowser/protocol';
 
 export const LAUNCH_SPEC = `${SERVER_PACKAGE}@latest`;
 
-/** How every agent launches the server: `npx -y agent-browser-bridge-mcp@latest`. */
+/** How every agent launches the server: `npx -y @anyusedev/anybrowser@latest`. */
 export const launch = { command: 'npx', args: ['-y', LAUNCH_SPEC] } as const;
 
 export const claudeCodeCommand = `claude mcp add ${SERVER_NAME} -- ${launch.command} ${launch.args.join(' ')}`;
@@ -20,7 +20,7 @@ export const vscodeInstallUrl = (): string =>
   `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: SERVER_NAME, ...launch, args: [...launch.args] }))}`;
 
 export const claudeDesktopExtensionUrl =
-  'https://github.com/lx223/agent-bridge-browser-extension/releases/latest/download/agent-browser-bridge.mcpb';
+  'https://github.com/anyusedev/anybrowser/releases/latest/download/agent-browser-bridge.mcpb';
 
 export const MIN_NODE_VERSION = 20;
 

@@ -12,7 +12,7 @@ let profile: string;
 
 beforeAll(async () => {
   const { extensionDir } = await testBridge();
-  profile = mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-'));
+  profile = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-'));
   agent = await startAgent();
   browser = spawn(
     chromium.executablePath(),

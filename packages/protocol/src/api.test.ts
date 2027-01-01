@@ -212,8 +212,8 @@ const firefoxDownload = {
   totalBytes: -1,
   fileSize: 209,
   exists: true,
-  byExtensionId: 'agent-browser-bridge@lanxiao.dev',
-  byExtensionName: 'Agent Browser Bridge',
+  byExtensionId: 'anybrowser@lanxiao.dev',
+  byExtensionName: 'anybrowser',
 };
 
 const firefoxSamples: typeof samples = {
@@ -334,9 +334,9 @@ describe('the typed extension API', () => {
   });
 
   it('finds an rpc by its full name', () => {
-    expect(findRpc('agent_browser_bridge.browser.v1.TabsService/List')).toBe(rpcOf('tabs.list'));
-    expect(findRpc('agent_browser_bridge.browser.v9.TabsService/List')).toBeUndefined();
-    expect(methodOf('agent_browser_bridge.browser.v9.TabsService/List')).toBe('tabs.list');
+    expect(findRpc('anybrowser.browser.v1.TabsService/List')).toBe(rpcOf('tabs.list'));
+    expect(findRpc('anybrowser.browser.v9.TabsService/List')).toBeUndefined();
+    expect(methodOf('anybrowser.browser.v9.TabsService/List')).toBe('tabs.list');
     expect(methodOf('')).toBe('.');
   });
 });
@@ -352,7 +352,7 @@ describe('servicesFor', () => {
   });
 
   it('offers only what Safari implements', () => {
-    expect(servicesFor('safari')).toEqual(['Windows', 'Tabs', 'Ask', 'Instance'].map((name) => `agent_browser_bridge.browser.v1.${name}Service`));
+    expect(servicesFor('safari')).toEqual(['Windows', 'Tabs', 'Ask', 'Instance'].map((name) => `anybrowser.browser.v1.${name}Service`));
   });
 
   it('leaves page control, chat, the Reading List and the debugger out of Firefox', () => {

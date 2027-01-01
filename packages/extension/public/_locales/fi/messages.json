@@ -6,19 +6,19 @@
     "message": "Ohjaa omaa selaintasi millä tahansa tekoälyagentilla: järjestä välilehtiä ja käytä verkkosivuja MCP:n kautta."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: käyttöönotto ja tila"
+    "message": "anybrowser: käyttöönotto ja tila"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: ei yhdistettyä agenttia"
+    "message": "anybrowser: ei yhdistettyä agenttia"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agentti yhdistetty"
+    "message": "anybrowser: agentti yhdistetty"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: yhdistetty ($1)"
+    "message": "anybrowser: yhdistetty ($1)"
   },
   "notificationReply": {
-    "message": "Vastaa klikkaamalla työkalupalkin Agent Browser Bridge ‑painiketta"
+    "message": "Vastaa klikkaamalla työkalupalkin anybrowser ‑painiketta"
   },
   "statusChecking": {
     "message": "Tarkistetaan yhteyttä…"

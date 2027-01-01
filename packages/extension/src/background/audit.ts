@@ -4,7 +4,7 @@ import {
   CHAT_PEEK_METHOD,
   CHAT_RECEIVE_METHOD,
   type AgentInfo,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 
 export const AUDIT_RETENTION_KEY = 'auditRetentionDays';
 export const AUDIT_RETENTION_CHOICES = [1, 7, 30, 90] as const;

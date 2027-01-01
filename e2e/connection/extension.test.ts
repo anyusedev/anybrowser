@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { SERVER_PACKAGE } from '@agent-browser-bridge/protocol';
+import { SERVER_PACKAGE } from '@anybrowser/protocol';
 import { EXTENSION_VERSION, startHarness, testBridge, type Harness } from '../support/harness.ts';
 
 const DIST = resolve(import.meta.dirname, '../../packages/extension/dist');

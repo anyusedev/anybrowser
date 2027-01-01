@@ -28,7 +28,7 @@ export interface FirefoxHarnessOptions {
 
 export async function startFirefoxHarness(options: FirefoxHarnessOptions = {}): Promise<FirefoxHarness> {
   const bridge = await testBridge();
-  const extensionDir = packageForFirefox(bridge.extensionDir, join(mkdtempSync(join(tmpdir(), 'agent-browser-bridge-e2e-firefox-extension-')), 'extension'));
+  const extensionDir = packageForFirefox(bridge.extensionDir, join(mkdtempSync(join(tmpdir(), 'anybrowser-e2e-firefox-extension-')), 'extension'));
   const fixtures = await serveFixtures();
   const fixturePort = (fixtures.address() as { port: number }).port;
   let agent: Agent | undefined;

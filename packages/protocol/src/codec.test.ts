@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { servicesFor } from './api.ts';
 import type { Browser } from './browsers.ts';
 import { chooseSubprotocol, EXTENSION_SUBPROTOCOLS, extensionCodec, JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL, serverCodec } from './codec.ts';
-import { ExtensionMessageSchema, ServerMessageSchema } from './gen/agent_browser_bridge/bridge/v1/bridge_pb.ts';
+import { ExtensionMessageSchema, ServerMessageSchema } from './gen/anybrowser/bridge/v1/bridge_pb.ts';
 import type { AgentSession, ExtensionToServer, HelloMessage, ServerToExtension } from './messages.ts';
 
 const hello: HelloMessage = { type: 'hello', protocolVersion: 1, extensionVersion: '1.0.0', userAgent: 'test', browser: 'chrome', instanceId: 'abc', label: 'Chrome', name: 'Work' };
@@ -85,13 +85,13 @@ describe('protobuf codecs', () => {
   it('names the typed method on the wire', () => {
     const { server } = introduced();
     const frame = server.encode({ type: 'request', id: '1', method: 'tabs.group', params: { tabIds: [1] } }) as Uint8Array;
-    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: 'agent_browser_bridge.browser.v1.TabsService/Group' });
+    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: 'anybrowser.browser.v1.TabsService/Group' });
   });
 
   it.each(['chrome', 'firefox'] as const)('calls the history service of %s itself', (browser) => {
     const { server } = introduced(browser);
     const frame = server.encode({ type: 'request', id: '1', method: 'history.search', params: { text: '' } }) as Uint8Array;
-    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: `agent_browser_bridge.${browser}.v1.HistoryService/Search` });
+    expect(fromBinary(ServerMessageSchema, frame).message.value).toMatchObject({ method: `anybrowser.${browser}.v1.HistoryService/Search` });
   });
 
   it('refuses methods whose service the browser did not offer', () => {
@@ -104,14 +104,14 @@ describe('protobuf codecs', () => {
     const { extension } = pair();
     const frame = toBinary(
       ServerMessageSchema,
-      create(ServerMessageSchema, { message: { case: 'request', value: { id: '1', method: 'agent_browser_bridge.browser.v1.TabsService/Fold', payload: new Uint8Array([1]) } } }),
+      create(ServerMessageSchema, { message: { case: 'request', value: { id: '1', method: 'anybrowser.browser.v1.TabsService/Fold', payload: new Uint8Array([1]) } } }),
     );
     expect(extension.decode(frame)).toEqual({ type: 'request', id: '1', method: 'tabs.fold', params: undefined });
   });
 
   it('ignores a request whose parameters cannot be read', () => {
     const { extension } = pair();
-    const value = { id: '1', method: 'agent_browser_bridge.browser.v1.TabsService/Close', payload: new Uint8Array([255]) };
+    const value = { id: '1', method: 'anybrowser.browser.v1.TabsService/Close', payload: new Uint8Array([255]) };
     expect(extension.decode(toBinary(ServerMessageSchema, create(ServerMessageSchema, { message: { case: 'request', value } })))).toBeUndefined();
   });
 

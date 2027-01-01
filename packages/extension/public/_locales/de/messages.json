@@ -6,19 +6,19 @@
     "message": "Steuern Sie Ihren Browser mit einem KI-Agenten Ihrer Wahl: Tabs organisieren und Webseiten über MCP bedienen."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: Einrichtung und Status"
+    "message": "anybrowser: Einrichtung und Status"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: kein Agent verbunden"
+    "message": "anybrowser: kein Agent verbunden"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: Agent verbunden"
+    "message": "anybrowser: Agent verbunden"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: verbunden mit $1"
+    "message": "anybrowser: verbunden mit $1"
   },
   "notificationReply": {
-    "message": "Klicken Sie zum Antworten in der Symbolleiste auf die Schaltfläche „Agent Browser Bridge“"
+    "message": "Klicken Sie zum Antworten in der Symbolleiste auf die Schaltfläche „anybrowser“"
   },
   "statusChecking": {
     "message": "Verbindung wird geprüft…"

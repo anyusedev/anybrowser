@@ -1,4 +1,4 @@
-import type { AgentInfo } from '@agent-browser-bridge/protocol';
+import type { AgentInfo } from '@anybrowser/protocol';
 import type { Analytics, Properties } from './analytics.ts';
 
 const INSTALLED_AT_KEY = 'analyticsInstalledAt';

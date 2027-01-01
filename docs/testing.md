@@ -7,7 +7,7 @@ There are four layers. Presubmit runs all of them on every pull request.
 | Unit and contract | `npm test` | Logic in each package, in Node, with fakes for `chrome.*` |
 | Coverage gate | `npm run test:coverage` | The same tests, failing if coverage drops below the thresholds |
 | End-to-end | `npm run test:e2e` | The built extension and the built MCP server working together in real Chromium, in real [Firefox](#firefox), and in a [simulated Safari](#safari) |
-| Safari app build | `npm run test:safari-app -w agent-browser-bridge-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
+| Safari app build | `npm run test:safari-app -w anybrowser-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
 
 ## Formal model
 
@@ -38,9 +38,9 @@ Files that only wire things to the browser are excluded from the unit coverage n
 
 ## End-to-end tests
 
-`npm run test:e2e` builds both packages, picks a free port and makes a test copy of `packages/extension/dist` that connects to it (see [Bridge port](#bridge-port)), then for each test file under `e2e/`:
+`npm run test:e2e` builds both packages, makes test copies of `packages/extension/dist` that each connect to their own free port (see [Bridge port](#bridge-port)), then for each test file under `e2e/`:
 
-1. starts the built MCP server (`packages/server/dist/index.js`) over stdio with a real MCP client and `AGENT_BROWSER_BRIDGE_PORT` set to that port,
+1. starts the built MCP server (`packages/server/dist/index.js`) over stdio with a real MCP client and `AGENT_BROWSER_BRIDGE_PORT` set to its copy's port,
 2. launches headless Chromium with the test copy loaded as an unpacked extension,
 3. waits for the extension to connect, then drives it only through MCP tool calls against pages served from `e2e/support/fixtures/`.
 
@@ -73,7 +73,7 @@ Some behaviour is covered only by unit tests, because the end-to-end harness can
 - **Handing the bridge over to a newer server version.** Every server in a run is the same build. `bridge.test.ts` covers it.
 - **An extension older than the server.** `bridge.test.ts` and `outdated.test.ts` cover the messages.
 
-`npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`packages/server/mcpb-dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. Set `E2E_SERVER_ENTRY` to point the suite at any other server entry.
+`npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`packages/server/mcpb-dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. `npm run test:e2e:all` builds once and runs both, as the Vitest projects `npm` and `mcpb` in `vitest.e2e.config.ts`. Set `E2E_SERVER_ENTRY` with `--project npm` to point the suite at any other server entry.
 
 ### Bridge port
 
@@ -81,14 +81,14 @@ Release builds connect to port 17373, the server's default. The extension reads 
 
 `createTestBridge()` in `e2e/support/harness.ts` picks a free port other than 17373. It copies `packages/extension/dist` to a temporary folder and rebuilds only `background.js` into it with `VITE_BRIDGE_PORT` set to that port, using `packages/extension/vite.background.config.ts`, then checks that the rebuilt script contains the new port and not 17373.
 
-`e2e/support/globalSetup.ts` does this once per Vitest run, passes the port and folder to the test files in `E2E_BRIDGE_PORT` and `E2E_EXTENSION_DIR`, and deletes the folder when the run ends. Outside Vitest, as in `npm run store:assets`, `testBridge()` makes its own copy and deletes it when the process exits. `startAgent` starts every server with `AGENT_BROWSER_BRIDGE_PORT` set to that port, and Chromium, Firefox, the simulated Safari and the setup pages opened for Safari and Firefox all load the test copy.
+`e2e/support/globalSetup.ts` does this once per Vitest worker at the start of a run, so files running side by side never share a port or a copy of the extension. It passes the ports and folders to the test files in `E2E_TEST_BRIDGES`, where each file picks the entry for its `VITEST_POOL_ID`, and deletes the folders when the run ends. Outside Vitest, as in `npm run store:assets`, `testBridge()` makes its own copy and deletes it when the process exits. `startAgent` starts every server with `AGENT_BROWSER_BRIDGE_PORT` set to the file's port, and Chromium, Firefox, the simulated Safari and the setup pages opened for Safari and Firefox all load the test copy.
 
 This keeps the tests away from a real agent session on the same machine in both directions. A real browser extension connects only to 17373, so it never reaches a test server, and the test extension connects only to its own port, so it never reaches the real server. The suite therefore runs while an agent session holds 17373, and so do `npm run test:e2e:mcpb` and `npm run store:assets`.
 
 The same two variables run a development build beside a released one by hand:
 
 ```bash
-VITE_BRIDGE_PORT=17374 npm run build -w agent-browser-bridge-extension
+VITE_BRIDGE_PORT=17374 npm run build -w anybrowser-extension
 ```
 
 ```bash
@@ -114,12 +114,12 @@ A hidden element gets the same hint as a removed one. It is absent from a new sn
 
 ### Things to know
 
-- A running agent session does not need to be closed. The files run one at a time and share the run's port and test copy of the extension.
+- A running agent session does not need to be closed. Up to four files run side by side, set by `maxWorkers` in `vitest.e2e.config.ts`, and each worker has its own port and test copy of the extension. To debug one file at a time, add `--maxWorkers 1`.
 - The test browser cannot resolve any host other than `127.0.0.1`, so nothing leaves the machine, including analytics if your local build has a key.
 - Locally you need Playwright's Chromium and Firefox once: `npx playwright install chromium firefox`. Without Firefox, the files under `e2e/firefox/` fail with Playwright's message saying so.
-- To run one browser's tests, pass the folder: `npm run test:e2e -- e2e/firefox` or `npm run test:e2e -- e2e/safari`. For Chromium alone, leave the other two out: `npm run test:e2e -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'`. `npm run test:e2e:mcpb` takes the same arguments.
-- Presubmit runs these three sets as separate jobs side by side, each against both the npm build and the Claude Desktop bundle: **End-to-end in Chromium**, **End-to-end in Firefox** and **End-to-end in simulated Safari**. The Firefox job installs only Firefox; the Safari job needs Chromium for the setup page.
-- To run against an existing build without rebuilding: `npx vitest run --config vitest.e2e.config.ts`.
+- To run one browser's tests, pass the folder: `npm run test:e2e -- e2e/firefox` or `npm run test:e2e -- e2e/safari`. For Chromium alone, leave the other two out: `npm run test:e2e -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'`. `npm run test:e2e:mcpb` and `npm run test:e2e:all` take the same arguments.
+- Presubmit runs these three sets as separate jobs side by side, each with `npm run test:e2e:all`: **End-to-end in Chromium**, **End-to-end in Firefox** and **End-to-end in simulated Safari**. The Firefox job installs only Firefox; the Safari job needs Chromium for the setup page. The jobs download the browsers without `--with-deps`, because GitHub's Ubuntu image already has the libraries they need. If a job fails with Playwright's message about missing libraries after an image update, add `--with-deps` back. A new push to a pull request cancels its older run; runs on `main` always finish.
+- To run against an existing build without rebuilding: `npx vitest run --config vitest.e2e.config.ts --project npm`.
 - To watch the browser, change `headless` to `false` in `e2e/support/harness.ts`, or in `e2e/support/firefox/launch.ts` for Firefox.
 
 ## Firefox
@@ -130,7 +130,7 @@ A hidden element gets the same hint as a removed one. It is absent from a new sn
 
 Playwright cannot load an extension into Firefox, and Firefox has no command-line flag for it. `e2e/support/firefox/` does it the way Mozilla's `web-ext run` does:
 
-1. `harness.ts` turns the run's test copy of the extension into a Firefox package with `packageForFirefox` (`packages/extension/src/firefoxPackage.ts`), the same function `npm run build:firefox` uses. So the tests load what a release would ship, apart from the bridge port.
+1. `harness.ts` turns the worker's test copy of the extension into a Firefox package with `packageForFirefox` (`packages/extension/src/firefoxPackage.ts`), the same function `npm run build:firefox` uses. So the tests load what a release would ship, apart from the bridge port.
 2. `launch.ts` starts Firefox with its remote debugging server on a free port, and with preferences that allow an unsigned add-on and give the extension a known `moz-extension://` address.
 3. `remoteDebugging.ts` connects to that port, speaks Firefox's remote debugging protocol and sends `installTemporaryAddon` with the package folder. This is what **Load Temporary Add-on** in `about:debugging` does.
 4. The harness waits for the extension to connect to the MCP server, then the tests call the `firefox_*` tools through MCP.
@@ -178,7 +178,7 @@ The extension copy and the browser profile live in `.manual/chrome/`, which git 
 The script prints the command to add an agent on the same port, for example:
 
 ```bash
-claude mcp add agent-browser-bridge-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node /path/to/checkout/packages/server/dist/index.js
+claude mcp add anybrowser-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSER_BRIDGE_WORKER=1 -- node /path/to/checkout/packages/server/dist/index.js
 ```
 
 `AGENT_BROWSER_BRIDGE_WORKER=1` runs the local server directly instead of through the [self-updating launcher](updates.md#launcher-and-worker), which would otherwise swap to a newer published version. Rerun the script after a change to rebuild, then restart the agent session so it loads the new server.
@@ -220,7 +220,7 @@ What the simulation does not prove: that real Safari behaves the way MDN and the
 
 ### Safari app build
 
-`npm run test:safari-app -w agent-browser-bridge-extension` needs macOS with Xcode. Presubmit runs it on a macOS runner. `packages/extension/scripts/check-safari-app.mjs`:
+`npm run test:safari-app -w anybrowser-extension` needs macOS with Xcode. Presubmit runs it on a macOS runner. `packages/extension/scripts/check-safari-app.mjs`:
 
 1. builds the extension and generates the Xcode project through `npm run build:safari`, without opening Xcode,
 2. builds the generated Xcode project with `xcodebuild`, without code signing,
@@ -232,7 +232,7 @@ On GitHub the job summary shows the converter's output, including any manifest k
 
 `npm run build:safari` runs `packages/extension/scripts/build-safari.mjs`. Apple's `safari-web-extension-converter` gives the app a bundle identifier made from its name, which does not match the extension's `dev.agentbrowserbridge.app.Extension`, and Xcode refuses to build an extension whose identifier does not start with its app's. The script sets the app's identifier to `dev.agentbrowserbridge.app` after converting, and fails if the project holds any other identifier. It also sets the version, build number, minimum macOS version and App Store keys the release needs; see [Mac App Store releases](safari-app-store.md#how-the-app-is-built).
 
-The converter also builds the app icon by enlarging the extension's 128 pixel icon. The script replaces it with the icon set in `packages/extension/safari-app/AppIcon.appiconset`, which follows the macOS icon shape and has every size up to 1024 pixels, and uses the same artwork for the icon shown in the app's window. `npm run icons -w agent-browser-bridge-extension` draws that set, along with the extension's own icons, from `packages/extension/scripts/render-icons.mjs`. It needs Chrome; set `CHROME_PATH` if it is not in the default macOS location.
+The converter also builds the app icon by enlarging the extension's 128 pixel icon. The script replaces it with the icon set in `packages/extension/safari-app/AppIcon.appiconset`, which follows the macOS icon shape and has every size up to 1024 pixels, and uses the same artwork for the icon shown in the app's window. `npm run icons -w anybrowser-extension` draws that set, along with the extension's own icons, from `packages/extension/scripts/render-icons.mjs`. It needs Chrome; set `CHROME_PATH` if it is not in the default macOS location.
 
 This proves the app can be built from a clean checkout. It does not sign, notarise or install the app.
 

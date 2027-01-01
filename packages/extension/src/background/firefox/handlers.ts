@@ -1,4 +1,4 @@
-import { browserToolName, type Method } from '@agent-browser-bridge/protocol';
+import { browserToolName, type Method } from '@anybrowser/protocol';
 import { definedOnly } from '../definedOnly.ts';
 import type { Handlers } from '../handlers.ts';
 import { navigateTab } from '../navigation.ts';

@@ -8,7 +8,7 @@ import {
   type AgentSession,
   type ExtensionCodec,
   type ExtensionToServer,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import { browserLabel, detectBrowser, instanceId, instanceName, newInstanceId, storeInstanceId } from './browser.ts';
 
 export type ConnectionState = 'connecting' | 'connected' | 'disconnected';

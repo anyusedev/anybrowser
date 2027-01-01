@@ -1,4 +1,4 @@
-import type { ImageResult, ParamsOf } from '@agent-browser-bridge/protocol';
+import type { ImageResult, ParamsOf } from '@anybrowser/protocol';
 import { detach, send } from './debugger.ts';
 import { parseKeyCombo } from './keys.ts';
 import { backendNodeIdFromRef, formatSnapshot, type AXNode } from './snapshot.ts';

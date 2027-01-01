@@ -6,19 +6,19 @@
     "message": "Controle o seu navegador com o agente de IA que preferir: organize separadores e opere páginas Web através de MCP."
   },
   "actionTitle": {
-    "message": "Agent Browser Bridge: configuração e estado"
+    "message": "anybrowser: configuração e estado"
   },
   "actionTitleDisconnected": {
-    "message": "Agent Browser Bridge: nenhum agente ligado"
+    "message": "anybrowser: nenhum agente ligado"
   },
   "actionTitleConnected": {
-    "message": "Agent Browser Bridge: agente ligado"
+    "message": "anybrowser: agente ligado"
   },
   "actionTitleConnectedTo": {
-    "message": "Agent Browser Bridge: ligado a $1"
+    "message": "anybrowser: ligado a $1"
   },
   "notificationReply": {
-    "message": "Clique no botão do Agent Browser Bridge na barra de ferramentas para responder"
+    "message": "Clique no botão do anybrowser na barra de ferramentas para responder"
   },
   "statusChecking": {
     "message": "A verificar a ligação…"

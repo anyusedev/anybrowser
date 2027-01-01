@@ -12,7 +12,7 @@ import {
   type AskAnswer,
   type Browser,
   type HelloMessage,
-} from '@agent-browser-bridge/protocol';
+} from '@anybrowser/protocol';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
 
@@ -154,6 +154,6 @@ describe('browser_ask_user', () => {
     const result = await client.callTool({ name: ASK_USER_TOOL, arguments: { browser: 'chrome', message: 'Go?' } });
 
     expect(result.isError).toBe(true);
-    expect(textOf(result)).toMatch(/older Agent Browser Bridge extension/);
+    expect(textOf(result)).toMatch(/older anybrowser extension/);
   });
 });

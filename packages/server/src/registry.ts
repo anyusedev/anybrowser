@@ -1,4 +1,4 @@
-import { SERVER_PACKAGE } from '@agent-browser-bridge/protocol';
+import { SERVER_PACKAGE } from '@anybrowser/protocol';
 
 export async function latestPublishedVersion(fetchImpl: typeof fetch = fetch): Promise<string | undefined> {
   const registry = (process.env.npm_config_registry || 'https://registry.npmjs.org/').replace(/\/?$/, '/');

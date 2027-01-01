@@ -15,8 +15,8 @@ export interface PopoverContent {
 export type PopoverAnswer = 'pending' | 'confirmed' | 'cancelled' | 'gone';
 
 export function showPopover(content: PopoverContent): void {
-  const tag = 'agent-browser-bridge-ask';
-  const stateKey = '__agentBrowserBridgeAsk';
+  const tag = 'anybrowser-ask';
+  const stateKey = '__anybrowserAsk';
   const armDelayMs = 400;
   const closeDelayMs = 1_200;
   const edge = 8;
@@ -215,14 +215,14 @@ export function showPopover(content: PopoverContent): void {
 }
 
 export function readPopover(askId: string): PopoverAnswer {
-  const state = (globalThis as unknown as Record<string, { askId: string; answer: PopoverAnswer; host: Element } | undefined>)['__agentBrowserBridgeAsk'];
+  const state = (globalThis as unknown as Record<string, { askId: string; answer: PopoverAnswer; host: Element } | undefined>)['__anybrowserAsk'];
   if (!state || state.askId !== askId) return 'gone';
   if (state.answer === 'pending' && !state.host.isConnected) return 'gone';
   return state.answer;
 }
 
 export function removePopover(askId: string): boolean {
-  const state = (globalThis as unknown as Record<string, { askId: string; answer: PopoverAnswer; host: Element } | undefined>)['__agentBrowserBridgeAsk'];
+  const state = (globalThis as unknown as Record<string, { askId: string; answer: PopoverAnswer; host: Element } | undefined>)['__anybrowserAsk'];
   if (!state || state.askId !== askId) return false;
   const wasShowing = state.host.isConnected;
   if (state.answer === 'pending') state.answer = 'cancelled';

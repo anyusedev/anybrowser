@@ -58,7 +58,7 @@ Shared code does not ask which browser it runs in. Each difference has one home:
 | What differs | Where |
 | --- | --- |
 | Which tools a browser has, what their descriptions and parameters say | `packages/protocol/src/browsers.ts` |
-| What history, sessions, bookmarks, downloads, top sites and notifications look like in the [extension API](protocol.md) | `proto/agent_browser_bridge/firefox/v1`, modelled on Firefox's own API |
+| What history, sessions, bookmarks, downloads, top sites and notifications look like in the [extension API](protocol.md) | `proto/anybrowser/firefox/v1`, modelled on Firefox's own API |
 | Which extension origin belongs to which browser | `extensionSchemes` in the same file; the server accepts only these |
 | Calls that need different handling in Firefox | `packages/extension/src/background/firefox/handlers.ts`, layered over the shared handlers by `handlersFor(browser)` |
 | Match patterns with ports | `packages/extension/src/background/firefox/urlPatterns.ts` |
@@ -97,7 +97,7 @@ If the page is suspended anyway, the alarm starts it again and it reconnects.
 ## Building and loading
 
 ```bash
-npm run build:firefox -w agent-browser-bridge-extension
+npm run build:firefox -w anybrowser-extension
 ```
 
 This builds the extension and writes the Firefox package to `packages/extension/dist-firefox/`. To package an existing build without rebuilding, run `node packages/extension/scripts/build-firefox.mjs`.
@@ -120,11 +120,11 @@ See [testing.md](testing.md#firefox). In short: unit tests cover each module abo
 
 The extension is not on addons.mozilla.org yet. Before the first submission, decide these, because they are hard to change later:
 
-- **The add-on id.** `FIREFOX_ADDON_ID` in `firefoxManifest.ts` is `agent-browser-bridge@lanxiao.dev`. Once a version is published under an id, the id cannot change without publishing a new listing.
+- **The add-on id.** `FIREFOX_ADDON_ID` in `firefoxManifest.ts` is `anybrowser@lanxiao.dev`. Once a version is published under an id, the id cannot change without publishing a new listing.
 - **The data declaration.** `data_collection_permissions.required` lists `browsingActivity` and `bookmarksInfo`, because tab titles, URLs, history and bookmarks go to the local MCP server and from there to the agent the user chose. Check this against Mozilla's current definitions when submitting.
-- **Source code.** addons.mozilla.org asks for the source of a bundled extension. The repository at the release commit, with `npm ci` and `npm run build:firefox -w agent-browser-bridge-extension`, reproduces the package.
+- **Source code.** addons.mozilla.org asks for the source of a bundled extension. The repository at the release commit, with `npm ci` and `npm run build:firefox -w anybrowser-extension`, reproduces the package.
 
-The **Publish Release** workflow attaches `agent-browser-bridge-firefox-<version>.zip` to each GitHub release. That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
+The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to each GitHub release. That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
 
 ### Release order
 

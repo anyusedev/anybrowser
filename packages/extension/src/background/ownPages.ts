@@ -14,6 +14,6 @@ export async function refuseOwnPages(method: string, params: unknown, { origin, 
   }
   const { url, pendingUrl } = await getTab(tabId);
   if (url?.startsWith(origin) || pendingUrl?.startsWith(origin)) {
-    throw new Error("Agents cannot read or operate Agent Browser Bridge's own pages. Ask the user to do this themselves.");
+    throw new Error("Agents cannot read or operate anybrowser's own pages. Ask the user to do this themselves.");
   }
 }
