@@ -6,7 +6,8 @@
   "type": "module",
   "description": "Shared message and tool schemas for the anybrowser extension and MCP server. Source-only; bundled into both.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./constants": "./src/constants.ts"
   },
   "scripts": {
     "generate": "node scripts/generate.ts"

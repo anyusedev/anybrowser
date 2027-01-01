@@ -40,6 +40,8 @@ Agents start the server with `npx -y @anyusedev/anybrowser@latest`. The `@latest
 
 A long-running agent session keeps its server process, so the server also updates itself while running.
 
+This section describes the Node.js server, which every agent gets by default. The [Go server](go-server.md#starting-from-npm), which agents share and have to ask for, updates itself as [go-server.md](go-server.md#connector-and-shared-server) describes.
+
 ### Launcher and worker
 
 The process the agent starts is a small launcher (`packages/server/src/launcher.ts`). It owns the stdio connection to the agent and runs the real server, the worker, as a child process. It passes MCP messages through unchanged and remembers the agent's `initialize` request and `notifications/initialized` notification.

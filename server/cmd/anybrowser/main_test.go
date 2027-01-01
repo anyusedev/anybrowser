@@ -300,6 +300,23 @@ func TestRunsItsOwnServerWhenItCannotStartTheSharedOne(t *testing.T) {
 	blocked.works(blocked.agent("0.9.0"))
 }
 
+func TestKeepsTheSessionOfALauncher(t *testing.T) {
+	t.Setenv(sessionVariable, "launched")
+	t.Setenv(startedVariable, "1767225600000")
+	if got, err := (settings{}).greeting(); err != nil || got.SessionID != "launched" || got.StartedAt != 1767225600000 {
+		t.Errorf("got %+v, %v", got, err)
+	}
+}
+
+func TestSessionsWithoutALauncherHaveTheirOwnID(t *testing.T) {
+	t.Setenv(sessionVariable, "")
+	first, _ := settings{}.greeting()
+	second, _ := settings{}.greeting()
+	if first.SessionID == "" || first.SessionID == second.SessionID {
+		t.Errorf("got %q and %q", first.SessionID, second.SessionID)
+	}
+}
+
 func TestExplainsAWrongSetting(t *testing.T) {
 	s := prepare(t)
 	command := s.command("0.9.0")
