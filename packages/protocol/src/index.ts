@@ -8,3 +8,4 @@ export { servicesFor } from './api.ts';
 export * from './availability.ts';
 export * from './codec.ts';
 export * from './strictInput.ts';
+export * from './anyuse.ts';
