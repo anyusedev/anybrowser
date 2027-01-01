@@ -4,11 +4,12 @@ import { join } from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { ASK_USER_TOOL } from '../../packages/protocol/src/ask.ts';
 import { buttonCentre, clickButton, POPOVER } from '../../e2e/support/askPopover.ts';
+import { questionWindow } from '../../e2e/support/askQuestion.ts';
 import { startFirefoxHarness } from '../../e2e/support/firefox/harness.ts';
 import { serverUnderTest, sleep, startAgent, startHarness, type Agent, type Tab, type TabGroup } from '../../e2e/support/harness.ts';
 import { serveDemo, shownAddress, type DemoSite } from './demo.ts';
-import { BESIDE_TABS, COLUMN_PAGE, PAGE_BESIDE_TABS, pageBody, tabsBody, type ChatMessage, type Size, type Stage, type TabRow } from './frame.ts';
-import { fill, topics, type Locale, type Topic } from './locale.ts';
+import { BESIDE_TABS, COLUMN_PAGE, PAGE_BESIDE_TABS, pageBody, tabsBody, type ChatMessage, type Point, type Size, type Stage, type TabRow } from './frame.ts';
+import { fill, textDirection, topics, type Locale, type Topic } from './locale.ts';
 
 export type BrowserName = 'chrome' | 'firefox' | 'safari';
 
@@ -130,18 +131,78 @@ export interface Question {
   confirmLabel: string;
 }
 
+interface ShownQuestion {
+  button: Point;
+  screenshot(): Promise<Buffer>;
+  confirm(): Promise<void>;
+  closed(): Promise<unknown>;
+}
+
+const QUESTION_WINDOW = { width: 400, top: 16, side: 24, titleBar: 28 };
+
+async function questionOverPage(session: Session, page: Page): Promise<ShownQuestion> {
+  const shown = await questionWindow(session.context);
+  const titleBar = session.shownAs === 'chrome' ? QUESTION_WINDOW.titleBar : 0;
+  await shown.setViewportSize({ width: QUESTION_WINDOW.width, height: 600 });
+  if (!titleBar) await shown.addStyleTag({ content: '#site { display: none; }' });
+  const button = (await shown.locator('#confirm').boundingBox())!;
+  const screenshot = async () => {
+    const image = `data:image/png;base64,${(await shown.locator('#question').screenshot()).toString('base64')}`;
+    const overlay = await page.evaluateHandle(
+      async ({ image, titleBar, width, top, side }) => {
+        const frame = document.createElement('div');
+        frame.style.cssText = `position:fixed;z-index:2147483647;top:${top}px;inset-inline-end:${side}px;width:${width}px;padding-top:${titleBar}px;border-radius:10px;overflow:hidden;background:#e7e5e4;box-shadow:0 0 0 1px rgb(28 25 23 / .15),0 16px 40px -12px rgb(28 25 23 / .4)`;
+        const picture = new Image(width);
+        picture.style.display = 'block';
+        picture.src = image;
+        await picture.decode();
+        frame.append(picture);
+        document.body.append(frame);
+        return frame;
+      },
+      { image, ...QUESTION_WINDOW, titleBar },
+    );
+    const png = await steadyScreenshot(page);
+    await overlay.evaluate((frame) => frame.remove());
+    return png;
+  };
+  const size = page.viewportSize()!;
+  const left = textDirection(session.locale.languageTag) === 'rtl' ? QUESTION_WINDOW.side : size.width - QUESTION_WINDOW.width - QUESTION_WINDOW.side;
+  return {
+    button: { x: left + button.x + button.width / 2, y: QUESTION_WINDOW.top + titleBar + button.y + button.height / 2 },
+    screenshot,
+    async confirm() {
+      await shown.locator('#confirm').hover();
+      await sleep(500);
+      await shown.locator('#confirm').click();
+    },
+    closed: async () => shown.isClosed() || shown.waitForEvent('close'),
+  };
+}
+
+async function questionInPage(page: Page): Promise<ShownQuestion> {
+  await page.locator(POPOVER).waitFor({ state: 'attached' });
+  return {
+    button: await buttonCentre(page, 'confirm'),
+    screenshot: () => steadyScreenshot(page),
+    async confirm() {
+      await clickButton(page, 'confirm');
+      await sleep(150);
+    },
+    closed: () => page.locator(POPOVER).waitFor({ state: 'detached' }),
+  };
+}
+
 export async function captureQuestion(session: Session, page: Page, tabId: number, question: Question) {
   const answer = session.agent.call<{ answer: string }>(ASK_USER_TOOL, { browser: session.drives, tabId, ...question });
-  await page.locator(POPOVER).waitFor({ state: 'attached' });
-  const button = await buttonCentre(page, 'confirm');
-  const asked = await steadyScreenshot(page);
-  await clickButton(page, 'confirm');
-  await sleep(150);
-  const answered = await page.screenshot();
+  const shown = await (session.drives === 'chrome' ? questionOverPage(session, page) : questionInPage(page));
+  const asked = await shown.screenshot();
+  await shown.confirm();
+  const answered = await shown.screenshot();
   const result = await answer;
   if (result.answer !== 'confirmed') throw new Error(`The question was ${result.answer}, not confirmed.`);
-  await page.locator(POPOVER).waitFor({ state: 'detached' });
-  return { asked, answered, button };
+  await shown.closed();
+  return { asked, answered, button: shown.button };
 }
 
 export async function openTabs(session: Session, wanted: Array<{ topic: Topic; index: number }>) {

@@ -107,7 +107,7 @@ const apiCalls: Record<Method, readonly string[]> = {
 const sharedApiCalls: Record<string, Partial<Record<Browser, readonly string[]>>> = {
   [IDENTIFY_INSTANCES_TOOL]: { chrome: ['tabs.query'], firefox: ['tabs.query'], safari: ['tabs.query'] },
   [ASK_USER_TOOL]: {
-    chrome: [...DEBUGGER, 'notifications.create', 'notifications.clear'],
+    chrome: ['windows.create', 'windows.remove', 'notifications.create', 'notifications.clear'],
     firefox: ['scripting.executeScript', 'notifications.create', 'notifications.clear'],
     safari: ['scripting.executeScript'],
   },

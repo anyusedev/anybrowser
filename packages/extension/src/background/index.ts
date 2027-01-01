@@ -1,7 +1,8 @@
 import { DEFAULT_PORT, isAskMethod, isChatMethod, type AgentInfo } from '@anybrowser/protocol';
 import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from './analytics.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
-import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type PagePrompt } from './ask.ts';
+import { AskManager, chromeAskNotifier, scriptingPrompt, type PagePrompt } from './ask.ts';
+import { AskWindows } from './askWindow.ts';
 import { t } from '../i18n/messages.ts';
 import { deviceKeys } from './anyuse/keyStore.ts';
 import { platformName } from './anyuse/pairing.ts';
@@ -14,7 +15,7 @@ import { ChatPanel } from './chatPanel.ts';
 import { ToolbarBadge } from './toolbarBadge.ts';
 import { restoreAfterReload, saveForReload } from './carryOver.ts';
 import { browserLabel, detectBrowser, INSTANCE_NAME_KEY, instanceName } from './browser.ts';
-import { listenForDetach, send } from './debugger.ts';
+import { listenForDetach } from './debugger.ts';
 import { refuseOwnPages } from './ownPages.ts';
 import { listenForPageToolEvents } from './pageTools.ts';
 import { applyUpdatesWhenIdle } from './update.ts';
@@ -68,9 +69,12 @@ const carriedOver = restoreAfterReload(chrome.storage.session, chrome.storage.lo
 
 const chatPanel = chrome.sidePanel ? new ChatPanel(carriedOver, toolbarBadge) : undefined;
 
+const agentsCanOperatePages = (chrome as Partial<typeof chrome>).debugger !== undefined;
+const askWindows = agentsCanOperatePages ? new AskWindows(chrome) : undefined;
+
 const pagePrompt = (): PagePrompt | undefined => {
   const extension = chrome as Partial<typeof chrome>;
-  if (extension.debugger) return debuggerPrompt(send);
+  if (askWindows) return askWindows;
   if (extension.scripting) return scriptingPrompt(extension.scripting);
   return undefined;
 };
@@ -99,6 +103,7 @@ const trackedDispatch = async (method: string, params: unknown, agent: AgentInfo
   }
   const started = Date.now();
   try {
+    askWindows?.refuse(params);
     await refuseOwnPages(method, params, { origin: chrome.runtime.getURL(''), getTab: (tabId) => chrome.tabs.get(tabId) });
     const result = await dispatch(method, params, browser);
     void usage.toolCalled({ method, params, agent, result, durationMs: Date.now() - started });

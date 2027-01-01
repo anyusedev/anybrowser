@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, type AgentInfo } from '@anybrowser/protocol';
-import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type AskNotifier, type AskTabs, type PagePrompt } from './ask.ts';
+import { AskManager, chromeAskNotifier, scriptingPrompt, type AskNotifier, type AskTabs, type PagePrompt } from './ask.ts';
 import type { PopoverAnswer, PopoverContent } from './popover.ts';
 import { notificationOptions } from './traits.ts';
 
@@ -159,6 +159,25 @@ describe('AskManager', () => {
     expect(focusWindow).toHaveBeenCalledWith(1);
   });
 
+  it('clears the question and brings it forward through the prompt, for browsers that show it outside the page', async () => {
+    const { manager, page } = setup();
+    page.prompt.reveal = vi.fn(async () => undefined);
+    await manager.dispatch(ASK_SHOW_METHOD, { tabId: 1, message: 'Go?' }, agent);
+
+    await manager.reveal('ask-1');
+    expect(page.prompt.reveal).toHaveBeenCalledWith('ask-1');
+
+    manager.tabClosed(1);
+    expect(page.prompt.remove).toHaveBeenCalledWith(1, 'ask-1');
+  });
+
+  it('asks about the tab behind the question when the window of an earlier one is still in front', async () => {
+    const { manager, page } = setup({ open: [tab(1), tab(9, { active: true })] });
+    page.prompt.tabAskedAbout = (tabId) => (tabId === 9 ? 1 : undefined);
+
+    expect(await manager.dispatch(ASK_SHOW_METHOD, { message: 'And this?' }, agent)).toMatchObject({ tab: { id: 1 } });
+  });
+
   it('rejects invalid params and browsers that cannot show questions', async () => {
     const { manager } = setup();
     await expect(manager.dispatch(ASK_SHOW_METHOD, { message: '' }, agent)).rejects.toThrow(/Invalid params for ask.show/);
@@ -180,59 +199,6 @@ const content: PopoverContent = {
   dir: 'ltr',
   themeCss: '.card { --accent: #2563eb; }',
 };
-
-describe('debuggerPrompt', () => {
-  function fakeDebugger(value: unknown = 'pending') {
-    const send = vi.fn(async (_tabId: number, method: string, params?: Record<string, unknown>) => {
-      if (method === 'Page.getFrameTree') return { frameTree: { frame: { id: 'main' } } };
-      if (method === 'Page.createIsolatedWorld') return { executionContextId: 42 };
-      if (method === 'Runtime.evaluate' && String(params?.expression).includes('readPopover') && value instanceof Error) throw value;
-      return { result: { value } };
-    });
-    return send;
-  }
-
-  it('shows the popover in an isolated world and reads the answer from that same world', async () => {
-    const send = fakeDebugger('confirmed');
-    const prompt = debuggerPrompt(send as never);
-
-    await prompt.show(5, content);
-    expect(send).toHaveBeenCalledWith(5, 'Page.createIsolatedWorld', { frameId: 'main', worldName: 'anybrowser-ask' });
-    const shownWith = send.mock.calls.find(([, method]) => method === 'Runtime.evaluate')![2]!;
-    expect(shownWith).toMatchObject({ contextId: 42, returnByValue: true });
-    expect(shownWith.expression).toContain(JSON.stringify(content));
-
-    expect(await prompt.read(5, 'ask-1')).toBe('confirmed');
-    expect(send).toHaveBeenLastCalledWith(5, 'Runtime.evaluate', expect.objectContaining({ contextId: 42 }));
-  });
-
-  it('treats a destroyed world as the question being gone', async () => {
-    const prompt = debuggerPrompt(fakeDebugger(new Error('Cannot find context with specified id')) as never);
-    await prompt.show(5, content);
-
-    expect(await prompt.read(5, 'ask-1')).toBe('gone');
-    expect(await prompt.read(5, 'other')).toBe('gone');
-  });
-
-  it('reports page errors and removes the popover only once', async () => {
-    const send = vi.fn(async (_tabId: number, method: string) => {
-      if (method === 'Page.getFrameTree') return { frameTree: { frame: { id: 'main' } } };
-      if (method === 'Page.createIsolatedWorld') return { executionContextId: 42 };
-      return { result: { value: true } };
-    });
-    const prompt = debuggerPrompt(send as never);
-    await prompt.show(5, content);
-
-    expect(await prompt.remove(5, 'ask-1')).toBe(true);
-    expect(await prompt.remove(5, 'ask-1')).toBe(false);
-
-    send.mockResolvedValueOnce({ frameTree: { frame: { id: 'main' } } }).mockResolvedValueOnce({ executionContextId: 43 }).mockResolvedValueOnce({
-      result: {},
-      exceptionDetails: { text: 'Uncaught', exception: { description: 'TypeError: boom' } },
-    } as never);
-    await expect(prompt.show(5, content)).rejects.toThrow('TypeError: boom');
-  });
-});
 
 describe('scriptingPrompt', () => {
   it('runs the popover functions in the tab and reads their results', async () => {
