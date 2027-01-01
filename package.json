@@ -4,6 +4,7 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "workspaces": [
+    "integrations",
     "packages/protocol",
     "packages/server",
     "packages/extension"
@@ -16,15 +17,15 @@
     "build:site": "node site/main.ts",
     "dev:extension": "npm run dev -w anybrowser-extension",
     "dev:server": "npm run dev -w @anyusedev/anybrowser",
-    "typecheck": "tsc -p packages/protocol && tsc -p packages/server && tsc -p packages/extension && tsc -p e2e && tsc -p store && tsc -p plugins && tsc -p site && tsc -p compatibility",
+    "typecheck": "tsc -p packages/protocol && tsc -p packages/server && tsc -p packages/extension && tsc -p e2e && tsc -p store && tsc -p integrations && tsc -p site && tsc -p compatibility",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "npm run build && vitest run --config vitest.e2e.config.ts --project npm",
     "store:assets": "npm run build && node store/assets/generate.ts",
-    "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w @anyusedev/anybrowser && vitest run --config vitest.e2e.config.ts --project mcpb",
+    "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w @anybrowser/integrations && vitest run --config vitest.e2e.config.ts --project mcpb",
     "test:e2e:go": "npm run build && npm run build:go && vitest run --config vitest.e2e.config.ts --project go",
-    "test:e2e:all": "npm run build && npm run build:go && npm run pack:mcpb -w @anyusedev/anybrowser && vitest run --config vitest.e2e.config.ts",
+    "test:e2e:all": "npm run build && npm run build:go && npm run pack:mcpb -w @anybrowser/integrations && vitest run --config vitest.e2e.config.ts",
     "test:compatibility": "npm run build && npm run build:go && node compatibility/endToEnd.ts",
     "test:compatibility:api": "node compatibility/api.ts",
     "e2e:manual:chrome": "npm run build && node e2e/manual/chrome.ts"

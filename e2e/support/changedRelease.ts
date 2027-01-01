@@ -5,9 +5,9 @@ import { join, resolve } from 'node:path';
 import { SESSIONS_SHARE_A_SERVER, withoutLauncher, type ServerProcess } from './harness.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
-const SOURCES = ['proto', 'packages/protocol', 'packages/server', 'packages/extension', 'server', 'tsconfig.base.json', 'package.json'];
+const SOURCES = ['proto', 'integrations', 'packages/protocol', 'packages/server', 'packages/extension', 'server', 'tsconfig.base.json', 'package.json'];
 const WORKSPACE_SCOPE = '@anybrowser';
-const BUILT = /(^|\/)(node_modules|dist|dist-firefox|mcpb-dist|safari-app|gen)(\/|$)/;
+const BUILT = /(^|\/)(node_modules|dist|dist-firefox|safari-app|gen)(\/|$)/;
 
 export const CHANGED_VERSION = '99.0.0';
 
@@ -29,6 +29,7 @@ function linkDependencies(root: string) {
   mkdirSync(join(to, WORKSPACE_SCOPE), { recursive: true });
   for (const name of readdirSync(from)) if (name !== WORKSPACE_SCOPE) symlinkSync(join(from, name), join(to, name));
   symlinkSync(join(root, 'packages/protocol'), join(to, WORKSPACE_SCOPE, 'protocol'));
+  symlinkSync(join(root, 'integrations'), join(to, WORKSPACE_SCOPE, 'integrations'));
 }
 
 function applyChange(root: string, { file, find, replace }: Change) {

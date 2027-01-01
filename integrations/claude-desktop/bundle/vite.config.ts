@@ -1,4 +1,7 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+
+const fromHere = (path: string) => resolve(import.meta.dirname, path);
 
 export default defineConfig({
   define: {
@@ -6,9 +9,9 @@ export default defineConfig({
     'process.env.WS_NO_UTF_8_VALIDATE': JSON.stringify('1'),
   },
   build: {
-    ssr: 'src/standalone.ts',
+    ssr: fromHere('../../../packages/server/src/standalone.ts'),
     target: 'node20',
-    outDir: 'mcpb-dist/server',
+    outDir: fromHere('../dist/server'),
     emptyOutDir: true,
     rollupOptions: {
       output: { entryFileNames: 'index.js' },

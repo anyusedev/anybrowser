@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Bundles the server (and the source-only protocol package) into one ESM file.
+// Bundles the server (and the source-only protocol and integrations packages) into one ESM file.
 // npm dependencies stay external and are installed by `npx`.
 export default defineConfig({
   build: {
@@ -12,5 +12,5 @@ export default defineConfig({
       output: { entryFileNames: 'index.js', banner: '#!/usr/bin/env node' },
     },
   },
-  ssr: { noExternal: ['@anybrowser/protocol'] },
+  ssr: { noExternal: ['@anybrowser/protocol', '@anybrowser/integrations'] },
 });
