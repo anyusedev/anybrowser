@@ -200,13 +200,11 @@ It uses Playwright's Chromium, not Google Chrome, because Chrome's release build
 
 No account is needed. `e2e/support/modelServer.ts` stands in for the model. It speaks the four formats the agents use (chat completions, responses, messages and Gemini's) and asks for `chrome_tabs_list`. Chromium and the extension are the same as in the other end-to-end tests. Agents start the server with `npx`, which would download the last release, so a stand-in `npx` comes first on the `PATH` and starts this checkout's server. It refuses any other command, so a wrong entry fails the test.
 
-Codex starts its first turn after one second, with or without the tools of a server that is still starting. On a busy machine our server can take longer, so the test sets `mcp_optional_startup_grace_ms = 0`, which makes Codex wait for the server. The install command does not set it, because it applies to all of a user's servers, so a one-shot `codex exec` can still miss the tools.
-
 `npm run agents:install` downloads the agents, about 4 GB, and needs Python 3.11 to 3.13 for Hermes Agent. Then run `npm run test:e2e:agents`. Add `-- -t codex` to run one.
 
 The versions are pinned in `e2e/agents/package.json` and `e2e/agents/requirements.txt`, apart from the workspaces so that a normal `npm ci` does not download them. Raise them now and then, because a new version can change how an agent reads its settings or a tool's result.
 
-`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Three agents are not covered: Claude Desktop is an app without a command line, and Cursor and Google Antigravity only run signed in. `integrations/install/agents.test.ts` checks the files written for them.
+`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Codex waits one second for MCP servers before its first turn and then goes on without their tools, which a busy machine can exceed, so its entry allows 30 seconds. Three agents are not covered: Claude Desktop is an app without a command line, and Cursor and Google Antigravity only run signed in. `integrations/install/agents.test.ts` checks the files written for them.
 
 ## Safari
 
