@@ -20,13 +20,14 @@ type Request struct {
 }
 
 type Hello struct {
-	ProtocolVersion  int    `json:"protocolVersion"`
-	ExtensionVersion string `json:"extensionVersion"`
-	UserAgent        string `json:"userAgent"`
-	Browser          string `json:"browser"`
-	InstanceID       string `json:"instanceId,omitempty"`
-	Label            string `json:"label,omitempty"`
-	Name             string `json:"name,omitempty"`
+	ProtocolVersion  int      `json:"protocolVersion"`
+	ExtensionVersion string   `json:"extensionVersion"`
+	UserAgent        string   `json:"userAgent"`
+	Browser          string   `json:"browser"`
+	InstanceID       string   `json:"instanceId,omitempty"`
+	Label            string   `json:"label,omitempty"`
+	Name             string   `json:"name,omitempty"`
+	Services         []string `json:"services,omitzero"`
 }
 
 type Response struct {

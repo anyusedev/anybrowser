@@ -72,13 +72,20 @@ func textOfEnum(descriptor protoreflect.EnumDescriptor, number protoreflect.Enum
 	return textOf(descriptor, string(value.Name())), true
 }
 
-func enumNumber(descriptor protoreflect.EnumDescriptor, text any) protoreflect.EnumNumber {
+func EnumValue(descriptor protoreflect.EnumDescriptor, text any) protoreflect.EnumValueDescriptor {
 	values := descriptor.Values()
 	for i := range values.Len() {
 		value := values.Get(i)
 		if value.Number() != 0 && textOf(descriptor, string(value.Name())) == text {
-			return value.Number()
+			return value
 		}
+	}
+	return nil
+}
+
+func enumNumber(descriptor protoreflect.EnumDescriptor, text any) protoreflect.EnumNumber {
+	if value := EnumValue(descriptor, text); value != nil {
+		return value.Number()
 	}
 	return 0
 }

@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/anyusedev/anybrowser/server/internal/availability"
 	"github.com/anyusedev/anybrowser/server/internal/instances"
 	"github.com/anyusedev/anybrowser/server/internal/schema"
 	"github.com/anyusedev/anybrowser/server/internal/wire"
@@ -244,7 +245,7 @@ func (b *Bridge) Request(ctx context.Context, call Call) (json.RawMessage, error
 		if !isRepeatable(call.Method) {
 			return nil, connectionLost(fmt.Sprintf(
 				"%s It was running %s, which may or may not have taken effect; check before trying again.",
-				disconnected.message, toolLabel(call.Browser, call.Method),
+				disconnected.message, availability.ToolName(call.Browser, call.Method),
 			))
 		}
 		if attempt == maxAttempts {
@@ -278,9 +279,25 @@ func (b *Bridge) dispatch(ctx context.Context, call Call, first bool) (*pending,
 }
 
 func (b *Bridge) sendToHost(call Call) (*pending, error) {
-	return b.send(b.upstream.socket, call, func(request wire.Request) (wire.Frame, error) {
-		return wire.EncodeForHost(wire.RelayRequest{Request: request, Browser: call.Browser, Instance: call.Instance})
+	return b.explained(b.relayedInstance(call.Browser, call.Instance), call, func() (*pending, error) {
+		return b.send(b.upstream.socket, call, func(request wire.Request) (wire.Frame, error) {
+			return wire.EncodeForHost(wire.RelayRequest{Request: request, Browser: call.Browser, Instance: call.Instance})
+		})
 	})
+}
+
+func (b *Bridge) relayedInstance(browser, instance string) *wire.Hello {
+	var found *wire.Hello
+	for i, hello := range b.upstream.browsers {
+		if hello.Browser != browser || instance != "" && hello.InstanceID != instance {
+			continue
+		}
+		if found != nil {
+			return nil
+		}
+		found = &b.upstream.browsers[i]
+	}
+	return found
 }
 
 func (b *Bridge) sendToExtension(call Call, first bool) (*pending, error) {
@@ -288,22 +305,41 @@ func (b *Bridge) sendToExtension(call Call, first bool) (*pending, error) {
 	if err != nil {
 		return nil, err
 	}
-	if first {
-		b.recordActivity(call, *target.hello)
+	sent, err := b.explained(target.hello, call, func() (*pending, error) {
+		if first {
+			b.recordActivity(call, *target.hello)
+		}
+		return b.send(target.socket, call, func(request wire.Request) (wire.Frame, error) { return target.codec.Encode(request) })
+	})
+	if err != nil {
+		return nil, err
 	}
-	hello := *target.hello
+	sent.forget = target.codec.Forget
+	return sent, nil
+}
+
+func (b *Bridge) explained(connected *wire.Hello, call Call, send func() (*pending, error)) (*pending, error) {
+	if connected == nil {
+		return send()
+	}
+	hello := *connected
+	tool := availability.ToolName(hello.Browser, call.Method)
+	if availability.IsBrowserTool(call.Method) {
+		if unsupported := availability.UnsupportedArguments(hello, call.Method, call.Params); len(unsupported) > 0 {
+			return nil, errors.New(instances.UnsupportedArguments(hello, tool, unsupported, b.options.Version))
+		}
+	}
 	explain := func(err error) error {
-		if hasTool(call.Method) && err.Error() == "Unknown method: "+call.Method {
-			return errors.New(instances.MissingTool(hello, toolLabel(call.Browser, call.Method), b.options.Version))
+		if tool != call.Method && err.Error() == "Unknown method: "+call.Method {
+			return errors.New(instances.MissingTool(hello, tool, b.options.Version))
 		}
 		return err
 	}
-	sent, err := b.send(target.socket, call, func(request wire.Request) (wire.Frame, error) { return target.codec.Encode(request) })
+	sent, err := send()
 	if err != nil {
 		return nil, explain(err)
 	}
 	sent.explain = explain
-	sent.forget = target.codec.Forget
 	return sent, nil
 }
 

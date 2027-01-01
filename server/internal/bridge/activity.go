@@ -2,10 +2,10 @@ package bridge
 
 import (
 	"slices"
-	"strings"
 	"sync"
 	"time"
 
+	"github.com/anyusedev/anybrowser/server/internal/availability"
 	"github.com/anyusedev/anybrowser/server/internal/schema"
 	"github.com/anyusedev/anybrowser/server/internal/wire"
 )
@@ -17,40 +17,16 @@ const (
 	maxInstancesPerAgent = 8
 )
 
-type toolInfo struct {
-	suffix   string
-	readOnly bool
-}
-
-var toolsByMethod = sync.OnceValue(func() map[string]toolInfo {
-	tools := make(map[string]toolInfo)
+var readOnlyMethods = sync.OnceValue(func() map[string]bool {
+	methods := make(map[string]bool)
 	for _, tool := range schema.Load().Tools {
-		tools[tool.Method] = toolInfo{strings.TrimPrefix(tool.Name, tool.Browser), tool.Annotations.ReadOnlyHint}
+		methods[tool.Method] = tool.Annotations.ReadOnlyHint
 	}
-	return tools
+	return methods
 })
 
-func hasTool(method string) bool {
-	_, ok := toolsByMethod()[method]
-	return ok
-}
-
 func isRepeatable(method string) bool {
-	return method == chatReceiveMethod || method == chatPeekMethod || toolsByMethod()[method].readOnly
-}
-
-func isBrowser(name string) bool {
-	return slices.ContainsFunc(schema.Load().Browsers, func(browser schema.Browser) bool { return browser.ID == name })
-}
-
-func toolLabel(browser, method string) string {
-	if name, ok := schema.Load().SharedTools[method]; ok {
-		return name
-	}
-	if tool, ok := toolsByMethod()[method]; ok && isBrowser(browser) {
-		return browser + tool.suffix
-	}
-	return method
+	return method == chatReceiveMethod || method == chatPeekMethod || readOnlyMethods()[method]
 }
 
 func (b *Bridge) Agents() []wire.AgentSession {
@@ -122,7 +98,7 @@ func (b *Bridge) recordActivity(call Call, hello wire.Hello) {
 	}
 	b.activity[call.Agent.SessionID] = wire.AgentActivity{
 		LastUsedAt: float64(time.Now().UnixMilli()),
-		LastTool:   toolLabel(call.Browser, call.Method),
+		LastTool:   availability.ToolName(call.Browser, call.Method),
 		Calls:      previous.Calls + 1,
 		Instances:  used,
 	}

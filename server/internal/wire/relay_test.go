@@ -23,7 +23,7 @@ func TestRelayMessagesRoundTrip(t *testing.T) {
 
 func TestHostMessagesRoundTrip(t *testing.T) {
 	failure := "No"
-	hello := Hello{ProtocolVersion: 1, ExtensionVersion: "1.0.0", UserAgent: "test", Browser: "chrome", InstanceID: "abc"}
+	hello := Hello{ProtocolVersion: 1, ExtensionVersion: "1.0.0", UserAgent: "test", Browser: "chrome", InstanceID: "abc", Services: []string{"anybrowser.browser.v1.TabsService"}}
 	for _, message := range []HostMessage{
 		Handover{},
 		Response{ID: "1", Result: []byte(`[1]`)},

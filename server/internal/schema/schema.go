@@ -19,20 +19,27 @@ var descriptors []byte
 //go:embed gen/manifest.json
 var manifest []byte
 
+//go:embed gen/surface.json
+var surface []byte
+
 type Browser struct {
-	ID     string `json:"id"`
-	Label  string `json:"label"`
-	Origin string `json:"origin"`
+	ID      string   `json:"id"`
+	Label   string   `json:"label"`
+	Origin  string   `json:"origin"`
+	Methods []string `json:"methods"`
 }
 
 type Annotations struct {
-	ReadOnlyHint    bool `json:"readOnlyHint"`
-	DestructiveHint bool `json:"destructiveHint"`
-	OpenWorldHint   bool `json:"openWorldHint"`
+	Title           string `json:"title"`
+	ReadOnlyHint    bool   `json:"readOnlyHint"`
+	DestructiveHint *bool  `json:"destructiveHint"`
+	OpenWorldHint   *bool  `json:"openWorldHint"`
+	IdempotentHint  bool   `json:"idempotentHint"`
 }
 
 type Tool struct {
 	Name        string          `json:"name"`
+	Title       string          `json:"title"`
 	Browser     string          `json:"browser"`
 	Method      string          `json:"method"`
 	Description string          `json:"description"`
@@ -48,6 +55,7 @@ type Manifest struct {
 	ChromeWebStoreURL       string            `json:"chromeWebStoreUrl"`
 	DefaultPort             int               `json:"defaultPort"`
 	ProtocolVersion         int               `json:"protocolVersion"`
+	FirstTypedRelease       string            `json:"firstTypedRelease"`
 	ReplacedCloseCode       int               `json:"replacedCloseCode"`
 	JSONSubprotocol         string            `json:"jsonSubprotocol"`
 	ProtobufSubprotocol     string            `json:"protobufSubprotocol"`
@@ -66,13 +74,38 @@ type Manifest struct {
 	Tools                   []Tool            `json:"tools"`
 }
 
-var Load = sync.OnceValue(func() *Manifest {
-	loaded := new(Manifest)
-	if err := json.Unmarshal(manifest, loaded); err != nil {
-		panic(fmt.Errorf("read the generated manifest: %w", err))
+type PromptArgument struct {
+	Name        string `json:"name"`
+	Description string `json:"description"`
+}
+
+type Prompt struct {
+	Name             string         `json:"name"`
+	Title            string         `json:"title"`
+	Description      string         `json:"description"`
+	Argument         PromptArgument `json:"argument"`
+	Text             string         `json:"text"`
+	TextWithArgument string         `json:"textWithArgument"`
+}
+
+type Surface struct {
+	Instructions        string   `json:"instructions"`
+	ArgumentPlaceholder string   `json:"argumentPlaceholder"`
+	Tools               []Tool   `json:"tools"`
+	Prompts             []Prompt `json:"prompts"`
+}
+
+func parse[T any](name string, source []byte) *T {
+	parsed := new(T)
+	if err := json.Unmarshal(source, parsed); err != nil {
+		panic(fmt.Errorf("read the generated %s: %w", name, err))
 	}
-	return loaded
-})
+	return parsed
+}
+
+var Load = sync.OnceValue(func() *Manifest { return parse[Manifest]("manifest", manifest) })
+
+var LoadSurface = sync.OnceValue(func() *Surface { return parse[Surface]("surface", surface) })
 
 var Files = sync.OnceValue(func() *protoregistry.Files {
 	set := new(descriptorpb.FileDescriptorSet)

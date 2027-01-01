@@ -77,14 +77,14 @@ func text(message protoreflect.Message, name protoreflect.Name) string {
 	return message.Get(message.Descriptor().Fields().ByName(name)).String()
 }
 
-func connectTyped(t *testing.T, b *Bridge, browser string) *typedExtension {
+func connectTyped(t *testing.T, b *Bridge, browser, version string) *typedExtension {
 	t.Helper()
 	conn, err := dial(t, b.Status().Port, "", chromeOrigin, wire.Subprotocols()...)
 	if err != nil {
 		t.Fatal(err)
 	}
 	extension := &typedExtension{t, conn}
-	extension.send(`{"hello":{"extensionVersion":"0.8.0","userAgent":"test","browser":"` + browser + `","instanceId":"typed","services":["anybrowser.browser.v1.TabsService"]}}`)
+	extension.send(`{"hello":{"extensionVersion":"` + version + `","userAgent":"test","browser":"` + browser + `","instanceId":"typed","services":["anybrowser.browser.v1.TabsService"]}}`)
 	extension.expect("agents")
 	return extension
 }
@@ -111,7 +111,7 @@ func TestChoosesTheSubprotocol(t *testing.T) {
 
 func TestSpeaksTheTypedProtocolNextToJSON(t *testing.T) {
 	b := startBridge(t, func(options *Options) { options.Version = "0.9.0" })
-	typed := connectTyped(t, b, "safari")
+	typed := connectTyped(t, b, "safari", "0.8.0")
 	connectExtension(t, b, chrome(), always("legacy"))
 	other := joinBridge(t, b, nil)
 	waitForBrowsers(t, other, "chrome", "safari")

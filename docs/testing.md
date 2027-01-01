@@ -15,7 +15,7 @@ There are five layers. Presubmit runs all of them on every pull request.
 Tests live next to the code as `*.test.ts` and run with Vitest in a Node environment.
 
 - `packages/protocol/src/api.test.ts` checks the typed extension API against the tools: every tool has a method with the same parameters, and a sample of each method's parameters and results survives encoding unchanged. It also checks the `since`, `deprecated_since` and `removed_in` marks. `codec.test.ts` covers the protobuf and JSON connections. [protocol.md](protocol.md) describes both.
-- `packages/server/src/manifest.test.ts` checks that the browser tools exported to the [Go server](go-server.md) are the ones this server offers.
+- `packages/server/src/manifest.test.ts` checks that the tools and prompts exported to the [Go server](go-server.md) are the ones this server offers.
 - `packages/server/src/mcp.test.ts` connects a real MCP client to `createMcpServer` over an in-memory transport with a fake bridge. It checks the tool list against the protocol, the published schemas and annotations, the text, JSON and image result formats, and error results.
 - `packages/server/src/bridge.test.ts` runs hosts and relays on real local WebSockets. Besides routing, it covers extensions on the typed and the JSON protocol, and handing the bridge over to a newer server version, including requests in flight and other relays.
 - `packages/server/src/launcher.test.ts` drives the self-updating launcher with in-memory fake workers. It covers passing messages through, replaying the handshake to a new version, draining the old worker, routing cancellations, failed upgrades and update check timing. `docs/updates.md` describes the design.
@@ -26,7 +26,7 @@ Tests live next to the code as `*.test.ts` and run with Vitest in a Node environ
 
 ### Go server
 
-`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` and `npm run build -w packages/server` first, because they read generated files and start the built Node.js server. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. `internal/bridge` has the cases of `bridge.test.ts`, and shares a browser with a real Node.js server in both directions. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
+`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` and `npm run build -w packages/server` first, because they read generated files and start the built Node.js server. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. `internal/bridge` has the cases of `bridge.test.ts`, and shares a browser with a real Node.js server in both directions. `internal/session` has the cases of `mcp.test.ts`, `chat.test.ts`, `ask.test.ts`, `naming.test.ts` and `session.test.ts`, with a real MCP client and a stand-in for the browser connection. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
 
 ## Coverage
 
