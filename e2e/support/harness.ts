@@ -132,10 +132,10 @@ function replaceReleasedPort(extensionDir: string, port: number) {
   writeFileSync(path, background.replace(String(DEFAULT_PORT), String(port)));
 }
 
-async function buildBackgroundForPort(extensionDir: string, port: number) {
+async function buildBackgroundForPort(extensionDir: string, port: number, extensionRoot = EXTENSION_ROOT) {
   await build({
-    configFile: join(EXTENSION_ROOT, 'vite.background.config.ts'),
-    root: EXTENSION_ROOT,
+    configFile: join(extensionRoot, 'vite.background.config.ts'),
+    root: extensionRoot,
     logLevel: 'error',
     build: { outDir: extensionDir },
     define: { 'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)) },
@@ -148,6 +148,14 @@ async function copyExtensionForPort({ port, extensionDir }: TestBridge, source: 
   if (source === BUILT_EXTENSION_DIST) await buildBackgroundForPort(extensionDir, port);
   else replaceReleasedPort(extensionDir, port);
   requireOnlyTestPort({ port, extensionDir });
+}
+
+export async function useChangedExtension(extensionRoot: string): Promise<() => Promise<void>> {
+  const bridge = await testBridge();
+  await copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
+  await buildBackgroundForPort(bridge.extensionDir, bridge.port, extensionRoot);
+  requireOnlyTestPort(bridge);
+  return () => copyExtensionForPort(bridge, EXTENSION_DIST);
 }
 
 export const updateToBuiltExtension = (bridge: TestBridge) => copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
@@ -221,9 +229,12 @@ export function testBridge(): Promise<TestBridge> {
 export interface ServerProcess {
   entry: string;
   env?: Record<string, string>;
+  cwd?: string;
 }
 
-const serverUnderTest: ServerProcess = {
+export const withoutInstanceLine = (content: ToolContent[]) => content.filter(({ text }) => !text?.startsWith('Browser instance: '));
+
+export const serverUnderTest: ServerProcess = {
   entry: SERVER_ENTRY,
   ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
 };
@@ -235,6 +246,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
     command: process.execPath,
     args: [server.entry],
     env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
+    cwd: server.cwd,
     stderr: 'ignore',
   });
   await client.connect(transport);
@@ -247,7 +259,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
   const text = async (tool: string, args?: Record<string, unknown>) => {
     const result = await raw(tool, args);
     if (result.isError) throw new Error(`${tool} failed: ${result.text}`);
-    return result.content[0]?.text ?? '';
+    return withoutInstanceLine(result.content)[0]?.text ?? '';
   };
   const call = async <T>(tool: string, args?: Record<string, unknown>) => JSON.parse(await text(tool, args)) as T;
   const waitUntilConnected = async () => {
@@ -298,6 +310,7 @@ export interface HarnessOptions {
   colorScheme?: 'light' | 'dark';
   agentName?: string;
   agentVersion?: string;
+  server?: ServerProcess;
 }
 
 export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
@@ -352,7 +365,7 @@ export async function startHarness(options: HarnessOptions = {}): Promise<Harnes
   };
 
   try {
-    const launchAgent = () => startAgent(options.agentName, options.agentVersion);
+    const launchAgent = () => startAgent(options.agentName, options.agentVersion, options.server);
     agent = await launchAgent();
     main = await launchProfile(extensionDir, options);
     const { context } = main;

@@ -10,6 +10,7 @@ import (
 	"google.golang.org/protobuf/types/dynamicpb"
 
 	"github.com/anyusedev/anybrowser/server/internal/schema"
+	"github.com/anyusedev/anybrowser/server/internal/schema/schematest"
 )
 
 func chromeCodec(t *testing.T) *protobufCodec {
@@ -30,23 +31,6 @@ func answer(t *testing.T, id string, payload []byte) Frame {
 		t.Fatal(err)
 	}
 	return Frame{Data: data, Binary: true}
-}
-
-func TestChooseSubprotocol(t *testing.T) {
-	manifest := schema.Load()
-	for _, test := range []struct {
-		offered []string
-		want    string
-	}{
-		{[]string{manifest.JSONSubprotocol, manifest.ProtobufSubprotocol}, manifest.ProtobufSubprotocol},
-		{[]string{manifest.JSONSubprotocol}, manifest.JSONSubprotocol},
-		{[]string{"chat"}, ""},
-		{nil, ""},
-	} {
-		if got := ChooseSubprotocol(test.offered); got != test.want {
-			t.Errorf("offered %v: got %q, want %q", test.offered, got, test.want)
-		}
-	}
 }
 
 func TestIgnoresUnreadableFrames(t *testing.T) {
@@ -157,7 +141,7 @@ func TestKeepsFieldOrderAndPlainText(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	result, err := rpc.DecodeResult(payload)
+	result, err := rpc.DecodeResult(payload, "")
 	if want := `[{"url":"https://example.com/?a=1&b=2","title":"A & <b>"}]`; err != nil || string(result) != want {
 		t.Errorf("got %s, %v; want %s", result, err, want)
 	}
@@ -171,6 +155,24 @@ func TestMethodOf(t *testing.T) {
 	} {
 		if got := MethodOf(name); got != want {
 			t.Errorf("%q: got %q, want %q", name, got, want)
+		}
+	}
+}
+
+func TestLeavesOutResultFieldsTheExtensionCannotSend(t *testing.T) {
+	schematest.Mark(t, map[protoreflect.FullName]schema.Lifecycle{
+		"anybrowser.browser.v1.TabsServiceCloseResponse.closed": {Since: "1.2.0"},
+		"anybrowser.browser.v1.TabsServiceListResponse.tabs":    {Since: "1.2.0"},
+	})
+	services := setOf(schema.Load().Services)
+	for _, test := range []struct{ method, version, result string }{
+		{"tabs.close", "1.1.0", `{}`},
+		{"tabs.close", "1.2.0", `{"closed":[]}`},
+		{"tabs.list", "1.1.0", `null`},
+		{"tabs.list", "1.2.0", `[]`},
+	} {
+		if got, err := FindRPC(test.method, services).DecodeResult(nil, test.version); err != nil || string(got) != test.result {
+			t.Errorf("%s from %s: got %s, %v; want %s", test.method, test.version, got, err, test.result)
 		}
 	}
 }

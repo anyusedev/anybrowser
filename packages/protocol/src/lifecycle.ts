@@ -1,10 +1,11 @@
 import { getExtension, hasExtension, type DescEnumValue, type DescField, type DescMessage, type DescMethod, type DescService } from '@bufbuild/protobuf';
+import { SUPPORTED_RELEASES } from './constants.ts';
 import { enum_value, field, method, service, type Lifecycle } from './gen/anybrowser/lifecycle/v1/lifecycle_pb.ts';
 
-type Marked = DescService | DescMethod | DescField | DescEnumValue;
+export type Marked = DescService | DescMethod | DescField | DescEnumValue;
 type Release = [number, number, number];
 
-function markedLifecycle(element: Marked): Lifecycle | undefined {
+export function markedLifecycle(element: Marked): Lifecycle | undefined {
   switch (element.kind) {
     case 'service':
       return optionOf(element.proto.options, service);
@@ -30,7 +31,22 @@ function releaseOf(version: string): Release | undefined {
 }
 
 const compare = (a: Release, b: Release) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
-const isLaterMinor = (later: Release, earlier: Release) => later[0] > earlier[0] || (later[0] === earlier[0] && later[1] > earlier[1]);
+
+export function laterRelease(a: string, b: string): string {
+  const [first, second] = [releaseOf(a), releaseOf(b)];
+  return first && second && compare(first, second) < 0 ? b : a;
+}
+
+export function isInRelease(element: Marked, version: string): boolean {
+  const release = releaseOf(version);
+  const lifecycle = markedLifecycle(element);
+  if (!release || !lifecycle) return true;
+  const since = releaseOf(lifecycle.since);
+  const removedIn = releaseOf(lifecycle.removedIn);
+  return (!since || compare(release, since) >= 0) && (!removedIn || compare(release, removedIn) < 0);
+}
+
+const staysLongEnough = (deprecated: Release, removed: Release) => removed[0] > deprecated[0] || (removed[0] === deprecated[0] && removed[1] - deprecated[1] >= SUPPORTED_RELEASES);
 
 function problemsOf(element: Marked, name: string, inheritedSince: string | undefined, currentVersion: string): string[] {
   const lifecycle = markedLifecycle(element);
@@ -47,7 +63,7 @@ function problemsOf(element: Marked, name: string, inheritedSince: string | unde
   if (deprecatedSince && !deprecated) problems.push(`${name} has deprecated_since but not deprecated = true`);
   if (since && deprecatedSince && compare(deprecatedSince, since) <= 0) problems.push(`${name} is deprecated before it was added`);
   if (removedIn && !deprecatedSince) problems.push(`${name} has removed_in but no deprecated_since`);
-  if (removedIn && deprecatedSince && !isLaterMinor(removedIn, deprecatedSince)) problems.push(`${name} must stay deprecated for at least one minor release`);
+  if (removedIn && deprecatedSince && !staysLongEnough(deprecatedSince, removedIn)) problems.push(`${name} must stay deprecated for at least ${SUPPORTED_RELEASES} minor releases`);
   const current = releaseOf(currentVersion);
   for (const key of ['since', 'deprecatedSince'] as const) {
     const marked = releaseOf(lifecycle[key]);

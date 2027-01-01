@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "您忙别的，新版本照样发布",
+      "subline": "智能体在您已登录的网站上填写表单，需要您同意时会把标签页带到您面前。"
+    },
     "tabs": {
       "headline": "让 AI 智能体整理您的标签页",
       "subline": "先预览分组方案，一步应用，改变主意还能撤销。"
     },
-    "pages": {
-      "headline": "智能体直接操作真实网页",
-      "subline": "读取页面、填写表单、点击按钮，就在您日常使用的浏览器里。"
-    },
-    "profiles": {
-      "headline": "为浏览器配置文件命名",
-      "subline": "说一声“用工作浏览器”，智能体就会选中正确的 Chrome 配置文件。"
-    },
-    "setup": {
-      "headline": "连接您已在用的智能体",
-      "subline": "支持 Claude Code、Cursor、VS Code、Claude Desktop 及任何 MCP 客户端。一切都在您的电脑上运行。"
+    "agents": {
+      "headline": "让多个智能体同时工作",
+      "subline": "给每个智能体分配各自的任务，它们在您日常使用的浏览器里同时进行。"
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["工作日快手意面", "烤盘烤蔬菜"]
     }
   },
-  "booking": {
-    "prompt": "今晚帮我在 Casa Azul 订一张 4 人桌，名字写 Ada Lovelace。",
-    "reply": "已完成。Casa Azul 已确认 Ada Lovelace 名下的 4 人桌。",
-    "restaurant": "Casa Azul",
-    "heading": "预订餐桌",
-    "name": "姓名",
-    "guests": "人数",
-    "when": "时间",
-    "tonight": "今晚 19:30",
-    "submit": "预订",
-    "confirmation": "已为 {name} 预订 {guests} 人桌，今晚见！",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "这个 Chrome 配置文件用于工作，把它命名为“工作”。",
-    "reply": "已完成。以后您说要用工作浏览器，我就会使用这个配置文件。",
-    "name": "工作"
+  "release": {
+    "prompt": "发布 Pocket Garden 2.0 版。上线前先问我。",
+    "reply": "已完成。Pocket Garden 2.0 已上线。",
+    "whatsNew": "新功能",
+    "notes": "浇水提醒",
+    "privacy": "不收集个人数据",
+    "publish": "发布",
+    "live": "Pocket Garden 2.0 已上线"
   },
   "video": {
     "tagline": "让 AI 智能体使用您常用的浏览器。",

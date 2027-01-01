@@ -6,6 +6,7 @@ import { createServer } from 'vite';
 
 const packageDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const protoDir = resolve(packageDir, '../../proto');
+const serverSurface = resolve(packageDir, '../server/src/surface.ts');
 const goDir = resolve(packageDir, '../../server/internal/schema/gen');
 
 const template = {
@@ -26,7 +27,9 @@ const vite = await createServer({ root: packageDir, configFile: false, appType: 
 try {
   const { manifest } = await vite.ssrLoadModule('/src/manifest.ts');
   const { fixtures } = await vite.ssrLoadModule('/src/fixtures.ts');
+  const { sharedSurface } = await vite.ssrLoadModule(serverSurface);
   writeFileSync(resolve(goDir, 'manifest.json'), JSON.stringify(manifest()));
+  writeFileSync(resolve(goDir, 'surface.json'), JSON.stringify(await sharedSurface()));
   writeFileSync(resolve(goDir, 'fixtures.json'), JSON.stringify(fixtures()));
 } finally {
   await vite.close();

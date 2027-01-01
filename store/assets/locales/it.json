@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Pubblica una nuova versione mentre fai altro",
+      "subline": "Il tuo agente compila il modulo su un sito a cui hai già effettuato l'accesso e ti porta la scheda quando gli serve il tuo sì."
+    },
     "tabs": {
       "headline": "Lascia che il tuo agente IA riordini le schede",
       "subline": "Visualizza un piano di raggruppamento, applicalo in un solo passaggio e annullalo se cambi idea."
     },
-    "pages": {
-      "headline": "Il tuo agente lavora nelle pagine web reali",
-      "subline": "Legge la pagina, compila i moduli e fa clic sui pulsanti nel browser che usi già."
-    },
-    "profiles": {
-      "headline": "Dai un nome ai profili del browser",
-      "subline": "Chiedi il browser Lavoro e il tuo agente sceglie il profilo Chrome giusto."
-    },
-    "setup": {
-      "headline": "Connetti l'agente che usi già",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop o qualsiasi client MCP. Tutto viene eseguito sul tuo computer."
+    "agents": {
+      "headline": "Metti al lavoro più agenti insieme",
+      "subline": "Dai a ciascuno il suo compito. Lavorano tutti nello stesso momento, nel browser che usi già."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Pasta veloce infrasettimanale", "Teglia di verdure al forno"]
     }
   },
-  "booking": {
-    "prompt": "Prenota un tavolo per 4 da Casa Azul stasera a nome di Ada Lovelace.",
-    "reply": "Fatto. Casa Azul ha confermato un tavolo per 4 a nome di Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Prenota un tavolo",
-    "name": "Nome",
-    "guests": "Persone",
-    "when": "Quando",
-    "tonight": "Stasera, 19:30",
-    "submit": "Prenota",
-    "confirmation": "Tavolo per {guests} prenotato a nome di {name}. A stasera!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Questo profilo Chrome è per il lavoro. Chiamalo Lavoro.",
-    "reply": "Fatto. Quando chiederai il browser Lavoro, userò questo profilo.",
-    "name": "Lavoro"
+  "release": {
+    "prompt": "Pubblica la versione 2.0 di Pocket Garden. Chiedimi prima che vada online.",
+    "reply": "Fatto. Pocket Garden 2.0 è online.",
+    "whatsNew": "Novità",
+    "notes": "Promemoria per annaffiare",
+    "privacy": "Non raccoglie dati personali",
+    "publish": "Pubblica",
+    "live": "Pocket Garden 2.0 è online"
   },
   "video": {
     "tagline": "Lascia che il tuo agente IA usi il browser che usi già.",

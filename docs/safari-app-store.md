@@ -2,14 +2,14 @@
 
 Safari only loads extensions that come inside a signed Mac app, so the Safari extension ships as the anybrowser app on the Mac App Store. Copy-ready App Store Connect fields and reviewer instructions live in [store/safari/submission.md](../store/safari/submission.md).
 
-The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps/6837496354/distribution) under team `EV27867DV2`:
+The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps/6855116526/distribution) under team `EV27867DV2`:
 
 | Field | Value |
 | --- | --- |
-| Apple ID | 6837496354 |
-| SKU | agent-browser-bridge |
-| App bundle ID | `dev.agentbrowserbridge.app` |
-| Extension bundle ID | `dev.agentbrowserbridge.app.Extension` |
+| Apple ID | 6855116526 |
+| SKU | anybrowser |
+| App bundle ID | `dev.anyuse.anybrowser` |
+| Extension bundle ID | `dev.anyuse.anybrowser.Extension` |
 
 ## How the app is built
 
@@ -17,13 +17,14 @@ The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps
 
 | Setting | Value | Why |
 | --- | --- | --- |
-| App bundle identifier | `dev.agentbrowserbridge.app` | The extension's identifier must start with the app's |
+| App bundle identifier | `dev.anyuse.anybrowser` | The extension's identifier must start with the app's |
 | Version (`MARKETING_VERSION`) | `version` in `packages/extension/package.json` | The App Store version matches the Chrome release |
 | Build number (`CURRENT_PROJECT_VERSION`) | `--build-number`, default 1 | Every upload needs a new, higher build number |
 | Minimum macOS (`MACOSX_DEPLOYMENT_TARGET`) | 14.0 | The converter uses the installed SDK's version, which would hide the app from older Macs |
 | `LSApplicationCategoryType` | `public.app-category.developer-tools` | Required for App Store uploads |
 | `ITSAppUsesNonExemptEncryption` | `NO` | The app uses no encryption beyond the system's, which skips the export compliance question |
 | Extension `background` | `scripts: ["background.js"]`, `persistent: false` | Safari 27 does not run the MV3 service worker that Chrome uses; see [testing](testing.md#simulated-safari) |
+| Extension `description` | The setup page's Safari subtitle, `welcomeLedeSafari` | App Store Connect refuses an upload whose extension description is over 112 characters in any language. The Chrome one is longer in many languages and mentions page control, which Safari does not have |
 
 The script understands both project formats the converter writes: `project.pbxproj` up to Xcode 26 and `project.xcproj` from Xcode 27. `npm run test:safari-app` checks the built app's Info.plist for these values, and presubmit runs it on every pull request.
 
@@ -40,16 +41,16 @@ Add `--no-upload` to write the signed package to `packages/extension/safari-rele
 
 ## One-time setup
 
-1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list), register the App IDs `dev.agentbrowserbridge.app` and `dev.agentbrowserbridge.app.Extension`.
+1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list), register the App IDs `dev.anyuse.anybrowser` and `dev.anyuse.anybrowser.Extension`.
 2. In [App Store Connect](https://appstoreconnect.apple.com/apps), create a new macOS app with the name, bundle ID and SKU from the [submission copy](../store/safari/submission.md#app-information). Fill in App Information, Pricing and Availability, App Privacy and the age rating from the same file.
 3. On the Mac you release from, sign in to Xcode under **Settings > Accounts** with an Apple account in the team.
 
 ## Release steps
 
 1. Run the [manual check in real Safari](testing.md#checking-real-safari-by-hand) on the commit you are releasing. That is the tag Publish Release made, such as `v0.8.0`, because `main` already has the following version; see [Version numbers](npm-publishing.md#version-numbers).
-2. On that commit, run `npm run release:safari -w anybrowser-extension -- --team EV27867DV2`.
+2. On that commit, run `npm run release:safari -w anybrowser-extension -- --team EV27867DV2`. Keep the Mac unlocked until it finishes: while the screen is locked, Xcode cannot read the Apple account from the keychain, and the upload fails with "Failed to Use Accounts".
 3. Wait for App Store Connect to finish processing the build, which shows under TestFlight. Optionally install it through TestFlight on a Mac and check it once more.
-4. If the release changes what the extension looks like or does, run `npm run store:assets -- --store safari` and upload the new screenshots and app preview; see [Screenshots and app preview](../store/safari/submission.md#screenshots-and-app-preview).
+4. If the release changes what the extension looks like or does, render the [store assets](store-assets.md) again and upload the new screenshots and app previews; see [Screenshots and app preview](../store/safari/submission.md#screenshots-and-app-preview).
 5. In App Store Connect, add a macOS version with the same version number as `packages/extension/package.json` on that commit, choose the build, add the screenshots, app preview and What's New text, and check the rest against the [submission copy](../store/safari/submission.md).
 6. Submit for review. Choose manual release if the Chrome and Safari releases should go out together.
 7. Once the app is live, update the Safari install steps in the [README](../README.md#safari) to link to it.

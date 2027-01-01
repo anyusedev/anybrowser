@@ -2,7 +2,7 @@
 
 `browser_ask_user` lets the agent ask you to confirm something without you switching back to its window. The question appears in a small popover in the tab the agent is working in, and your click goes straight back to the agent.
 
-The agent uses it for yes or no decisions about what it is about to do, such as submitting a form, sending a message, buying something or deleting something. If a [browser chat](chat.md) is open, the agent asks there instead.
+The agent uses it for yes or no decisions about what it is about to do, such as submitting a form, sending a message, buying something or deleting something. If a [browser chat](chat.md) is open, the agent asks there instead, where it can add [buttons](chat.md#buttons) too.
 
 ## What you see
 

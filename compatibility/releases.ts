@@ -1,12 +1,12 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { SERVER_PACKAGE } from '../packages/protocol/src/constants.ts';
+import { SERVER_PACKAGE, SUPPORTED_RELEASES } from '../packages/protocol/src/constants.ts';
 import { isNewerVersion } from '../packages/server/src/version.ts';
 
 export const ROOT = resolve(import.meta.dirname, '..');
 const REPOSITORY = 'anyusedev/anybrowser';
-export const SUPPORTED_RELEASES = 1;
+const FIRST_SUPPORTED_RELEASE = '0.7.0';
 
 interface GitHubRelease {
   tag_name: string;
@@ -26,7 +26,7 @@ export const nextVersion = (workspace: 'extension' | 'server'): string =>
 const newestFirst = (a: string, b: string) => (isNewerVersion(a, b) ? -1 : isNewerVersion(b, a) ? 1 : 0);
 
 export function supportedReleases(published: string[], next: string, supported = SUPPORTED_RELEASES): string[] {
-  const releases = published.filter((version) => /^\d+\.\d+\.\d+$/.test(version)).sort(newestFirst);
+  const releases = published.filter((version) => /^\d+\.\d+\.\d+$/.test(version) && !isNewerVersion(FIRST_SUPPORTED_RELEASE, version)).sort(newestFirst);
   const older = releases.filter((version) => isNewerVersion(next, version));
   return [...releases.filter((version) => !older.includes(version)), ...older.slice(0, supported)];
 }

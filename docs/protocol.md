@@ -36,15 +36,15 @@ Both sides agree on a WebSocket subprotocol when the connection opens:
 
 The extension offers both, JSON first. A current server picks protobuf. A server from before the typed API picks the first one offered, so it gets JSON. An older extension offers none and also gets JSON.
 
-With protobuf, the extension's `Hello` lists the services it implements. A `Request` names its method in full, such as `anybrowser.browser.v1.TabsService/List`, and carries the encoded request message; the `Response` carries the encoded response message or an error. The server does not call a service the extension did not list. An extension that is asked for a method it does not have answers `Unknown method`, and the server tells the agent that the extension needs an update.
+With protobuf, the extension's `Hello` lists the services it implements. A `Request` names its method in full, such as `anybrowser.browser.v1.TabsService/List`, and carries the encoded request message; the `Response` carries the encoded response message or an error. The server does not call a service the extension did not list. An extension that is asked for a method it does not have answers `Unknown method`, and one that gets an argument or a value it does not know answers with an error instead of ignoring it. [compatibility.md](compatibility.md#what-agents-are-told) lists what the agent is told.
 
 The connection between agent sessions that share one bridge (see [updates.md](updates.md)) is a different link. It stays JSON, so a newer server can still join an older host and take hosting over from it.
 
 ## Compatibility
 
-Extensions and servers update at different times, so each side works with the current version of the API and the one before it. Presubmit compares the `.proto` files with the released ones and fails on a change that breaks them; see [compatibility.md](compatibility.md#api-definitions).
+Extensions and servers update at different times, so each side works with the last three releases of the other. Presubmit compares the `.proto` files with the released ones and fails on a change that breaks them; see [compatibility.md](compatibility.md#api-definitions).
 
-- **Compatible changes** stay in the same package version: a new service, a new method, or a new field with a new number. Older code ignores fields it does not know.
+- **Compatible changes** stay in the same package version: a new service, a new method, or a new field with a new number. Older code ignores result fields it does not know. The server does not send an argument to an extension that is too old for it, so a new argument must be optional and must not have a default, which would be sent on every call.
 - **Breaking changes** get a new package version, such as `browser.v2`. The extension implements the old and new services side by side and lists both. The server uses the newest one it shares with the extension; `apiServicesNewestFirst` in `packages/protocol/src/api.ts` sets that order.
 
 The JSON protocol counts as the version before `v1`. It can go once no supported release needs it.
@@ -73,7 +73,7 @@ message Tab {
     deprecated = true,
     (lifecycle.v1.field) = {
       deprecated_since: "0.9.0"
-      removed_in: "0.10.0"
+      removed_in: "0.12.0"
     }
   ];
 }
@@ -82,7 +82,8 @@ message Tab {
 - For `since` and `deprecated_since`, use the version in `packages/extension/package.json`, which is always the [next release](npm-publishing.md#version-numbers).
 - Every service has a `since`. Anything inside it that has none was there from the start. `0.8.0` is the first release with the typed API, although most methods existed in the JSON protocol before.
 - `deprecated_since` goes together with protobuf's own `deprecated = true`, which makes the generated code warn.
-- `removed_in` is the release that will no longer have it, at least one minor release after `deprecated_since`. In that release, delete the element and list its number and name as `reserved`.
+- The server reads these marks to tell which tools, arguments and values a connected extension has. A missing mark means the agent is not warned, so presubmit [requires them](compatibility.md#api-definitions).
+- `removed_in` is the release that will no longer have it, at least three minor releases after `deprecated_since`, because each side works with the [last three releases](compatibility.md) of the other. In that release, delete the element and list its number and name as `reserved`.
 
 `npm test` checks these rules. It fails when a `since` or `deprecated_since` is later than the next release, and when something is still there although its `removed_in` is the next release or earlier. If you change the number of the next release, change the marks that use it too. The options are part of the generated descriptors, so other languages can read them too.
 

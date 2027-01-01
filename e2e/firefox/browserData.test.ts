@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Tab } from '../support/harness.ts';
+import { serverIsBefore, type Tab } from '../support/harness.ts';
 import { startFirefoxHarness, type FirefoxHarness } from '../support/firefox/harness.ts';
 
 interface HistoryItem {
@@ -195,11 +195,16 @@ describe('bookmarks, downloads, search and notifications in Firefox', () => {
     await call('firefox_tabs_close', { tabIds: opened.map((tab) => tab.id) });
   });
 
-  it('shows a notification without the options Firefox rejects, and clears it', async () => {
+  it.skipIf(serverIsBefore('0.9.0'))('refuses a notification option that only Chrome has, and lists the ones Firefox takes', async () => {
+    const result = await harness.agent.raw('firefox_notifications_create', { title: 'Tabs organised', message: 'Grouped 12 tabs.', priority: 1 });
+    expect(result.isError).toBe(true);
+    expect(result.text).toContain('Unknown argument priority. It takes title, message and instance.');
+  });
+
+  it('shows a notification and clears it', async () => {
     const { notificationId } = await call<{ notificationId: string }>('firefox_notifications_create', {
       title: 'Tabs organised',
       message: 'Grouped 12 tabs into 3 groups.',
-      priority: 1,
     });
     expect(notificationId).toEqual(expect.any(String));
     expect(await call('firefox_notifications_clear', { notificationId })).toEqual({ cleared: expect.any(Boolean) });

@@ -32,6 +32,8 @@ func (jsonCodec) Encode(message ServerMessage) (Frame, error) {
 	return Frame{Data: data}, err
 }
 
+func (jsonCodec) Forget(string) {}
+
 type tagged struct {
 	Type string `json:"type"`
 }

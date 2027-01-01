@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import {
   CHROME_WEB_STORE_URL,
@@ -11,6 +11,7 @@ import {
   type Browser,
   type ServerToExtension,
 } from '@anybrowser/protocol';
+import { withLifecycle } from '../../protocol/src/testLifecycle.ts';
 import { ExtensionBridge } from './bridge.ts';
 
 const EXT_ORIGIN = 'chrome-extension://abcdefghijklmnopabcdefghijklmnop';
@@ -40,6 +41,7 @@ function connect(port: number, origin: string, protocols: string[] = []): Promis
 }
 
 interface ExtensionOptions {
+  extensionVersion?: string;
   origin?: string;
   browser?: string;
   instanceId?: string;
@@ -50,7 +52,7 @@ interface ExtensionOptions {
 async function connectExtension(
   port: number,
   handler: (method: string, params: unknown) => unknown,
-  { origin = EXT_ORIGIN, browser, instanceId, label, name }: ExtensionOptions = {},
+  { origin = EXT_ORIGIN, extensionVersion = '0.1.0', browser, instanceId, label, name }: ExtensionOptions = {},
 ) {
   const ws = await connect(port, origin);
   ws.on('message', (raw) => {
@@ -62,7 +64,7 @@ async function connectExtension(
       ws.send(JSON.stringify({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
     }
   });
-  ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.1.0', userAgent: 'test', browser, instanceId, label, name }));
+  ws.send(JSON.stringify({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion, userAgent: 'test', browser, instanceId, label, name }));
   const expected = browser ?? 'chrome';
   await expect
     .poll(() => connectedTo(bridge!).some((hello) => hello.browser === expected && hello.instanceId === instanceId))
@@ -78,7 +80,7 @@ function connectedTo(b: ExtensionBridge) {
 const browsersOf = (b: ExtensionBridge) => connectedTo(b).map((hello) => hello.browser);
 const instancesOf = (b: ExtensionBridge) => connectedTo(b).map((hello) => hello.instanceId);
 
-async function connectTypedExtension(port: number, handler: (method: string, params: unknown) => unknown, browser: Browser = 'chrome') {
+async function connectTypedExtension(port: number, handler: (method: string, params: unknown) => unknown, browser: Browser = 'chrome', extensionVersion = '0.8.0') {
   const ws = await connect(port, browser === 'safari' ? SAFARI_ORIGIN : EXT_ORIGIN, EXTENSION_SUBPROTOCOLS);
   const codec = extensionCodec(ws.protocol, servicesFor(browser));
   const received: ServerToExtension[] = [];
@@ -86,7 +88,7 @@ async function connectTypedExtension(port: number, handler: (method: string, par
   ws.on('message', (raw: Buffer, isBinary) => {
     if (!isBinary) textFrames++;
     const msg = codec.decode(isBinary ? raw : raw.toString());
-    if (!msg) return;
+    if (!msg || msg.type === 'unreadable') return;
     received.push(msg);
     if (msg.type !== 'request') return;
     try {
@@ -95,7 +97,7 @@ async function connectTypedExtension(port: number, handler: (method: string, par
       ws.send(codec.encode({ type: 'response', id: msg.id, ok: false, error: (e as Error).message }));
     }
   });
-  ws.send(codec.encode({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion: '0.8.0', userAgent: 'test', browser, instanceId: browser }));
+  ws.send(codec.encode({ type: 'hello', protocolVersion: PROTOCOL_VERSION, extensionVersion, userAgent: 'test', browser, instanceId: browser }));
   await expect.poll(() => browsersOf(bridge!)).toContain(browser);
   return { ws, codec, received, textFrames: () => textFrames };
 }
@@ -404,6 +406,77 @@ describe('ExtensionBridge', () => {
     } finally {
       await second.stop();
     }
+  });
+
+  it.each([
+    ['ask.show', { message: 'Go?' }, 'does not have browser_ask_user. Ask the user to quit and reopen Chrome, which installs the waiting extension update. Ask in your own window meanwhile.'],
+    ['chat.send', { text: 'Hi' }, 'does not have browser_chat_send. Ask the user to quit and reopen Chrome, which installs the waiting extension update. Continue in your own window meanwhile.'],
+    ['instance.setName', { name: 'Work' }, 'They can also name the profile on the extension setup page.'],
+  ])('explains that the extension lacks %s and what to do instead', async (method, params, explained) => {
+    const port = await startBridge({ version: '0.5.0' });
+    await connectExtension(port, () => {
+      throw new Error(`Unknown method: ${method}`);
+    });
+    await expect(bridge!.request('chrome', method, params)).rejects.toThrow(explained);
+  });
+
+  describe('when arguments, tools or result fields differ between the releases', () => {
+    let restoreLifecycle: () => void;
+    beforeEach(() => {
+      restoreLifecycle = withLifecycle({
+        'anybrowser.browser.v1.TabsService/List discarded': { since: '1.2.0' },
+        'anybrowser.browser.v1.TabsService/List audible': { removedIn: '1.5.0' },
+        'anybrowser.browser.v1.TabsService/Close closed': { since: '1.2.0' },
+      });
+    });
+    afterEach(() => restoreLifecycle());
+
+    it('refuses an argument a JSON extension is too old for, through relays too, and sends the call without it', async () => {
+      const calls: unknown[] = [];
+      const port = await startBridge({ version: '1.3.0' });
+      await connectExtension(port, (_method, params) => calls.push(params), { extensionVersion: '1.1.0' });
+      const relay = new ExtensionBridge({ port, version: '1.3.0' });
+      try {
+        await relay.start();
+        await expect.poll(() => browsersOf(relay)).toEqual(['chrome']);
+        for (const agent of [bridge!, relay]) {
+          await expect(agent.request('chrome', 'tabs.list', { discarded: true, active: true })).rejects.toThrow(
+            'The Chrome extension is version 1.1.0, older than this server (1.3.0), and does not support discarded in chrome_tabs_list. Nothing was sent to the browser. Call chrome_tabs_list again without it. Ask the user to quit and reopen Chrome, which installs the waiting extension update.',
+          );
+          await agent.request('chrome', 'tabs.list', { active: true });
+        }
+        expect(calls).toEqual([{ active: true }, { active: true }]);
+      } finally {
+        await relay.stop();
+      }
+    });
+
+    it('refuses an argument a newer extension has dropped', async () => {
+      const port = await startBridge({ version: '1.3.0' });
+      await connectTypedExtension(port, () => [], 'chrome', '1.5.0');
+      await expect(bridge!.request('chrome', 'tabs.list', { audible: true })).rejects.toThrow(
+        'The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer supports audible in chrome_tabs_list. Nothing was sent to the browser. Call chrome_tabs_list again without it. Ask the user to restart this agent session, which starts the latest server, then list the tools again.',
+      );
+    });
+
+    it('tells an agent that a newer extension no longer has the tool', async () => {
+      const port = await startBridge({ version: '1.3.0' });
+      await connectExtension(port, (method) => {
+        throw new Error(`Unknown method: ${method}`);
+      }, { extensionVersion: '1.5.0' });
+      await expect(bridge!.request('chrome', 'tabs.discard', { tabIds: [1] })).rejects.toThrow(
+        'The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server, then list the tools again.',
+      );
+    });
+
+    it.each([
+      ['1.1.0', {}],
+      ['1.2.0', { closed: [1] }],
+    ])('leaves out a result field that extension %s cannot send, instead of showing it empty', async (version, result) => {
+      const port = await startBridge({ version: '1.3.0' });
+      await connectTypedExtension(port, () => ({ closed: [1] }), 'chrome', version);
+      await expect(bridge!.request('chrome', 'tabs.close', { tabIds: [1] })).resolves.toEqual(result);
+    });
   });
 
   it('relays requests from a second process through the host', async () => {

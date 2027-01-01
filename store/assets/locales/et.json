@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Avaldage uus versioon, kuni teete midagi muud",
+      "subline": "Teie agent täidab vormi saidil, kuhu olete sisse logitud, ja toob vahekaardi teie ette, kui vajab teie nõusolekut."
+    },
     "tabs": {
       "headline": "Laske AI-agendil oma vahelehed korraldada",
       "subline": "Vaadake rühmitamisplaani eelvaadet, rakendage see ühe sammuga ja võtke tagasi, kui meelt muudate."
     },
-    "pages": {
-      "headline": "Teie agent töötab päris veebilehtedel",
-      "subline": "See loeb lehte, täidab vorme ja klõpsab nuppe brauseris, mida juba kasutate."
-    },
-    "profiles": {
-      "headline": "Pange brauseriprofiilidele nimed",
-      "subline": "Küsige brauserit Töö ja agent valib õige Chrome'i profiili."
-    },
-    "setup": {
-      "headline": "Ühendage agent, mida juba kasutate",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop või mis tahes MCP-klient. Kõik töötab teie arvutis."
+    "agents": {
+      "headline": "Pange mitu agenti korraga tööle",
+      "subline": "Andke igaühele oma ülesanne. Kõik töötavad samal ajal brauseris, mida juba kasutate."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Lihtne argipäevapasta", "Ahjuköögiviljad plaadil"]
     }
   },
-  "booking": {
-    "prompt": "Broneeri täna õhtuks restoranis Casa Azul laud 4 inimesele nimele Ada Lovelace.",
-    "reply": "Valmis. Casa Azul kinnitas laua 4 inimesele nimele Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Laua broneerimine",
-    "name": "Nimi",
-    "guests": "Inimesi",
-    "when": "Aeg",
-    "tonight": "Täna kell 19.30",
-    "submit": "Broneeri laud",
-    "confirmation": "Laud {guests} inimesele on broneeritud nimele {name}. Kohtumiseni õhtul!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "See Chrome'i profiil on tööks. Pane selle nimeks Töö.",
-    "reply": "Valmis. Kui küsite brauserit Töö, kasutan seda profiili.",
-    "name": "Töö"
+  "release": {
+    "prompt": "Avalda Pocket Gardeni versioon 2.0. Küsi minult enne avaldamist.",
+    "reply": "Valmis. Pocket Garden 2.0 on avaldatud.",
+    "whatsNew": "Mis on uut",
+    "notes": "Kastmise meeldetuletused",
+    "privacy": "Ei kogu isikuandmeid",
+    "publish": "Avalda",
+    "live": "Pocket Garden 2.0 on avaldatud"
   },
   "video": {
     "tagline": "Laske AI-agendil kasutada brauserit, mida te juba kasutate.",

@@ -75,8 +75,8 @@ describe('lifecycleProblems', () => {
     expect(problems({ field: { since: '1.1.0' }, value: { since: '1.1.0' }, method: { since: '1.0.1' } })).toEqual([]);
   });
 
-  it('accepts a deprecation that leaves a minor release before removal', () => {
-    const marks = { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.2.0' };
+  it('accepts a deprecation that lasts for every supported release', () => {
+    const marks = { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.4.0' };
     expect(problems({ method: marks, field: marks, value: marks })).toEqual([]);
     expect(problems({ field: { ...marks, removedIn: '2.0.0' } })).toEqual([]);
   });
@@ -100,8 +100,8 @@ describe('lifecycleProblems', () => {
 
   it('refuses a removal without enough notice', () => {
     expect(problems({ field: { removedIn: '1.2.0' } })).toEqual(['test.v1.Item.color has removed_in but no deprecated_since']);
-    expect(problems({ field: { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.1.9' } })).toEqual([
-      'test.v1.Item.color must stay deprecated for at least one minor release',
+    expect(problems({ field: { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.3.9' } })).toEqual([
+      'test.v1.Item.color must stay deprecated for at least 3 minor releases',
     ]);
   });
 
@@ -112,6 +112,6 @@ describe('lifecycleProblems', () => {
   });
 
   it('points out what is overdue for removal', () => {
-    expect(problems({ field: { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.2.0' } }, '1.2.0')).toEqual(['test.v1.Item.color was due to be removed in 1.2.0']);
+    expect(problems({ field: { deprecated: true, deprecatedSince: '1.1.0', removedIn: '1.4.0' } }, '1.4.0')).toEqual(['test.v1.Item.color was due to be removed in 1.4.0']);
   });
 });

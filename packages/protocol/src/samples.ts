@@ -146,12 +146,12 @@ export const samples: Samples = {
   'page.callTool': { params: { tabId: 1, name: 'add', input: { item: { id: 1, tags: ['a'] } }, frameId: 'F', timeoutMs: 1 }, results: [{ output: null }, { output: { ok: true } }] },
   'cdp.send': { params: { tabId: 1, method: 'Page.navigate', params: { url: 'x', nested: { a: [1] } } }, results: [{}, { frameId: 'F', count: 1.5 }] },
   'cdp.detach': { params: { tabId: 1 }, results: [{ detached: true }] },
-  'chat.send': { params: { text: 'Hi', after: 0, conversation: 'c1', agentSession: { id: 's1', name: 'Main' } }, results: [{ seq: 1, conversation: 'c1' }] },
+  'chat.send': { params: { text: 'Hi', buttons: [{ label: 'Submit', primary: true }, { label: 'Not yet' }], after: 0, conversation: 'c1', agentSession: { id: 's1', name: 'Main' } }, results: [{ seq: 1, conversation: 'c1' }] },
   'chat.receive': {
     params: { waitMs: 0, after: 3, conversation: 'c1', agentSession: { id: 's1' } },
     results: [
       { messages: [], ended: false },
-      { messages: [{ seq: 2, text: 'Hello', sentAt: 1789000000000, tab: { title: 'Docs', url: 'https://example.com/' } }], ended: true, conversation: 'c1' },
+      { messages: [{ seq: 2, text: 'Hello', sentAt: 1789000000000, tab: { title: 'Docs', url: 'https://example.com/' }, clickedButtonIn: 'Submit?' }], ended: true, conversation: 'c1' },
     ],
   },
   'chat.peek': { params: { after: 0, conversation: 'c1', agentSession: { id: 's1' } }, results: [{ unread: 0, ended: false }, { unread: 2, ended: false, conversation: 'c1' }] },
@@ -193,7 +193,7 @@ export const firefoxDownload = {
   totalBytes: -1,
   fileSize: 209,
   exists: true,
-  byExtensionId: 'anybrowser@lanxiao.dev',
+  byExtensionId: 'anybrowser@anyuse.dev',
   byExtensionName: 'anybrowser',
 };
 

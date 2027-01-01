@@ -5,6 +5,7 @@ import {
   SET_INSTANCE_NAME_METHOD,
   setInstanceNameParams,
   toolDefinitions,
+  unknownArgumentsMessage,
   type Browser,
   type GroupColor,
   type Method,
@@ -32,6 +33,7 @@ import { callPageTool, listPageTools } from './pageTools.ts';
 import { applyPlan, undoLastPlan } from './plan.ts';
 import { serializeDevice, serializeGroup, serializeSession, serializeTab, serializeWindow, serializeWindowWithTabs } from './serialize.ts';
 import { waitForTab } from './tabWait.ts';
+import { updateWindow } from './windowUpdate.ts';
 
 export type Handlers = { [M in Method]: (params: ParamsOf<M>) => Promise<unknown> };
 type NonEmpty = [number, ...number[]];
@@ -63,7 +65,7 @@ export const handlers: Handlers = {
     return serializeWindowWithTabs(win!);
   },
 
-  'windows.update': async ({ windowId, ...update }) => serializeWindow(await chrome.windows.update(windowId, definedOnly(update))),
+  'windows.update': async (p) => serializeWindow(await updateWindow(p)),
 
   'windows.remove': async ({ windowId }) => {
     await chrome.windows.remove(windowId);
@@ -230,7 +232,8 @@ export async function dispatch(method: string, params: unknown, browser: Browser
   if (!browserSupports(browser, m)) {
     throw new Error(`${browserLabels[browser]} has no ${browserToolName(browser, m)}: the extension cannot do this in ${browserLabels[browser]}.`);
   }
-  const parsed = toolDefinitions[m].params.safeParse(params ?? {});
+  const parsed = toolDefinitions[m].params.strict().safeParse(params ?? {});
+  if (parsed.error?.issues.some(({ code }) => code === 'unrecognized_keys')) throw new Error(unknownArgumentsMessage(method));
   if (!parsed.success) throw new Error(`Invalid params for ${method}: ${parsed.error.message}`);
   return (handlersFor(browser)[m] as (p: unknown) => Promise<unknown>)(parsed.data);
 }
