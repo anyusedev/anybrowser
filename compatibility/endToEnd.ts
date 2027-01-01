@@ -13,7 +13,23 @@ interface Released {
   name: string;
   version: string;
   env: Record<string, string>;
+  tests?: string[];
 }
+
+const GO_SERVER_ENTRY = 'server/dist/anybrowser';
+
+const withGoServer = (side: Side, released: Released[]): Released[] =>
+  released.flatMap((release) => [
+    release,
+    side === 'extension'
+      ? { ...release, name: `${release.name} in Go`, env: { ...release.env, E2E_SERVER_ENTRY: GO_SERVER_ENTRY } }
+      : {
+          ...release,
+          name: `released server ${release.version} beside this server in Go`,
+          env: { ...release.env, E2E_BUILT_SERVER_ENTRY: GO_SERVER_ENTRY },
+          tests: ['e2e/compatibility/servers.test.ts'],
+        },
+  ]);
 
 async function released(side: Side, into: string, only?: string): Promise<Released[]> {
   const isChosen = (version: string) => only === undefined || version === only;
@@ -35,10 +51,10 @@ async function released(side: Side, into: string, only?: string): Promise<Releas
   );
 }
 
-function passes({ name, version, env }: Released, extraArgs: string[]): boolean {
+function passes({ name, version, env, tests = [] }: Released, extraArgs: string[]): boolean {
   const hasFirefox = !isNewerVersion(FIRST_WITH_FIREFOX, version);
   console.log(`\nTesting the ${name}${hasFirefox ? '' : `, without Firefox, which ${FIRST_WITH_FIREFOX} added`}`);
-  const args = ['vitest', 'run', '--config', 'vitest.compatibility.config.ts', ...(hasFirefox ? [] : ['--exclude', 'e2e/firefox/**']), ...extraArgs];
+  const args = ['vitest', 'run', '--config', 'vitest.compatibility.config.ts', ...(hasFirefox ? [] : ['--exclude', 'e2e/firefox/**']), ...tests, ...extraArgs];
   return spawnSync('npx', args, { cwd: ROOT, stdio: 'inherit', env: { ...process.env, ...env } }).status === 0;
 }
 
@@ -50,7 +66,7 @@ const downloads = mkdtempSync(join(tmpdir(), 'anybrowser-released-'));
 const failed: string[] = [];
 try {
   for (const side of chosen.length ? chosen : sides) {
-    const releases = await released(side, downloads, only);
+    const releases = withGoServer(side, await released(side, downloads, only));
     if (!releases.length) throw new Error(`Found no supported release of the ${side}${only ? ` with version ${only}` : ''} to test against.`);
     for (const release of releases) if (!passes(release, args)) failed.push(release.name);
   }

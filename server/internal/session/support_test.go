@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net"
 	"reflect"
 	"strings"
 	"sync"
@@ -59,10 +60,11 @@ func (b *fakeBridge) Status() bridge.Status {
 
 func (b *fakeBridge) Ready(context.Context, string) error { return nil }
 
-func (b *fakeBridge) Request(_ context.Context, call bridge.Call) (json.RawMessage, error) {
+func (b *fakeBridge) Request(ctx context.Context, call bridge.Call) (json.RawMessage, error) {
 	b.mu.Lock()
 	b.calls = append(b.calls, call)
 	b.mu.Unlock()
+	bridge.PassTurn(ctx)
 	var params object
 	if err := json.Unmarshal(call.Params, &params); err != nil {
 		return nil, err
@@ -140,10 +142,10 @@ type agent struct {
 
 func join(t *testing.T, server *Server, identity Identity, client *mcp.Client) *agent {
 	t.Helper()
-	clientSide, serverSide := mcp.NewInMemoryTransports()
+	clientSide, serverSide := net.Pipe()
 	served := make(chan error, 1)
 	go func() { served <- server.Serve(context.WithoutCancel(t.Context()), serverSide, identity) }()
-	connection, err := client.Connect(t.Context(), clientSide, nil)
+	connection, err := client.Connect(t.Context(), &mcp.IOTransport{Reader: clientSide, Writer: clientSide}, nil)
 	if err != nil {
 		t.Fatal(err)
 	}

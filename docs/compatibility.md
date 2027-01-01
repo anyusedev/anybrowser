@@ -54,7 +54,7 @@ The jobs are part of `.github/workflows/presubmit.yml`. Each release is tested i
 
 Both publish workflows run the same checks, with the releases one after another. All of them share their steps through `.github/actions/compatibility`.
 
-`npm run test:compatibility` runs both end-to-end directions. Add a version after `extension` or `server` to test only that release, and a test file's path to run only that file. The commands need the [GitHub CLI](https://cli.github.com), signed in, to list the releases.
+`npm run test:compatibility` runs both end-to-end directions. It also runs the released extension with the [Go server](go-server.md), and `servers.test.ts` with the released server and the Go server sharing a browser, so it needs Go. Add a version after `extension` or `server` to test only that release, and a test file's path to run only that file. The commands need the [GitHub CLI](https://cli.github.com), signed in, to list the releases.
 
 The released extension is the zip attached to the GitHub release, which is what the Chrome Web Store gets. The only change is the port: the harness replaces 17373 in `background.js` with the test's own port. The released server is the npm package. It runs without its launcher, so it does not update itself during a test.
 

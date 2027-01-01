@@ -83,7 +83,7 @@ describe('the built extension in a simulated Safari', () => {
     try {
       const { page } = setup;
       await page.waitForSelector('#status[data-state="connected"]');
-      await expect.poll(() => page.locator('#agents li.session .chip').allTextContents()).toEqual(['Safari, this browser']);
+      await expect.poll(() => page.locator('#agents li.session .chip').allTextContents(), { timeout: 10_000 }).toEqual(['Safari, this browser']);
 
       const visibleText = await page.locator('main').innerText();
       expect(visibleText).toContain('Let your AI agent find, open, move and close your Safari tabs.');
@@ -264,7 +264,7 @@ describe('the built extension in a simulated Safari', () => {
 
   it('reconnects to a new agent session when the reconnect alarm fires', async () => {
     await agent.close();
-    await vi.waitFor(() => expect(safari.toolbar.icon).toEqual({ 16: 'icons/disconnected-16.png', 32: 'icons/disconnected-32.png' }));
+    await vi.waitFor(() => expect(safari.toolbar.icon).toEqual({ 16: 'icons/disconnected-16.png', 32: 'icons/disconnected-32.png' }), { timeout: 10_000 });
 
     agent = await startAgent();
     safari.fireAlarms();

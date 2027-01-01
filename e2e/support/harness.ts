@@ -16,9 +16,11 @@ const EXTENSION_ROOT = join(ROOT, 'packages/extension');
 const BUILT_EXTENSION_DIST = join(EXTENSION_ROOT, 'dist');
 const RELEASED_EXTENSION_DIST = process.env.E2E_EXTENSION_DIST;
 export const EXTENSION_DIST = resolve(ROOT, RELEASED_EXTENSION_DIST ?? BUILT_EXTENSION_DIST);
-export const BUILT_SERVER_ENTRY = join(ROOT, 'packages/server/dist/index.js');
+export const BUILT_SERVER_ENTRY = resolve(ROOT, process.env.E2E_BUILT_SERVER_ENTRY ?? 'packages/server/dist/index.js');
 export const SERVER_ENTRY = resolve(ROOT, process.env.E2E_SERVER_ENTRY ?? BUILT_SERVER_ENTRY);
 export const SERVER_RUNS_LAUNCHER = process.env.E2E_SERVER_ENTRY === undefined;
+const isScript = (entry: string) => entry.endsWith('.js');
+export const SESSIONS_SHARE_A_SERVER = !isScript(SERVER_ENTRY);
 const FIXTURES = join(import.meta.dirname, 'fixtures');
 const CONNECT_TIMEOUT_MS = 30_000;
 export const LOCAL_ONLY = '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1';
@@ -234,17 +236,37 @@ export interface ServerProcess {
 
 export const withoutInstanceLine = (content: ToolContent[]) => content.filter(({ text }) => !text?.startsWith('Browser instance: '));
 
-export const serverUnderTest: ServerProcess = {
-  entry: SERVER_ENTRY,
-  ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
+const SHARED_SERVER_DIR_ENV = 'E2E_SHARED_SERVER_DIR';
+
+export const createSharedServerDir = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-server-'));
+  process.env[SHARED_SERVER_DIR_ENV] = dir;
+  return dir;
 };
+
+const sharedServerEnv = (dir = process.env[SHARED_SERVER_DIR_ENV] ?? createSharedServerDir()) => ({
+  AGENT_BROWSER_BRIDGE_DIR: dir,
+  AGENT_BROWSER_BRIDGE_IDLE_SECONDS: '1',
+});
+
+export async function sharedServerPid(): Promise<number> {
+  const { port } = await testBridge();
+  const log = readFileSync(join(process.env[SHARED_SERVER_DIR_ENV]!, `server-${port}.log`), 'utf-8');
+  const pid = log.match(/ is running in process \d+/g)?.at(-1)?.split(' ').at(-1);
+  if (!pid) throw new Error('The shared server has not started');
+  return Number(pid);
+}
+
+export const withoutLauncher = (entry: string, dir?: string): ServerProcess => ({ entry, env: isScript(entry) ? { AGENT_BROWSER_BRIDGE_WORKER: '1' } : sharedServerEnv(dir) });
+
+export const builtServer = withoutLauncher(BUILT_SERVER_ENTRY);
+export const serverUnderTest: ServerProcess = SERVER_RUNS_LAUNCHER ? { entry: SERVER_ENTRY } : withoutLauncher(SERVER_ENTRY);
 
 export async function startAgent(name = 'e2e', version = '0.0.0', server = serverUnderTest): Promise<Agent> {
   const { port } = await testBridge();
   const client = new Client({ name, version });
   const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [server.entry],
+    ...(isScript(server.entry) ? { command: process.execPath, args: [server.entry] } : { command: server.entry, args: [] }),
     env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
     cwd: server.cwd,
     stderr: 'ignore',
