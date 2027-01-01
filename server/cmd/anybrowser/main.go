@@ -22,18 +22,25 @@ import (
 	"github.com/anyusedev/anybrowser/server/internal/schema"
 	"github.com/anyusedev/anybrowser/server/internal/session"
 	"github.com/anyusedev/anybrowser/server/internal/shared"
+	"github.com/anyusedev/anybrowser/server/internal/versions"
 )
 
 const (
-	serveCommand  = "serve"
-	resumeCommand = "resume"
-	portVariable  = "AGENT_BROWSER_BRIDGE_PORT"
-	dirVariable   = "AGENT_BROWSER_BRIDGE_DIR"
-	idleVariable  = "AGENT_BROWSER_BRIDGE_IDLE_SECONDS"
-	idVariable    = "AGENT_BROWSER_BRIDGE_EXTENSION_ID"
+	serveCommand   = "serve"
+	resumeCommand  = "resume"
+	updateCommand  = "update"
+	versionCommand = "version"
+	portVariable   = "AGENT_BROWSER_BRIDGE_PORT"
+	dirVariable    = "AGENT_BROWSER_BRIDGE_DIR"
+	idleVariable   = "AGENT_BROWSER_BRIDGE_IDLE_SECONDS"
+	idVariable     = "AGENT_BROWSER_BRIDGE_EXTENSION_ID"
 )
 
-var release string
+var (
+	release     string
+	firstCheck  time.Duration
+	stableAfter time.Duration
+)
 
 type settings struct {
 	endpoint    link.Endpoint
@@ -74,17 +81,62 @@ func readSettings() (settings, error) {
 	}, errors.Join(portErr, idleErr, homeErr)
 }
 
+func (s settings) store() versions.Store {
+	return versions.Store{Dir: filepath.Join(s.endpoint.Dir, "versions"), StableAfter: stableAfter}
+}
+
+func (s settings) startServer(executable string, resume bool) (<-chan error, error) {
+	command := []string{executable, serveCommand}
+	if resume {
+		command = append(command, resumeCommand)
+	}
+	return background.Start(s.endpoint.Log(), command...)
+}
+
+func (s settings) update(ctx context.Context) error {
+	registry := versions.Registry{URL: versions.RegistryURL(), Package: schema.Load().ServerPackage}
+	store := s.store()
+	newer, err := registry.Update(ctx, store, s.version)
+	if err != nil || newer == "" {
+		return err
+	}
+	if answer, err := background.Output(store.Path(newer), versionCommand); err != nil || string(answer) != newer {
+		store.Reject(newer)
+		return fmt.Errorf("version %s does not run here: it answered %q (%v)", newer, answer, err)
+	}
+	fmt.Print(newer)
+	return nil
+}
+
+func (s settings) switchToNewer(context.Context) error {
+	executable, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	newer, err := background.Output(executable, updateCommand)
+	if err != nil || len(newer) == 0 {
+		return err
+	}
+	log("Updating to " + string(newer))
+	_, err = s.startServer(s.store().Path(string(newer)), true)
+	return err
+}
+
 func (s settings) server(resume bool) *shared.Server {
 	return shared.New(shared.Options{
-		Endpoint: s.endpoint, Version: s.version, Home: s.home, ExtensionID: s.extensionID, Resume: resume, Idle: s.idle, Log: log,
+		Endpoint: s.endpoint, Version: s.version, Home: s.home, ExtensionID: s.extensionID, Resume: resume, Idle: s.idle, Log: log, FirstCheck: firstCheck, Update: s.switchToNewer,
 	})
 }
 
 func serve(ctx context.Context, current settings, resume bool) error {
+	stopped := current.store().Running(current.version)
 	err := current.server(resume).Run(ctx)
 	if errors.Is(err, shared.ErrAlreadyRunning) {
 		log(err.Error())
-		return nil
+		err = nil
+	}
+	if err == nil {
+		stopped()
 	}
 	return err
 }
@@ -111,11 +163,8 @@ func connect(ctx context.Context, current settings) error {
 			if err := current.endpoint.Prepare(); err != nil {
 				return nil, err
 			}
-			command := []string{executable, serveCommand}
-			if resume {
-				command = append(command, resumeCommand)
-			}
-			return background.Start(current.endpoint.Log(), command...)
+			store := current.store()
+			return current.startServer(store.NewestFrom(current.version, store.Keep(current.version, executable)), resume)
 		},
 		Fallback: func(ctx context.Context) *link.Conn {
 			near, far := net.Pipe()
@@ -138,6 +187,11 @@ func run(arguments []string) error {
 		return connect(ctx, current)
 	case arguments[0] == serveCommand:
 		return serve(ctx, current, slices.Contains(arguments, resumeCommand))
+	case arguments[0] == updateCommand:
+		return current.update(ctx)
+	case arguments[0] == versionCommand:
+		fmt.Print(current.version)
+		return nil
 	}
 	return fmt.Errorf("unknown command: %s", arguments[0])
 }
