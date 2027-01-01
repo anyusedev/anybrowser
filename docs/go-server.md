@@ -78,6 +78,8 @@ The Go server tells agents [the same](compatibility.md#what-agents-are-told) as 
 
 Each session keeps its own browser instance, its own browser chats and its own project folder. A session that switches to the "Work" profile does not move the others there. The project is the one the connector reports, until the agent lists its own workspace folders.
 
+An agent can send several tool calls at once. They run side by side, but each one starts only after the one before it has been sent to the browser, has to wait for the browser, or has ended. So the browser gets them in the agent's order, as from the Node.js server. `internal/session/turns.go` does this by not reading the next message until then. The server that holds port 17373 does the same for sessions that join it.
+
 It differs from the Node.js server in these ways:
 
 - Invalid arguments get the same kind of error result, but the details are worded by the JSON Schema library instead of Zod. The message about an argument the tool does not take is the same.

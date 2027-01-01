@@ -9,8 +9,6 @@ import (
 	"sync"
 	"time"
 
-	"github.com/modelcontextprotocol/go-sdk/mcp"
-
 	"github.com/anyusedev/anybrowser/server/internal/bridge"
 	"github.com/anyusedev/anybrowser/server/internal/link"
 	"github.com/anyusedev/anybrowser/server/internal/session"
@@ -92,7 +90,7 @@ func (s *Server) Attach(ctx context.Context, conn *link.Conn, greeting link.Gree
 	s.track(conn, true)
 	defer s.track(conn, false)
 	identity := session.Identity{SessionID: greeting.SessionID, StartedAt: time.UnixMilli(int64(greeting.StartedAt)), Project: greeting.Project}
-	if err := s.sessions.Serve(ctx, &mcp.IOTransport{Reader: conn, Writer: conn}, identity); err != nil && ctx.Err() == nil && !errors.Is(err, net.ErrClosed) {
+	if err := s.sessions.Serve(ctx, conn, identity); err != nil && ctx.Err() == nil && !errors.Is(err, net.ErrClosed) {
 		s.logf("A session ended: %v", err)
 	}
 	_ = conn.Close()
