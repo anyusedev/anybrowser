@@ -246,7 +246,7 @@ func TestNodeServerProvesItselfToThisOne(t *testing.T) {
 	}
 }
 
-func TestThisServerProvesItselfToNodeJS(t *testing.T) {
+func TestNodeServerAcceptsProofOfThisOne(t *testing.T) {
 	free := startBridge(t, nil)
 	port := free.Status().Port
 	free.Stop()
