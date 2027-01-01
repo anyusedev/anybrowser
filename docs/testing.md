@@ -14,6 +14,7 @@ There are four layers. Presubmit runs all of them on every pull request.
 Tests live next to the code as `*.test.ts` and run with Vitest in a Node environment.
 
 - `packages/protocol/src/api.test.ts` checks the typed extension API against the tools: every tool has a method with the same parameters, and a sample of each method's parameters and results survives encoding unchanged. It also checks the `since`, `deprecated_since` and `removed_in` marks. `codec.test.ts` covers the protobuf and JSON connections. [protocol.md](protocol.md) describes both.
+- `packages/server/src/manifest.test.ts` checks that the browser tools exported to the [Go server](go-server.md) are the ones this server offers.
 - `packages/server/src/mcp.test.ts` connects a real MCP client to `createMcpServer` over an in-memory transport with a fake bridge. It checks the tool list against the protocol, the published schemas and annotations, the text, JSON and image result formats, and error results.
 - `packages/server/src/bridge.test.ts` runs hosts and relays on real local WebSockets. Besides routing, it covers extensions on the typed and the JSON protocol, and handing the bridge over to a newer server version, including requests in flight and other relays.
 - `packages/server/src/launcher.test.ts` drives the self-updating launcher with in-memory fake workers. It covers passing messages through, replaying the handshake to a new version, draining the old worker, routing cancellations, failed upgrades and update check timing. `docs/updates.md` describes the design.
@@ -21,6 +22,10 @@ Tests live next to the code as `*.test.ts` and run with Vitest in a Node environ
 - `packages/extension/src/background/update.test.ts` checks that a pending extension update reloads the service worker once requests have finished, or after a minute at most, and that nothing happens in a browser without update events, such as Safari.
 - `packages/extension/src/background/audit.test.ts` checks what the activity log records and leaves out, such as typed text and private windows, and that a failing log never stops a call. `ownPages.test.ts` covers refusing page tools on the extension's own pages.
 - `packages/extension/src/test/` holds in-memory fakes of `chrome.tabs`, `chrome.tabGroups`, `chrome.storage.session` and `chrome.debugger` for the plan and page logic.
+
+### Go server
+
+`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` or `npm run generate` first, because they read generated files. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
 
 ## Coverage
 

@@ -54,12 +54,12 @@ export const apiServicesNewestFirst: readonly DescService[] = [
   FirefoxNotificationsService,
 ];
 
-const methodAliases: Record<string, string> = {
+export const methodAliases: Record<string, string> = {
   'debugger.sendCommand': 'cdp.send',
   'debugger.detach': 'cdp.detach',
 };
 
-const bareResults: Record<string, string> = {
+export const bareResults: Record<string, string> = {
   'windows.list': 'windows',
   'windows.create': 'window',
   'windows.update': 'window',
@@ -91,7 +91,7 @@ const bareResults: Record<string, string> = {
   'cdp.send': 'result',
 };
 
-const inlinedResults: Record<string, string> = {
+export const inlinedResults: Record<string, string> = {
   'tabs.create': 'tab',
   'tabs.navigate': 'tab',
   'tabs.waitFor': 'tab',

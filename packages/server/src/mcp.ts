@@ -1,7 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js';
 import type { ServerNotification, ServerRequest } from '@modelcontextprotocol/sdk/types.js';
-import { z } from 'zod';
 import {
   ASK_USER_TOOL,
   browserApis,
@@ -13,14 +12,15 @@ import {
   CHAT_RECEIVE_TOOL,
   CHAT_SEND_TOOL,
   IDENTIFY_INSTANCES_TOOL,
+  instanceParam,
   NAME_INSTANCE_TOOL,
   NAME_INSTANCES_PROMPT,
   SERVER_NAME,
   STATUS_TOOL,
-  toolDefinitions,
+  toolAnnotations,
+  toolOutput,
   type HelloMessage,
   type ImageResult,
-  type Method,
 } from '@anybrowser/protocol';
 import { BrowserAsk, registerAskTool } from './ask.ts';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
@@ -36,15 +36,6 @@ const image = (value: unknown) => {
   return { content: [{ type: 'image' as const, data, mimeType }] };
 };
 const formatters = { json, text, image };
-
-const instanceParam = z
-  .string()
-  .optional()
-  .describe(
-    `Which browser instance to use: its instanceId from ${STATUS_TOOL}, or the name the user gave it, such as "Work". Needed when several instances of this browser are connected, such as two profiles or Chrome and Edge. Once given, later calls without it stay on the same instance.`,
-  );
-
-const opensPages = new Set<Method>(['tabs.create', 'tabs.navigate', 'tabs.duplicate', 'windows.create', 'sessions.restore', 'downloads.download', 'search.query']);
 
 const answeredBy = (hello: HelloMessage) => {
   const notice = updateNotice(hello);
@@ -121,21 +112,16 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
 
   for (const browser of browsers) {
     for (const method of browserApis[browser]) {
-      const def = toolDefinitions[method];
       const tool = browserTool(browser, method);
       server.registerTool(
         browserToolName(browser, method),
         {
           description: `${browserLabels[browser]}: ${tool.description}`,
           inputSchema: { ...tool.params, instance: instanceParam },
-          annotations: {
-            readOnlyHint: def.readOnly,
-            destructiveHint: 'destructive' in def ? def.destructive : false,
-            openWorldHint: method.startsWith('page.') || method.startsWith('cdp.') || opensPages.has(method),
-          },
+          annotations: toolAnnotations(method),
         },
         async ({ instance, ...params }: { instance?: string }, extra: ToolExtra) => {
-          const format = formatters['output' in def ? def.output : 'json'];
+          const format = formatters[toolOutput(method)];
           try {
             await bridge.ready(browser);
             const selected = selector.select(browser, instance);

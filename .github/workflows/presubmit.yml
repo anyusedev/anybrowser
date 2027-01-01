@@ -31,6 +31,33 @@ jobs:
       - run: node packages/extension/scripts/build-firefox.mjs
       - run: npm run build:site
 
+  go-server:
+    name: Go server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - run: npm ci
+      - run: test -z "$(gofmt -l .)"
+        working-directory: server
+      - run: go vet ./...
+        working-directory: server
+      - run: go test -race ./...
+        working-directory: server
+      - run: GOOS=darwin GOARCH=arm64 go build ./... && GOOS=windows GOARCH=amd64 go build ./...
+        working-directory: server
+
   version:
     name: Version is unreleased
     runs-on: ubuntu-latest
