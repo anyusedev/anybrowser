@@ -19,7 +19,7 @@ const { values: options } = parseArgs({
     'extension-dir': { type: 'string', default: join(root, 'dist') },
     'project-location': { type: 'string', default: join(root, 'safari') },
     'app-name': { type: 'string', default: 'anybrowser' },
-    'bundle-identifier': { type: 'string', default: 'dev.agentbrowserbridge.app' },
+    'bundle-identifier': { type: 'string', default: 'dev.anyuse.anybrowser' },
   },
 });
 const buildNumber = options['build-number'];

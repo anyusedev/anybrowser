@@ -13,11 +13,27 @@ concurrency:
 
 jobs:
   compatibility:
-    name: Compatibility
+    name: Compatibility / ${{ matrix.name }}
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
-    uses: ./.github/workflows/compatibility.yml
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: With the released extension
+            check: extension
+          - name: With the released server
+            check: server
+          - name: API definitions
+            check: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: ${{ matrix.check }}
 
   publish:
     needs: compatibility

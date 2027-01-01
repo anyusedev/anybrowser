@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { startHarness, type Harness, type Tab, type TabGroup } from '../support/harness.ts';
+import { extensionIsBefore, startHarness, type Harness, type Tab, type TabGroup } from '../support/harness.ts';
+
+const REPORTS_UPDATED_WINDOW = !extensionIsBefore('0.8.0');
 
 let harness: Harness;
 
@@ -152,7 +154,7 @@ describe('tab management through the built server and extension', () => {
     expect(created.tabs).toHaveLength(2);
 
     const updated = await harness.agent.call<{ id: number; state: string }>('chrome_windows_update', { windowId: created.id, state: 'normal', drawAttention: true });
-    expect(updated).toMatchObject({ id: created.id, state: 'normal' });
+    expect(updated).toMatchObject({ id: created.id, state: 'normal', ...(REPORTS_UPDATED_WINDOW && { tabCount: 2 }) });
 
     const moved = await harness.agent.call<{ id: number; tabs: Tab[] }>('chrome_windows_create', { tabId: created.tabs[1]!.id });
     expect(moved.tabs.map((t) => t.id)).toEqual([created.tabs[1]!.id]);

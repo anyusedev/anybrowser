@@ -193,7 +193,7 @@ export const firefoxDownload = {
   totalBytes: -1,
   fileSize: 209,
   exists: true,
-  byExtensionId: 'anybrowser@lanxiao.dev',
+  byExtensionId: 'anybrowser@anyuse.dev',
   byExtensionName: 'anybrowser',
 };
 
