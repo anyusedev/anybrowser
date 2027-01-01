@@ -18,6 +18,65 @@ Connect your MCP-compatible agent to the browser you already use, with your exis
 - **In your language.** The extension's pages follow your browser's language, in every language the Chrome Web Store supports. See [docs/localisation.md](docs/localisation.md).
 - **Choose your agent.** Use Cursor, VS Code, Claude Code or another MCP client. The bridge runs locally. Your chosen agent can receive browser data and act in signed-in pages, so connect only agents you trust. Optional usage analytics can be disabled in extension settings; see the [privacy policy](PRIVACY.md).
 
+## What it can do in your browser
+
+Each tool name links to its definition. A full name starts with the browser, so `tabs_list` is `chrome_tabs_list` in Chrome. Names that start with `browser_` are already complete.
+
+### In Chrome
+
+| Your agent can | Tools |
+| --- | --- |
+| Find, open, switch, move, pin, mute, duplicate and close tabs | [`tabs_list`](#tabs_list), [`tabs_create`](#tabs_create), [`tabs_update`](#tabs_update), [`tabs_move`](#tabs_move), [`tabs_duplicate`](#tabs_duplicate), [`tabs_close`](#tabs_close) |
+| Load pages, and wait until you have done something in a tab, such as signing in | [`tabs_navigate`](#tabs_navigate), [`tabs_wait_for`](#tabs_wait_for) |
+| Open, focus, resize and close windows | [`windows_list`](#windows_list), [`windows_create`](#windows_create), [`windows_update`](#windows_update), [`windows_remove`](#windows_remove) |
+| Read a page and take screenshots | [`page_snapshot`](#page_snapshot), [`page_screenshot`](#page_screenshot), [`page_wait_for`](#page_wait_for) |
+| Click, type, press keys, scroll and hover in a page | [`page_click`](#page_click), [`page_type`](#page_type), [`page_press_key`](#page_press_key), [`page_scroll`](#page_scroll), [`page_hover`](#page_hover) |
+| Use the tools that a page offers to agents through WebMCP | [`page_list_tools`](#page_list_tools), [`page_call_tool`](#page_call_tool) |
+| Run JavaScript and DevTools commands in a page | [`page_evaluate`](#page_evaluate), [`cdp_send`](#cdp_send), [`cdp_detach`](#cdp_detach) |
+| Organise many tabs into groups in one step, with a preview and undo | [`plan_apply`](#plan_apply), [`plan_undo`](#plan_undo) |
+| Create, rename, colour, move and ungroup tab groups | [`tabs_group`](#tabs_group), [`tabs_ungroup`](#tabs_ungroup), [`tab_groups_list`](#tab_groups_list), [`tab_groups_update`](#tab_groups_update), [`tab_groups_move`](#tab_groups_move) |
+| Unload tabs to free memory | [`tabs_discard`](#tabs_discard) |
+| Search your history | [`history_search`](#history_search), [`history_get_visits`](#history_get_visits) |
+| Reopen closed tabs and windows | [`sessions_get_recently_closed`](#sessions_get_recently_closed), [`sessions_restore`](#sessions_restore) |
+| See the tabs open on your other signed-in devices | [`sessions_get_devices`](#sessions_get_devices) |
+| Find and organise bookmarks | [`bookmarks_search`](#bookmarks_search), [`bookmarks_get_recent`](#bookmarks_get_recent), [`bookmarks_get_children`](#bookmarks_get_children), [`bookmarks_get_sub_tree`](#bookmarks_get_sub_tree), [`bookmarks_create`](#bookmarks_create), [`bookmarks_update`](#bookmarks_update), [`bookmarks_move`](#bookmarks_move), [`bookmarks_remove`](#bookmarks_remove), [`bookmarks_remove_tree`](#bookmarks_remove_tree) |
+| Keep your Reading List | [`reading_list_query`](#reading_list_query), [`reading_list_add_entry`](#reading_list_add_entry), [`reading_list_update_entry`](#reading_list_update_entry), [`reading_list_remove_entry`](#reading_list_remove_entry) |
+| Find, start and show downloads | [`downloads_search`](#downloads_search), [`downloads_download`](#downloads_download), [`downloads_show`](#downloads_show), [`downloads_erase`](#downloads_erase) |
+| See your most visited sites and search with your default search engine | [`top_sites_get`](#top_sites_get), [`search_query`](#search_query) |
+| Show you a desktop notification | [`notifications_create`](#notifications_create), [`notifications_clear`](#notifications_clear) |
+| [Ask you to confirm something](docs/asking.md) in the page you are looking at | [`browser_ask_user`](#browser_ask_user) |
+| [Chat with you](docs/chat.md) in the side panel | [`browser_chat_send`](#browser_chat_send), [`browser_chat_receive`](#browser_chat_receive) |
+| Tell your [browsers and profiles](docs/profiles.md) apart by name | [`browser_status`](#browser_status), [`browser_identify_instances`](#browser_identify_instances), [`browser_name_instance`](#browser_name_instance) |
+
+### In Firefox
+
+| Your agent can | Tools |
+| --- | --- |
+| Find, open, switch, move, pin, mute, duplicate and close tabs | [`tabs_list`](#tabs_list), [`tabs_create`](#tabs_create), [`tabs_update`](#tabs_update), [`tabs_move`](#tabs_move), [`tabs_duplicate`](#tabs_duplicate), [`tabs_close`](#tabs_close) |
+| Load pages, and wait until you have done something in a tab, such as signing in | [`tabs_navigate`](#tabs_navigate), [`tabs_wait_for`](#tabs_wait_for) |
+| Open, focus, resize and close windows | [`windows_list`](#windows_list), [`windows_create`](#windows_create), [`windows_update`](#windows_update), [`windows_remove`](#windows_remove) |
+| Organise many tabs into groups in one step, with a preview and undo | [`plan_apply`](#plan_apply), [`plan_undo`](#plan_undo) |
+| Create, rename, colour, move and ungroup tab groups | [`tabs_group`](#tabs_group), [`tabs_ungroup`](#tabs_ungroup), [`tab_groups_list`](#tab_groups_list), [`tab_groups_update`](#tab_groups_update), [`tab_groups_move`](#tab_groups_move) |
+| Unload tabs to free memory | [`tabs_discard`](#tabs_discard) |
+| Search your history | [`history_search`](#history_search), [`history_get_visits`](#history_get_visits) |
+| Reopen closed tabs and windows | [`sessions_get_recently_closed`](#sessions_get_recently_closed), [`sessions_restore`](#sessions_restore) |
+| Find and organise bookmarks | [`bookmarks_search`](#bookmarks_search), [`bookmarks_get_recent`](#bookmarks_get_recent), [`bookmarks_get_children`](#bookmarks_get_children), [`bookmarks_get_sub_tree`](#bookmarks_get_sub_tree), [`bookmarks_create`](#bookmarks_create), [`bookmarks_update`](#bookmarks_update), [`bookmarks_move`](#bookmarks_move), [`bookmarks_remove`](#bookmarks_remove), [`bookmarks_remove_tree`](#bookmarks_remove_tree) |
+| Find, start and show downloads | [`downloads_search`](#downloads_search), [`downloads_download`](#downloads_download), [`downloads_show`](#downloads_show), [`downloads_erase`](#downloads_erase) |
+| See your most visited sites and search with your default search engine | [`top_sites_get`](#top_sites_get), [`search_query`](#search_query) |
+| Show you a desktop notification | [`notifications_create`](#notifications_create), [`notifications_clear`](#notifications_clear) |
+| [Ask you to confirm something](docs/asking.md) in the page you are looking at | [`browser_ask_user`](#browser_ask_user) |
+| Tell your [browsers and profiles](docs/profiles.md) apart by name | [`browser_status`](#browser_status), [`browser_identify_instances`](#browser_identify_instances), [`browser_name_instance`](#browser_name_instance) |
+
+### In Safari
+
+| Your agent can | Tools |
+| --- | --- |
+| Find, open, switch, move, pin, mute, duplicate and close tabs | [`tabs_list`](#tabs_list), [`tabs_create`](#tabs_create), [`tabs_update`](#tabs_update), [`tabs_move`](#tabs_move), [`tabs_duplicate`](#tabs_duplicate), [`tabs_close`](#tabs_close) |
+| Load pages, and wait until you have done something in a tab, such as signing in | [`tabs_navigate`](#tabs_navigate), [`tabs_wait_for`](#tabs_wait_for) |
+| Open, focus, resize and close windows | [`windows_list`](#windows_list), [`windows_create`](#windows_create), [`windows_update`](#windows_update), [`windows_remove`](#windows_remove) |
+| [Ask you to confirm something](docs/asking.md) in the page you are looking at | [`browser_ask_user`](#browser_ask_user) |
+| Tell your [browsers and profiles](docs/profiles.md) apart by name | [`browser_status`](#browser_status), [`browser_identify_instances`](#browser_identify_instances), [`browser_name_instance`](#browser_name_instance) |
+
 ## Install
 
 Node.js 20 or later is required for the MCP server.
@@ -89,96 +148,9 @@ npm run build:firefox -w anybrowser-extension
 
 In Firefox, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `packages/extension/dist-firefox/manifest.json`. Firefox removes a temporary add-on when it quits. Then connect your agent as above. [docs/firefox.md](docs/firefox.md) lists what works in Firefox and what does not.
 
-## Supported extension APIs
-
-These are the browser extension APIs that the tools use. A **No** means that the browser has no such API or that anybrowser does not use it there.
-
-| API | Used | Chrome | Firefox | Safari |
-| --- | --- | --- | --- | --- |
-| `windows` | `getAll`, `create`, `update`, `get`, `remove` | Yes | Yes | Yes |
-| `tabs` | `query`, `move`, `remove`, `update`, `duplicate`, `create`, `get`, `onUpdated`, `goBack`, `goForward`, `reload`, `onRemoved` | Yes | Yes | Yes |
-| `tabs` | `group`, `ungroup`, `discard` | Yes | Yes | No |
-| `tabGroups` | `query`, `update`, `get`, `move` | Yes | Yes | No |
-| `history` | `search`, `getVisits` | Yes | Yes | No |
-| `sessions` | `getRecentlyClosed`, `restore` | Yes | Yes | No |
-| `sessions` | `getDevices` | Yes | No | No |
-| `readingList` | `query`, `addEntry`, `updateEntry`, `removeEntry` | Yes | No | No |
-| `bookmarks` | `search`, `getRecent`, `getChildren`, `getSubTree`, `create`, `update`, `move`, `remove`, `removeTree` | Yes | Yes | No |
-| `downloads` | `search`, `download`, `show`, `erase` | Yes | Yes | No |
-| `topSites` | `get` | Yes | Yes | No |
-| `search` | `query` | Yes | Yes | No |
-| `notifications` | `create`, `clear` | Yes | Yes | No |
-| `debugger` | `attach`, `sendCommand`, `detach` | Yes | No | No |
-| `scripting` | `executeScript` | No | Yes | Yes |
-| `sidePanel` | `setPanelBehavior`, `open` | Yes | No | No |
-
-The extension also uses `storage`, `alarms`, `runtime` and `action` in every browser to stay connected, keep its settings and show its toolbar button. [docs/firefox.md](docs/firefox.md) lists where Firefox behaves differently from Chrome.
-
 ## MCP tools
 
-The server offers 118 tools: 59 for Chrome, 41 for Firefox, 12 for Safari and 6 that work across browsers. A browser's tools start with its name, so `tabs_list` below is `chrome_tabs_list`, `firefox_tabs_list` and `safari_tabs_list`.
-
-| Tool | Chrome | Firefox | Safari |
-| --- | --- | --- | --- |
-| [`windows_list`](#windows_list) | Yes | Yes | Yes |
-| [`windows_create`](#windows_create) | Yes | Yes | Yes |
-| [`windows_update`](#windows_update) | Yes | Yes | Yes |
-| [`windows_remove`](#windows_remove) | Yes | Yes | Yes |
-| [`tabs_list`](#tabs_list) | Yes | Yes | Yes |
-| [`tab_groups_list`](#tab_groups_list) | Yes | Yes | No |
-| [`tabs_group`](#tabs_group) | Yes | Yes | No |
-| [`tab_groups_update`](#tab_groups_update) | Yes | Yes | No |
-| [`tabs_ungroup`](#tabs_ungroup) | Yes | Yes | No |
-| [`tabs_move`](#tabs_move) | Yes | Yes | Yes |
-| [`tab_groups_move`](#tab_groups_move) | Yes | Yes | No |
-| [`tabs_close`](#tabs_close) | Yes | Yes | Yes |
-| [`tabs_update`](#tabs_update) | Yes | Yes | Yes |
-| [`tabs_discard`](#tabs_discard) | Yes | Yes | No |
-| [`tabs_duplicate`](#tabs_duplicate) | Yes | Yes | Yes |
-| [`plan_apply`](#plan_apply) | Yes | Yes | No |
-| [`plan_undo`](#plan_undo) | Yes | Yes | No |
-| [`tabs_create`](#tabs_create) | Yes | Yes | Yes |
-| [`tabs_navigate`](#tabs_navigate) | Yes | Yes | Yes |
-| [`tabs_wait_for`](#tabs_wait_for) | Yes | Yes | Yes |
-| [`history_search`](#history_search) | Yes | Yes | No |
-| [`history_get_visits`](#history_get_visits) | Yes | Yes | No |
-| [`sessions_get_recently_closed`](#sessions_get_recently_closed) | Yes | Yes | No |
-| [`sessions_get_devices`](#sessions_get_devices) | Yes | No | No |
-| [`sessions_restore`](#sessions_restore) | Yes | Yes | No |
-| [`reading_list_query`](#reading_list_query) | Yes | No | No |
-| [`reading_list_add_entry`](#reading_list_add_entry) | Yes | No | No |
-| [`reading_list_update_entry`](#reading_list_update_entry) | Yes | No | No |
-| [`reading_list_remove_entry`](#reading_list_remove_entry) | Yes | No | No |
-| [`bookmarks_search`](#bookmarks_search) | Yes | Yes | No |
-| [`bookmarks_get_recent`](#bookmarks_get_recent) | Yes | Yes | No |
-| [`bookmarks_get_children`](#bookmarks_get_children) | Yes | Yes | No |
-| [`bookmarks_get_sub_tree`](#bookmarks_get_sub_tree) | Yes | Yes | No |
-| [`bookmarks_create`](#bookmarks_create) | Yes | Yes | No |
-| [`bookmarks_update`](#bookmarks_update) | Yes | Yes | No |
-| [`bookmarks_move`](#bookmarks_move) | Yes | Yes | No |
-| [`bookmarks_remove`](#bookmarks_remove) | Yes | Yes | No |
-| [`bookmarks_remove_tree`](#bookmarks_remove_tree) | Yes | Yes | No |
-| [`downloads_search`](#downloads_search) | Yes | Yes | No |
-| [`downloads_download`](#downloads_download) | Yes | Yes | No |
-| [`downloads_show`](#downloads_show) | Yes | Yes | No |
-| [`downloads_erase`](#downloads_erase) | Yes | Yes | No |
-| [`top_sites_get`](#top_sites_get) | Yes | Yes | No |
-| [`search_query`](#search_query) | Yes | Yes | No |
-| [`notifications_create`](#notifications_create) | Yes | Yes | No |
-| [`notifications_clear`](#notifications_clear) | Yes | Yes | No |
-| [`page_snapshot`](#page_snapshot) | Yes | No | No |
-| [`page_click`](#page_click) | Yes | No | No |
-| [`page_hover`](#page_hover) | Yes | No | No |
-| [`page_type`](#page_type) | Yes | No | No |
-| [`page_press_key`](#page_press_key) | Yes | No | No |
-| [`page_scroll`](#page_scroll) | Yes | No | No |
-| [`page_screenshot`](#page_screenshot) | Yes | No | No |
-| [`page_wait_for`](#page_wait_for) | Yes | No | No |
-| [`page_evaluate`](#page_evaluate) | Yes | No | No |
-| [`page_list_tools`](#page_list_tools) | Yes | No | No |
-| [`page_call_tool`](#page_call_tool) | Yes | No | No |
-| [`cdp_send`](#cdp_send) | Yes | No | No |
-| [`cdp_detach`](#cdp_detach) | Yes | No | No |
+The server offers 118 tools: 59 for Chrome, 41 for Firefox, 12 for Safari and 6 that work across browsers. A browser's tools start with its name, so `tabs_list` below is `chrome_tabs_list`, `firefox_tabs_list` and `safari_tabs_list`. [What it can do in your browser](#what-it-can-do-in-your-browser) lists them by purpose.
 
 Every browser tool also takes the optional string `instance`. Which browser instance to use: its instanceId from `browser_status`, or the name the user gave it, such as "Work". Needed when several instances of this browser are connected, such as two profiles or Chrome and Edge. Once given, later calls without it stay on the same instance.
 
@@ -1222,3 +1194,63 @@ Detach the Chrome debugger from a tab, removing its banner. Page tools re-attach
 | --- | --- | --- |
 | `name_browser_profiles` | Identify each connected browser and profile from its open tabs and give it a name, such as Work or Personal. | `looking_for`: The name you use for the profile you want, such as "work". |
 | `continue_in_browser` | Move this conversation to the chat panel in Chrome, so you can keep talking to the agent without switching back to it. | `topic`: What you want the agent to do next, if you already know. |
+
+## Supported extension APIs
+
+These are the browser extension APIs that the tools call in each browser, with links to the official documentation. They show what access anybrowser uses. Agents never call them directly: they use the [MCP tools](#mcp-tools).
+
+### Chrome APIs
+
+Links go to the [Chrome extensions API reference](https://developer.chrome.com/docs/extensions/reference/api). Edge, Brave and other Chromium browsers run the same extension.
+
+| API | Methods and events |
+| --- | --- |
+| [`windows`](https://developer.chrome.com/docs/extensions/reference/api/windows) | [`getAll`](https://developer.chrome.com/docs/extensions/reference/api/windows#method-getAll), [`create`](https://developer.chrome.com/docs/extensions/reference/api/windows#method-create), [`update`](https://developer.chrome.com/docs/extensions/reference/api/windows#method-update), [`get`](https://developer.chrome.com/docs/extensions/reference/api/windows#method-get), [`remove`](https://developer.chrome.com/docs/extensions/reference/api/windows#method-remove) |
+| [`tabs`](https://developer.chrome.com/docs/extensions/reference/api/tabs) | [`query`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-query), [`group`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-group), [`ungroup`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-ungroup), [`move`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-move), [`remove`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-remove), [`update`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-update), [`discard`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-discard), [`duplicate`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-duplicate), [`create`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-create), [`get`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-get), [`onUpdated`](https://developer.chrome.com/docs/extensions/reference/api/tabs#event-onUpdated), [`goBack`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-goBack), [`goForward`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-goForward), [`reload`](https://developer.chrome.com/docs/extensions/reference/api/tabs#method-reload), [`onRemoved`](https://developer.chrome.com/docs/extensions/reference/api/tabs#event-onRemoved) |
+| [`tabGroups`](https://developer.chrome.com/docs/extensions/reference/api/tabGroups) | [`query`](https://developer.chrome.com/docs/extensions/reference/api/tabGroups#method-query), [`update`](https://developer.chrome.com/docs/extensions/reference/api/tabGroups#method-update), [`get`](https://developer.chrome.com/docs/extensions/reference/api/tabGroups#method-get), [`move`](https://developer.chrome.com/docs/extensions/reference/api/tabGroups#method-move) |
+| [`history`](https://developer.chrome.com/docs/extensions/reference/api/history) | [`search`](https://developer.chrome.com/docs/extensions/reference/api/history#method-search), [`getVisits`](https://developer.chrome.com/docs/extensions/reference/api/history#method-getVisits) |
+| [`sessions`](https://developer.chrome.com/docs/extensions/reference/api/sessions) | [`getRecentlyClosed`](https://developer.chrome.com/docs/extensions/reference/api/sessions#method-getRecentlyClosed), [`getDevices`](https://developer.chrome.com/docs/extensions/reference/api/sessions#method-getDevices), [`restore`](https://developer.chrome.com/docs/extensions/reference/api/sessions#method-restore) |
+| [`readingList`](https://developer.chrome.com/docs/extensions/reference/api/readingList) | [`query`](https://developer.chrome.com/docs/extensions/reference/api/readingList#method-query), [`addEntry`](https://developer.chrome.com/docs/extensions/reference/api/readingList#method-addEntry), [`updateEntry`](https://developer.chrome.com/docs/extensions/reference/api/readingList#method-updateEntry), [`removeEntry`](https://developer.chrome.com/docs/extensions/reference/api/readingList#method-removeEntry) |
+| [`bookmarks`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks) | [`search`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-search), [`getRecent`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-getRecent), [`getChildren`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-getChildren), [`getSubTree`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-getSubTree), [`create`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-create), [`update`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-update), [`move`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-move), [`remove`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-remove), [`removeTree`](https://developer.chrome.com/docs/extensions/reference/api/bookmarks#method-removeTree) |
+| [`downloads`](https://developer.chrome.com/docs/extensions/reference/api/downloads) | [`search`](https://developer.chrome.com/docs/extensions/reference/api/downloads#method-search), [`download`](https://developer.chrome.com/docs/extensions/reference/api/downloads#method-download), [`show`](https://developer.chrome.com/docs/extensions/reference/api/downloads#method-show), [`erase`](https://developer.chrome.com/docs/extensions/reference/api/downloads#method-erase) |
+| [`topSites`](https://developer.chrome.com/docs/extensions/reference/api/topSites) | [`get`](https://developer.chrome.com/docs/extensions/reference/api/topSites#method-get) |
+| [`search`](https://developer.chrome.com/docs/extensions/reference/api/search) | [`query`](https://developer.chrome.com/docs/extensions/reference/api/search#method-query) |
+| [`notifications`](https://developer.chrome.com/docs/extensions/reference/api/notifications) | [`create`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-create), [`clear`](https://developer.chrome.com/docs/extensions/reference/api/notifications#method-clear) |
+| [`debugger`](https://developer.chrome.com/docs/extensions/reference/api/debugger) | [`attach`](https://developer.chrome.com/docs/extensions/reference/api/debugger#method-attach), [`sendCommand`](https://developer.chrome.com/docs/extensions/reference/api/debugger#method-sendCommand), [`detach`](https://developer.chrome.com/docs/extensions/reference/api/debugger#method-detach) |
+| [`sidePanel`](https://developer.chrome.com/docs/extensions/reference/api/sidePanel) | [`setPanelBehavior`](https://developer.chrome.com/docs/extensions/reference/api/sidePanel#method-setPanelBehavior), [`open`](https://developer.chrome.com/docs/extensions/reference/api/sidePanel#method-open) |
+
+For itself, the extension also uses [`storage`](https://developer.chrome.com/docs/extensions/reference/api/storage), [`alarms`](https://developer.chrome.com/docs/extensions/reference/api/alarms), [`runtime`](https://developer.chrome.com/docs/extensions/reference/api/runtime) and [`action`](https://developer.chrome.com/docs/extensions/reference/api/action), to keep its settings, stay connected and show its toolbar button.
+
+### Firefox APIs
+
+Links go to [Mozilla's WebExtensions API reference](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API). [docs/firefox.md](docs/firefox.md) lists where Firefox behaves differently from Chrome.
+
+| API | Methods and events |
+| --- | --- |
+| [`windows`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows) | [`getAll`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/getAll), [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create), [`update`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/update), [`get`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/get), [`remove`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/remove) |
+| [`tabs`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs) | [`query`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/query), [`group`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/group), [`ungroup`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/ungroup), [`move`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/move), [`remove`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/remove), [`update`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/update), [`discard`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/discard), [`duplicate`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/duplicate), [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/create), [`get`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/get), [`onUpdated`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/onUpdated), [`goBack`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/goBack), [`goForward`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/goForward), [`reload`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/reload), [`onRemoved`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/onRemoved) |
+| [`tabGroups`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabGroups) | [`query`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabGroups/query), [`update`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabGroups/update), [`get`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabGroups/get), [`move`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabGroups/move) |
+| [`history`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/history) | [`search`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/history/search), [`getVisits`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/history/getVisits) |
+| [`sessions`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions) | [`getRecentlyClosed`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/getRecentlyClosed), [`restore`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sessions/restore) |
+| [`bookmarks`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks) | [`search`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/search), [`getRecent`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/getRecent), [`getChildren`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/getChildren), [`getSubTree`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/getSubTree), [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/create), [`update`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/update), [`move`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/move), [`remove`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/remove), [`removeTree`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/bookmarks/removeTree) |
+| [`downloads`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads) | [`search`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads/search), [`download`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads/download), [`show`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads/show), [`erase`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/downloads/erase) |
+| [`topSites`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/topSites) | [`get`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/topSites/get) |
+| [`search`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/search) | [`query`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/search/query) |
+| [`notifications`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications) | [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications/create), [`clear`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications/clear) |
+| [`scripting`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting) | [`executeScript`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/executeScript) |
+
+For itself, the extension also uses [`storage`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage), [`alarms`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/alarms), [`runtime`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime) and [`action`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/action), to keep its settings, stay connected and show its toolbar button.
+
+### Safari APIs
+
+Apple has no reference page for each method. Its [guide to Safari's compatibility](https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility) lists what Safari leaves out and sends developers to Mozilla's compatibility data for the rest, so the links below go to Mozilla's reference. Each of those pages shows which Safari versions support the method.
+
+| API | Methods and events |
+| --- | --- |
+| [`windows`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows) | [`getAll`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/getAll), [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/create), [`update`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/update), [`get`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/get), [`remove`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/windows/remove) |
+| [`tabs`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs) | [`query`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/query), [`move`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/move), [`remove`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/remove), [`update`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/update), [`duplicate`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/duplicate), [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/create), [`get`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/get), [`onUpdated`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/onUpdated), [`goBack`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/goBack), [`goForward`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/goForward), [`reload`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/reload), [`onRemoved`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/tabs/onRemoved) |
+| [`scripting`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting) | [`executeScript`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/executeScript) |
+
+For itself, the extension also uses [`storage`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage), [`alarms`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/alarms), [`runtime`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime) and [`action`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/action), to keep its settings, stay connected and show its toolbar button.
+
+The server reaches the extension through its own typed API, defined with Protocol Buffers. Only people working on anybrowser need it; see [docs/protocol.md](docs/protocol.md).

@@ -109,7 +109,7 @@ A tab outside any group has `group_id` -1, as in Chrome's own API. Agents see it
 2. Add the method and its messages to the service's `.proto` file, with a `since`. If browsers have their own version of the service, add it to each one that offers the tool. Then run `npm run generate`.
 3. If the tool's result is a bare list or object rather than a message with named fields, add it to `bareResults` in `api.ts`.
 4. Add a sample to `samples` in `packages/protocol/src/samples.ts`, and one to `firefoxSamples` if the method is in `firefox.v1`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
-5. In `packages/server/src/toolReference.ts`, add the browser APIs that the handler calls to `apiCalls`. Then run `npm run docs:tools`, which rewrites the API table and the tool definitions in the [README](../README.md#mcp-tools). Run it after any change to a tool's description or parameters too.
+5. In `packages/server/src/toolReference.ts`, add the browser APIs that the handler calls to `apiCalls`, and the method to what it lets an agent do in `capabilities`. Then run `npm run docs:tools`, which rewrites the lists of what each browser can do, the tool definitions and the API tables in the [README](../README.md#mcp-tools). Run it after any change to a tool's description or parameters too.
 
 ## Generating code
 

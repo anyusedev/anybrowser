@@ -2,12 +2,16 @@ import {
   ASK_USER_TOOL,
   browserApis,
   browserLabels,
+  browsers,
   browserSupports,
   browserTool,
   browserToolName,
+  CHAT_RECEIVE_TOOL,
   CHAT_SEND_TOOL,
   IDENTIFY_INSTANCES_TOOL,
   listOf,
+  NAME_INSTANCE_TOOL,
+  STATUS_TOOL,
   toolOutput,
   type Browser,
   type Method,
@@ -110,6 +114,33 @@ const sharedApiCalls: Record<string, Partial<Record<Browser, readonly string[]>>
   [CHAT_SEND_TOOL]: { chrome: ['sidePanel.setPanelBehavior', 'sidePanel.open', 'notifications.create', 'notifications.clear'] },
 };
 
+const ownApis = ['storage', 'alarms', 'runtime', 'action'];
+
+const CHROME_DOCS = 'https://developer.chrome.com/docs/extensions/reference/api';
+const MDN_DOCS = 'https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API';
+const APPLE_DOCS = 'https://developer.apple.com/documentation/safariservices/assessing-your-safari-web-extension-s-browser-compatibility';
+
+const mdnLinks = {
+  api: (namespace: string) => `${MDN_DOCS}/${namespace}`,
+  member: (namespace: string, member: string) => `${MDN_DOCS}/${namespace}/${member}`,
+};
+
+const officialDocs: Record<Browser, { source: string; api: (namespace: string) => string; member: (namespace: string, member: string) => string }> = {
+  chrome: {
+    source: `Links go to the [Chrome extensions API reference](${CHROME_DOCS}). Edge, Brave and other Chromium browsers run the same extension.`,
+    api: (namespace) => `${CHROME_DOCS}/${namespace}`,
+    member: (namespace, member) => `${CHROME_DOCS}/${namespace}#${/^on[A-Z]/.test(member) ? 'event' : 'method'}-${member}`,
+  },
+  firefox: {
+    source: `Links go to [Mozilla's WebExtensions API reference](${MDN_DOCS}). [docs/firefox.md](docs/firefox.md) lists where Firefox behaves differently from Chrome.`,
+    ...mdnLinks,
+  },
+  safari: {
+    source: `Apple has no reference page for each method. Its [guide to Safari's compatibility](${APPLE_DOCS}) lists what Safari leaves out and sends developers to Mozilla's compatibility data for the rest, so the links below go to Mozilla's reference. Each of those pages shows which Safari versions support the method.`,
+    ...mdnLinks,
+  },
+};
+
 const columns: readonly Browser[] = ['chrome', 'firefox', 'safari'];
 
 const sections: { title: string; covers: string; methods: (method: Method) => boolean }[] = [
@@ -130,6 +161,52 @@ const sections: { title: string; covers: string; methods: (method: Method) => bo
   },
   { title: 'Page control', covers: 'Read and operate the page in a Chrome tab.', methods: (method) => method.startsWith('page.') },
   { title: 'DevTools', covers: 'Send raw DevTools commands to a Chrome tab.', methods: (method) => method.startsWith('cdp.') },
+];
+
+const capabilities: { can: string; methods?: readonly Method[]; shared?: Partial<Record<Browser, readonly string[]>> }[] = [
+  {
+    can: 'Find, open, switch, move, pin, mute, duplicate and close tabs',
+    methods: ['tabs.list', 'tabs.create', 'tabs.update', 'tabs.move', 'tabs.duplicate', 'tabs.close'],
+  },
+  { can: 'Load pages, and wait until you have done something in a tab, such as signing in', methods: ['tabs.navigate', 'tabs.waitFor'] },
+  { can: 'Open, focus, resize and close windows', methods: ['windows.list', 'windows.create', 'windows.update', 'windows.remove'] },
+  { can: 'Read a page and take screenshots', methods: ['page.snapshot', 'page.screenshot', 'page.waitFor'] },
+  { can: 'Click, type, press keys, scroll and hover in a page', methods: ['page.click', 'page.type', 'page.pressKey', 'page.scroll', 'page.hover'] },
+  { can: 'Use the tools that a page offers to agents through WebMCP', methods: ['page.listTools', 'page.callTool'] },
+  { can: 'Run JavaScript and DevTools commands in a page', methods: ['page.evaluate', 'cdp.send', 'cdp.detach'] },
+  { can: 'Organise many tabs into groups in one step, with a preview and undo', methods: ['plan.apply', 'plan.undo'] },
+  { can: 'Create, rename, colour, move and ungroup tab groups', methods: ['tabs.group', 'tabs.ungroup', 'tabGroups.list', 'tabGroups.update', 'tabGroups.move'] },
+  { can: 'Unload tabs to free memory', methods: ['tabs.discard'] },
+  { can: 'Search your history', methods: ['history.search', 'history.getVisits'] },
+  { can: 'Reopen closed tabs and windows', methods: ['sessions.getRecentlyClosed', 'sessions.restore'] },
+  { can: 'See the tabs open on your other signed-in devices', methods: ['sessions.getDevices'] },
+  {
+    can: 'Find and organise bookmarks',
+    methods: [
+      'bookmarks.search',
+      'bookmarks.getRecent',
+      'bookmarks.getChildren',
+      'bookmarks.getSubTree',
+      'bookmarks.create',
+      'bookmarks.update',
+      'bookmarks.move',
+      'bookmarks.remove',
+      'bookmarks.removeTree',
+    ],
+  },
+  { can: 'Keep your Reading List', methods: ['readingList.query', 'readingList.addEntry', 'readingList.updateEntry', 'readingList.removeEntry'] },
+  { can: 'Find, start and show downloads', methods: ['downloads.search', 'downloads.download', 'downloads.show', 'downloads.erase'] },
+  { can: 'See your most visited sites and search with your default search engine', methods: ['topSites.get', 'search.query'] },
+  { can: 'Show you a desktop notification', methods: ['notifications.create', 'notifications.clear'] },
+  {
+    can: '[Ask you to confirm something](docs/asking.md) in the page you are looking at',
+    shared: { chrome: [ASK_USER_TOOL], firefox: [ASK_USER_TOOL], safari: [ASK_USER_TOOL] },
+  },
+  { can: '[Chat with you](docs/chat.md) in the side panel', shared: { chrome: [CHAT_SEND_TOOL, CHAT_RECEIVE_TOOL] } },
+  {
+    can: 'Tell your [browsers and profiles](docs/profiles.md) apart by name',
+    shared: Object.fromEntries(browsers.map((browser) => [browser, [STATUS_TOOL, IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL]])),
+  },
 ];
 
 const methods = browserApis.chrome;
@@ -234,27 +311,40 @@ export function toolReference({ tools, prompts }: Surface) {
   const schemaOf = (browser: Browser, method: Method) => withoutInstance(toolNamed(browserToolName(browser, method)).inputSchema as Schema);
   const shared = tools.filter(({ name }) => name.startsWith('browser_'));
 
-  const apis = () => {
-    const callers = new Map<string, Set<Browser>>();
-    const add = (call: string, browser: Browser) => callers.set(call, (callers.get(call) ?? new Set()).add(browser));
-    for (const method of methods) for (const browser of supporting(method)) for (const call of apiCalls[method]) add(call, browser);
-    for (const calls of Object.values(sharedApiCalls)) for (const browser of columns) for (const call of calls[browser] ?? []) add(call, browser);
-    const rows = new Map<string, { namespace: string; members: string[]; browsers: Set<Browser> }>();
-    for (const [call, using] of callers) {
+  const apisOf = (browser: Browser) => {
+    const calls = [
+      ...methods.filter((method) => browserSupports(browser, method)).flatMap((method) => apiCalls[method]),
+      ...Object.values(sharedApiCalls).flatMap((byBrowser) => byBrowser[browser] ?? []),
+    ];
+    const members = new Map<string, Set<string>>();
+    for (const call of calls) {
       const [namespace, member] = call.split('.') as [string, string];
-      const key = `${namespace} ${columns.filter((browser) => using.has(browser)).join()}`;
-      const row = rows.get(key) ?? { namespace, members: [], browsers: using };
-      row.members.push(member);
-      rows.set(key, row);
+      members.set(namespace, (members.get(namespace) ?? new Set()).add(member));
     }
-    const order = [...new Set([...rows.values()].map(({ namespace }) => namespace))];
-    return table(
-      ['API', 'Used', ...columns.map((browser) => browserLabels[browser])],
-      [...rows.values()]
-        .sort((a, b) => order.indexOf(a.namespace) - order.indexOf(b.namespace))
-        .map(({ namespace, members, browsers: using }) => [code(namespace), codes(members), ...columns.map((browser) => (using.has(browser) ? 'Yes' : 'No'))]),
-    );
+    const { api, member: memberLink, source } = officialDocs[browser];
+    const linked = (name: string, url: string) => `[${code(name)}](${url})`;
+    return [
+      `### ${browserLabels[browser]} APIs`,
+      source,
+      table(
+        ['API', 'Methods and events'],
+        [...members].map(([namespace, names]) => [linked(namespace, api(namespace)), [...names].map((name) => linked(name, memberLink(namespace, name))).join(', ')]),
+      ),
+      `For itself, the extension also uses ${listOf(ownApis.map((name) => linked(name, api(name))))}, to keep its settings, stay connected and show its toolbar button.`,
+    ].join('\n\n');
   };
+
+  const capabilitiesOf = (browser: Browser) =>
+    [
+      `### In ${browserLabels[browser]}`,
+      table(
+        ['Your agent can', 'Tools'],
+        capabilities.flatMap(({ can, methods: own = [], shared: across = {} }) => {
+          const names = [...own.filter((method) => browserSupports(browser, method)).map(snakeName), ...(across[browser] ?? [])];
+          return names.length ? [[can, names.map((name) => `[${code(name)}](#${name})`).join(', ')]] : [];
+        }),
+      ),
+    ].join('\n\n');
 
   const browserEntry = (method: Method) => {
     const tool = toolNamed(browserToolName('chrome', method));
@@ -289,17 +379,17 @@ export function toolReference({ tools, prompts }: Surface) {
   const instance = (toolNamed('chrome_windows_list').inputSchema as Schema).properties!.instance!;
 
   return {
+    capabilities: [
+      'Each tool name links to its definition. A full name starts with the browser, so `tabs_list` is `chrome_tabs_list` in Chrome. Names that start with `browser_` are already complete.',
+      ...columns.map(capabilitiesOf),
+    ].join('\n\n'),
     extensionApis: [
-      'These are the browser extension APIs that the tools use. A **No** means that the browser has no such API or that anybrowser does not use it there.',
-      apis(),
-      'The extension also uses `storage`, `alarms`, `runtime` and `action` in every browser to stay connected, keep its settings and show its toolbar button. [docs/firefox.md](docs/firefox.md) lists where Firefox behaves differently from Chrome.',
+      'These are the browser extension APIs that the tools call in each browser, with links to the official documentation. They show what access anybrowser uses. Agents never call them directly: they use the [MCP tools](#mcp-tools).',
+      ...columns.map(apisOf),
+      'The server reaches the extension through its own typed API, defined with Protocol Buffers. Only people working on anybrowser need it; see [docs/protocol.md](docs/protocol.md).',
     ].join('\n\n'),
     mcpTools: [
-      `The server offers ${tools.length} tools: ${listOf([...counts, `${shared.length} that work across browsers`])}. A browser's tools start with its name, so \`tabs_list\` below is \`chrome_tabs_list\`, \`firefox_tabs_list\` and \`safari_tabs_list\`.`,
-      table(
-        ['Tool', ...columns.map((browser) => browserLabels[browser])],
-        methods.map((method) => [`[${code(snakeName(method))}](#${snakeName(method)})`, ...columns.map((browser) => (browserSupports(browser, method) ? 'Yes' : 'No'))]),
-      ),
+      `The server offers ${tools.length} tools: ${listOf([...counts, `${shared.length} that work across browsers`])}. A browser's tools start with its name, so \`tabs_list\` below is \`chrome_tabs_list\`, \`firefox_tabs_list\` and \`safari_tabs_list\`. [What it can do in your browser](#what-it-can-do-in-your-browser) lists them by purpose.`,
       `Every browser tool also takes the optional string \`instance\`. ${prose(instance.description!)}`,
       `Tools refuse parameters that are not in their definition. Each definition gives the description that agents read, with the Chrome names, and then what differs in the other browsers.`,
       folded('Across browsers', 'See what is connected, tell profiles apart, [ask the user in the page](docs/asking.md) and [chat with them](docs/chat.md).', shared.map(sharedEntry)),
