@@ -26,7 +26,7 @@ Tests live next to the code as `*.test.ts` and run with Vitest in a Node environ
 
 ### Go server
 
-`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` or `npm run generate` first, because they read generated files. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
+`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` and `npm run build -w packages/server` first, because they read generated files and start the built Node.js server. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. `internal/bridge` has the cases of `bridge.test.ts`, and shares a browser with a real Node.js server in both directions. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
 
 ## Coverage
 
