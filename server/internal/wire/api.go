@@ -74,16 +74,16 @@ func (rpc *RPC) EncodeParams(params json.RawMessage) ([]byte, error) {
 	return proto.Marshal(message.Interface())
 }
 
-func (rpc *RPC) DecodeResult(payload []byte) (json.RawMessage, error) {
+func (rpc *RPC) DecodeResult(payload []byte, extensionVersion string) (json.RawMessage, error) {
 	message := dynamicpb.NewMessage(rpc.output)
 	if err := proto.Unmarshal(payload, message); err != nil {
 		return nil, err
 	}
-	w := new(jsonWriter)
+	w := &jsonWriter{extensionVersion: extensionVersion}
 	manifest := schema.Load()
 	if bare, ok := manifest.BareResults[rpc.Method]; ok {
 		field := rpc.output.Fields().ByJSONName(bare)
-		if presenceOf(message, field) == shown {
+		if w.includes(field) && presenceOf(message, field) == shown {
 			w.field(field, message.Get(field))
 		} else {
 			w.raw("null")

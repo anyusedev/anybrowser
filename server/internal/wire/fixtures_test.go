@@ -103,7 +103,7 @@ func TestCallsMatchTheExtension(t *testing.T) {
 			}
 			sameMessage(t, rpc.input, params, call.Params.Bytes)
 			for _, result := range call.Results {
-				decoded, err := rpc.DecodeResult(result.Bytes)
+				decoded, err := rpc.DecodeResult(result.Bytes, "")
 				if err != nil {
 					t.Fatal(err)
 				}

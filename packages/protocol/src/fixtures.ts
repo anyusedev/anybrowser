@@ -52,7 +52,7 @@ export function fixtures() {
   return {
     services,
     calls: [...calls('chrome', samples), ...calls('firefox', firefoxSamples)],
-    extensionFrames,
+    extensionFrames: extensionFrames.map(({ message, frame }) => ({ message: message.type === 'hello' ? { ...message, services } : message, frame })),
     serverFrames: fromServer.map((message) => ({ message, frame: base64(server.encode(message)) })),
   };
 }

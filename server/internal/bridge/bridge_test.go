@@ -117,9 +117,6 @@ func TestStopsWaitingWhenTheCallerLeaves(t *testing.T) {
 }
 
 func TestExplainsToolsTheExtensionLacks(t *testing.T) {
-	lacking := func(method string, _ json.RawMessage) (any, error) {
-		return nil, errors.New("Unknown method: " + method)
-	}
 	host := startBridge(t, func(options *Options) { options.Version = "0.5.0" })
 	connectExtension(t, host, chrome(), lacking)
 	connectExtension(t, host, wire.Hello{Browser: "firefox", Label: "Firefox"}, lacking)

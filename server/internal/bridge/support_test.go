@@ -1,6 +1,7 @@
 package bridge
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -129,7 +130,7 @@ func (e *fakeExtension) send(message any) {
 }
 
 func (e *fakeExtension) sayHello() {
-	hello := map[string]any{"type": "hello", "protocolVersion": 1, "extensionVersion": "0.1.0", "userAgent": "test"}
+	hello := map[string]any{"type": "hello", "protocolVersion": 1, "extensionVersion": cmp.Or(e.hello.ExtensionVersion, "0.1.0"), "userAgent": "test"}
 	for key, value := range map[string]string{"browser": e.hello.Browser, "instanceId": e.hello.InstanceID, "label": e.hello.Label, "name": e.hello.Name} {
 		if value != "" {
 			hello[key] = value

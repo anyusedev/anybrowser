@@ -8,7 +8,7 @@ import { enumValueOf } from './mapping.ts';
 import type { HelloMessage } from './messages.ts';
 import { NAME_INSTANCE_TOOL, SET_INSTANCE_NAME_METHOD, toolDefinitions, type Method } from './tools.ts';
 
-const FIRST_TYPED_RELEASE = '0.8.0';
+export const FIRST_TYPED_RELEASE = '0.8.0';
 
 type Extension = Pick<HelloMessage, 'browser' | 'extensionVersion' | 'services'>;
 

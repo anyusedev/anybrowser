@@ -26,7 +26,7 @@ func IdentifyHint() string {
 	)
 }
 
-func labelOf(hello wire.Hello) string {
+func Label(hello wire.Hello) string {
 	if hello.Label != "" {
 		return hello.Label
 	}
@@ -35,19 +35,4 @@ func labelOf(hello wire.Hello) string {
 		return browsers[i].Label
 	}
 	return hello.Browser
-}
-
-func howToUpdate(hello wire.Hello) string {
-	if hello.Browser == "safari" {
-		return "Ask the user to update anybrowser from the Mac App Store."
-	}
-	return fmt.Sprintf("Ask the user to quit and reopen %s, which installs the waiting extension update.", labelOf(hello))
-}
-
-func MissingTool(hello wire.Hello, tool, serverVersion string) string {
-	comparison := ""
-	if serverVersion != "" {
-		comparison = fmt.Sprintf(", older than this server (%s),", serverVersion)
-	}
-	return fmt.Sprintf("The %s extension is version %s%s and does not have %s. %s", labelOf(hello), hello.ExtensionVersion, comparison, tool, howToUpdate(hello))
 }

@@ -326,6 +326,9 @@ func (b *Bridge) sendStatus(to *relay) {
 }
 
 func (b *Bridge) broadcastStatus() {
+	if b.stopped {
+		return
+	}
 	for _, relay := range b.relays {
 		b.sendStatus(relay)
 	}

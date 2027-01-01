@@ -18,9 +18,10 @@ const (
 )
 
 type protobufCodec struct {
-	mu      sync.Mutex
-	offered map[string]bool
-	calls   map[string]*RPC
+	mu               sync.Mutex
+	offered          map[string]bool
+	extensionVersion string
+	calls            map[string]*RPC
 }
 
 func newProtobufCodec() *protobufCodec {
@@ -136,15 +137,16 @@ func (c *protobufCodec) Forget(id string) {
 }
 
 func (c *protobufCodec) decodeHello(source protoreflect.Message) (ExtensionMessage, bool) {
-	services := source.Get(field(source, "services")).List()
-	offered := make(map[string]bool, services.Len())
-	for i := range services.Len() {
-		offered[services.Get(i).String()] = true
+	listed := source.Get(field(source, "services")).List()
+	services := make([]string, listed.Len())
+	for i := range services {
+		services[i] = listed.Get(i).String()
 	}
-	c.mu.Lock()
-	c.offered = offered
-	c.mu.Unlock()
 	text := func(name protoreflect.Name) string { return source.Get(field(source, name)).String() }
+	c.mu.Lock()
+	c.offered = setOf(services)
+	c.extensionVersion = text("extension_version")
+	c.mu.Unlock()
 	return Hello{
 		ProtocolVersion:  schema.Load().ProtocolVersion,
 		ExtensionVersion: text("extension_version"),
@@ -153,6 +155,7 @@ func (c *protobufCodec) decodeHello(source protoreflect.Message) (ExtensionMessa
 		InstanceID:       text("instance_id"),
 		Label:            text("label"),
 		Name:             text("name"),
+		Services:         services,
 	}, true
 }
 
@@ -161,6 +164,7 @@ func (c *protobufCodec) decodeResponse(source protoreflect.Message) (ExtensionMe
 	c.mu.Lock()
 	rpc := c.calls[id]
 	delete(c.calls, id)
+	extensionVersion := c.extensionVersion
 	c.mu.Unlock()
 	outcome := source.WhichOneof(source.Descriptor().Oneofs().ByName("outcome"))
 	if outcome == nil {
@@ -174,7 +178,7 @@ func (c *protobufCodec) decodeResponse(source protoreflect.Message) (ExtensionMe
 	if rpc == nil {
 		return nil, false
 	}
-	result, err := rpc.DecodeResult(source.Get(outcome).Bytes())
+	result, err := rpc.DecodeResult(source.Get(outcome).Bytes(), extensionVersion)
 	if err != nil {
 		text := fmt.Sprintf("The browser's answer to %s could not be read.", rpc.Method)
 		return Response{ID: id, Error: &text}, true
