@@ -248,7 +248,7 @@ Do this before a Safari release and after changing anything the Safari tools use
 The script is `e2e/manual/safari.ts`. It needs a Mac with Xcode and does the following:
 
 - It builds both packages and makes a test copy of the extension fixed to port 17374, like the [Chromium script](#trying-a-change-in-chromium-by-hand). The two can run together, and one agent then reaches both browsers.
-- It builds that copy into a Mac app named **anybrowser manual** under `.manual/safari/`, which git ignores, and opens the app so that Safari finds the extension. The app has its own bundle identifier, `dev.agentbrowserbridge.manual`, so it does not replace the App Store app. If you have both, turn off the one you are not trying.
+- It builds that copy into a Mac app named **anybrowser manual** under `.manual/safari/`, which git ignores, and opens the app so that Safari finds the extension. The app has its own bundle identifier, `dev.anyuse.anybrowser.manual`, so it does not replace the App Store app. If you have both, turn off the one you are not trying. A build left from before the identifier changed is removed first, and the extension then has to be turned on again.
 - It signs the app with the Mac's Apple Development certificate if there is one. Without one, the app is unsigned and the script also prints the steps for **Develop > Allow Unsigned Extensions**. If Safari does not list a signed build, follow those steps too.
 
 Turning the extension on and allowing website access are left to you, because Safari only takes those from a person. After a change, run the script again, then quit and reopen Safari. `npm run e2e:manual:safari:remove` removes the app and the extension.

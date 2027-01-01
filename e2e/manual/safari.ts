@@ -12,7 +12,7 @@ const EXTENSION_DIR = join(MANUAL_DIR, 'extension');
 const PROJECT_DIR = join(MANUAL_DIR, 'project');
 const BUILD_DIR = join(MANUAL_DIR, 'build');
 const APP_NAME = 'anybrowser manual';
-const BUNDLE_IDENTIFIER = 'dev.agentbrowserbridge.manual';
+const BUNDLE_IDENTIFIER = 'dev.anyuse.anybrowser.manual';
 const APP = join(BUILD_DIR, 'Build/Products/Debug', `${APP_NAME}.app`);
 const EXTENSION = join(APP, 'Contents/PlugIns', `${APP_NAME} Extension.appex`);
 
@@ -30,13 +30,28 @@ function developmentIdentity(): string | undefined {
   return /([0-9A-F]{40}) "Apple Development: /.exec(identities)?.[1];
 }
 
+function builtIdentifier(): string | undefined {
+  if (!existsSync(APP)) return undefined;
+  return execFileSync('plutil', ['-extract', 'CFBundleIdentifier', 'raw', join(APP, 'Contents/Info.plist')], { encoding: 'utf-8' }).trim();
+}
+
+function removeApp() {
+  if (existsSync(EXTENSION)) run('pluginkit', ['-r', EXTENSION]);
+  rmSync(MANUAL_DIR, { recursive: true, force: true });
+}
+
 if (platform !== 'darwin') fail('Safari can only be set up on a Mac with Xcode installed.');
 
 if (argv.includes('--remove')) {
-  if (existsSync(EXTENSION)) run('pluginkit', ['-r', EXTENSION]);
-  rmSync(MANUAL_DIR, { recursive: true, force: true });
+  removeApp();
   console.log('Removed the manual Safari app. Quit and reopen Safari if it still lists the extension.');
   exit();
+}
+
+const previousIdentifier = builtIdentifier();
+if (previousIdentifier && previousIdentifier !== BUNDLE_IDENTIFIER) {
+  console.log(`Removing the earlier build, which used the identifier ${previousIdentifier}.`);
+  removeApp();
 }
 
 await createTestBridge({ port: MANUAL_PORT, extensionDir: EXTENSION_DIR });
