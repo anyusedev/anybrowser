@@ -1,8 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { startAgent, startHarness, type Agent, type Harness, type Tab } from '../support/harness.ts';
+import { SESSIONS_SHARE_A_SERVER, startAgent, startHarness, type Agent, type Harness, type Tab } from '../support/harness.ts';
 
 let harness: Harness;
 const others: Agent[] = [];
+const secondRole = SESSIONS_SHARE_A_SERVER ? 'host' : 'relay';
 
 beforeAll(async () => {
   harness = await startHarness();
@@ -25,14 +26,14 @@ describe('several agent sessions sharing one browser', () => {
   it('serves a second agent session through the first', async () => {
     const second = await joinAgent('e2e-second');
     const status = await second.waitUntilConnected();
-    expect(status.role).toBe('relay');
+    expect(status.role).toBe(secondRole);
     expect((await second.call<Tab[]>('chrome_tabs_list')).map((t) => t.id)).toEqual((await tabs()).map((t) => t.id));
   });
 
   it('keeps serving the other sessions when the session hosting the bridge ends', async () => {
     const opened = await harness.openFixture('second.html');
     const second = await joinAgent('e2e-survivor');
-    expect((await second.waitUntilConnected()).role).toBe('relay');
+    expect((await second.waitUntilConnected()).role).toBe(secondRole);
     await harness.agent.close();
     const listed = await second.call<Tab[]>('chrome_tabs_list');
     expect(listed.map((tab) => tab.id)).toContain(opened.id);

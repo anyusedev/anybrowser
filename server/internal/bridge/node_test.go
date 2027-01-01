@@ -140,7 +140,7 @@ func TestNodeServerJoinsThisOne(t *testing.T) {
 	node.waitForRole(RoleHost, StateListening)
 }
 
-func TestThisServerJoinsANodeServer(t *testing.T) {
+func TestNodeServerIsJoinedByThisOne(t *testing.T) {
 	first := startBridge(t, nil)
 	port := first.Status().Port
 	first.Stop()
@@ -162,7 +162,7 @@ func TestThisServerJoinsANodeServer(t *testing.T) {
 	waitForRole(t, shared, RoleHost, StateListening)
 }
 
-func TestTheNewerOfThisAndANodeServerHosts(t *testing.T) {
+func TestNodeServerHostsOnlyWhenItIsNewer(t *testing.T) {
 	older := startBridge(t, func(options *Options) {
 		options.Version = "0.0.1"
 		options.Timing.HandoverWait = 5 * time.Second

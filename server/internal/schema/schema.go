@@ -90,6 +90,7 @@ type Prompt struct {
 }
 
 type Surface struct {
+	Version             string   `json:"version"`
 	Instructions        string   `json:"instructions"`
 	ArgumentPlaceholder string   `json:"argumentPlaceholder"`
 	Tools               []Tool   `json:"tools"`

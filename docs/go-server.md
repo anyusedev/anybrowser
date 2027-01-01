@@ -6,6 +6,11 @@ The MCP server is being rewritten in Go, in `server/`, as one shared background 
 
 | Package | Holds |
 | --- | --- |
+| `cmd/anybrowser` | The program: the connector without arguments, the shared server with `serve` |
+| `internal/connector` | The connector that each agent runs |
+| `internal/shared` | The shared server: its sessions, when it stops, and how a newer one replaces it |
+| `internal/link` | The private socket between the two, the lock and the greeting |
+| `internal/background` | Starting a process that outlives the agent |
 | `internal/schema` | The generated descriptors of the extension API, the manifest with the browser tools and conversion rules, and the instructions, prompts and tools that no single browser owns |
 | `internal/wire` | The messages between the server and the extension, in Protocol Buffers and in the JSON form that older extensions speak, and the messages between agent sessions that share a browser |
 | `internal/availability` | Which tools, arguments and values a connected extension lacks, from its version |
@@ -15,6 +20,41 @@ The MCP server is being rewritten in Go, in `server/`, as one shared background 
 | `internal/version` | Comparing versions |
 
 `internal/wire` does the same as `api.ts`, `mapping.ts` and the server half of `codec.ts` in `packages/protocol/src`. Results stay raw JSON with their fields in schema order, as agents get them from the Node.js server. The one difference is that objects whose shape the page decides, such as a value from `page.evaluate`, come back with their keys sorted.
+
+## Connector and shared server
+
+An agent runs `anybrowser`, the connector, and talks MCP to it over standard input and output. The connector passes those messages on to one shared server in the background, and starts it if none is running. Each `AGENT_BROWSER_BRIDGE_PORT` has its own shared server.
+
+The two meet in `~/.anybrowser`, which only the user can open:
+
+| File | Holds |
+| --- | --- |
+| `server-17373.sock` | The Unix socket that connectors join. Windows 10 and later have these too, so there is no separate code for named pipes |
+| `server-17373.lock` | Locked by the running server, so that there is only one. The system frees the lock if the server crashes |
+| `server-17373.log` | What the server reports, emptied at the next start once it is over 1 MB |
+
+A connector can stay old for days, so it knows little. It sends one line with its version, session id, start time and project folder. The server answers with one line that has its own version and whether it accepts the session. After that, the agent's MCP messages pass through unchanged, except for the cases below.
+
+**Starting.** A connector that finds no server starts one and keeps trying to join. If several start at once, the servers that do not get the lock stop again. If no server answers within 15 seconds, or it cannot start at all, the connector runs a full server itself and joins port 17373 as Node.js sessions do.
+
+**Outliving the agent.** The server runs in its own session on macOS and Linux, and outside the agent's process group and job on Windows where the agent allows that. On Linux with systemd it also gets its own scope. It receives only the environment variables it needs, such as `PATH`, proxy and npm settings, so it does not hold on to an agent's API keys.
+
+**Stopping.** The server stops 10 minutes after its last session ends.
+
+**Crashes.** When the connection breaks, the connector joins or starts a server again and repeats the agent's `initialize` message. Requests that were running are sent again, except tool calls: for those the agent gets an error saying that the tool may or may not have taken effect. Repeated crashes make the connector wait longer, up to 30 seconds.
+
+**Different versions.** The newest version serves everyone. An older connector joins a newer server. A newer connector starts its own server, which asks the older one to make way. The older one frees the lock, waits until the newer one answers, and then sends its connectors `anybrowser/move`. They join the newer server for new requests, and keep the old connection until what is running there has finished or a minute has passed. If the newer server does not appear within 15 seconds, the older one carries on.
+
+| Variable | Changes |
+| --- | --- |
+| `AGENT_BROWSER_BRIDGE_PORT` | The port for the browser extension |
+| `AGENT_BROWSER_BRIDGE_EXTENSION_ID` | The only Chrome extension that may connect |
+| `AGENT_BROWSER_BRIDGE_DIR` | The folder used instead of `~/.anybrowser` |
+| `AGENT_BROWSER_BRIDGE_IDLE_SECONDS` | How long the server waits without sessions before it stops |
+
+The server uses the variables of the connector that started it.
+
+On Linux with no browser connected, one session uses 19 MB, three use 25 MB and five use 31 MB, server included. Each connector adds 4 to 7 MB. Three sessions of the Node.js server use 287 MB. These figures count shared memory once and leave out `npx`.
 
 ## Browser connection
 
@@ -51,12 +91,12 @@ Nothing about a tool or a message is written twice. `npm run generate`, which `n
 | --- | --- |
 | `api.binpb` | The descriptors of every `.proto` file |
 | `manifest.json` | Each browser tool with its name, title, description, input schema and annotations, plus the conversion rules from `api.ts` and `mapping.ts`. Built by `packages/protocol/src/manifest.ts` |
-| `surface.json` | The server's instructions, its two prompts, and the `browser_*` tools. `packages/server/src/surface.ts` reads them from the Node.js server through an MCP client |
+| `surface.json` | The version of the npm package, the server's instructions, its two prompts, and the `browser_*` tools. `packages/server/src/surface.ts` reads them from the Node.js server through an MCP client |
 | `fixtures.json` | The samples from `packages/protocol/src/samples.ts` with their encoded bytes, used only by tests. Built by `packages/protocol/src/fixtures.ts` |
 
 The files are not committed, so run `npm ci` before building the Go server. The server reads the descriptors when it starts instead of using generated Go types, so generating needs no Go tools and a new browser tool needs no Go code. A new `browser_*` tool does.
 
-All of them except `fixtures.json` are embedded in the binary with `go:embed`. Go writes that directive as a comment, which makes it the one exception to this repository's rule against comments.
+All of them except `fixtures.json` are embedded in the binary with `go:embed`. Files for macOS and Linux only start with `go:build unix`. Go writes these directives as comments, which makes them the one exception to this repository's rule against comments.
 
 ## Commands
 
@@ -67,3 +107,5 @@ go test ./...
 go vet ./...
 gofmt -l .
 ```
+
+`npm run build:go` in the repository's root builds `server/dist/anybrowser`, and `npm run test:e2e:go` runs the [end-to-end tests](testing.md) against it.
