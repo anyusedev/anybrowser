@@ -43,7 +43,7 @@ A connected agent can:
 • move tabs within and between windows
 • close tabs you ask it to close
 
-anybrowser works with Claude Code, Claude Desktop, Cursor, VS Code and other MCP-compatible agents. It needs the free anybrowser MCP server, which your agent runs on your Mac with Node.js. The app's setup page shows the one-line configuration for each agent and turns green when an agent connects. Several agents can share one Safari at once, and Chrome can connect alongside it.
+anybrowser works with Claude Code, Claude Desktop, Cursor, VS Code and other MCP-compatible agents. It needs the free anybrowser server, which your agent runs on your Mac. The setup page walks you through connecting your agent and turns green when it connects. Several agents can share one Safari at once, and Chrome can connect alongside it.
 
 Your tabs stay between Safari and the agent you choose. The extension talks only to the bridge on your own Mac; the agent you connect may send what it receives to its model provider under its own privacy policy, so connect only agents you trust. Safari only lets the extension read the titles and URLs of websites you allow.
 
@@ -76,18 +76,26 @@ Answer **None** or **No** to every question, including Unrestricted Web Access: 
 
 Sign-in required: No.
 
+Keep terminal commands out of these notes. The first submission asked reviewers to run the MCP Inspector with `npx`, and App Review stopped to ask why users need that command (guideline 2.1). The paragraph about the earlier entry is only needed for 0.8.0.
+
+If App Review asks for a way to test without an AI agent, reply with these steps, which need Node.js 20 or later: run `npx -y @modelcontextprotocol/inspector npx -y @anyusedev/anybrowser@latest` in Terminal, click **Connect** in the page that opens, then **Tools > List Tools**, and run `safari_tabs_list`.
+
 Notes:
 
 ```
-anybrowser is a Safari web extension that lets an AI agent the user runs on their Mac (an MCP client such as Claude Code, Cursor or VS Code) list, open, navigate, move and close Safari tabs. The app itself only shows how to turn the extension on.
+anybrowser is a Safari web extension. It lets an AI agent the user already has on their Mac, such as Claude Desktop, Claude Code, Cursor or VS Code, list, open, navigate, move and close Safari tabs. The app itself only shows how to turn the extension on. It does not download, install or run any other software.
 
-The extension connects to a local MCP server on 127.0.0.1:17373, which the user's agent starts. To test without an AI agent, use the official MCP Inspector, which needs Node.js 20 or later:
+The extension works together with the free, open source anybrowser server, which the user adds to their own agent. The extension connects to it only on the same Mac, at 127.0.0.1:17373.
+
+To test with Claude Desktop, which needs no Terminal:
 
 1. Open the app, click the button, and turn on anybrowser in Safari Settings > Extensions. Allow it on all websites so it can read tab titles and URLs.
-2. In Terminal, run:
-   npx -y @modelcontextprotocol/inspector npx -y @anyusedev/anybrowser@latest
-3. In the Inspector page that opens, click Connect, then Tools > List Tools.
-4. Run safari_tabs_list to see the open Safari tabs, then safari_tabs_create with a URL such as https://example.com to open a tab. The extension's toolbar icon turns green while connected; click it to see the setup page and the connected session.
+2. Click the extension's toolbar icon to open its setup page. It shows how to connect each agent. Choose Claude Desktop, download the file and open it.
+3. The toolbar icon turns green when the agent connects. Ask it: "Which tabs do I have open in Safari?", then "Open https://example.com in a new Safari tab".
+
+If you would rather test without an AI agent, please reply and we will send steps for that.
+
+This app replaces our earlier entry, Apple ID 6837496354, because the bundle ID changed. In that review you asked why users need to run an npx command. They don't: it was only a way to test without an AI agent, and the steps above no longer use it.
 ```
 
 ## Screenshots and app preview
