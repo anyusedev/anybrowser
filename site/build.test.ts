@@ -177,7 +177,7 @@ describe('tracking', () => {
   });
 
   it('names snippets the way the setup page does', () => {
-    expect(snippetName('claude mcp add anybrowser -- npx -y agent-browser-bridge-mcp@latest')).toBe('claude-code-cmd');
+    expect(snippetName('claude mcp add anybrowser -- npx -y @anyusedev/anybrowser@latest')).toBe('claude-code-cmd');
     expect(snippetName('{ "mcpServers": {} }')).toBe('json-config');
     expect(snippetName('npm run build:safari -w anybrowser-extension')).toBe('safari-build');
     expect(snippetName('npm run build:site')).toBe('other');

@@ -8,7 +8,7 @@
 | --- | --- |
 | `plugins/claude/.claude-plugin/plugin.json` | The plugin manifest: name, version, description and the hosts the plugin reaches. |
 | `plugins/claude/.claude-plugin/icon.png` | The 512 px listing icon. `npm run icons -w anybrowser-extension` renders it from the same drawing as the extension icons. |
-| `plugins/claude/.mcp.json` | Starts the MCP server with `npx -y agent-browser-bridge-mcp@<version>`. The version is exact because Anthropic's plugin directory rejects `@latest`. |
+| `plugins/claude/.mcp.json` | Starts the MCP server with `npx -y @anyusedev/anybrowser@<version>`. The version is exact because Anthropic's plugin directory rejects `@latest`. |
 | `plugins/claude/README.md` | The listing text. The plugin directory requires a README in the plugin folder and scans it for a description of everything the plugin runs, sends and fetches. |
 | `plugins/claude/skills/setup/SKILL.md` | The `/anybrowser:setup` skill. It checks `browser_status` and walks the user through installing the browser extension, which a plugin cannot do for them. |
 | `plugins/plugins.test.ts` | Checks that the plugin starts the server package at an exact version, that the README is long enough for the plugin directory, that the manifest has a version and an icon, and that the setup skill names the current status tool and Node.js version. |

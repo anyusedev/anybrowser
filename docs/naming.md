@@ -6,7 +6,7 @@ Some identifiers still use the old name, because released versions, user setting
 
 | Name | Where | Why it stays |
 | --- | --- | --- |
-| `agent-browser-bridge-mcp` | npm package | Agents already set up start it by this name, and running launchers check it for updates. Under a new name, this one would still have to be published |
+| `agent-browser-bridge-mcp` | Second name of the npm package `@anyusedev/anybrowser` | Agents already set up start it by this name, and launchers up to 0.7.0 check it for updates. Each release is published under both names |
 | `agent-browser-bridge.mcpb` | GitHub release file | The setup page of released extensions links to it under `releases/latest` |
 | `AGENT_BROWSER_BRIDGE_*` | Environment variables | A launcher from an older release passes them to a newer worker, and users may have set the port |
 | `agent-browser-bridge-reconnect` | Alarm in the extension | Chrome keeps alarms across updates, so a new name would leave the old alarm running |

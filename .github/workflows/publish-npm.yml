@@ -23,22 +23,41 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           registry-url: 'https://registry.npmjs.org'
-      - name: Check the version is not already published
+      - name: Check which names still need this version
+        id: names
         working-directory: packages/server
         run: |
-          NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
-          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-            echo "::error::$NAME@$VERSION is already on npm. Bump the version in packages/server/package.json first."
+          CURRENT=$(node -p "require('./package.json').name")
+          for ENTRY in "current $CURRENT" "former agent-browser-bridge-mcp"; do
+            read -r KEY NAME <<< "$ENTRY"
+            if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+              echo "$NAME@$VERSION is already on npm."
+              echo "$KEY=published" >> "$GITHUB_OUTPUT"
+            else
+              echo "$KEY=missing" >> "$GITHUB_OUTPUT"
+              MISSING=1
+            fi
+          done
+          if [ -z "$MISSING" ]; then
+            echo "::error::Version $VERSION is already on npm under both names. Bump the version in packages/server/package.json first."
             exit 1
           fi
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build -w agent-browser-bridge-mcp
+      - run: npm run build -w @anyusedev/anybrowser
       - name: Inspect package contents
         working-directory: packages/server
         run: npm pack --dry-run
       - name: Publish MCP server
+        if: steps.names.outputs.current == 'missing'
         working-directory: packages/server
         run: npm publish --provenance --access public
+      - name: Publish MCP server under its former name
+        if: steps.names.outputs.former == 'missing'
+        working-directory: packages/server
+        run: |
+          npm pkg set name=agent-browser-bridge-mcp "bin.agent-browser-bridge-mcp=dist/index.js"
+          npm pkg delete bin.anybrowser
+          npm publish --provenance --access public

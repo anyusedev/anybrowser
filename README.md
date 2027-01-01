@@ -22,7 +22,7 @@ Connect your MCP-compatible agent to the browser you already use, with your exis
 
 Node.js 20 or later is required for the MCP server.
 
-anybrowser was called Agent Browser Bridge before version 0.8.0, so your browser may show that name until the extension updates. The npm package keeps its old name, `agent-browser-bridge-mcp`, and an agent you set up under the old name keeps working. See [docs/naming.md](docs/naming.md).
+anybrowser was called Agent Browser Bridge before version 0.8.0, so your browser may show that name until the extension updates. An agent you set up under the old name keeps working and keeps getting updates. See [docs/naming.md](docs/naming.md).
 
 ### 1. Install the Chrome extension
 
@@ -41,7 +41,7 @@ Or copy the setup page's **agent setup prompt** and paste it into your agent. It
 For **Claude Code**, run:
 
 ```bash
-claude mcp add anybrowser -- npx -y agent-browser-bridge-mcp@latest
+claude mcp add anybrowser -- npx -y @anyusedev/anybrowser@latest
 ```
 
 For **Claude Desktop**, download [`agent-browser-bridge.mcpb`](https://github.com/anyusedev/anybrowser/releases/latest/download/agent-browser-bridge.mcpb) from the latest release and open it. Claude Desktop installs it as an extension and runs it with its built-in Node.js, so you do not need Node.js installed.
@@ -53,7 +53,7 @@ For **another MCP client**, add this to its MCP configuration and restart the cl
   "mcpServers": {
     "anybrowser": {
       "command": "npx",
-      "args": ["-y", "agent-browser-bridge-mcp@latest"]
+      "args": ["-y", "@anyusedev/anybrowser@latest"]
     }
   }
 }

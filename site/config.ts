@@ -4,7 +4,7 @@ export const PRODUCT_NAME = 'anybrowser';
 export const SITE_URL = 'https://anyusedev.github.io/anybrowser/';
 export const REPO_URL = 'https://github.com/anyusedev/anybrowser';
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
-export const NPM_URL = 'https://www.npmjs.com/package/agent-browser-bridge-mcp';
+export const NPM_URL = 'https://www.npmjs.com/package/@anyusedev/anybrowser';
 export const SITE_APP_TAG = 'agent-browser-bridge-site';
 export const HOME_TITLE = 'anybrowser: control your own browser with any AI agent';
 

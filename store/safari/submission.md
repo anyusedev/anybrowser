@@ -84,7 +84,7 @@ The extension connects to a local MCP server on 127.0.0.1:17373, which the user'
 
 1. Open the app, click the button, and turn on anybrowser in Safari Settings > Extensions. Allow it on all websites so it can read tab titles and URLs.
 2. In Terminal, run:
-   npx -y @modelcontextprotocol/inspector npx -y agent-browser-bridge-mcp@latest
+   npx -y @modelcontextprotocol/inspector npx -y @anyusedev/anybrowser@latest
 3. In the Inspector page that opens, click Connect, then Tools > List Tools.
 4. Run safari_tabs_list to see the open Safari tabs, then safari_tabs_create with a URL such as https://example.com to open a tab. The extension's toolbar icon turns green while connected; click it to see the setup page and the connected session.
 ```

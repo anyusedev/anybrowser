@@ -35,7 +35,7 @@ Firefox 140 or later loads the extension as a temporary add-on built from source
 
 ## 3. Check the server
 
-The server is the `agent-browser-bridge-mcp` npm package, started with `npx`. It needs Node.js 20 or later.
+The server is the `@anyusedev/anybrowser` npm package, started with `npx`. It needs Node.js 20 or later.
 
 1. Run `node --version`. If Node.js is missing or older than 20, help the user install the current LTS release and check that `npx` works.
 2. Ask the user to run `/mcp` and check the state of the `anybrowser` server, then reconnect it or run `/reload-plugins`.

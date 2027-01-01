@@ -127,7 +127,7 @@ No extension account is required. Use Chrome 116 or later and Node.js 20 or late
      "mcpServers": {
        "anybrowser": {
          "command": "npx",
-         "args": ["-y", "agent-browser-bridge-mcp@0.3.0"]
+         "args": ["-y", "@anyusedev/anybrowser@0.7.0"]
        }
      }
    }

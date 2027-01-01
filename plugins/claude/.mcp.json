@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "agent-browser-bridge-mcp@0.5.0"
+        "@anyusedev/anybrowser@0.7.0"
       ]
     }
   }

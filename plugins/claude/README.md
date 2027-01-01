@@ -20,7 +20,7 @@ In Claude, open **Customize > Plugins > Discover**, select anybrowser and choose
 
 ## What it runs, sends and fetches
 
-- It starts the MCP server with `npx`, which downloads the open-source [`agent-browser-bridge-mcp`](https://www.npmjs.com/package/agent-browser-bridge-mcp) package from the npm registry at the version named in `.mcp.json`.
+- It starts the MCP server with `npx`, which downloads the open-source [`@anyusedev/anybrowser`](https://www.npmjs.com/package/@anyusedev/anybrowser) package from the npm registry at the version named in `.mcp.json`.
 - The server listens on `127.0.0.1` only. The browser extension connects to it there, and browser data travels over that local connection to Claude.
 - The server asks the npm registry for its latest version a minute after it starts and then every hour. When a newer version is published, it downloads that version with `npx` and switches to it without a restart. It makes no other outbound requests.
 - The server sends no analytics. The browser extension has optional usage analytics that you can turn off in its settings; see the [privacy policy](https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md).
