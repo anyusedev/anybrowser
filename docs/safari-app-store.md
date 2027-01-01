@@ -24,6 +24,7 @@ The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps
 | `LSApplicationCategoryType` | `public.app-category.developer-tools` | Required for App Store uploads |
 | `ITSAppUsesNonExemptEncryption` | `NO` | The app uses no encryption beyond the system's, which skips the export compliance question |
 | Extension `background` | `scripts: ["background.js"]`, `persistent: false` | Safari 27 does not run the MV3 service worker that Chrome uses; see [testing](testing.md#simulated-safari) |
+| Extension `description` | The setup page's Safari subtitle, `welcomeLedeSafari` | App Store Connect refuses an upload whose extension description is over 112 characters in any language. The Chrome one is longer in many languages and mentions page control, which Safari does not have |
 
 The script understands both project formats the converter writes: `project.pbxproj` up to Xcode 26 and `project.xcproj` from Xcode 27. `npm run test:safari-app` checks the built app's Info.plist for these values, and presubmit runs it on every pull request.
 
