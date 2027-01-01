@@ -4,18 +4,20 @@ The Publish npm package workflow publishes the MCP server from `main` using GitH
 
 ## Release order
 
-Release the extension to the stores first and publish the npm package last, once the new extension version is live in every store it is published in: the Chrome Web Store and, once the Safari app is released, the Mac App Store, and addons.mozilla.org once the Firefox extension is listed there. Approved or pending review is not enough. The first Firefox release is the one exception, because servers from before Firefox support refuse its connection; see [firefox.md](firefox.md#release-order).
-
-A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y @anyusedev/anybrowser@latest`. The extension takes days to get through store review. A server published first would talk to the old extension for that whole time.
-
-Publish npm package publishes whatever is on `main` when it runs, which by then may include server changes merged after the extension release. Check that everything it publishes works with the extension version that is live in the stores.
-
-Some users stay on an older extension for a while, because Chrome rolls updates out gradually and disables an extension whose update adds permission warnings until the user accepts them. Keep each change compatible in both directions with the previous release, and remove the old behaviour one release later:
+The npm package and the extension can be released in any order. The npm package does not wait for a store review, because each side works with the previous release of the other:
 
 - The new server still works with the previous extension.
 - The new extension still works with the previous server, which agents keep running until the launcher's next check.
 
-Do not bump `PROTOCOL_VERSION` for this. The server closes the connection of any extension whose protocol version differs from its own, so a bump disconnects every user still on the previous extension.
+Keep each change compatible in both directions, and remove the old behaviour one release later at the earliest.
+
+This matters most for the server. A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y @anyusedev/anybrowser@latest`. The extension takes days to get through store review, Chrome rolls updates out gradually, and it disables an extension whose update adds permission warnings until the user accepts them. So a new server always meets older extensions.
+
+Publish npm package publishes whatever is on `main` when it runs. Before running it, check that everything it publishes works with the extension version that is live in the stores. A tool that only the new extension has fails on an older one with a message that asks the user to update; see [updates.md](updates.md#extensions-that-cannot-update-themselves).
+
+The first Firefox release is the one exception: the npm package has to come first, because servers from before Firefox support refuse its connection. See [firefox.md](firefox.md#release-order).
+
+Do not bump `PROTOCOL_VERSION` to make a change. The server closes the connection of any extension whose protocol version differs from its own, so a bump disconnects every user still on the previous extension.
 
 The extension API has versions of its own, in its Protocol Buffers packages. [protocol.md](protocol.md) describes how to change it without breaking the previous release.
 
@@ -23,10 +25,10 @@ The extension API has versions of its own, in its Protocol Buffers packages. [pr
 
 On `main`, `packages/extension/package.json` and `packages/server/package.json` hold the next version to release, not the last one released. Marks in the [extension API](protocol.md#marking-when-something-changed) use the extension's version.
 
-The extension and the npm package are released days apart, so each version is raised separately, together with its entry in `package-lock.json`:
+The extension and the npm package are released separately, so each version is raised separately, together with its entry in `package-lock.json`:
 
-1. Run Publish Release, which tags the commit, such as `v0.8.0`. Then raise the extension's version on `main` to the following release. Build that release for every store from the tag.
-2. Once the extension is live in every store, run Publish npm package. Then raise the server's version on `main`.
+- **Extension:** run Publish Release, which tags the commit, such as `v0.8.0`. Then raise the extension's version on `main` to the following release. Build that release for every store from the tag.
+- **npm package:** run Publish npm package. Then raise the server's version on `main`.
 
 Do not raise the server's version before the npm package is published. Publish npm package always publishes `main`, so it would skip a version.
 
