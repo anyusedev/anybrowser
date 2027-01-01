@@ -23,7 +23,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 
 ## Promotional text (170 characters)
 
-Let Claude Code, Cursor, VS Code or any MCP agent list, open, navigate, move and close your Safari tabs through a bridge that runs on your Mac.
+Connect any AI agent to Safari through MCP. Ask your agent to find, open, move or close tabs in the Safari you already use.
 
 ## Keywords (100 characters)
 
