@@ -2,11 +2,11 @@
 
 Safari only loads extensions that come inside a signed Mac app, so the Safari extension ships as the anybrowser app on the Mac App Store. Copy-ready App Store Connect fields and reviewer instructions live in [store/safari/submission.md](../store/safari/submission.md).
 
-The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps/6837496354/distribution) under team `EV27867DV2`:
+The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps/6855116526/distribution) under team `EV27867DV2`:
 
 | Field | Value |
 | --- | --- |
-| Apple ID | 6837496354 |
+| Apple ID | 6855116526 |
 | SKU | anybrowser |
 | App bundle ID | `dev.anyuse.anybrowser` |
 | Extension bundle ID | `dev.anyuse.anybrowser.Extension` |
@@ -48,7 +48,7 @@ Add `--no-upload` to write the signed package to `packages/extension/safari-rele
 ## Release steps
 
 1. Run the [manual check in real Safari](testing.md#checking-real-safari-by-hand) on the commit you are releasing. That is the tag Publish Release made, such as `v0.8.0`, because `main` already has the following version; see [Version numbers](npm-publishing.md#version-numbers).
-2. On that commit, run `npm run release:safari -w anybrowser-extension -- --team EV27867DV2`.
+2. On that commit, run `npm run release:safari -w anybrowser-extension -- --team EV27867DV2`. Keep the Mac unlocked until it finishes: while the screen is locked, Xcode cannot read the Apple account from the keychain, and the upload fails with "Failed to Use Accounts".
 3. Wait for App Store Connect to finish processing the build, which shows under TestFlight. Optionally install it through TestFlight on a Mac and check it once more.
 4. If the release changes what the extension looks like or does, run `npm run store:assets -- --store safari` and upload the new screenshots and app preview; see [Screenshots and app preview](../store/safari/submission.md#screenshots-and-app-preview).
 5. In App Store Connect, add a macOS version with the same version number as `packages/extension/package.json` on that commit, choose the build, add the screenshots, app preview and What's New text, and check the rest against the [submission copy](../store/safari/submission.md).
