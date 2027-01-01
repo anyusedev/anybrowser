@@ -9,6 +9,10 @@ import (
 
 var numbers = regexp.MustCompile(`^v?(\d+)\.(\d+)\.(\d+)`)
 
+var release = regexp.MustCompile(`^(0|[1-9]\d{0,8})(\.(0|[1-9]\d{0,8})){2}$`)
+
+func IsRelease(version string) bool { return release.MatchString(version) }
+
 func parse(version string) []int {
 	match := numbers.FindStringSubmatch(strings.TrimSpace(version))
 	if match == nil {

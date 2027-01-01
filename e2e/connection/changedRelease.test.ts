@@ -67,7 +67,7 @@ describe.skipIf(RELEASED_SERVER_VERSION)('a server with a changed API and an old
 
   beforeAll(async () => {
     release = buildChangedRelease('server', [...addedTool, ...addedArgument, ...addedValue, ...addedResultField]);
-    harness = await startHarness({ server: { entry: release.serverEntry, env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } } });
+    harness = await startHarness({ server: release.server });
   });
 
   afterAll(async () => {

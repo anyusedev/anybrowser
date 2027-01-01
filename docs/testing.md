@@ -27,7 +27,9 @@ Tests live next to the code as `*.test.ts` and run with Vitest in a Node environ
 
 ### Go server
 
-`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` and `npm run build -w packages/server` first, because they read generated files and start the built Node.js server. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. `internal/bridge` has the cases of `bridge.test.ts`, and shares a browser with a real Node.js server in both directions. `internal/session` has the cases of `mcp.test.ts`, `chat.test.ts`, `ask.test.ts`, `naming.test.ts` and `session.test.ts`, with a real MCP client and a stand-in for the browser connection. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
+`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` and `npm run build -w packages/server` first, because they read generated files and start the built Node.js server. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. `internal/bridge` has the cases of `bridge.test.ts`, and shares a browser with a real Node.js server in both directions. `internal/session` has the cases of `mcp.test.ts`, `chat.test.ts`, `ask.test.ts`, `naming.test.ts` and `session.test.ts`, with a real MCP client and a stand-in for the browser connection. `internal/connector` has the cases of `launcher.test.ts`. `cmd/anybrowser` starts real connectors and servers, and covers agents starting together, a killed server, an idle one, different versions, and a shared server that cannot start.
+
+Presubmit runs these tests with the race detector on Linux. It also runs them on Windows in **Go server on Windows**, and on macOS in **Safari app build**, which already has a macOS runner. Those two leave out the tests that start a Node.js server, whose names begin with `TestNode`.
 
 ## Coverage
 
@@ -73,7 +75,7 @@ Some behaviour is covered only by unit tests, because the end-to-end harness can
 - **Handing the bridge over to a newer server version.** Every server in a run is the same build. `bridge.test.ts` covers it, and `e2e/compatibility/servers.test.ts` does it with the released server.
 - **An extension older or newer than the server.** `bridge.test.ts` and `outdated.test.ts` cover the messages, and `e2e/connection/changedRelease.test.ts` checks them with a changed server and a changed extension. The [compatibility tests](compatibility.md) run the whole suite with the released extension.
 
-`npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`integrations/claude-desktop/dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. `npm run test:e2e:all` builds once and runs both, as the Vitest projects `npm` and `mcpb` in `vitest.e2e.config.ts`. Set `E2E_SERVER_ENTRY` with `--project npm` to point the suite at any other server entry.
+`npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`integrations/claude-desktop/dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. `npm run test:e2e:go` runs it against the [Go server](go-server.md), where all agents in a test file share one server. `npm run test:e2e:all` builds once and runs all three, as the Vitest projects `npm`, `mcpb` and `go` in `vitest.e2e.config.ts`. Running the Go server's tests needs Go. Set `E2E_SERVER_ENTRY` with `--project npm` to point the suite at any other server entry.
 
 ### Bridge port
 

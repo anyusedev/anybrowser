@@ -264,6 +264,7 @@ func (b *Bridge) attempt(ctx context.Context, call Call, first bool) (json.RawMe
 }
 
 func (b *Bridge) dispatch(ctx context.Context, call Call, first bool) (*pending, error) {
+	defer PassTurn(ctx)
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if err := b.ready(ctx, call.Browser); err != nil {

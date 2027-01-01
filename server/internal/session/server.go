@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"slices"
 	"strings"
 	"sync"
@@ -64,6 +65,7 @@ type session struct {
 	client     *wire.AgentClient
 	selector   *instances.Selector
 	chat       *chat
+	turns      *turns
 	toldAbout  sync.Map
 }
 
@@ -107,11 +109,24 @@ func NewServer(options Options) *Server {
 		offered[tool.Name] = true
 		s.addTool(tool, useBrowser(tool))
 	}
-	s.mcp.AddReceivingMiddleware(explainUnknownTools(offered))
+	s.mcp.AddReceivingMiddleware(s.keepOrder, explainUnknownTools(offered))
 	for _, prompt := range surface.Prompts {
 		s.addPrompt(prompt, surface.ArgumentPlaceholder)
 	}
 	return s
+}
+
+func (s *Server) keepOrder(next mcp.MethodHandler) mcp.MethodHandler {
+	return func(ctx context.Context, method string, request mcp.Request) (mcp.Result, error) {
+		if call, ok := request.(*mcp.CallToolRequest); ok {
+			if caller := s.sessionOf(call.Session); caller != nil {
+				pass := caller.turns.claim()
+				defer pass()
+				ctx = bridge.WithTurn(ctx, pass)
+			}
+		}
+		return next(ctx, method, request)
+	}
 }
 
 func explainUnknownTools(offered map[string]bool) mcp.Middleware {
@@ -171,8 +186,8 @@ func (s *Server) addPrompt(prompt schema.Prompt, placeholder string) {
 	})
 }
 
-func (s *Server) Serve(ctx context.Context, transport mcp.Transport, identity Identity) error {
-	joined, err := s.join(ctx, transport, identity)
+func (s *Server) Serve(ctx context.Context, stream io.ReadWriteCloser, identity Identity) error {
+	joined, err := s.join(ctx, inTurns(stream), identity)
 	if err != nil {
 		return err
 	}
@@ -181,14 +196,14 @@ func (s *Server) Serve(ctx context.Context, transport mcp.Transport, identity Id
 	return joined.connection.Wait()
 }
 
-func (s *Server) join(ctx context.Context, transport mcp.Transport, identity Identity) (*session, error) {
+func (s *Server) join(ctx context.Context, stream *turns, identity Identity) (*session, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	connection, err := s.mcp.Connect(ctx, transport, nil)
+	connection, err := s.mcp.Connect(ctx, &mcp.IOTransport{Reader: stream, Writer: stream}, nil)
 	if err != nil {
 		return nil, err
 	}
-	joined := &session{server: s, connection: connection, identity: identity, selector: instances.NewSelector(s.connected)}
+	joined := &session{server: s, connection: connection, identity: identity, turns: stream, selector: instances.NewSelector(s.connected)}
 	joined.chat = newChat(joined)
 	s.sessions = append(s.sessions, joined)
 	s.announce()

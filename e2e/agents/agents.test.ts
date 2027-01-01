@@ -45,16 +45,24 @@ function homeFor({ id, command, settings, env }: RealAgent) {
   return { home, env: { HOME: home, PATH: path, LANG: 'C.UTF-8', TERM: 'dumb', CI: '1', ...env?.(url) } };
 }
 
-function stopGroup(pid: number) {
+function withDescendants(pid: number): number[] {
+  const { stdout } = spawnSync('ps', ['-A', '-o', 'pid=,ppid='], { encoding: 'utf8' });
+  const processes = stdout.trim().split('\n').map((line) => line.trim().split(/\s+/).map(Number) as [number, number]);
+  const found = [pid];
+  for (const parent of found) found.push(...processes.filter(([, ppid]) => ppid === parent).map(([child]) => child));
+  return found;
+}
+
+function stop(pid: number) {
   try {
-    process.kill(-pid, 'SIGKILL');
+    process.kill(pid, 'SIGKILL');
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error;
   }
 }
 
 async function runUntil(goal: Promise<void>, { command, args }: RealAgent, cwd: string, env: NodeJS.ProcessEnv): Promise<string | undefined> {
-  const agent = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  const agent = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
   let output = '';
   agent.stdout.on('data', (data) => (output += data));
   agent.stderr.on('data', (data) => (output += data));
@@ -63,7 +71,8 @@ async function runUntil(goal: Promise<void>, { command, args }: RealAgent, cwd: 
   try {
     return await Promise.race([goal.then(() => undefined), exited, tooSlow]);
   } finally {
-    if (agent.pid) stopGroup(agent.pid);
+    if (agent.pid) withDescendants(agent.pid).forEach(stop);
+    await exited;
   }
 }
 

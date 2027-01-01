@@ -58,6 +58,33 @@ jobs:
         working-directory: server
       - run: GOOS=darwin GOARCH=arm64 go build ./... && GOOS=windows GOARCH=amd64 go build ./...
         working-directory: server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-schema
+          path: server/internal/schema/gen
+          retention-days: 1
+
+  go-server-windows:
+    name: Go server on Windows
+    needs: go-server
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: go-schema
+          path: server/internal/schema/gen
+      - run: go vet ./...
+        working-directory: server
+      - run: go test -skip "^TestNode" ./...
+        working-directory: server
 
   version:
     name: Version is unreleased
@@ -88,6 +115,11 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
       - run: npm ci
       - run: npx playwright install --no-shell chromium
       - run: npm run test:e2e:all -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'
@@ -104,6 +136,11 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
       - run: npm ci
       - run: npx playwright install firefox
       - run: npm run test:e2e:all -- e2e/firefox
@@ -119,6 +156,11 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
 
       - run: npm ci
       - run: npx playwright install --no-shell chromium
@@ -247,5 +289,12 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
       - run: npm ci
       - run: npm run test:safari-app -w anybrowser-extension
+      - run: go test -skip '^TestNode' ./...
+        working-directory: server
