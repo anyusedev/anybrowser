@@ -12,7 +12,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  compatibility:
+    name: Compatibility
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/compatibility.yml
+
   publish:
+    needs: compatibility
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:

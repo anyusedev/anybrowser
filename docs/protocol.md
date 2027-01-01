@@ -42,7 +42,7 @@ The connection between agent sessions that share one bridge (see [updates.md](up
 
 ## Compatibility
 
-Extensions and servers update at different times, so each side works with the current version of the API and the one before it.
+Extensions and servers update at different times, so each side works with the current version of the API and the one before it. Presubmit compares the `.proto` files with the released ones and fails on a change that breaks them; see [compatibility.md](compatibility.md#api-definitions).
 
 - **Compatible changes** stay in the same package version: a new service, a new method, or a new field with a new number. Older code ignores fields it does not know.
 - **Breaking changes** get a new package version, such as `browser.v2`. The extension implements the old and new services side by side and lists both. The server uses the newest one it shares with the extension; `apiServicesNewestFirst` in `packages/protocol/src/api.ts` sets that order.
