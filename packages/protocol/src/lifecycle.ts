@@ -1,4 +1,5 @@
 import { getExtension, hasExtension, type DescEnumValue, type DescField, type DescMessage, type DescMethod, type DescService } from '@bufbuild/protobuf';
+import { SUPPORTED_RELEASES } from './constants.ts';
 import { enum_value, field, method, service, type Lifecycle } from './gen/anybrowser/lifecycle/v1/lifecycle_pb.ts';
 
 type Marked = DescService | DescMethod | DescField | DescEnumValue;
@@ -30,7 +31,7 @@ function releaseOf(version: string): Release | undefined {
 }
 
 const compare = (a: Release, b: Release) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
-const isLaterMinor = (later: Release, earlier: Release) => later[0] > earlier[0] || (later[0] === earlier[0] && later[1] > earlier[1]);
+const staysLongEnough = (deprecated: Release, removed: Release) => removed[0] > deprecated[0] || (removed[0] === deprecated[0] && removed[1] - deprecated[1] >= SUPPORTED_RELEASES);
 
 function problemsOf(element: Marked, name: string, inheritedSince: string | undefined, currentVersion: string): string[] {
   const lifecycle = markedLifecycle(element);
@@ -47,7 +48,7 @@ function problemsOf(element: Marked, name: string, inheritedSince: string | unde
   if (deprecatedSince && !deprecated) problems.push(`${name} has deprecated_since but not deprecated = true`);
   if (since && deprecatedSince && compare(deprecatedSince, since) <= 0) problems.push(`${name} is deprecated before it was added`);
   if (removedIn && !deprecatedSince) problems.push(`${name} has removed_in but no deprecated_since`);
-  if (removedIn && deprecatedSince && !isLaterMinor(removedIn, deprecatedSince)) problems.push(`${name} must stay deprecated for at least one minor release`);
+  if (removedIn && deprecatedSince && !staysLongEnough(deprecatedSince, removedIn)) problems.push(`${name} must stay deprecated for at least ${SUPPORTED_RELEASES} minor releases`);
   const current = releaseOf(currentVersion);
   for (const key of ['since', 'deprecatedSince'] as const) {
     const marked = releaseOf(lifecycle[key]);
