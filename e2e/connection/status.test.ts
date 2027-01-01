@@ -11,7 +11,7 @@ import {
   PROTOCOL_VERSION,
   STATUS_TOOL,
 } from '@anybrowser/protocol';
-import { EXTENSION_VERSION, startHarness, type Harness, type Tab } from '../support/harness.ts';
+import { EXTENSION_VERSION, RELEASED_SERVER_VERSION, serverIsBefore, startHarness, type Harness, type Tab } from '../support/harness.ts';
 
 let harness: Harness;
 
@@ -45,7 +45,9 @@ describe('connecting an agent to the browser', () => {
       ASK_USER_TOOL,
       ...browsers.flatMap((browser) => browserApis[browser].map((method) => browserToolName(browser, method))),
     ];
-    expect(tools.map((t) => t.name).sort()).toEqual(expected.sort());
+    const offered = tools.map((t) => t.name);
+    if (RELEASED_SERVER_VERSION) expect(offered.filter((name) => !expected.includes(name))).toEqual([]);
+    else expect(offered.sort()).toEqual(expected.sort());
   });
 
   it('accepts the connected instance id and rejects an unknown one', async () => {
@@ -87,7 +89,7 @@ describe('connecting an agent to the browser', () => {
     expect(result.text).toMatch(/not connected in safari/i);
   });
 
-  it('reports Firefox as not connected', async () => {
+  it.skipIf(serverIsBefore('0.8.0'))('reports Firefox as not connected', async () => {
     const result = await harness.agent.raw('firefox_tabs_list');
     expect(result.isError).toBe(true);
     expect(result.text).toMatch(/not connected in firefox/i);

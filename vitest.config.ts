@@ -8,6 +8,7 @@ export default defineConfig({
       { test: { name: 'extension', root: 'packages/extension', environment: 'node', css: true, setupFiles: ['src/test/englishI18n.ts'] } },
       { test: { name: 'store', root: 'store', environment: 'node' } },
       { test: { name: 'plugins', root: 'plugins', environment: 'node' } },
+      { test: { name: 'compatibility', root: 'compatibility', environment: 'node' } },
       { test: { name: 'site', root: 'site', environment: 'node' } },
     ],
     coverage: {
@@ -17,6 +18,7 @@ export default defineConfig({
         '**/*.test.ts',
         '**/*.d.ts',
         'packages/protocol/src/gen/**',
+        'packages/protocol/src/fixtures.ts',
         'packages/extension/src/test/**',
         'packages/extension/src/audit/main.ts',
         'packages/extension/src/background/auditStore.ts',

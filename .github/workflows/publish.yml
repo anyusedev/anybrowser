@@ -10,7 +10,14 @@ permissions:
   contents: write
 
 jobs:
+  compatibility:
+    name: Compatibility
+    permissions:
+      contents: read
+    uses: ./.github/workflows/compatibility.yml
+
   release:
+    needs: compatibility
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

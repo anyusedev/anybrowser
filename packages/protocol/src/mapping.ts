@@ -8,7 +8,7 @@ const NO_GROUP = -1n;
 const STRUCT = 'google.protobuf.Struct';
 const VALUE = 'google.protobuf.Value';
 
-const enumText: Record<string, string> = {
+export const enumText: Record<string, string> = {
   ASK_ANSWER_TAB_CLOSED: 'tabClosed',
   DISPOSITION_CURRENT_TAB: 'CURRENT_TAB',
   DISPOSITION_NEW_TAB: 'NEW_TAB',
@@ -18,16 +18,16 @@ const enumText: Record<string, string> = {
   WINDOW_STATE_LOCKED_FULLSCREEN: 'locked-fullscreen',
 };
 
-const omittedWhenEmpty = new Set([
+export const omittedWhenEmpty = new Set([
   'anybrowser.browser.v1.Window.tabs',
   'anybrowser.chrome.v1.BookmarkTreeNode.children',
   'anybrowser.firefox.v1.BookmarkTreeNode.children',
 ]);
-const omittedWhenEmptyWithout: Record<string, string> = {
+export const omittedWhenEmptyWithout: Record<string, string> = {
   'anybrowser.browser.v1.PlanServiceApplyResponse.actions': 'dryRun',
   'anybrowser.browser.v1.PlanServiceApplyResponse.groups': 'applied',
 };
-const nullWhenUnset = new Set(['anybrowser.browser.v1.InstanceServiceSetNameResponse.name']);
+export const nullWhenUnset = new Set(['anybrowser.browser.v1.InstanceServiceSetNameResponse.name']);
 const groupIdOfTab = 'anybrowser.browser.v1.Tab.group_id';
 
 const keyOf = (field: DescField) => `${field.parent.typeName}.${field.name}`;

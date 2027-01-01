@@ -1,6 +1,10 @@
 # Website
 
-The project website is served by GitHub Pages at <https://anyusedev.github.io/anybrowser/>. That is the default address for a repository in the `anyusedev` organisation. Until the repository moved there it was `https://lanxiao.dev/agent-bridge-browser-extension/`, and GitHub does not redirect the old address. To use a custom domain, set it in the repository's Pages settings and change `SITE_URL` in `site/config.ts`.
+The project website is served by GitHub Pages at <https://anyuse.dev/anybrowser/>. `SITE_URL` in `site/config.ts` holds that address.
+
+The domain is set once for the whole `anyusedev` organisation, as the custom domain of [`anyusedev/anyusedev.github.io`](https://github.com/anyusedev/anyusedev.github.io), which also holds the page at <https://anyuse.dev/>. GitHub then serves every other repository's Pages site at `https://anyuse.dev/<repository>/`, so this repository needs no domain setting of its own. `https://anyusedev.github.io/anybrowser/` redirects to the new address. The address before that, `https://lanxiao.dev/agent-bridge-browser-extension/`, does not.
+
+DNS for `anyuse.dev` is in Cloudflare. The records for GitHub Pages are the `A` and `AAAA` records on the domain itself, the `CNAME` for `www` and the `TXT` record `_github-pages-challenge-anyusedev`, which proves to GitHub that the organisation owns the domain. Keep the first three as **DNS only**, because GitHub can't renew the HTTPS certificate reliably behind Cloudflare's proxy.
 
 ## What is published
 
@@ -20,13 +24,13 @@ Each page carries a canonical URL, a meta description, Open Graph tags and schem
 
 For agents and AI search, every page also has a Markdown copy at `index.md` next to its `index.html`, advertised with `<link rel="alternate" type="text/markdown">`, with links made absolute. `llms.txt` at the site root lists every page with its description, and `sitemap.xml` lists the HTML pages.
 
-`robots.txt` is only read from the root of a domain, so it would belong to an `anyusedev/anyusedev.github.io` site rather than this one. No `robots.txt` there means crawlers may index everything.
+`robots.txt` is only read from the root of a domain, so it belongs in `anyusedev/anyusedev.github.io` rather than here. No `robots.txt` there means crawlers may index everything.
 
 ## Analytics
 
 The site counts visits and install intent with PostHog in cookieless mode, in the same PostHog project as the extension. The [privacy policy](../PRIVACY.md#website) describes it for visitors.
 
-`site/site.js` is the only script on the site. It adds a **Copy** button to each code block and, when the build was given a PostHog key, loads the PostHog web SDK from `eu-assets.i.posthog.com` with cookies, storage, autocapture, session recording, heatmaps, surveys and feature flags all off. Every event carries `app: agent-browser-bridge-site`, which keeps the site apart from the extension's `agent-browser-bridge` events.
+`site/site.js` is the only script on the site. It adds a **Copy** button to each code block and, when the build was given a PostHog key, loads the PostHog web SDK from `eu-assets.i.posthog.com` with cookies, storage, autocapture, session recording, heatmaps, surveys and feature flags all off. Every event carries `app: anybrowser-site`, which keeps the site apart from the extension's `anybrowser` events. Events from before the rename carry the old tags; see [Names](naming.md#posthog).
 
 | Event | When | Properties |
 | --- | --- | --- |
@@ -41,7 +45,7 @@ Links to the Chrome Web Store get `utm_source=website`, with `utm_medium=html` o
 
 The build turns analytics on only when `SITE_POSTHOG_KEY` is set; `SITE_POSTHOG_HOST` defaults to `https://eu.i.posthog.com`. The Publish website workflow sets both. Local builds without the key ship the same pages with the copy buttons and no analytics.
 
-Cookieless events are dropped unless the PostHog project has cookieless tracking turned on, under **Settings > Project > Web analytics**. The **Agent Browser Bridge** dashboard in PostHog has a Website section built from these events.
+Cookieless events are dropped unless the PostHog project has cookieless tracking turned on, under **Settings > Project > Web analytics**. The **anybrowser** dashboard in PostHog has a Website section built from these events.
 
 ## Building and deploying
 

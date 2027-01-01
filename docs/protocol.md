@@ -42,7 +42,7 @@ The connection between agent sessions that share one bridge (see [updates.md](up
 
 ## Compatibility
 
-Extensions and servers update at different times, so each side works with the current version of the API and the one before it.
+Extensions and servers update at different times, so each side works with the current version of the API and the one before it. Presubmit compares the `.proto` files with the released ones and fails on a change that breaks them; see [compatibility.md](compatibility.md#api-definitions).
 
 - **Compatible changes** stay in the same package version: a new service, a new method, or a new field with a new number. Older code ignores fields it does not know.
 - **Breaking changes** get a new package version, such as `browser.v2`. The extension implements the old and new services side by side and lists both. The server uses the newest one it shares with the extension; `apiServicesNewestFirst` in `packages/protocol/src/api.ts` sets that order.
@@ -105,7 +105,7 @@ A tab outside any group has `group_id` -1, as in Chrome's own API. Agents see it
 1. Add the tool to `tools.ts`, and its handler to the extension.
 2. Add the method and its messages to the service's `.proto` file, with a `since`. If browsers have their own version of the service, add it to each one that offers the tool. Then run `npm run generate`.
 3. If the tool's result is a bare list or object rather than a message with named fields, add it to `bareResults` in `api.ts`.
-4. Add a sample to `api.test.ts`, and one to `firefoxSamples` if the method is in `firefox.v1`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
+4. Add a sample to `samples` in `packages/protocol/src/samples.ts`, and one to `firefoxSamples` if the method is in `firefox.v1`. The tests fail when a tool has no method, when their parameters differ, or when a sample does not survive the round trip.
 
 ## Generating code
 
@@ -117,6 +117,8 @@ npm run generate
 
 `packages/protocol/scripts/generate.ts` runs `buf generate` with the plugin settings written in the script, so there are no buf YAML files. The output goes to `packages/protocol/src/gen/`. It is TypeScript with enums, which Node cannot load directly, so scripts that run in plain Node (`store:assets`, `e2e:manual:chrome` and `build:site`) import what they need from `constants.ts` or `tools.ts` rather than from the package's index. It is not committed, because generated code is full of comments, which this repository's code does not use.
 
-To generate another language, such as Go or Rust for a cloud-hosted MCP server, add its plugin to the `plugins` list in the script. Set Go's import path with buf's managed mode rather than a `go_package` option in the `.proto` files, so the schema names no language.
+The same command writes the schema the Go server uses to `server/internal/schema/gen/`; see [go-server.md](go-server.md#generated-schema).
+
+To generate another language, add its plugin to the `plugins` list in the script. Keep options such as `go_package` out of the `.proto` files, so the schema names no language.
 
 `npx buf lint proto` checks the schema against buf's standard rules, and `npx buf format -w proto` formats it.

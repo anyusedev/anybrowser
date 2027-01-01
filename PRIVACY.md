@@ -67,7 +67,7 @@ Usage analytics are on by default. You can turn them off at any time with the "S
 
 ## Website
 
-The project website at anyusedev.github.io/anybrowser counts visits with PostHog (EU region) in cookieless mode. It sets no cookies and stores nothing in your browser, so it cannot recognise you on a later visit or on another site. It records:
+The project website at anyuse.dev/anybrowser counts visits with PostHog (EU region) in cookieless mode. It sets no cookies and stores nothing in your browser, so it cannot recognise you on a later visit or on another site. It records:
 
 - each page view and when you leave the page: the page address, the referring website, campaign tags in the link you followed (such as `utm_source`), and your browser, operating system and screen size;
 - when you reach the install steps on the home page;

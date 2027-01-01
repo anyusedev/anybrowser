@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { refOf, startHarness, type Harness } from '../support/harness.ts';
+import { extensionIsBefore, refOf, startHarness, type Harness } from '../support/harness.ts';
 
 interface ExportedCall {
   time: string;
@@ -37,7 +37,7 @@ afterAll(async () => {
   await harness?.close();
 });
 
-describe('the activity log', () => {
+describe.skipIf(extensionIsBefore('0.8.0'))('the activity log', () => {
   it('opens from the setup page', async () => {
     await page.goto(`chrome-extension://${harness.extensionId}/src/welcome/index.html`);
     expect(await page.locator('#audit-link').evaluate((link) => (link as unknown as { href: string }).href)).toBe(logUrl());
