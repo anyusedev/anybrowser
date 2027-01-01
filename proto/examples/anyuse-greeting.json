@@ -1,0 +1,21 @@
+{
+  "privateKeySeed": "nWGxne_9WmC6hEr0kuwsxERJxWl7MmkZcDusAxyuf2A",
+  "publicKey": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo",
+  "host": "api.anyuse.dev",
+  "signedText": "anyuse/connect/v1\napi.anyuse.dev\nAAECAwQFBgcICQoLDA0ODw\nAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8\nICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+  "challenge": {
+    "type": "challenge",
+    "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"
+  },
+  "auth": {
+    "type": "auth",
+    "deviceId": "AAECAwQFBgcICQoLDA0ODw",
+    "nonce": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+    "signature": "QjygZqxbyXyUbcvbPwEc_k5zsRXwDRR2Bv4lm55GPJO1ZMBchDnLxCs7lWBpbGxTFfTq8sD2E3h-6BaCDrmXDw",
+    "release": 1
+  },
+  "welcome": {
+    "type": "welcome",
+    "name": "Work"
+  }
+}
