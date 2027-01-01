@@ -19,6 +19,7 @@ import {
   STATUS_TOOL,
   toolAnnotations,
   toolOutput,
+  toolTitle,
   type HelloMessage,
   type ImageResult,
 } from '@anybrowser/protocol';
@@ -28,6 +29,7 @@ import { BrowserChat, registerChatTools } from './chat.ts';
 import { describeInstance, InstanceSelector } from './instances.ts';
 import { registerNamingTools } from './naming.ts';
 import { updateNotice } from './outdated.ts';
+import { titled } from './titled.ts';
 
 const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
 const text = (value: unknown) => ({ content: [{ type: 'text' as const, text: String(value) }] });
@@ -94,7 +96,7 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
       description:
         `Report which browsers have the extension connected to this MCP server. Each entry has the browser, its label, the instanceId to pass as instance and, if it has one, its name. To tell unnamed instances apart, use ${IDENTIFY_INSTANCES_TOOL}.`,
       inputSchema: {},
-      annotations: { readOnlyHint: true },
+      ...titled('Check connected browsers', { readOnlyHint: true }),
     },
     async () => json(withUpdateNotices(bridge.status())),
   );
@@ -118,7 +120,8 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
         {
           description: `${browserLabels[browser]}: ${tool.description}`,
           inputSchema: { ...tool.params, instance: instanceParam },
-          annotations: toolAnnotations(method),
+          title: toolTitle(browser, method),
+          annotations: toolAnnotations(browser, method),
         },
         async ({ instance, ...params }: { instance?: string }, extra: ToolExtra) => {
           const format = formatters[toolOutput(method)];
