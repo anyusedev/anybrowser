@@ -8,8 +8,8 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 | --- | --- |
 | Name (30 characters) | anybrowser: empower your agent |
 | Subtitle (30 characters) | Let AI agents use Safari tabs |
-| Bundle ID | dev.agentbrowserbridge.app |
-| SKU | agent-browser-bridge |
+| Bundle ID | dev.anyuse.anybrowser |
+| SKU | anybrowser |
 | Primary category | Developer Tools |
 | Secondary category | Productivity |
 | Price | Free |
