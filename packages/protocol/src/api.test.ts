@@ -5,7 +5,7 @@ import { apiRpcs, apiServicesNewestFirst, decodeParams, decodeResult, encodePara
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askCancelParams, askShowParams, askWaitParams } from './ask.ts';
 import { browserApis, browserTool, browsers, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatPeekParams, chatReceiveParams, chatSendParams } from './chat.ts';
-import { lifecycleProblems } from './lifecycle.ts';
+import { lifecycleProblems, markedLifecycle } from './lifecycle.ts';
 import { firefoxDownload, firefoxSamples, samples, tab, window } from './samples.ts';
 import { SET_INSTANCE_NAME_METHOD, setInstanceNameParams, toolDefinitions, type Method } from './tools.ts';
 
@@ -144,6 +144,16 @@ describe('servicesFor', () => {
 });
 
 describe('API lifecycle', () => {
+  it('adds parameters only without a default, because a default would be sent to extensions that do not have them', () => {
+    for (const browser of browsers) {
+      for (const method of browserApis[browser]) {
+        const { params } = browserTool(browser, method);
+        const added = rpcForMethod(method, new Set(servicesFor(browser)))!.input.fields.filter((field) => markedLifecycle(field)?.since);
+        for (const { jsonName } of added) expect(params[jsonName]?.safeParse(undefined) ?? { success: true }, `${method}.${jsonName}`).toEqual({ success: true });
+      }
+    }
+  });
+
   it('marks every part of the API correctly for the next release', () => {
     expect(lifecycleProblems(apiServicesNewestFirst, extensionPackage.version)).toEqual([]);
   });

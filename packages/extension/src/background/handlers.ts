@@ -5,6 +5,7 @@ import {
   SET_INSTANCE_NAME_METHOD,
   setInstanceNameParams,
   toolDefinitions,
+  unknownArgumentsMessage,
   type Browser,
   type GroupColor,
   type Method,
@@ -230,7 +231,8 @@ export async function dispatch(method: string, params: unknown, browser: Browser
   if (!browserSupports(browser, m)) {
     throw new Error(`${browserLabels[browser]} has no ${browserToolName(browser, m)}: the extension cannot do this in ${browserLabels[browser]}.`);
   }
-  const parsed = toolDefinitions[m].params.safeParse(params ?? {});
+  const parsed = toolDefinitions[m].params.strict().safeParse(params ?? {});
+  if (parsed.error?.issues.some(({ code }) => code === 'unrecognized_keys')) throw new Error(unknownArgumentsMessage(method));
   if (!parsed.success) throw new Error(`Invalid params for ${method}: ${parsed.error.message}`);
   return (handlersFor(browser)[m] as (p: unknown) => Promise<unknown>)(parsed.data);
 }

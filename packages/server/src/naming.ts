@@ -2,13 +2,13 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import {
   browsers,
-  EXTENSION_LABEL,
   IDENTIFY_INSTANCES_TOOL,
   MAX_INSTANCE_NAME_LENGTH,
   NAME_INSTANCE_TOOL,
   NAME_INSTANCES_PROMPT,
   SET_INSTANCE_NAME_METHOD,
   STATUS_TOOL,
+  strictInput,
   type HelloMessage,
 } from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
@@ -97,10 +97,10 @@ export function registerNamingTools(server: McpServer, bridge: ExtensionBridge, 
     IDENTIFY_INSTANCES_TOOL,
     {
       description: identifyDescription,
-      inputSchema: {
+      inputSchema: strictInput({
         browser: z.enum(browsers as [string, ...string[]]).optional().describe('Only show instances of this browser.'),
         sampleSize: z.number().int().min(1).max(20).default(DEFAULT_SAMPLE_SIZE).describe('How many tabs to show per instance.'),
-      },
+      }),
       annotations: { readOnlyHint: true },
     },
     async ({ browser, sampleSize }) => {
@@ -115,11 +115,11 @@ export function registerNamingTools(server: McpServer, bridge: ExtensionBridge, 
     NAME_INSTANCE_TOOL,
     {
       description: nameDescription,
-      inputSchema: {
+      inputSchema: strictInput({
         browser: z.enum(browsers as [string, ...string[]]).describe('The browser the instance belongs to.'),
         instance: z.string().describe(`The instanceId from ${IDENTIFY_INSTANCES_TOOL} or ${STATUS_TOOL}, or the instance's current name.`),
         name: z.string().max(MAX_INSTANCE_NAME_LENGTH).describe('The name the user chose, such as "Work". Empty removes the name.'),
-      },
+      }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ browser, instance, name }) => {
@@ -130,19 +130,7 @@ export function registerNamingTools(server: McpServer, bridge: ExtensionBridge, 
         const result = { browser, instanceId, name: saved.name, ...(synced ? {} : { note: 'Saved; it may take a few seconds to appear in other tools.' }) };
         return { content: [{ type: 'text' as const, text: JSON.stringify(result, null, 2) }] };
       } catch (err) {
-        const message = errorMessage(err);
-        const outdated = message.includes(`Unknown method: ${SET_INSTANCE_NAME_METHOD}`);
-        return {
-          content: [
-            {
-              type: 'text' as const,
-              text: outdated
-                ? `This browser runs an older ${EXTENSION_LABEL} that cannot be named by an agent. Ask the user to update the extension, or to name the profile on the extension setup page.`
-                : message,
-            },
-          ],
-          isError: true,
-        };
+        return { content: [{ type: 'text' as const, text: errorMessage(err) }], isError: true };
       }
     },
   );

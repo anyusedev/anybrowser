@@ -137,10 +137,11 @@ export class BridgeClient {
       this.onStatus(this.status);
       return;
     }
-    if (msg.type !== 'request') return;
     const answer = (message: ExtensionToServer) => {
       if (ws.readyState === WebSocket.OPEN) ws.send(codec.encode(message));
     };
+    if (msg.type === 'unreadable') return answer({ type: 'response', id: msg.id, ok: false, error: msg.error });
+    if (msg.type !== 'request') return;
     this.inFlight++;
     try {
       const result = await this.dispatch(msg.method, msg.params, msg.agent ?? null);

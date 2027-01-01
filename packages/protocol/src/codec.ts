@@ -35,10 +35,19 @@ export interface ServerCodec {
   decode(frame: string | Uint8Array): ExtensionToServer | undefined;
 }
 
+export interface UnreadableRequest {
+  type: 'unreadable';
+  id: string;
+  error: string;
+}
+
 export interface ExtensionCodec {
   encode(message: ExtensionToServer): Frame;
-  decode(frame: string | Uint8Array): ServerToExtension | undefined;
+  decode(frame: string | Uint8Array): ServerToExtension | UnreadableRequest | undefined;
 }
+
+export const unknownArgumentsMessage = (method: string) =>
+  `This extension does not know every argument or value passed to ${method}, so nothing was done. The extension and the MCP server are different versions; try again without optional arguments.`;
 
 const optional = <T>(read: () => T | undefined): T | undefined => {
   try {
@@ -83,6 +92,7 @@ const encodeServerMessage = (message: MessageInitShape<typeof ServerMessageSchem
 
 class ProtobufServerCodec implements ServerCodec {
   private services: ReadonlySet<string> = new Set();
+  private extensionVersion = '';
   private readonly calls = new Map<string, DescMethod>();
 
   encode(message: ServerToExtension): Frame {
@@ -109,6 +119,7 @@ class ProtobufServerCodec implements ServerCodec {
       case 'hello': {
         const { extensionVersion, userAgent, browser, instanceId, label, name, services } = message.value;
         this.services = new Set(services);
+        this.extensionVersion = extensionVersion;
         return {
           type: 'hello',
           protocolVersion: PROTOCOL_VERSION,
@@ -118,6 +129,7 @@ class ProtobufServerCodec implements ServerCodec {
           ...(instanceId !== undefined && { instanceId }),
           ...(label !== undefined && { label }),
           ...(name !== undefined && { name }),
+          services,
         };
       }
       case 'response': {
@@ -126,7 +138,7 @@ class ProtobufServerCodec implements ServerCodec {
         this.calls.delete(id);
         if (outcome.case === 'error') return { type: 'response', id, ok: false, error: outcome.value.message };
         if (!rpc || outcome.case === undefined) return undefined;
-        const result = optional(() => ({ value: decodeResult(rpc, outcome.value) }));
+        const result = optional(() => ({ value: decodeResult(rpc, outcome.value, this.extensionVersion) }));
         if (!result) return { type: 'response', id, ok: false, error: `The browser's answer to ${methodOf(rpcNameOf(rpc))} could not be read.` };
         return { type: 'response', id, ok: true, result: result.value };
       }
@@ -176,7 +188,7 @@ class ProtobufExtensionCodec implements ExtensionCodec {
     }
   }
 
-  decode(frame: string | Uint8Array): ServerToExtension | undefined {
+  decode(frame: string | Uint8Array): ServerToExtension | UnreadableRequest | undefined {
     if (typeof frame === 'string') return undefined;
     const message = optional(() => fromBinary(ServerMessageSchema, frame).message);
     switch (message?.case) {
@@ -188,7 +200,7 @@ class ProtobufExtensionCodec implements ExtensionCodec {
         const { id, method: rpcName, payload, agent } = message.value;
         const rpc = findRpc(rpcName);
         const params = rpc && optional(() => ({ value: decodeParams(rpc, payload) }));
-        if (rpc && !params) return undefined;
+        if (rpc && !params) return { type: 'unreadable', id, error: unknownArgumentsMessage(methodOf(rpcName)) };
         if (rpc) this.calls.set(id, rpc);
         return { type: 'request', id, method: methodOf(rpcName), params: params?.value, ...(agent && { agent: agentInfoOf(agent) }) };
       }

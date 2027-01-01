@@ -17,6 +17,7 @@ import {
   NAME_INSTANCES_PROMPT,
   SERVER_NAME,
   STATUS_TOOL,
+  strictInput,
   toolAnnotations,
   toolOutput,
   type HelloMessage,
@@ -27,7 +28,7 @@ import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { BrowserChat, registerChatTools } from './chat.ts';
 import { describeInstance, InstanceSelector } from './instances.ts';
 import { registerNamingTools } from './naming.ts';
-import { updateNotice } from './outdated.ts';
+import { describeForAgent, gapsNote, updateNotice } from './outdated.ts';
 
 const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 2) }] });
 const text = (value: unknown) => ({ content: [{ type: 'text' as const, text: String(value) }] });
@@ -37,18 +38,8 @@ const image = (value: unknown) => {
 };
 const formatters = { json, text, image };
 
-const answeredBy = (hello: HelloMessage) => {
-  const notice = updateNotice(hello);
-  return { type: 'text' as const, text: `Browser instance: ${describeInstance(hello)}${notice ? `\n${notice}` : ''}` };
-};
-
-const withNotice = (hello: HelloMessage) => {
-  const notice = updateNotice(hello);
-  return notice ? { ...hello, notice } : hello;
-};
-
-const withUpdateNotices = (status: BridgeStatus): BridgeStatus =>
-  status.state === 'error' ? status : { ...status, browsers: status.browsers.map(withNotice) };
+const withInstanceNotes = (status: BridgeStatus, serverVersion: string) =>
+  status.state === 'error' ? status : { ...status, browsers: status.browsers.map((hello) => describeForAgent(hello, serverVersion)) };
 
 const PROGRESS_INTERVAL_MS = 15_000;
 
@@ -80,6 +71,17 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
     return status.state === 'error' ? [] : status.browsers;
   };
   const selector = new InstanceSelector(connected);
+  const toldAbout = new Set<string>();
+  const gapsNoteOnce = (hello: HelloMessage) => {
+    const key = `${hello.browser} ${hello.instanceId} ${hello.extensionVersion}`;
+    if (toldAbout.has(key)) return undefined;
+    toldAbout.add(key);
+    return gapsNote(hello, version);
+  };
+  const answeredBy = (hello: HelloMessage) => {
+    const lines = [`Browser instance: ${describeInstance(hello)}`, updateNotice(hello), gapsNoteOnce(hello)];
+    return { type: 'text' as const, text: lines.filter(Boolean).join('\n') };
+  };
   const server = new McpServer(
     { name: SERVER_NAME, version },
     {
@@ -92,11 +94,11 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
     STATUS_TOOL,
     {
       description:
-        `Report which browsers have the extension connected to this MCP server. Each entry has the browser, its label, the instanceId to pass as instance and, if it has one, its name. To tell unnamed instances apart, use ${IDENTIFY_INSTANCES_TOOL}.`,
+        `Report which browsers have the extension connected to this MCP server. Each entry has the browser, its label, the instanceId to pass as instance and, if it has one, its name. missingTools and missingArguments list what its extension cannot do. To tell unnamed instances apart, use ${IDENTIFY_INSTANCES_TOOL}.`,
       inputSchema: {},
       annotations: { readOnlyHint: true },
     },
-    async () => json(withUpdateNotices(bridge.status())),
+    async () => json(withInstanceNotes(bridge.status(), version)),
   );
 
   registerNamingTools(server, bridge, connected);
@@ -117,7 +119,7 @@ export function createMcpServer(bridge: ExtensionBridge, version: string, { prog
         browserToolName(browser, method),
         {
           description: `${browserLabels[browser]}: ${tool.description}`,
-          inputSchema: { ...tool.params, instance: instanceParam },
+          inputSchema: strictInput({ ...tool.params, instance: instanceParam }),
           annotations: toolAnnotations(method),
         },
         async ({ instance, ...params }: { instance?: string }, extra: ToolExtra) => {
