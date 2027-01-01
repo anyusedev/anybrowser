@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { refOf, startHarness, type Harness, type Tab } from '../support/harness.ts';
+import { refOf, startHarness, withoutInstanceLine, type Harness, type Tab } from '../support/harness.ts';
 
 let harness: Harness;
 let tabId: number;
@@ -76,13 +76,15 @@ describe('page control through the built server and extension', () => {
   it('captures viewport and full-page screenshots', async () => {
     const png = await harness.agent.raw('chrome_page_screenshot', { tabId });
     expect(png.isError).toBe(false);
-    expect(png.content[0]).toMatchObject({ type: 'image', mimeType: 'image/png' });
-    const viewport = Buffer.from(png.content[0]!.data!, 'base64');
+    const [pngImage] = withoutInstanceLine(png.content);
+    expect(pngImage).toMatchObject({ type: 'image', mimeType: 'image/png' });
+    const viewport = Buffer.from(pngImage!.data!, 'base64');
     expect(viewport.subarray(1, 4).toString('latin1')).toBe('PNG');
 
     const jpeg = await harness.agent.raw('chrome_page_screenshot', { tabId, fullPage: true, format: 'jpeg', quality: 50 });
-    expect(jpeg.content[0]).toMatchObject({ type: 'image', mimeType: 'image/jpeg' });
-    const fullPage = Buffer.from(jpeg.content[0]!.data!, 'base64');
+    const [jpegImage] = withoutInstanceLine(jpeg.content);
+    expect(jpegImage).toMatchObject({ type: 'image', mimeType: 'image/jpeg' });
+    const fullPage = Buffer.from(jpegImage!.data!, 'base64');
     expect([...fullPage.subarray(0, 2)]).toEqual([0xff, 0xd8]);
     expect(fullPage.readUInt16BE(0)).not.toBe(viewport.readUInt16BE(0));
   });

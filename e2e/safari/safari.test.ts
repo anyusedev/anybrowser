@@ -253,7 +253,7 @@ describe('the built extension in a simulated Safari', () => {
 
     const byName = await agent.raw('safari_windows_list', { instance: 'home' });
     expect(byName.isError).toBe(false);
-    expect(byName.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: "Home" (Safari, ${id})` });
+    expect(byName.content).toContainEqual({ type: 'text', text: `Browser instance: "Home" (Safari, ${id})` });
   });
 
   it('reports Chrome as not connected', async () => {
