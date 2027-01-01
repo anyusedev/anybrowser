@@ -1,10 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL, PROTOCOL_VERSION } from '@anybrowser/protocol';
-import { EXTENSION_VERSION, startAgent, testBridge, type Agent, type Tab } from '../support/harness.ts';
+import { EXTENSION_VERSION, extensionIsBefore, startAgent, testBridge, type Agent, type Tab } from '../support/harness.ts';
 import { COMPAT_DATA_VERSION, compareVersions, safariSupport } from '../support/safari/apiSupport.ts';
 import { openSetupPageAsSafari } from '../support/safari/setupPage.ts';
 import { SAFARI_VERSION, startSimulatedSafari, type SimulatedSafari } from '../support/safari/simulatedSafari.ts';
 
+const PRODUCT_NAME = extensionIsBefore('0.8.0') ? 'Agent Browser Bridge' : 'anybrowser';
 const NEWS = 'https://news.example.com/today';
 const DOCS = 'https://docs.example.com/guide';
 const SHOP = 'https://shop.example.org/cart';
@@ -58,14 +59,14 @@ describe('the built extension in a simulated Safari', () => {
     await vi.waitFor(() => expect(browserUrls().filter((url) => url === welcomePage())).toHaveLength(2));
 
     const opened = await listTabs({ url: `${safari.origin}/*` });
-    expect(opened.map((tab) => tab.title)).toEqual(['anybrowser', 'anybrowser']);
+    expect(opened.map((tab) => tab.title)).toEqual([PRODUCT_NAME, PRODUCT_NAME]);
     await agent.call('safari_tabs_close', { tabIds: opened.map((tab) => tab.id) });
     expect(browserUrls()).toEqual([NEWS, DOCS, SHOP]);
   });
 
   it('shows the connection on the toolbar button and to the setup page', async () => {
     await vi.waitFor(() => expect(safari.toolbar.icon).toEqual({ 16: 'icons/connected-16.png', 32: 'icons/connected-32.png' }));
-    await vi.waitFor(() => expect(safari.toolbar.title).toMatch(/^anybrowser: connected to e2e/));
+    await vi.waitFor(() => expect(safari.toolbar.title).toMatch(new RegExp(`^${PRODUCT_NAME}: connected to e2e`)));
     expect(await safari.sendMessage({ type: 'GET_STATUS' })).toMatchObject({
       state: 'connected',
       instanceId: expect.stringMatching(/^[0-9a-f]{8}$/),

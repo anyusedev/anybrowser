@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { createServer as createNetServer, type AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
@@ -9,17 +9,30 @@ import { chromium, type BrowserContext } from 'playwright';
 import { build } from 'vite';
 import { DEFAULT_PORT } from '../../packages/protocol/src/constants.ts';
 import { STATUS_TOOL } from '../../packages/protocol/src/tools.ts';
+import { isNewerVersion } from '../../packages/server/src/version.ts';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const EXTENSION_ROOT = join(ROOT, 'packages/extension');
-export const EXTENSION_DIST = join(EXTENSION_ROOT, 'dist');
-const SERVER_ENTRY = resolve(ROOT, process.env.E2E_SERVER_ENTRY ?? 'packages/server/dist/index.js');
+const BUILT_EXTENSION_DIST = join(EXTENSION_ROOT, 'dist');
+const RELEASED_EXTENSION_DIST = process.env.E2E_EXTENSION_DIST;
+export const EXTENSION_DIST = resolve(ROOT, RELEASED_EXTENSION_DIST ?? BUILT_EXTENSION_DIST);
+export const BUILT_SERVER_ENTRY = join(ROOT, 'packages/server/dist/index.js');
+export const SERVER_ENTRY = resolve(ROOT, process.env.E2E_SERVER_ENTRY ?? BUILT_SERVER_ENTRY);
 export const SERVER_RUNS_LAUNCHER = process.env.E2E_SERVER_ENTRY === undefined;
 const FIXTURES = join(import.meta.dirname, 'fixtures');
 const CONNECT_TIMEOUT_MS = 30_000;
 export const LOCAL_ONLY = '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1';
 
-export const EXTENSION_VERSION: string = JSON.parse(readFileSync(join(ROOT, 'packages/extension/package.json'), 'utf-8')).version;
+const versionIn = (path: string): string => JSON.parse(readFileSync(path, 'utf-8')).version;
+
+export const BUILT_EXTENSION_VERSION = versionIn(join(EXTENSION_ROOT, 'package.json'));
+export const RELEASED_EXTENSION_VERSION = RELEASED_EXTENSION_DIST && versionIn(join(EXTENSION_DIST, 'manifest.json'));
+export const RELEASED_SERVER_VERSION = process.env.E2E_SERVER_VERSION;
+export const EXTENSION_VERSION = RELEASED_EXTENSION_VERSION ?? BUILT_EXTENSION_VERSION;
+
+const isBefore = (released: string | undefined, version: string) => released !== undefined && isNewerVersion(version, released);
+export const extensionIsBefore = (version: string) => isBefore(RELEASED_EXTENSION_VERSION, version);
+export const serverIsBefore = (version: string) => isBefore(RELEASED_SERVER_VERSION, version);
 
 interface ToolContent {
   type: string;
@@ -111,22 +124,41 @@ async function freeTestPort(taken: number[] = []): Promise<number> {
   return port;
 }
 
+function replaceReleasedPort(extensionDir: string, port: number) {
+  const path = join(extensionDir, 'background.js');
+  const background = readFileSync(path, 'utf-8');
+  const occurrences = background.split(String(DEFAULT_PORT)).length - 1;
+  if (occurrences !== 1) throw new Error(`Expected the port ${DEFAULT_PORT} once in ${path}, found it ${occurrences} times.`);
+  writeFileSync(path, background.replace(String(DEFAULT_PORT), String(port)));
+}
+
+async function buildBackgroundForPort(extensionDir: string, port: number) {
+  await build({
+    configFile: join(EXTENSION_ROOT, 'vite.background.config.ts'),
+    root: EXTENSION_ROOT,
+    logLevel: 'error',
+    build: { outDir: extensionDir },
+    define: { 'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)) },
+  });
+}
+
+async function copyExtensionForPort({ port, extensionDir }: TestBridge, source: string) {
+  rmSync(extensionDir, { recursive: true, force: true });
+  cpSync(source, extensionDir, { recursive: true });
+  if (source === BUILT_EXTENSION_DIST) await buildBackgroundForPort(extensionDir, port);
+  else replaceReleasedPort(extensionDir, port);
+  requireOnlyTestPort({ port, extensionDir });
+}
+
+export const updateToBuiltExtension = (bridge: TestBridge) => copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
+
 export async function createTestBridge(options: Partial<TestBridge> = {}): Promise<TestBridge> {
   requireBuild();
   const port = options.port ?? (await freeTestPort());
   const extensionDir = options.extensionDir ?? mkdtempSync(join(tmpdir(), 'anybrowser-e2e-extension-'));
   const bridge = { port, extensionDir };
   try {
-    rmSync(extensionDir, { recursive: true, force: true });
-    cpSync(EXTENSION_DIST, extensionDir, { recursive: true });
-    await build({
-      configFile: join(EXTENSION_ROOT, 'vite.background.config.ts'),
-      root: EXTENSION_ROOT,
-      logLevel: 'error',
-      build: { outDir: extensionDir },
-      define: { 'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)) },
-    });
-    requireOnlyTestPort(bridge);
+    await copyExtensionForPort(bridge, EXTENSION_DIST);
     return bridge;
   } catch (error) {
     removeTestBridge(bridge);
@@ -186,13 +218,23 @@ export function testBridge(): Promise<TestBridge> {
   return testBridgePromise;
 }
 
-export async function startAgent(name = 'e2e', version = '0.0.0'): Promise<Agent> {
+export interface ServerProcess {
+  entry: string;
+  env?: Record<string, string>;
+}
+
+const serverUnderTest: ServerProcess = {
+  entry: SERVER_ENTRY,
+  ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
+};
+
+export async function startAgent(name = 'e2e', version = '0.0.0', server = serverUnderTest): Promise<Agent> {
   const { port } = await testBridge();
   const client = new Client({ name, version });
   const transport = new StdioClientTransport({
     command: process.execPath,
-    args: [SERVER_ENTRY],
-    env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port) },
+    args: [server.entry],
+    env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
     stderr: 'ignore',
   });
   await client.connect(transport);
@@ -260,23 +302,28 @@ export interface HarnessOptions {
 
 export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 
+export const createProfile = () => mkdtempSync(join(tmpdir(), 'anybrowser-e2e-'));
+
+export const launchChromium = (profile: string, extensionDir: string, options: HarnessOptions = {}): Promise<BrowserContext> =>
+  chromium.launchPersistentContext(profile, {
+    channel: 'chromium',
+    headless: true,
+    locale: options.locale,
+    deviceScaleFactor: options.deviceScaleFactor,
+    colorScheme: options.colorScheme,
+    args: [
+      `--disable-extensions-except=${extensionDir}`,
+      `--load-extension=${extensionDir}`,
+      LOCAL_ONLY,
+      '--enable-features=WebMCP',
+      ...(options.locale ? [`--lang=${options.locale}`] : []),
+    ],
+  });
+
 async function launchProfile(extensionDir: string, options: HarnessOptions): Promise<BrowserProfile> {
-  const profile = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-'));
+  const profile = createProfile();
   try {
-    const context = await chromium.launchPersistentContext(profile, {
-      channel: 'chromium',
-      headless: true,
-      locale: options.locale,
-      deviceScaleFactor: options.deviceScaleFactor,
-      colorScheme: options.colorScheme,
-      args: [
-        `--disable-extensions-except=${extensionDir}`,
-        `--load-extension=${extensionDir}`,
-        LOCAL_ONLY,
-        '--enable-features=WebMCP',
-        ...(options.locale ? [`--lang=${options.locale}`] : []),
-      ],
-    });
+    const context = await launchChromium(profile, extensionDir, options);
     return {
       context,
       async close() {

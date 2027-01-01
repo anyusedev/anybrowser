@@ -1,11 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
 import { CHAT_RECEIVE_TOOL, CHAT_SEND_TOOL } from '@anybrowser/protocol';
-import { startHarness, type Harness } from '../support/harness.ts';
+import { extensionIsBefore, startHarness, type Harness } from '../support/harness.ts';
 
 let harness: Harness;
 let panel: Page;
 const errors: string[] = [];
+const ALWAYS_OPENS_FROM_TOOLBAR = !extensionIsBefore('0.8.0');
 const ME = { agentSessionId: 'e2e-agent', agentSessionName: 'Tidy my tabs' };
 
 beforeAll(async () => {
@@ -42,7 +43,7 @@ describe('the browser chat panel', () => {
     expect(await panel.isVisible('#composer')).toBe(false);
     expect(await panel.isVisible('#end')).toBe(false);
     expect(await panel.isVisible('#setup-link')).toBe(true);
-    expect(await opensPanelFromToolbar()).toBe(true);
+    expect(await opensPanelFromToolbar()).toBe(ALWAYS_OPENS_FROM_TOOLBAR);
   });
 
   it('badges the toolbar button while a chat is open', async () => {
@@ -100,7 +101,7 @@ describe('the browser chat panel', () => {
     await panel.waitForSelector('#remove:visible');
     expect(await panel.isVisible('#end')).toBe(false);
     expect(await panel.textContent('.message.from-notice .text')).toBe('You ended the chat.');
-    expect(await opensPanelFromToolbar()).toBe(true);
+    expect(await opensPanelFromToolbar()).toBe(ALWAYS_OPENS_FROM_TOOLBAR);
   });
 
   it('grows the message box with the draft', async () => {

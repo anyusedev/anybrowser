@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
 import { ASK_USER_TOOL } from '@anybrowser/protocol';
-import { startHarness, type Harness, type Tab } from '../support/harness.ts';
+import { extensionIsBefore, startHarness, type Harness, type Tab } from '../support/harness.ts';
 
 interface Answer {
   answer: string;
@@ -17,7 +17,7 @@ interface DomNode {
   shadowRoots?: DomNode[];
 }
 
-const POPOVER = 'anybrowser-ask';
+const POPOVER = extensionIsBefore('0.8.0') ? 'agent-browser-bridge-ask' : 'anybrowser-ask';
 const ARMED_AFTER_MS = 500;
 
 let harness: Harness;

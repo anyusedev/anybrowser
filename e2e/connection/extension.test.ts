@@ -1,10 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs';
-import { basename, join, resolve } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { SERVER_PACKAGE } from '@anybrowser/protocol';
-import { EXTENSION_VERSION, startHarness, testBridge, type Harness } from '../support/harness.ts';
+import { EXTENSION_DIST, EXTENSION_VERSION, extensionIsBefore, startHarness, testBridge, type Harness } from '../support/harness.ts';
 
-const DIST = resolve(import.meta.dirname, '../../packages/extension/dist');
+const INSTALLED_PACKAGE = extensionIsBefore('0.8.0') ? 'agent-browser-bridge-mcp' : SERVER_PACKAGE;
+const SHOWS_SERVER_ADDRESS = !extensionIsBefore('0.8.0');
 let harness: Harness;
 
 beforeAll(async () => {
@@ -25,7 +26,7 @@ async function openExtensionPage(path: string) {
 
 describe('the packaged extension', () => {
   it('ships a manifest whose version and files match the build', () => {
-    const manifest = JSON.parse(readFileSync(join(DIST, 'manifest.json'), 'utf-8'));
+    const manifest = JSON.parse(readFileSync(join(EXTENSION_DIST, 'manifest.json'), 'utf-8'));
     expect(manifest.version).toBe(EXTENSION_VERSION);
     expect(manifest.options_ui).toEqual({ page: 'src/welcome/index.html', open_in_tab: true });
     const referenced = [
@@ -37,7 +38,7 @@ describe('the packaged extension', () => {
       'icons/connected-32.png',
       'src/welcome/index.html',
     ];
-    expect(referenced.filter((file) => !existsSync(join(DIST, file)))).toEqual([]);
+    expect(referenced.filter((file) => !existsSync(join(EXTENSION_DIST, file)))).toEqual([]);
   });
 
   it('shows a connected status and setup snippets on the welcome page', async () => {
@@ -57,7 +58,7 @@ describe('the packaged extension', () => {
     expect(visibleText).not.toMatch(/With Safari open|Safari tabs/);
     expect(await page.locator('[data-browser="safari"]:visible').count()).toBe(0);
 
-    expect(await page.textContent('#claude-code-cmd')).toContain(SERVER_PACKAGE);
+    expect(await page.textContent('#claude-code-cmd')).toContain(INSTALLED_PACKAGE);
     expect(JSON.parse((await page.textContent('#json-config'))!)).toBeTypeOf('object');
     expect(await page.getAttribute('#cursor-link', 'href')).toMatch(/^cursor:/);
     expect(await page.getAttribute('#vscode-link', 'href')).toMatch(/^vscode:/);
@@ -87,11 +88,11 @@ describe('the packaged extension', () => {
     const addressLine = `Server address: ws://127.0.0.1:${(await testBridge()).port}`;
     const { page } = await openExtensionPage('src/welcome/index.html');
     await page.waitForSelector('#status[data-state="connected"]');
-    expect(await page.locator('#status-address-line').innerText()).toBe(addressLine);
+    if (SHOWS_SERVER_ADDRESS) expect(await page.locator('#status-address-line').innerText()).toBe(addressLine);
 
     await harness.agent.close();
     await page.waitForSelector('#status:not([data-state="connected"])');
-    expect(await page.locator('#status-address-line').innerText()).toBe(addressLine);
+    if (SHOWS_SERVER_ADDRESS) expect(await page.locator('#status-address-line').innerText()).toBe(addressLine);
 
     const agent = await harness.restartAgent();
     const status = await agent.waitUntilConnected();

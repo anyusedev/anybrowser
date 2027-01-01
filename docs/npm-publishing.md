@@ -9,7 +9,7 @@ The npm package and the extension can be released in any order. The npm package 
 - The new server still works with the previous extension.
 - The new extension still works with the previous server, which agents keep running until the launcher's next check.
 
-Keep each change compatible in both directions, and remove the old behaviour one release later at the earliest.
+Keep each change compatible in both directions, and remove the old behaviour one release later at the earliest. Presubmit checks both directions against the released versions, and both publish workflows repeat the check before they publish. See [compatibility.md](compatibility.md).
 
 This matters most for the server. A published server version reaches every running agent within an hour: the launcher checks npm's `latest` tag every hour and switches to it (see [updates.md](updates.md)), and every install command uses `npx -y @anyusedev/anybrowser@latest`. The extension takes days to get through store review, Chrome rolls updates out gradually, and it disables an extension whose update adds permission warnings until the user accepts them. So a new server always meets older extensions.
 
