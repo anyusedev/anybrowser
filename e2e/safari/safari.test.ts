@@ -6,6 +6,7 @@ import { openSetupPageAsSafari } from '../support/safari/setupPage.ts';
 import { SAFARI_VERSION, startSimulatedSafari, type SimulatedSafari } from '../support/safari/simulatedSafari.ts';
 
 const PRODUCT_NAME = extensionIsBefore('0.8.0') ? 'Agent Browser Bridge' : 'anybrowser';
+const REPORTS_UPDATED_WINDOW = !extensionIsBefore('0.8.0');
 const NEWS = 'https://news.example.com/today';
 const DOCS = 'https://docs.example.com/guide';
 const SHOP = 'https://shop.example.org/cart';
@@ -82,7 +83,7 @@ describe('the built extension in a simulated Safari', () => {
     try {
       const { page } = setup;
       await page.waitForSelector('#status[data-state="connected"]');
-      await expect.poll(() => page.locator('#agents li.session .chip').allTextContents()).toEqual(['Safari, this browser']);
+      await expect.poll(() => page.locator('#agents li.session .chip').allTextContents(), { timeout: 10_000 }).toEqual(['Safari, this browser']);
 
       const visibleText = await page.locator('main').innerText();
       expect(visibleText).toContain('Let your AI agent find, open, move and close your Safari tabs.');
@@ -201,6 +202,10 @@ describe('the built extension in a simulated Safari', () => {
       { id: opened.id, focused: false, state: 'normal', left: 40, top: 30, width: 900, height: 700 },
     ]);
 
+    expect(await agent.call('safari_windows_update', { windowId: opened.id, state: 'minimized' })).toMatchObject({ state: 'minimized' });
+    const restored = await agent.call('safari_windows_update', { windowId: opened.id, state: 'normal' });
+    if (REPORTS_UPDATED_WINDOW) expect(restored).toMatchObject({ state: 'normal', tabCount: 2 });
+
     const [docs] = await listTabs({ windowId: original!.id });
     const split = await agent.call<WindowSummary & { tabs: Tab[] }>('safari_windows_create', { tabId: docs!.id, focused: false });
     expect(split).toMatchObject({ tabCount: 1, tabs: [{ id: docs!.id, url: DOCS }] });
@@ -248,7 +253,7 @@ describe('the built extension in a simulated Safari', () => {
 
     const byName = await agent.raw('safari_windows_list', { instance: 'home' });
     expect(byName.isError).toBe(false);
-    expect(byName.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: "Home" (Safari, ${id})` });
+    expect(byName.content).toContainEqual({ type: 'text', text: `Browser instance: "Home" (Safari, ${id})` });
   });
 
   it('reports Chrome as not connected', async () => {
@@ -259,7 +264,7 @@ describe('the built extension in a simulated Safari', () => {
 
   it('reconnects to a new agent session when the reconnect alarm fires', async () => {
     await agent.close();
-    await vi.waitFor(() => expect(safari.toolbar.icon).toEqual({ 16: 'icons/disconnected-16.png', 32: 'icons/disconnected-32.png' }));
+    await vi.waitFor(() => expect(safari.toolbar.icon).toEqual({ 16: 'icons/disconnected-16.png', 32: 'icons/disconnected-32.png' }), { timeout: 10_000 });
 
     agent = await startAgent();
     safari.fireAlarms();

@@ -3,24 +3,21 @@ import type { IncomingMessage } from 'node:http';
 import WebSocket, { WebSocketServer } from 'ws';
 import {
   browsers,
-  browserToolName,
   CHAT_PEEK_METHOD,
   CHAT_RECEIVE_METHOD,
-  chatToolNames,
+  CHAT_SEND_METHOD,
   chooseSubprotocol,
   CHROME_WEB_STORE_URL,
   extensionOrigin,
-  isBrowser,
-  isChatMethod,
   EXTENSION_LABEL,
   hostToRelay,
-  NAME_INSTANCE_TOOL,
   PROTOCOL_VERSION,
   REPLACED_CLOSE_CODE,
   relayToHost,
   serverCodec,
-  SET_INSTANCE_NAME_METHOD,
   toolDefinitions,
+  toolNameOf,
+  unsupportedArguments,
   type AgentActivity,
   type AgentInfo,
   type AgentInstanceUse,
@@ -36,7 +33,8 @@ import {
   type ServerToExtension,
 } from '@anybrowser/protocol';
 import { describeInstance, identifyHint } from './instances.ts';
-import { missingToolMessage } from './outdated.ts';
+import { missingToolMessage, unsupportedArgumentsMessage } from './outdated.ts';
+import { CHALLENGE_HEADER, isProof, newChallenge, proofOf } from './secret.ts';
 import { isNewerVersion } from './version.ts';
 
 export interface BridgeOptions {
@@ -52,6 +50,7 @@ export interface BridgeOptions {
   startupGraceMs?: number;
   log?: (msg: string) => void;
   agentInfo?: () => AgentInfo;
+  secret?: string;
 }
 
 export type BridgeRole = 'host' | 'relay';
@@ -98,12 +97,6 @@ const notConnected = (browser: string) =>
 const EXTENSION_ORIGINS = browsers.map((browser) => extensionOrigin(browser));
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const toolLabel = (browser: string, method: string) => {
-  if (method === SET_INSTANCE_NAME_METHOD) return NAME_INSTANCE_TOOL;
-  if (isChatMethod(method)) return chatToolNames[method];
-  if (method in toolDefinitions && isBrowser(browser)) return browserToolName(browser, method as Method);
-  return method;
-};
 const sameInstance = (a: AgentInstanceUse, b: AgentInstanceUse) => a.browser === b.browser && a.instanceId === b.instanceId;
 const instanceKey = (instance: { browser: string; instanceId?: string }) => `${instance.browser}:${instance.instanceId ?? ''}`;
 const isRetryable = (method: string) =>
@@ -126,6 +119,8 @@ export class ExtensionBridge {
   private wss?: WebSocketServer;
   private extensions = new Map<WebSocket, HelloMessage | undefined>();
   private relays = new Map<WebSocket, AgentInfo | undefined>();
+  private challenges = new WeakMap<IncomingMessage, string>();
+  private proven = new WeakSet<WebSocket>();
   private activity = new Map<string, AgentActivity>();
   private broadcastTimer?: NodeJS.Timeout;
 
@@ -190,7 +185,7 @@ export class ExtensionBridge {
         if (!(err instanceof ConnectionLostError) || this.stopped) throw err;
         if (!isRetryable(method)) {
           throw new ConnectionLostError(
-            `${err.message} It was running ${toolLabel(browser, method)}, which may or may not have taken effect; check before trying again.`,
+            `${err.message} It was running ${toolNameOf(browser, method)}, which may or may not have taken effect; check before trying again.`,
           );
         }
         if (attempt >= MAX_ATTEMPTS) throw err;
@@ -206,15 +201,34 @@ export class ExtensionBridge {
   }
 
   private async attempt(browser: string, method: string, params: unknown, agent: AgentInfo | null, instance: string | undefined, record: boolean) {
-    if (this.role === 'relay' && this.upstream) return this.send(this.upstream, method, params, agent, { browser, instance });
+    if (this.role === 'relay' && this.upstream) {
+      const upstream = this.upstream;
+      return this.explained(this.relayedInstance(browser, instance), method, params, () => this.send(upstream, method, params, agent, { browser, instance }));
+    }
     if (this.role !== 'host') throw new NotConnectedError(this.error ?? notConnected(browser));
     const socket = this.pick(browser, instance);
     const hello = this.extensions.get(socket);
-    if (record) this.recordActivity(agent, browser, method, hello);
+    return this.explained(hello, method, params, () => {
+      if (record) this.recordActivity(agent, browser, method, hello);
+      return this.send(socket, method, params, agent);
+    });
+  }
+
+  private relayedInstance(browser: string, instance: string | undefined): HelloMessage | undefined {
+    const candidates = this.upstreamBrowsers.filter((hello) => hello.browser === browser && (instance === undefined || hello.instanceId === instance));
+    return candidates.length === 1 ? candidates[0] : undefined;
+  }
+
+  private async explained(hello: HelloMessage | undefined, method: string, params: unknown, send: () => Promise<unknown>): Promise<unknown> {
+    if (!hello) return send();
+    const tool = toolNameOf(hello.browser, method);
+    const unsupported = method in toolDefinitions || method === CHAT_SEND_METHOD ? unsupportedArguments(hello, method, params) : [];
+    if (unsupported.length) throw new Error(unsupportedArgumentsMessage(hello, tool, unsupported, this.opts.version));
     try {
-      return await this.send(socket, method, params, agent);
+      return await send();
     } catch (err) {
-      throw hello && method in toolDefinitions && errorMessage(err) === `Unknown method: ${method}` ? new Error(missingToolMessage(hello, toolLabel(browser, method), this.opts.version)) : err;
+      const isKnownTool = tool !== method;
+      throw isKnownTool && errorMessage(err) === `Unknown method: ${method}` ? new Error(missingToolMessage(hello, tool, this.opts.version)) : err;
     }
   }
 
@@ -321,7 +335,7 @@ export class ExtensionBridge {
     };
     this.activity.set(agent.sessionId, {
       lastUsedAt: Date.now(),
-      lastTool: toolLabel(browser, method),
+      lastTool: toolNameOf(browser, method),
       calls: (previous?.calls ?? 0) + 1,
       instances: [use, ...(previous?.instances ?? []).filter((other) => !sameInstance(other, use))].slice(0, MAX_INSTANCES_PER_AGENT),
     });
@@ -482,8 +496,14 @@ export class ExtensionBridge {
         this.notifyChange();
         resolve(this.boundPort);
       });
+      wss.on('headers', (headers, req) => {
+        if (req.url !== RELAY_PATH) return;
+        const challenge = newChallenge();
+        this.challenges.set(req, challenge);
+        headers.push(`${CHALLENGE_HEADER}: ${challenge}`);
+      });
       wss.on('connection', (socket, req) => {
-        if (req.url === RELAY_PATH) this.attachRelay(socket);
+        if (req.url === RELAY_PATH) this.attachRelay(socket, this.challenges.get(req));
         else this.attachExtension(socket);
       });
     });
@@ -502,6 +522,10 @@ export class ExtensionBridge {
     return new Promise((resolve, reject) => {
       const ws = new WebSocket(`ws://${this.hostname}:${this.port}${RELAY_PATH}`);
       let opened = false;
+      let challenge: string | undefined;
+      ws.once('upgrade', ({ headers }) => {
+        challenge = [headers[CHALLENGE_HEADER]].flat()[0];
+      });
       ws.on('error', (err) => {
         if (!opened) reject(err);
       });
@@ -513,6 +537,7 @@ export class ExtensionBridge {
         this.error = undefined;
         this.boundPort = this.port;
         this.log(`Another agent session hosts the bridge; relaying through it on port ${this.port}`);
+        this.proveItself(ws, challenge);
         this.announceAgent(ws);
         this.notifyChange();
         resolve();
@@ -535,6 +560,23 @@ export class ExtensionBridge {
         this.scheduleEstablish(Math.random() * 300);
       });
     });
+  }
+
+  private proveItself(upstream: WebSocket, challenge: string | undefined) {
+    const { secret } = this.opts;
+    if (!secret || !challenge) return;
+    const message: RelayToHost = { type: 'proof', proof: proofOf(secret, this.port, challenge) };
+    upstream.send(JSON.stringify(message));
+  }
+
+  private checkProof(socket: WebSocket, proof: string, challenge: string | undefined) {
+    const { secret } = this.opts;
+    if (secret && challenge && this.boundPort !== undefined && isProof(proof, secret, this.boundPort, challenge)) this.proven.add(socket);
+  }
+
+  private noteUnproven(socket: WebSocket, agent: AgentInfo) {
+    if (!this.opts.secret || this.proven.has(socket) || this.relays.get(socket)) return;
+    this.log(`The agent session with server ${agent.serverVersion} did not prove that it runs as this user. A later version will refuse it.`);
   }
 
   private handleHostMessage(upstream: WebSocket, msg: HostToRelay) {
@@ -611,7 +653,7 @@ export class ExtensionBridge {
     }
   }
 
-  private attachRelay(socket: WebSocket) {
+  private attachRelay(socket: WebSocket, challenge: string | undefined) {
     this.relays.set(socket, undefined);
     this.log(`Agent session joined (${this.relays.size} relayed)`);
     socket.on('error', (err) => this.log(`Relay connection error: ${errorMessage(err)}`));
@@ -619,7 +661,12 @@ export class ExtensionBridge {
     socket.on('message', (raw) => {
       const msg = this.parse(raw, relayToHost);
       if (!msg) return;
+      if (msg.type === 'proof') {
+        this.checkProof(socket, msg.proof, challenge);
+        return;
+      }
       if (msg.type === 'agent') {
+        this.noteUnproven(socket, msg.agent);
         this.relays.set(socket, msg.agent);
         this.broadcastAgents();
         this.considerHandover(socket, msg.agent);

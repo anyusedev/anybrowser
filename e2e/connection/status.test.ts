@@ -56,7 +56,7 @@ describe('connecting an agent to the browser', () => {
     expect(listed.length).toBeGreaterThan(0);
     expect((await harness.agent.raw('chrome_tabs_list', { instance: 'missing' })).isError).toBe(true);
     const tagged = await harness.agent.raw('chrome_windows_list');
-    expect(tagged.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: ${connected[0]!.instanceId} (Chrome)` });
+    expect(tagged.content).toContainEqual({ type: 'text', text: `Browser instance: ${connected[0]!.instanceId} (Chrome)` });
   });
 
   it('lets the agent identify the profile, name it, and address it by name', async () => {
@@ -76,7 +76,7 @@ describe('connecting an agent to the browser', () => {
 
     const byName = await harness.agent.raw('chrome_windows_list', { instance: 'work' });
     expect(byName.isError).toBe(false);
-    expect(byName.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: "Work" (Chrome, ${id})` });
+    expect(byName.content).toContainEqual({ type: 'text', text: `Browser instance: "Work" (Chrome, ${id})` });
 
     await harness.agent.call(NAME_INSTANCE_TOOL, { browser: 'chrome', instance: 'Work', name: '' });
     expect((await harness.agent.waitUntilConnected()).browsers[0]).not.toHaveProperty('name');

@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Lansați o versiune nouă în timp ce faceți altceva",
+      "subline": "Agentul completează formularul pe un site unde sunteți deja conectat și vă aduce fila în față când are nevoie de acordul dvs."
+    },
     "tabs": {
       "headline": "Lăsați agentul AI să vă organizeze filele",
       "subline": "Previzualizați un plan de grupare, aplicați-l într-un singur pas și anulați-l dacă vă răzgândiți."
     },
-    "pages": {
-      "headline": "Agentul lucrează în pagini web reale",
-      "subline": "Citește pagina, completează formulare și dă clic pe butoane în browserul pe care îl folosiți deja."
-    },
-    "profiles": {
-      "headline": "Dați nume profilurilor de browser",
-      "subline": "Cereți browserul Serviciu, iar agentul alege profilul Chrome potrivit."
-    },
-    "setup": {
-      "headline": "Conectați agentul pe care îl folosiți deja",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop sau orice client MCP. Totul rulează pe computerul dvs."
+    "agents": {
+      "headline": "Puneți mai mulți agenți la treabă deodată",
+      "subline": "Dați fiecăruia sarcina lui. Toți lucrează în același timp, în browserul pe care îl folosiți deja."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Paste rapide pentru zilele lucrătoare", "Legume coapte la cuptor"]
     }
   },
-  "booking": {
-    "prompt": "Rezervă o masă pentru 4 la Casa Azul diseară, pe numele Ada Lovelace.",
-    "reply": "Gata. Casa Azul a confirmat o masă pentru 4 pe numele Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervați o masă",
-    "name": "Nume",
-    "guests": "Persoane",
-    "when": "Când",
-    "tonight": "Diseară, 19:30",
-    "submit": "Rezervați masa",
-    "confirmation": "Masă pentru {guests} rezervată pe numele {name}. Ne vedem diseară!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Acest profil Chrome este pentru serviciu. Numește-l Serviciu.",
-    "reply": "Gata. Când cereți browserul Serviciu, voi folosi acest profil.",
-    "name": "Serviciu"
+  "release": {
+    "prompt": "Publică versiunea 2.0 a aplicației Pocket Garden. Întreabă-mă înainte să apară.",
+    "reply": "Gata. Pocket Garden 2.0 este disponibilă.",
+    "whatsNew": "Noutăți",
+    "notes": "Mementouri pentru udat",
+    "privacy": "Nu colectează date personale",
+    "publish": "Publică",
+    "live": "Pocket Garden 2.0 este disponibilă"
   },
   "video": {
     "tagline": "Lăsați agentul AI să folosească browserul pe care îl aveți deja.",

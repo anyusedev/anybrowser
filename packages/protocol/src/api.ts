@@ -25,8 +25,9 @@ import { TopSitesService as FirefoxTopSitesService } from './gen/anybrowser/fire
 import { ASK_CANCEL_METHOD, ASK_SHOW_METHOD, ASK_WAIT_METHOD, askBrowsers } from './ask.ts';
 import { browserApis, type Browser } from './browsers.ts';
 import { CHAT_PEEK_METHOD, CHAT_RECEIVE_METHOD, CHAT_SEND_METHOD, chatBrowsers } from './chat.ts';
-import { messageFromJson, messageToJson } from './mapping.ts';
-import { SET_INSTANCE_NAME_METHOD } from './tools.ts';
+import { isInRelease } from './lifecycle.ts';
+import { isFullyKnown, messageFromJson, messageToJson, type ToJsonOptions } from './mapping.ts';
+import { SET_INSTANCE_NAME_METHOD, toolDefinitions } from './tools.ts';
 
 export const apiServicesNewestFirst: readonly DescService[] = [
   WindowsService,
@@ -54,12 +55,12 @@ export const apiServicesNewestFirst: readonly DescService[] = [
   FirefoxNotificationsService,
 ];
 
-const methodAliases: Record<string, string> = {
+export const methodAliases: Record<string, string> = {
   'debugger.sendCommand': 'cdp.send',
   'debugger.detach': 'cdp.detach',
 };
 
-const bareResults: Record<string, string> = {
+export const bareResults: Record<string, string> = {
   'windows.list': 'windows',
   'windows.create': 'window',
   'windows.update': 'window',
@@ -91,7 +92,7 @@ const bareResults: Record<string, string> = {
   'cdp.send': 'result',
 };
 
-const inlinedResults: Record<string, string> = {
+export const inlinedResults: Record<string, string> = {
   'tabs.create': 'tab',
   'tabs.navigate': 'tab',
   'tabs.waitFor': 'tab',
@@ -117,7 +118,7 @@ export const findRpc = (rpcName: string) => rpcsByName.get(rpcName);
 export const rpcForMethod = (method: string, services: ReadonlySet<string>) =>
   rpcs.find((rpc) => services.has(rpc.parent.typeName) && methodOf(rpcNameOf(rpc)) === method);
 
-const methodsOf = (browser: Browser): ReadonlySet<string> =>
+export const methodsOf = (browser: Browser): ReadonlySet<string> =>
   new Set<string>([
     ...browserApis[browser],
     SET_INSTANCE_NAME_METHOD,
@@ -137,8 +138,13 @@ export function servicesFor(browser: Browser): string[] {
 }
 
 export const encodeParams = (rpc: DescMethod, params: unknown): Uint8Array => toBinary(rpc.input, messageFromJson(rpc.input, params));
-export const decodeParams = (rpc: DescMethod, payload: Uint8Array): unknown =>
-  messageToJson(rpc.input, fromBinary(rpc.input, payload), { omitEmptyLists: true });
+
+export function decodeParams(rpc: DescMethod, payload: Uint8Array): unknown {
+  const message = fromBinary(rpc.input, payload);
+  const isTool = methodOf(rpcNameOf(rpc)) in toolDefinitions;
+  if (isTool && !isFullyKnown(rpc.input, message)) throw new Error(`Unknown argument for ${methodOf(rpcNameOf(rpc))}`);
+  return messageToJson(rpc.input, message, { omitEmptyLists: true });
+}
 
 export function resultToMessage(rpc: DescMethod, result: unknown): Message {
   const method = methodOf(rpcNameOf(rpc));
@@ -148,9 +154,9 @@ export function resultToMessage(rpc: DescMethod, result: unknown): Message {
   return messageFromJson(rpc.output, inlined === undefined ? result : { ...(result as object), [inlined]: result });
 }
 
-export function messageToResult(rpc: DescMethod, message: Message): unknown {
+export function messageToResult(rpc: DescMethod, message: Message, options?: ToJsonOptions): unknown {
   const method = methodOf(rpcNameOf(rpc));
-  const json = messageToJson(rpc.output, message);
+  const json = messageToJson(rpc.output, message, options);
   const bare = bareResults[method];
   if (bare !== undefined) return json[bare] ?? null;
   const inlined = inlinedResults[method];
@@ -160,4 +166,5 @@ export function messageToResult(rpc: DescMethod, message: Message): unknown {
 }
 
 export const encodeResult = (rpc: DescMethod, result: unknown): Uint8Array => toBinary(rpc.output, resultToMessage(rpc, result));
-export const decodeResult = (rpc: DescMethod, payload: Uint8Array): unknown => messageToResult(rpc, fromBinary(rpc.output, payload));
+export const decodeResult = (rpc: DescMethod, payload: Uint8Array, extensionVersion = ''): unknown =>
+  messageToResult(rpc, fromBinary(rpc.output, payload), { includes: (field) => isInRelease(field, extensionVersion) });

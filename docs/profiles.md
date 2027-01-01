@@ -31,7 +31,7 @@ Tab, window and group ids only mean something inside the instance they came from
 - Each agent session remembers the instance it last used for each browser. Calls without `instance` go to that instance.
 - If that instance disconnects, for example because the profile was closed or the extension is reloading, those calls fail with an explanation. They are not sent to whichever instance is still connected. The agent can wait for the instance to reconnect, or pass `instance` to switch.
 - When several instances are connected and the session has not used one yet, calls without `instance` fail and list the instances.
-- Every result ends with a line naming the instance that answered, for example `Browser instance: "Work" (Chrome, a1b2c3d4)`.
+- Every result starts with a line naming the instance that answered, for example `Browser instance: "Work" (Chrome, a1b2c3d4)`. The line comes first because Gemini CLI parses a result's first text as JSON and rejects the whole result when that gives a list, as `chrome_tabs_list` does.
 
 The memory belongs to one agent session. It is reset when the server process restarts or updates itself; see [updates.md](updates.md).
 

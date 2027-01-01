@@ -13,6 +13,7 @@ const key = z.string().min(1);
 
 export const chatPanelMessage = z.discriminatedUnion('type', [
   z.object({ type: z.literal('CHAT_POST'), key, text: z.string(), tab: chatTab.optional() }),
+  z.object({ type: z.literal('CHAT_CLICK'), key, seq: z.number().int(), label: z.string(), tab: chatTab.optional() }),
   z.object({ type: z.literal('CHAT_END'), key }),
   z.object({ type: z.literal('CHAT_REMOVE'), key }),
   z.object({ type: z.literal('CHAT_SEEN'), key }),
@@ -61,6 +62,8 @@ export class ChatPanel {
     switch (message.type) {
       case 'CHAT_POST':
         return this.store.userSays(message.key, message.text, message.tab);
+      case 'CHAT_CLICK':
+        return this.store.userClicks(message.key, message.seq, message.label, message.tab);
       case 'CHAT_END':
         return this.store.end(message.key);
       case 'CHAT_REMOVE':

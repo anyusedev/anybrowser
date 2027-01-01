@@ -31,6 +31,61 @@ jobs:
       - run: node packages/extension/scripts/build-firefox.mjs
       - run: npm run build:site
 
+  go-server:
+    name: Go server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - run: npm ci
+      - run: npm run build -w packages/server
+      - run: test -z "$(gofmt -l .)"
+        working-directory: server
+      - run: go vet ./...
+        working-directory: server
+      - run: go test -race ./...
+        working-directory: server
+      - run: GOOS=darwin GOARCH=arm64 go build ./... && GOOS=windows GOARCH=amd64 go build ./...
+        working-directory: server
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-schema
+          path: server/internal/schema/gen
+          retention-days: 1
+
+  go-server-windows:
+    name: Go server on Windows
+    needs: go-server
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: go-schema
+          path: server/internal/schema/gen
+      - run: go vet ./...
+        working-directory: server
+      - run: go test -skip "^TestNode" ./...
+        working-directory: server
+
   version:
     name: Version is unreleased
     runs-on: ubuntu-latest
@@ -60,6 +115,11 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
       - run: npm ci
       - run: npx playwright install --no-shell chromium
       - run: npm run test:e2e:all -- --exclude 'e2e/firefox/**' --exclude 'e2e/safari/**'
@@ -75,6 +135,11 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
 
       - run: npm ci
       - run: npx playwright install firefox
@@ -92,13 +157,125 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
       - run: npm ci
       - run: npx playwright install --no-shell chromium
       - run: npm run test:e2e:all -- e2e/safari
 
-  compatibility:
-    name: Compatibility
-    uses: ./.github/workflows/compatibility.yml
+  e2e-agents:
+    name: End-to-end with real agents
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            e2e/agents/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: e2e/agents/requirements.txt
+
+      - run: npm ci
+      - name: Install the browser and the agents
+        run: |
+          npm run agents:install &
+          AGENTS=$!
+          npx playwright install --no-shell chromium
+          wait "$AGENTS"
+      - run: npm run test:e2e:agents
+
+  compatibility-releases:
+    name: List supported releases
+    runs-on: ubuntu-latest
+    outputs:
+      extension: ${{ steps.releases.outputs.extension }}
+      server: ${{ steps.releases.outputs.server }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - id: releases
+        run: node compatibility/listReleases.ts | tee -a "$GITHUB_OUTPUT"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  compatibility-extension:
+    name: Compatibility with extension ${{ matrix.release }}
+    needs: compatibility-releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.compatibility-releases.outputs.extension) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: extension
+          release: ${{ matrix.release }}
+
+  compatibility-extension-result:
+    name: Compatibility / With the released extension
+    needs: compatibility-extension
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.compatibility-extension.result }}
+
+  compatibility-server:
+    name: Compatibility with server ${{ matrix.release }}
+    needs: compatibility-releases
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.compatibility-releases.outputs.server) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: server
+          release: ${{ matrix.release }}
+
+  compatibility-server-result:
+    name: Compatibility / With the released server
+    needs: compatibility-server
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: ${{ needs.compatibility-server.result }}
+
+  compatibility-api:
+    name: Compatibility / API definitions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: api
 
   safari:
     name: Safari app build
@@ -112,5 +289,12 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
 
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+
       - run: npm ci
       - run: npm run test:safari-app -w anybrowser-extension
+      - run: go test -skip '^TestNode' ./...
+        working-directory: server

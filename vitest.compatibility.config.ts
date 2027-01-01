@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     name: 'compatibility',
     include: ['e2e/**/*.test.ts'],
-    exclude: ['e2e/theme/**', 'e2e/localisation/**'],
+    exclude: ['e2e/agents/**', 'e2e/theme/**', 'e2e/localisation/**'],
     environment: 'node',
     testTimeout: 30_000,
     hookTimeout: 60_000,

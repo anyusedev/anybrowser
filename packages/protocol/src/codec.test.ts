@@ -48,7 +48,9 @@ describe.each([PROTOBUF_SUBPROTOCOL, JSON_SUBPROTOCOL, ''])('codecs for "%s"', (
     const { toServer } = pair(subprotocol);
     const { instanceId: _id, label: _label, name: _name, ...anonymous } = hello;
     for (const message of [hello, anonymous, { type: 'ping' }, { type: 'reloading' }, { type: 'response', id: '1', ok: false, error: 'No' }] as ExtensionToServer[]) {
-      expect(toServer(message)).toEqual(message);
+      const { services, ...decoded } = toServer(message) as HelloMessage;
+      expect(decoded).toEqual(message);
+      expect(services).toEqual(message.type === 'hello' && subprotocol === PROTOBUF_SUBPROTOCOL ? servicesFor('chrome') : undefined);
     }
   });
 
@@ -109,10 +111,22 @@ describe('protobuf codecs', () => {
     expect(extension.decode(frame)).toEqual({ type: 'request', id: '1', method: 'tabs.fold', params: undefined });
   });
 
-  it('ignores a request whose parameters cannot be read', () => {
+  it.each([
+    ['bytes it cannot read', 'TabsService/Close', [255]],
+    ['an argument it does not know', 'TabsService/List', [0x98, 0x06, 1]],
+    ['an argument it does not know inside another', 'PlanService/Apply', [0x12, 3, 0x98, 0x06, 1]],
+    ['a value it does not know', 'TabGroupsService/Update', [0x18, 99]],
+  ])('answers a request that holds %s with an error', (_what, method, payload) => {
     const { extension } = pair();
-    const value = { id: '1', method: 'anybrowser.browser.v1.TabsService/Close', payload: new Uint8Array([255]) };
-    expect(extension.decode(toBinary(ServerMessageSchema, create(ServerMessageSchema, { message: { case: 'request', value } })))).toBeUndefined();
+    const value = { id: '1', method: `anybrowser.browser.v1.${method}`, payload: new Uint8Array(payload) };
+    const decoded = extension.decode(toBinary(ServerMessageSchema, create(ServerMessageSchema, { message: { case: 'request', value } })));
+    expect(decoded).toEqual({ type: 'unreadable', id: '1', error: expect.stringMatching(/^This extension does not know every argument or value passed to .*, so nothing was done\./) });
+  });
+
+  it('ignores what it does not know in messages that no agent wrote', () => {
+    const { extension } = pair();
+    const value = { id: '1', method: 'anybrowser.browser.v1.ChatService/Peek', payload: new Uint8Array([0x98, 0x06, 1]) };
+    expect(extension.decode(toBinary(ServerMessageSchema, create(ServerMessageSchema, { message: { case: 'request', value } })))).toMatchObject({ type: 'request', method: 'chat.peek' });
   });
 
   it('reports a result that cannot be read', () => {

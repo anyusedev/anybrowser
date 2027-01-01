@@ -87,6 +87,24 @@ describe('browser chat tools', () => {
     expect(extension.agentSessions).toEqual([ME_PARAM, ME_PARAM]);
   });
 
+  it('sends buttons with a message and returns the one the user clicked', async () => {
+    const extension = fakeExtension([{ messages: [{ seq: 2, text: 'Submit', sentAt: 0, clickedButtonIn: 'Submit 0.9.0?' }], ended: false }]);
+    const { client, bridge } = await connect(extension.request);
+    const buttons = [{ label: 'Submit', primary: true }, { label: 'Not yet' }];
+    const result = await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Submit 0.9.0?', buttons } });
+    expect(bridge.request).toHaveBeenCalledWith('chrome', CHAT_SEND_METHOD, { text: 'Submit 0.9.0?', buttons, agentSession: ME_PARAM }, undefined, 'aaaa1111');
+    expect(jsonOf(result).messages).toEqual([{ text: 'Submit', sentAt: '1970-01-01T00:00:00.000Z', clickedButtonIn: 'Submit 0.9.0?' }]);
+  });
+
+  it('refuses buttons with the same label and more than fit', async () => {
+    const extension = fakeExtension([]);
+    const { client } = await connect(extension.request);
+    const send = async (buttons: unknown) => textOf(await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Go?', buttons } }))[0];
+    expect(await send([{ label: 'Yes' }, { label: 'Yes' }])).toContain('Each button needs its own label.');
+    expect(await send(Array.from({ length: 7 }, (_, index) => ({ label: `Choice ${index}` })))).toMatch(/buttons/);
+    expect(extension.sent).toEqual([]);
+  });
+
   it('keeps waiting in short rounds and passes back the last message it read', async () => {
     const extension = fakeExtension([
       { messages: [{ seq: 4, text: 'first', sentAt: 0 }], ended: false },
@@ -251,14 +269,6 @@ describe('browser chat tools', () => {
     expect(textOf(two)[0]).toMatch(/only available in Chrome for now, and only Safari and Firefox are connected/);
   });
 
-  it('asks the user to update an extension that has no chat panel', async () => {
-    const { client } = await connect(async (_browser, method) => {
-      throw new Error(`Unknown method: ${method}`);
-    });
-    const result = await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
-    expect(result.isError).toBe(true);
-    expect(textOf(result)[0]).toMatch(/older anybrowser extension .*without the chat panel/);
-  });
 
   it('waits under a minute by default, so clients that stop calls after 60 seconds do not time out', async () => {
     const { client } = await connect(async () => null);

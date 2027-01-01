@@ -11,7 +11,8 @@ export interface GeckoSettings {
   data_collection_permissions: { required: string[]; optional?: string[] };
 }
 
-export const FIREFOX_ADDON_ID = 'anybrowser@lanxiao.dev';
+export const FIREFOX_ADDON_ID = 'anybrowser@anyuse.dev';
+export const FIREFOX_DESCRIPTION = '__MSG_welcomeLedeFirefox__';
 export const FIREFOX_MIN_VERSION = '140.0';
 export const FIREFOX_UNSUPPORTED_PERMISSIONS = ['debugger', 'readingList', 'sidePanel'];
 export const FIREFOX_EXTRA_PERMISSIONS = ['scripting'];
@@ -21,6 +22,7 @@ export const FIREFOX_REQUIRED_DATA_COLLECTION = ['browsingActivity', 'bookmarksI
 export const CHROME_ONLY_MANIFEST_KEYS = ['minimum_chrome_version', 'side_panel'];
 
 type FirefoxManifest<M> = Omit<M, 'background' | 'minimum_chrome_version' | 'side_panel'> & {
+  description: string;
   background: FirefoxBackground;
   permissions: string[];
   host_permissions: string[];
@@ -37,6 +39,7 @@ export function firefoxManifest<M extends { background: ChromeBackground; permis
   const supported = (manifest.permissions ?? []).filter((permission) => !FIREFOX_UNSUPPORTED_PERMISSIONS.includes(permission));
   return {
     ...kept,
+    description: FIREFOX_DESCRIPTION,
     background: { scripts: [background.service_worker], ...(background.type !== undefined && { type: background.type }) },
     permissions: [...new Set([...supported, ...FIREFOX_EXTRA_PERMISSIONS])],
     host_permissions: FIREFOX_HOST_PERMISSIONS,

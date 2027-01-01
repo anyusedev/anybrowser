@@ -1,6 +1,6 @@
 {
   "name": "@anyusedev/anybrowser",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "MCP server that lets AI agents organise your browser tabs and operate web pages through the anybrowser extension.",
   "type": "module",
   "license": "AGPL-3.0-only",
@@ -16,18 +16,20 @@
   "scripts": {
     "build": "vite build",
     "prepack": "cp ../../LICENSE .",
-    "dev": "vite build --watch",
-    "pack:mcpb": "node scripts/pack-mcpb.mjs"
+    "dev": "vite build --watch"
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.17.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
+    "jsonc-parser": "^3.3.1",
+    "smol-toml": "^1.9.1",
     "ws": "^8.23.4",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anybrowser/integrations": "*",
     "@anybrowser/protocol": "*",
-    "@anthropic-ai/mcpb": "^2.1.2",
     "@types/ws": "^8.18.2"
   },
   "repository": {

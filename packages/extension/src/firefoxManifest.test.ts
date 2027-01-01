@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { browserApis } from '@anybrowser/protocol';
@@ -48,6 +48,18 @@ describe('firefoxManifest', () => {
 
     expect(firefox.background).toEqual({ scripts: ['background.js'], type: 'module' });
     expect(firefoxVersionAdded(['background', 'type'])).toBeLessThanOrEqual(minimumVersion);
+  });
+
+  it('describes what the extension does in Firefox, where agents cannot operate web pages', () => {
+    const { description } = firefoxManifest(chromeManifest());
+    const key = /^__MSG_(\w+)__$/.exec(description)?.[1];
+    const locales = new URL('../public/_locales/', import.meta.url);
+
+    for (const locale of readdirSync(locales)) {
+      const messages = JSON.parse(readFileSync(new URL(`${locale}/messages.json`, locales), 'utf-8'));
+      expect(messages[key!]?.message, locale).toBeTruthy();
+      expect(messages[key!].message, locale).not.toBe(messages.extDescription.message);
+    }
   });
 
   it('asks only for permissions Firefox has, plus scripting for questions shown in pages', () => {
@@ -102,9 +114,9 @@ describe('firefoxManifest', () => {
       expect(chrome).toHaveProperty(key);
       expect(firefox).not.toHaveProperty(key);
     }
-    const { background, permissions, host_permissions, content_security_policy, browser_specific_settings, ...shared } = firefox;
+    const { background, description, permissions, host_permissions, content_security_policy, browser_specific_settings, ...shared } = firefox;
     const expected = Object.fromEntries(
-      Object.entries(chrome).filter(([key]) => !['background', 'permissions', ...CHROME_ONLY_MANIFEST_KEYS].includes(key)),
+      Object.entries(chrome).filter(([key]) => !['background', 'description', 'permissions', ...CHROME_ONLY_MANIFEST_KEYS].includes(key)),
     );
     expect(shared).toEqual(expected);
   });

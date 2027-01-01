@@ -6,12 +6,8 @@ import { parseArgs } from 'node:util';
 import { safariManifest } from '../src/safariManifest.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const projectLocation = join(root, 'safari');
 const appIconSet = join(root, 'safari-app', 'AppIcon.appiconset');
 const appWindowIcon = join(appIconSet, 'icon_128x128@2x.png');
-const appName = 'anybrowser';
-const bundleIdentifier = 'dev.agentbrowserbridge.app';
-const extensionBundleIdentifier = `${bundleIdentifier}.Extension`;
 const deploymentTarget = '14.0';
 const appCategory = 'public.app-category.developer-tools';
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf-8'));
@@ -20,9 +16,18 @@ const { values: options } = parseArgs({
   options: {
     'no-open': { type: 'boolean', default: false },
     'build-number': { type: 'string', default: '1' },
+    'extension-dir': { type: 'string', default: join(root, 'dist') },
+    'project-location': { type: 'string', default: join(root, 'safari') },
+    'app-name': { type: 'string', default: 'anybrowser' },
+    'bundle-identifier': { type: 'string', default: 'dev.anyuse.anybrowser' },
   },
 });
 const buildNumber = options['build-number'];
+const extensionDir = resolve(options['extension-dir']);
+const projectLocation = resolve(options['project-location']);
+const appName = options['app-name'];
+const bundleIdentifier = options['bundle-identifier'];
+const extensionBundleIdentifier = `${bundleIdentifier}.Extension`;
 
 function fail(message) {
   console.error(message);
@@ -40,9 +45,9 @@ execFileSync(
   'xcrun',
   [
     'safari-web-extension-converter',
-    'dist',
+    extensionDir,
     '--project-location',
-    'safari',
+    projectLocation,
     '--app-name',
     appName,
     '--bundle-identifier',

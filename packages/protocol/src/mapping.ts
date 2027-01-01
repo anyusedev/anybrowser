@@ -8,7 +8,7 @@ const NO_GROUP = -1n;
 const STRUCT = 'google.protobuf.Struct';
 const VALUE = 'google.protobuf.Value';
 
-const enumText: Record<string, string> = {
+export const enumText: Record<string, string> = {
   ASK_ANSWER_TAB_CLOSED: 'tabClosed',
   DISPOSITION_CURRENT_TAB: 'CURRENT_TAB',
   DISPOSITION_NEW_TAB: 'NEW_TAB',
@@ -18,16 +18,16 @@ const enumText: Record<string, string> = {
   WINDOW_STATE_LOCKED_FULLSCREEN: 'locked-fullscreen',
 };
 
-const omittedWhenEmpty = new Set([
+export const omittedWhenEmpty = new Set([
   'anybrowser.browser.v1.Window.tabs',
   'anybrowser.chrome.v1.BookmarkTreeNode.children',
   'anybrowser.firefox.v1.BookmarkTreeNode.children',
 ]);
-const omittedWhenEmptyWithout: Record<string, string> = {
+export const omittedWhenEmptyWithout: Record<string, string> = {
   'anybrowser.browser.v1.PlanServiceApplyResponse.actions': 'dryRun',
   'anybrowser.browser.v1.PlanServiceApplyResponse.groups': 'applied',
 };
-const nullWhenUnset = new Set(['anybrowser.browser.v1.InstanceServiceSetNameResponse.name']);
+export const nullWhenUnset = new Set(['anybrowser.browser.v1.InstanceServiceSetNameResponse.name']);
 const groupIdOfTab = 'anybrowser.browser.v1.Tab.group_id';
 
 const keyOf = (field: DescField) => `${field.parent.typeName}.${field.name}`;
@@ -36,7 +36,8 @@ const isValue = (message: DescMessage) => message.typeName === VALUE;
 const asJson = (value: unknown) => JSON.parse(JSON.stringify(value)) as JsonValue;
 
 const textOfEnumValue = (type: DescEnum, name: string) => enumText[name] ?? name.slice(type.sharedPrefix?.length ?? 0).toLowerCase();
-const enumNumber = (type: DescEnum, text: unknown) => type.values.find(({ number, name }) => number !== 0 && textOfEnumValue(type, name) === text)?.number ?? 0;
+export const enumValueOf = (type: DescEnum, text: unknown) => type.values.find(({ number, name }) => number !== 0 && textOfEnumValue(type, name) === text);
+const enumNumber = (type: DescEnum, text: unknown) => enumValueOf(type, text)?.number ?? 0;
 const enumJson = (type: DescEnum, number: unknown) => {
   const value = type.values.find((candidate) => candidate.number === number && candidate.number !== 0);
   return value && textOfEnumValue(type, value.name);
@@ -104,6 +105,7 @@ function fieldToJson(field: DescField, value: unknown, options: ToJsonOptions): 
 
 export interface ToJsonOptions {
   omitEmptyLists?: boolean;
+  includes?: (field: DescField) => boolean;
 }
 
 export function messageFromJson(type: DescMessage, json: unknown): Message {
@@ -121,6 +123,7 @@ export function messageFromJson(type: DescMessage, json: unknown): Message {
 export function messageToJson(type: DescMessage, message: Message, options: ToJsonOptions = {}): Fields {
   const json: Fields = {};
   for (const field of type.fields) {
+    if (options.includes && !options.includes(field)) continue;
     const key = keyOf(field);
     const value = (message as unknown as Fields)[field.localName];
     if (field.presence !== FeatureSet_FieldPresence.IMPLICIT && field.fieldKind !== 'list' && !isFieldSet(message, field)) {
@@ -135,4 +138,19 @@ export function messageToJson(type: DescMessage, message: Message, options: ToJs
     if (converted !== undefined) json[field.jsonName] = converted;
   }
   return json;
+}
+
+function fieldIsKnown(field: DescField, value: unknown): boolean {
+  return [value].flat().every((item) => {
+    if (field.enum) return item === 0 || field.enum.values.some(({ number }) => number === item);
+    return !field.message || isStruct(field.message) || isValue(field.message) || isFullyKnown(field.message, item as Message);
+  });
+}
+
+export function isFullyKnown(type: DescMessage, message: Message): boolean {
+  if (message.$unknown?.length) return false;
+  return type.fields.every((field) => {
+    const value = (message as unknown as Fields)[field.localName];
+    return value === undefined || fieldIsKnown(field, value);
+  });
 }

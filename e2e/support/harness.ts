@@ -16,9 +16,11 @@ const EXTENSION_ROOT = join(ROOT, 'packages/extension');
 const BUILT_EXTENSION_DIST = join(EXTENSION_ROOT, 'dist');
 const RELEASED_EXTENSION_DIST = process.env.E2E_EXTENSION_DIST;
 export const EXTENSION_DIST = resolve(ROOT, RELEASED_EXTENSION_DIST ?? BUILT_EXTENSION_DIST);
-export const BUILT_SERVER_ENTRY = join(ROOT, 'packages/server/dist/index.js');
+export const BUILT_SERVER_ENTRY = resolve(ROOT, process.env.E2E_BUILT_SERVER_ENTRY ?? 'packages/server/dist/index.js');
 export const SERVER_ENTRY = resolve(ROOT, process.env.E2E_SERVER_ENTRY ?? BUILT_SERVER_ENTRY);
 export const SERVER_RUNS_LAUNCHER = process.env.E2E_SERVER_ENTRY === undefined;
+const isScript = (entry: string) => entry.endsWith('.js');
+export const SESSIONS_SHARE_A_SERVER = !isScript(SERVER_ENTRY);
 const FIXTURES = join(import.meta.dirname, 'fixtures');
 const CONNECT_TIMEOUT_MS = 30_000;
 export const LOCAL_ONLY = '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1';
@@ -132,10 +134,10 @@ function replaceReleasedPort(extensionDir: string, port: number) {
   writeFileSync(path, background.replace(String(DEFAULT_PORT), String(port)));
 }
 
-async function buildBackgroundForPort(extensionDir: string, port: number) {
+async function buildBackgroundForPort(extensionDir: string, port: number, extensionRoot = EXTENSION_ROOT) {
   await build({
-    configFile: join(EXTENSION_ROOT, 'vite.background.config.ts'),
-    root: EXTENSION_ROOT,
+    configFile: join(extensionRoot, 'vite.background.config.ts'),
+    root: extensionRoot,
     logLevel: 'error',
     build: { outDir: extensionDir },
     define: { 'import.meta.env.VITE_BRIDGE_PORT': JSON.stringify(String(port)) },
@@ -148,6 +150,14 @@ async function copyExtensionForPort({ port, extensionDir }: TestBridge, source: 
   if (source === BUILT_EXTENSION_DIST) await buildBackgroundForPort(extensionDir, port);
   else replaceReleasedPort(extensionDir, port);
   requireOnlyTestPort({ port, extensionDir });
+}
+
+export async function useChangedExtension(extensionRoot: string): Promise<() => Promise<void>> {
+  const bridge = await testBridge();
+  await copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
+  await buildBackgroundForPort(bridge.extensionDir, bridge.port, extensionRoot);
+  requireOnlyTestPort(bridge);
+  return () => copyExtensionForPort(bridge, EXTENSION_DIST);
 }
 
 export const updateToBuiltExtension = (bridge: TestBridge) => copyExtensionForPort(bridge, BUILT_EXTENSION_DIST);
@@ -221,20 +231,45 @@ export function testBridge(): Promise<TestBridge> {
 export interface ServerProcess {
   entry: string;
   env?: Record<string, string>;
+  cwd?: string;
 }
 
-const serverUnderTest: ServerProcess = {
-  entry: SERVER_ENTRY,
-  ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
+export const withoutInstanceLine = (content: ToolContent[]) => content.filter(({ text }) => !text?.startsWith('Browser instance: '));
+
+const SHARED_SERVER_DIR_ENV = 'E2E_SHARED_SERVER_DIR';
+
+export const createSharedServerDir = () => {
+  const dir = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-server-'));
+  process.env[SHARED_SERVER_DIR_ENV] = dir;
+  return dir;
 };
+
+const sharedServerDir = () => process.env[SHARED_SERVER_DIR_ENV] ?? createSharedServerDir();
+const sharedServerEnv = (dir = sharedServerDir()) => ({
+  AGENT_BROWSER_BRIDGE_DIR: dir,
+  AGENT_BROWSER_BRIDGE_IDLE_SECONDS: '1',
+});
+
+export async function sharedServerPid(): Promise<number> {
+  const { port } = await testBridge();
+  const log = readFileSync(join(process.env[SHARED_SERVER_DIR_ENV]!, `server-${port}.log`), 'utf-8');
+  const pid = log.match(/ is running in process \d+/g)?.at(-1)?.split(' ').at(-1);
+  if (!pid) throw new Error('The shared server has not started');
+  return Number(pid);
+}
+
+export const withoutLauncher = (entry: string, dir?: string): ServerProcess => ({ entry, env: isScript(entry) ? { AGENT_BROWSER_BRIDGE_WORKER: '1' } : sharedServerEnv(dir) });
+
+export const builtServer = withoutLauncher(BUILT_SERVER_ENTRY);
+export const serverUnderTest: ServerProcess = SERVER_RUNS_LAUNCHER ? { entry: SERVER_ENTRY } : withoutLauncher(SERVER_ENTRY);
 
 export async function startAgent(name = 'e2e', version = '0.0.0', server = serverUnderTest): Promise<Agent> {
   const { port } = await testBridge();
   const client = new Client({ name, version });
   const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [server.entry],
-    env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
+    ...(isScript(server.entry) ? { command: process.execPath, args: [server.entry] } : { command: server.entry, args: [] }),
+    env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), AGENT_BROWSER_BRIDGE_DIR: sharedServerDir(), ...server.env },
+    cwd: server.cwd,
     stderr: 'ignore',
   });
   await client.connect(transport);
@@ -247,7 +282,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
   const text = async (tool: string, args?: Record<string, unknown>) => {
     const result = await raw(tool, args);
     if (result.isError) throw new Error(`${tool} failed: ${result.text}`);
-    return result.content[0]?.text ?? '';
+    return withoutInstanceLine(result.content)[0]?.text ?? '';
   };
   const call = async <T>(tool: string, args?: Record<string, unknown>) => JSON.parse(await text(tool, args)) as T;
   const waitUntilConnected = async () => {
@@ -298,6 +333,7 @@ export interface HarnessOptions {
   colorScheme?: 'light' | 'dark';
   agentName?: string;
   agentVersion?: string;
+  server?: ServerProcess;
 }
 
 export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
@@ -352,7 +388,7 @@ export async function startHarness(options: HarnessOptions = {}): Promise<Harnes
   };
 
   try {
-    const launchAgent = () => startAgent(options.agentName, options.agentVersion);
+    const launchAgent = () => startAgent(options.agentName, options.agentVersion, options.server);
     agent = await launchAgent();
     main = await launchProfile(extensionDir, options);
     const { context } = main;

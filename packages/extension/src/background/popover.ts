@@ -40,7 +40,7 @@ export function showPopover(content: PopoverContent): void {
   (globalThis as unknown as Record<string, unknown>)[stateKey] = state;
 
   const root = host.attachShadow({ mode: 'closed' });
-  root.innerHTML = `
+  const markup = `<body>
     <style>
       ${content.themeCss}
       :host { color-scheme: light dark; }
@@ -137,8 +137,11 @@ export function showPopover(content: PopoverContent): void {
         <button class="cancel" type="button"></button>
         <button class="confirm" type="button"></button>
       </div>
-      <p class="done" role="status" hidden></p>
+      <p class="done" role="status" hidden>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>
+      </p>
     </section>`;
+  root.append(...Array.from(new DOMParser().parseFromString(markup, 'text/html').body.childNodes));
 
   const find = <T extends Element>(selector: string) => root.querySelector(selector) as T;
   const card = find<HTMLElement>('.card');
@@ -165,10 +168,7 @@ export function showPopover(content: PopoverContent): void {
     state.answer = choice;
     actions.hidden = true;
     done.hidden = false;
-    done.innerHTML =
-      choice === 'confirmed'
-        ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
-        : '';
+    if (choice === 'cancelled') done.querySelector('svg')?.remove();
     done.append(choice === 'confirmed' ? content.confirmedText : content.cancelledText);
     setTimeout(() => {
       card.classList.add('closing');

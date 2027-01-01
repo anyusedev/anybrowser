@@ -78,6 +78,7 @@ To add a tool to Firefox, add its method to `browserApis.firefox`, describe it i
 | Change | Why |
 | --- | --- |
 | `background.scripts` in place of `background.service_worker` | Firefox runs background scripts as an event page and does not support service workers for extensions. |
+| `description` is the setup page's Firefox introduction, `welcomeLedeFirefox` | The Chrome description says agents can operate web pages, which they cannot do in Firefox. |
 | No `debugger`, `readingList` or `sidePanel` permission | Firefox does not have them. |
 | `scripting` permission and `<all_urls>` host access | `browser_ask_user` injects its popover with `scripting.executeScript`. |
 | `content_security_policy.extension_pages` set to `script-src 'self'` | Firefox's default policy for Manifest V3 adds `upgrade-insecure-requests`, which turns `ws://127.0.0.1` into `wss://`. Nothing answers there, so the extension would never connect. |
@@ -109,7 +110,6 @@ Then connect an agent as the [README](../README.md#2-connect-your-agent) describ
 `npx web-ext lint --source-dir packages/extension/dist-firefox` runs Mozilla's own checks on the package. It is not part of presubmit. With web-ext 10 in December 2026 it reports no errors and these warnings, all expected:
 
 - `debugger.*` and `sessions.getDevices` are not supported. The shared background script contains the Chrome code for them, and `dispatch` refuses those tools in Firefox before they run.
-- Two assignments to `innerHTML` in the question popover (`popover.ts`). Both assign fixed markup; the question's own text is set with `textContent`. A reviewer at addons.mozilla.org may still ask about them.
 - A manifest key is not supported by the minimum Firefox for Android version. The extension is for desktop Firefox; choose only the desktop platform when submitting.
 
 ## Tests
@@ -118,13 +118,15 @@ See [testing.md](testing.md#firefox). In short: unit tests cover each module abo
 
 ## Before publishing
 
-The extension is not on addons.mozilla.org yet. Before the first submission, decide these, because they are hard to change later:
+The extension is not on addons.mozilla.org yet. The listing text and reviewer notes are in [store/firefox/submission.md](../store/firefox/submission.md). Before the first submission, decide these, because they are hard to change later:
 
-- **The add-on id.** `FIREFOX_ADDON_ID` in `firefoxManifest.ts` is `anybrowser@lanxiao.dev`. Once a version is published under an id, the id cannot change without publishing a new listing.
+- **The add-on id.** `FIREFOX_ADDON_ID` in `firefoxManifest.ts` is `anybrowser@anyuse.dev`. Once a version is published under an id, the id cannot change without publishing a new listing.
 - **The data declaration.** `data_collection_permissions.required` lists `browsingActivity` and `bookmarksInfo`, because tab titles, URLs, history and bookmarks go to the local MCP server and from there to the agent the user chose. Check this against Mozilla's current definitions when submitting.
 - **Source code.** addons.mozilla.org asks for the source of a bundled extension. The repository at the release commit, with `npm ci` and `npm run build:firefox -w anybrowser-extension`, reproduces the package.
 
 The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to each GitHub release. That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
+
+The screenshots and video for the listing are in [`store/listing/firefox/`](../store/listing/firefox); see [Store assets](store-assets.md).
 
 ### Release order
 

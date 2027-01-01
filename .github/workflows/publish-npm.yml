@@ -13,11 +13,27 @@ concurrency:
 
 jobs:
   compatibility:
-    name: Compatibility
+    name: Compatibility / ${{ matrix.name }}
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
-    uses: ./.github/workflows/compatibility.yml
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: With the released extension
+            check: extension
+          - name: With the released server
+            check: server
+          - name: API definitions
+            check: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/compatibility
+        with:
+          check: ${{ matrix.check }}
 
   publish:
     needs: compatibility
@@ -31,41 +47,15 @@ jobs:
         with:
           node-version-file: '.nvmrc'
           registry-url: 'https://registry.npmjs.org'
-      - name: Check which names still need this version
-        id: names
-        working-directory: packages/server
-        run: |
-          VERSION=$(node -p "require('./package.json').version")
-          CURRENT=$(node -p "require('./package.json').name")
-          for ENTRY in "current $CURRENT" "former agent-browser-bridge-mcp"; do
-            read -r KEY NAME <<< "$ENTRY"
-            if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
-              echo "$NAME@$VERSION is already on npm."
-              echo "$KEY=published" >> "$GITHUB_OUTPUT"
-            else
-              echo "$KEY=missing" >> "$GITHUB_OUTPUT"
-              MISSING=1
-            fi
-          done
-          if [ -z "$MISSING" ]; then
-            echo "::error::Version $VERSION is already on npm under both names. Bump the version in packages/server/package.json first."
-            exit 1
-          fi
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Check which packages still need this version
+        run: node packages/server/npm/release.ts
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build -w @anyusedev/anybrowser
-      - name: Inspect package contents
-        working-directory: packages/server
-        run: npm pack --dry-run
-      - name: Publish MCP server
-        if: steps.names.outputs.current == 'missing'
-        working-directory: packages/server
-        run: npm publish --provenance --access public
-      - name: Publish MCP server under its former name
-        if: steps.names.outputs.former == 'missing'
-        working-directory: packages/server
-        run: |
-          npm pkg set name=agent-browser-bridge-mcp "bin.agent-browser-bridge-mcp=dist/index.js"
-          npm pkg delete bin.anybrowser
-          npm publish --provenance --access public
+      - name: Publish the packages
+        run: node packages/server/npm/release.ts publish

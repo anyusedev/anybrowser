@@ -6,7 +6,15 @@ It needs Node.js 20 or later, and the anybrowser extension in your browser. [Add
 
 ## Connect your agent
 
-For Claude Code, run:
+Run this in a terminal and pick your agents from the list. It knows Claude Code, Claude Desktop, Codex, Cursor, VS Code, OpenCode, Hermes Agent, OpenClaw, Pi, Google Antigravity, Cline, Kilo Code, Qwen Code, Kimi Code and Gemini CLI:
+
+```bash
+npx -y @anyusedev/anybrowser@latest install
+```
+
+An agent can run it for itself by naming itself, such as `install codex`. It only adds an entry to the agent's own MCP configuration. See [what it changes](https://github.com/anyusedev/anybrowser/blob/main/docs/install-command.md).
+
+To add the server to Claude Code by hand, run:
 
 ```bash
 claude mcp add anybrowser -- npx -y @anyusedev/anybrowser@latest

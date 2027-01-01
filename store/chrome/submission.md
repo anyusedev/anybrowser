@@ -1,6 +1,6 @@
 # Chrome Web Store Submission
 
-Copy for the dashboard. The data usage disclosures record the 0.3.0 submission. Review against the package and [privacy policy](../../PRIVACY.md) before each submission. Release procedure: [Chrome Web Store releases](../../docs/chrome-web-store.md).
+Copy for the dashboard. The data usage disclosures are the ones for 0.8.0. Review against the package and [privacy policy](../../PRIVACY.md) before each submission. Release procedure: [Chrome Web Store releases](../../docs/chrome-web-store.md).
 
 ## Description (16,000 char limit)
 
@@ -27,7 +27,7 @@ Anonymous product usage analytics can be turned off in the extension settings. S
 
 ## Graphic Assets
 
-`npm run store:assets -- --store chrome` writes the screenshots, promo tiles, store icon and promo video. See [Store assets](../../docs/chrome-web-store.md#store-assets) for which file goes in which dashboard field.
+The screenshots, promo tiles, store icon and promo video are in [`store/listing/chrome/`](../listing/chrome). See [Store assets](../../docs/store-assets.md) for which file goes in which dashboard field.
 
 
 ## Single Purpose
@@ -47,7 +47,7 @@ Read and update Chrome tab groups, including names, colours, collapsed state and
 
 ### storage
 
-Store the previous tab and group layout in session storage for undo. Local storage retains the browser instance identifier, analytics preference, random analytics installation identifier and analytics timing state across service-worker restarts, and how long to keep the activity log. The activity log itself, a record of the calls agents make so the user can audit them, is kept in the extension's IndexedDB on the device.
+Store the previous tab and group layout and agent chat conversations in session storage, for undo and in-browser chat. Local storage retains the browser instance identifier, analytics preference, random analytics installation identifier and analytics timing state across service-worker restarts, and how long to keep the activity log. The activity log itself, a record of the calls agents make so the user can audit them, is kept in the extension's IndexedDB on the device.
 
 ### history
 
@@ -99,15 +99,17 @@ Extension scripts and dependencies are bundled in the package. PostHog is used f
 
 ## Data Usage Disclosures
 
-The submitted 0.3.0 dashboard selected Web history, User activity and Website content:
+Select Location, Web history, User activity, Website content and Personal communications:
 
+- Location: PostHog looks up the country and continent from the IP address of each usage event and stores them with it. The IP address and anything more precise are not stored.
 - Web history: tab titles, URLs and window/tab metadata are returned to the connected agent through the local bridge.
 - User activity: release builds send usage events, tool names, success/failure, timing and counts to PostHog EU. Analytics excludes tab titles, URLs, page contents and tool parameters/results.
 - Website content: page tools return accessibility trees, form values, screenshots, JavaScript results and DevTools Protocol results to the connected agent.
+- Personal communications: agent chat messages are kept in Chrome session storage, and the user's replies are returned to the connected agent through the local bridge. Chat text is excluded from analytics.
 
-Since the activity log was added, the extension also keeps tool names, parameters, tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere.
+Since the activity log was added, 0.8.0 also keeps tool names, parameters (which can include chat messages), tab titles and URLs on the device, for 7 days by default. The log is never sent anywhere. It holds the same kinds of data as the other selections, so it adds no category.
 
-Review additional categories before the next submission: analytics uses a persistent random installation identifier and the service receives an IP address. Page tools can also return personal communications, account details, financial or health information, authentication information and other sensitive data present in the requested page. The three selections above record what was submitted, not a claim that other categories can never be processed.
+Review additional categories before the next submission: analytics uses a persistent random installation identifier and the service receives an IP address. Page tools can also return account details, financial or health information, authentication information and other sensitive data present in the requested page. The selections above are not a claim that other categories can never be processed.
 
 Analytics is on by default in configured release builds and can be disabled on the setup page. Browser information goes to the local bridge and the user's chosen agent; that agent or its model provider may transmit or retain it under its own policies.
 
@@ -127,7 +129,7 @@ No extension account is required. Use Chrome 116 or later and Node.js 20 or late
      "mcpServers": {
        "anybrowser": {
          "command": "npx",
-         "args": ["-y", "@anyusedev/anybrowser@0.7.0"]
+         "args": ["-y", "@anyusedev/anybrowser@latest"]
        }
      }
    }
@@ -136,9 +138,11 @@ No extension account is required. Use Chrome 116 or later and Node.js 20 or late
 3. Restart the agent. The setup page and toolbar indicator show a connected agent.
 4. Open https://example.com in a tab. Ask the agent to list Chrome tabs and confirm the title and URL appear.
 5. Ask the agent to preview a tab grouping plan, apply it, then undo it. Confirm groups and tab positions change and restore.
-6. Ask the agent to inspect the example.com tab with `chrome_snapshot_page`, then click its More information link using the returned reference. Chrome displays a debugging banner while attached.
-7. Call `chrome_detach_debugger` for that tab and confirm the banner disappears.
-8. Open the extension options (the setup page) and turn off Share anonymous usage statistics to test the analytics control.
+6. Ask the agent to inspect the example.com tab with `chrome_page_snapshot`, then click the link on the page using the returned reference. Chrome displays a debugging banner while attached.
+7. Call `chrome_cdp_detach` for that tab, or cancel the banner, and confirm the banner disappears.
+8. Ask the agent to continue the conversation in the browser. Read and reply in the extension's side panel.
+9. Open the extension options (the setup page), then the activity log page it links to. Confirm the calls above are listed, then clear the log.
+10. On the setup page, turn off Share anonymous usage statistics to test the analytics control.
 
 Page control cannot operate on chrome:// pages, extension pages, DevTools or the Chrome Web Store. WebMCP tools require a page that registers them and a Chrome build with WebMCP enabled; they are not required for ordinary page inspection or clicks.
 

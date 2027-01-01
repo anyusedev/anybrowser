@@ -7,7 +7,7 @@ const root = resolve(import.meta.dirname, '..');
 const svgDir = join(root, 'icons');
 const pngDir = join(root, 'public/icons');
 const appIconSetDir = join(root, 'safari-app/AppIcon.appiconset');
-const claudePluginIcon = resolve(root, '../../plugins/claude/.claude-plugin/icon.png');
+const claudePluginIcon = resolve(root, '../../integrations/claude-code/plugin/.claude-plugin/icon.png');
 const chrome = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const BRAND = '#4f46e5';
