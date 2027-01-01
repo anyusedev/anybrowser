@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Reserva taula amb una sola frase",
+      "subline": "El teu agent omple el formulari en un lloc on ja tens la sessió iniciada i et pregunta a la pàgina abans de reservar."
+    },
     "tabs": {
       "headline": "Deixa que l'agent d'IA organitzi les pestanyes",
       "subline": "Previsualitza un pla d'agrupació, aplica'l en un pas i desfés-lo si canvies d'opinió."
     },
-    "pages": {
-      "headline": "El teu agent treballa en pàgines web reals",
-      "subline": "Llegeix la pàgina, omple formularis i fa clic a botons al navegador que ja fas servir."
-    },
-    "profiles": {
-      "headline": "Posa nom als perfils del navegador",
-      "subline": "Demana el navegador «Feina» i el teu agent triarà el perfil de Chrome correcte."
-    },
-    "setup": {
-      "headline": "Connecta l'agent que ja fas servir",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop o qualsevol client MCP. Tot s'executa al teu ordinador."
+    "agents": {
+      "headline": "Posa diversos agents a treballar alhora",
+      "subline": "Dona a cadascun la seva tasca. Tots treballen alhora, al navegador que ja fas servir."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Reserva taula",
     "confirmation": "{name}, la teva taula per a {guests} està reservada. Fins aquesta nit!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Aquest perfil de Chrome és per a la feina. Anomena'l Feina.",
-    "reply": "Fet. Quan demanis el navegador «Feina», faré servir aquest perfil.",
-    "name": "Feina"
   },
   "video": {
     "tagline": "Deixa que el teu agent d'IA utilitzi el navegador que ja fas servir.",

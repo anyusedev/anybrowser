@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Reserveer een tafel met één zin",
+      "subline": "Je agent vult het formulier in op een site waar je al bent ingelogd en vraagt het je op de pagina voordat hij reserveert."
+    },
     "tabs": {
       "headline": "Laat je AI-agent je tabbladen opruimen",
       "subline": "Bekijk een groeperingsplan, pas het in één stap toe en draai het terug als je van gedachten verandert."
     },
-    "pages": {
-      "headline": "Je agent werkt in echte webpagina's",
-      "subline": "Hij leest de pagina, vult formulieren in en klikt op knoppen in de browser die je al gebruikt."
-    },
-    "profiles": {
-      "headline": "Geef je browserprofielen een naam",
-      "subline": "Vraag om je Werk-browser en je agent kiest het juiste Chrome-profiel."
-    },
-    "setup": {
-      "headline": "Verbind de agent die je al gebruikt",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop of elke MCP-client. Alles draait op je eigen computer."
+    "agents": {
+      "headline": "Zet meerdere agents tegelijk aan het werk",
+      "subline": "Geef elk een eigen taak. Ze werken allemaal tegelijk in de browser die je al gebruikt."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Tafel reserveren",
     "confirmation": "Tafel voor {guests} gereserveerd op naam van {name}. Tot vanavond!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Dit Chrome-profiel is voor werk. Noem het Werk.",
-    "reply": "Klaar. Als je om je Werk-browser vraagt, gebruik ik dit profiel.",
-    "name": "Werk"
   },
   "video": {
     "tagline": "Laat je AI-agent de browser gebruiken die je al gebruikt.",

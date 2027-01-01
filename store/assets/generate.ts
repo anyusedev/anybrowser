@@ -3,30 +3,30 @@ import { mkdirSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium, type Browser } from 'playwright';
-import { startHarness } from '../../e2e/support/harness.ts';
-import { serveDemo } from './demo.ts';
+import { FIREFOX_VIDEO, firefoxSlides } from './firefox.ts';
 import { documentHtml, SCREENSHOT_LAYOUT, slideHtml, type ChatLabels, type Slide, type Stage } from './frame.ts';
 import { availableLocales, loadLocale, REFERENCE_LOCALE, sceneNames, type Locale, type SceneName } from './locale.ts';
 import { renderStill } from './render.ts';
 import { safariSlides, SAFARI_VIDEO } from './safari.ts';
-import { captureOrder, scenes } from './scenes.ts';
+import { SCENE_TONES, scenes } from './scenes.ts';
+import { startChromium } from './session.ts';
 import { renderPromoImages } from './tiles.ts';
-import { APP_PREVIEW_SECONDS, renderVideo, titleCards, VIDEO, type VideoScript } from './video.ts';
+import { APP_PREVIEW_SECONDS, renderThumbnail, renderVideo, THUMBNAIL, VIDEO, type VideoScript } from './video.ts';
 
 const DEFAULT_OUT = join(import.meta.dirname, 'out');
-const AGENT = { name: 'claude-code', version: '2.1.0' };
-const stores = ['chrome', 'safari'] as const;
+const SAFARI_SCREENSHOT_SCALE = 2;
+const stores = ['chrome', 'safari', 'firefox'] as const;
 const kinds = ['screenshots', 'video', 'promo'] as const;
 type Store = (typeof stores)[number];
 
 const usage = `Usage: npm run store:assets -- [--store <name>[,...]] [--kind <name>[,...]] [--locale <code>[,...]] [--scene <name>[,...]] [--out <dir>]
 
-Generates the images and videos for the Chrome Web Store and Mac App Store listings.
+Generates the images and videos for the Chrome Web Store, Mac App Store and Firefox Add-ons listings.
 
-  --store   Stores to generate for: ${stores.join(', ')}. Default: both.
+  --store   Stores to generate for: ${stores.join(', ')}. Default: all.
   --kind    What to generate: ${kinds.join(', ')}. Default: all.
-              screenshots  ${SCREENSHOT_LAYOUT.width}x${SCREENSHOT_LAYOUT.height} PNG screenshots
-              video        ${VIDEO.width}x${VIDEO.height} H.264 MP4 promo video
+              screenshots  ${SCREENSHOT_LAYOUT.width}x${SCREENSHOT_LAYOUT.height} PNG screenshots, twice that size for Safari
+              video        ${VIDEO.width}x${VIDEO.height} H.264 MP4 promo video, and a ${THUMBNAIL.width}x${THUMBNAIL.height} thumbnail except for Safari
               promo        Chrome Web Store promo tiles and store icon (Chrome only)
   --locale  Chrome locales. Default: every file in store/assets/locales (${availableLocales().join(', ')}).
   --scene   Chrome scenes. Default: ${sceneNames.join(', ')}.
@@ -83,9 +83,9 @@ class Report {
   }
 }
 
-async function screenshot(browser: Browser, report: Report, options: { languageTag: string; labels: ChatLabels; slide: Slide; file: string; name: string }) {
+async function screenshot(browser: Browser, report: Report, options: { languageTag: string; labels: ChatLabels; slide: Slide; file: string; name: string; scale?: number }) {
   const html = documentHtml({ languageTag: options.languageTag, layout: SCREENSHOT_LAYOUT, content: slideHtml(options.labels, options.slide) });
-  report.overflow(options.name, await renderStill(browser, { html, size: SCREENSHOT_LAYOUT, languageTag: options.languageTag, file: options.file }));
+  report.overflow(options.name, await renderStill(browser, { html, size: SCREENSHOT_LAYOUT, languageTag: options.languageTag, file: options.file, scale: options.scale }));
   show(options.file);
 }
 
@@ -97,16 +97,19 @@ async function video(browser: Browser, report: Report, script: VideoScript, file
 }
 
 async function captureChromeStages(locale: Locale, wanted: SceneName[]) {
-  const demo = await serveDemo(locale);
-  const harness = await startHarness({ locale: locale.languageTag, deviceScaleFactor: 2, colorScheme: 'light', agentName: AGENT.name, agentVersion: AGENT.version });
+  const session = await startChromium(locale, 'chrome');
   try {
     const stages = new Map<SceneName, Stage>();
-    for (const scene of captureOrder.filter((name) => wanted.includes(name))) stages.set(scene, await scenes[scene]({ harness, demo, locale }));
+    for (const scene of sceneNames.filter((name) => wanted.includes(name))) stages.set(scene, await scenes[scene](session));
     return stages;
   } finally {
-    await harness.close();
-    await demo.close();
+    await session.close();
   }
+}
+
+async function thumbnail(browser: Browser, report: Report, script: VideoScript, file: string, name: string) {
+  report.overflow(name, await renderThumbnail(browser, script, file));
+  show(file);
 }
 
 async function chrome(browser: Browser, options: Options, report: Report) {
@@ -126,7 +129,7 @@ async function chrome(browser: Browser, options: Options, report: Report) {
     const directory = join(root, locale.code);
     mkdirSync(directory, { recursive: true });
     const stages = await captureChromeStages(locale, options.scenes);
-    const slides = sceneNames.filter((scene) => stages.has(scene)).map((scene) => ({ scene, caption: locale.strings.captions[scene], stage: stages.get(scene)! }));
+    const slides = sceneNames.filter((scene) => stages.has(scene)).map((scene) => ({ scene, tone: SCENE_TONES[scene], caption: locale.strings.captions[scene], stage: stages.get(scene)! }));
     if (options.kinds.includes('screenshots')) {
       for (const slide of slides) {
         const file = join(directory, `${sceneNames.indexOf(slide.scene) + 1}-${slide.scene}.png`);
@@ -134,32 +137,52 @@ async function chrome(browser: Browser, options: Options, report: Report) {
       }
     }
     if (options.kinds.includes('video')) {
-      const script = { languageTag: locale.languageTag, labels: locale.strings.chat, slides, ...titleCards(locale.strings.video.tagline, locale.strings.video.closing) };
+      const script = { languageTag: locale.languageTag, labels: locale.strings.chat, slides, tagline: locale.strings.video.tagline, closing: locale.strings.video.closing };
       await video(browser, report, script, join(directory, 'promo-video.mp4'), `chrome/${locale.code}/promo-video`);
+      await thumbnail(browser, report, script, join(directory, 'promo-video-thumbnail.png'), `chrome/${locale.code}/promo-video-thumbnail`);
     }
   }
 }
 
+const wantsSlides = (options: Options) => options.kinds.includes('screenshots') || options.kinds.includes('video');
+
+async function englishScreenshots(browser: Browser, report: Report, directory: string, slides: Array<Slide & { file: string }>, labels: ChatLabels, scale?: number) {
+  for (const slide of slides) await screenshot(browser, report, { languageTag: 'en', labels, slide, file: join(directory, `${slide.file}.png`), name: slide.file, scale });
+}
+
 async function safari(browser: Browser, options: Options, report: Report) {
-  if (!options.kinds.includes('screenshots') && !options.kinds.includes('video')) return;
+  if (!wantsSlides(options)) return;
   console.log('safari:');
   const directory = join(options.out, 'safari');
   mkdirSync(directory, { recursive: true });
   const labels = loadLocale(REFERENCE_LOCALE).strings.chat;
   const slides = await safariSlides();
-  if (options.kinds.includes('screenshots')) {
-    for (const slide of slides) await screenshot(browser, report, { languageTag: 'en', labels, slide, file: join(directory, `${slide.file}.png`), name: `safari/${slide.file}` });
-  }
-  if (options.kinds.includes('video')) {
-    const script = { languageTag: 'en', labels, slides, ...titleCards(SAFARI_VIDEO.tagline, SAFARI_VIDEO.closing) };
-    const seconds = await video(browser, report, script, join(directory, 'app-preview.mp4'), 'safari/app-preview');
-    if (seconds < APP_PREVIEW_SECONDS.min || seconds > APP_PREVIEW_SECONDS.max) {
-      report.warnings.push(`safari/app-preview: lasts ${seconds.toFixed(1)}s, but App Store previews must last ${APP_PREVIEW_SECONDS.min} to ${APP_PREVIEW_SECONDS.max}s`);
-    }
+  if (options.kinds.includes('screenshots')) await englishScreenshots(browser, report, directory, slides, labels, SAFARI_SCREENSHOT_SCALE);
+  if (!options.kinds.includes('video')) return;
+  for (const slide of slides) {
+    const name = `app-preview-${slide.file}`;
+    const script = { languageTag: 'en', labels, slides: [slide], minimumSeconds: APP_PREVIEW_SECONDS.min + 1, ...SAFARI_VIDEO };
+    const seconds = await video(browser, report, script, join(directory, `${name}.mp4`), name);
+    if (seconds > APP_PREVIEW_SECONDS.max) report.warnings.push(`${name}: lasts ${seconds.toFixed(1)}s, but App Store previews must last ${APP_PREVIEW_SECONDS.min} to ${APP_PREVIEW_SECONDS.max}s`);
   }
 }
 
-const generators: Record<Store, (browser: Browser, options: Options, report: Report) => Promise<void>> = { chrome, safari };
+async function firefox(browser: Browser, options: Options, report: Report) {
+  if (!wantsSlides(options)) return;
+  console.log('firefox:');
+  const directory = join(options.out, 'firefox');
+  mkdirSync(directory, { recursive: true });
+  const labels = loadLocale(REFERENCE_LOCALE).strings.chat;
+  const slides = await firefoxSlides();
+  if (options.kinds.includes('screenshots')) await englishScreenshots(browser, report, directory, slides, labels);
+  if (options.kinds.includes('video')) {
+    const script = { languageTag: 'en', labels, slides, ...FIREFOX_VIDEO };
+    await video(browser, report, script, join(directory, 'promo-video.mp4'), 'firefox/promo-video');
+    await thumbnail(browser, report, script, join(directory, 'promo-video-thumbnail.png'), 'firefox/promo-video-thumbnail');
+  }
+}
+
+const generators: Record<Store, (browser: Browser, options: Options, report: Report) => Promise<void>> = { chrome, safari, firefox };
 
 async function main() {
   const options = parseOptions();

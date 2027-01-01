@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Tek cümleyle masa ayırtın",
+      "subline": "Ajanınız oturum açtığınız sitede formu doldurur ve rezervasyondan önce size sayfanın içinde sorar."
+    },
     "tabs": {
       "headline": "Sekmelerinizi yapay zeka ajanınız düzenlesin",
       "subline": "Gruplama planını önizleyin, tek adımda uygulayın, fikrinizi değiştirirseniz geri alın."
     },
-    "pages": {
-      "headline": "Ajanınız gerçek web sayfalarında çalışır",
-      "subline": "Kullandığınız tarayıcıda sayfayı okur, formları doldurur ve düğmelere tıklar."
-    },
-    "profiles": {
-      "headline": "Tarayıcı profillerinize ad verin",
-      "subline": "İş tarayıcınızı isteyin, ajanınız doğru Chrome profilini seçsin."
-    },
-    "setup": {
-      "headline": "Zaten kullandığınız ajanı bağlayın",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop veya herhangi bir MCP istemcisi. Her şey kendi bilgisayarınızda çalışır."
+    "agents": {
+      "headline": "Birden çok ajanı aynı anda çalıştırın",
+      "subline": "Her birine kendi görevini verin. Hepsi kullandığınız tarayıcıda aynı anda çalışır."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Masa ayırt",
     "confirmation": "{name} adına {guests} kişilik masa ayrıldı. Bu akşam görüşmek üzere!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Bu Chrome profili iş için. Adını İş koy.",
-    "reply": "Tamamlandı. İş tarayıcınızı istediğinizde bu profili kullanacağım.",
-    "name": "İş"
   },
   "video": {
     "tagline": "Zaten kullandığınız tarayıcıyı yapay zeka ajanınıza bırakın.",

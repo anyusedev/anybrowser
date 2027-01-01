@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Pesan meja dengan satu kalimat",
+      "subline": "Agen Anda mengisi formulir di situs tempat Anda sudah login, lalu bertanya di halaman itu sebelum memesan."
+    },
     "tabs": {
       "headline": "Biarkan agen AI merapikan tab Anda",
       "subline": "Pratinjau rencana pengelompokan, terapkan dalam satu langkah, dan urungkan jika berubah pikiran."
     },
-    "pages": {
-      "headline": "Agen Anda bekerja di halaman web sungguhan",
-      "subline": "Agen membaca halaman, mengisi formulir, dan mengklik tombol di browser yang sudah Anda gunakan."
-    },
-    "profiles": {
-      "headline": "Beri nama profil browser Anda",
-      "subline": "Minta browser Kantor dan agen Anda memilih profil Chrome yang tepat."
-    },
-    "setup": {
-      "headline": "Hubungkan agen yang sudah Anda gunakan",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop, atau klien MCP apa pun. Semuanya berjalan di komputer Anda."
+    "agents": {
+      "headline": "Jalankan beberapa agen sekaligus",
+      "subline": "Beri tiap agen tugasnya sendiri. Semuanya bekerja bersamaan di browser yang sudah Anda gunakan."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Pesan meja",
     "confirmation": "Meja untuk {guests} orang dipesan atas nama {name}. Sampai jumpa malam ini!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Profil Chrome ini untuk urusan kantor. Beri nama Kantor.",
-    "reply": "Selesai. Saat Anda meminta browser Kantor, saya akan memakai profil ini.",
-    "name": "Kantor"
   },
   "video": {
     "tagline": "Biarkan agen AI Anda memakai browser yang sudah Anda gunakan.",

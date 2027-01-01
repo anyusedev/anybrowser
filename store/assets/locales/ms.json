@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Tempah meja dengan satu ayat",
+      "subline": "Ejen anda mengisi borang di laman yang telah anda log masuk, dan bertanya kepada anda pada halaman itu sebelum menempah."
+    },
     "tabs": {
       "headline": "Biarkan ejen AI anda menyusun tab anda",
       "subline": "Pratonton rancangan pengumpulan, gunakannya dalam satu langkah dan buat asal jika berubah fikiran."
     },
-    "pages": {
-      "headline": "Ejen anda bekerja dalam halaman web sebenar",
-      "subline": "Ia membaca halaman, mengisi borang dan mengklik butang dalam penyemak imbas yang sudah anda gunakan."
-    },
-    "profiles": {
-      "headline": "Namakan profil penyemak imbas anda",
-      "subline": "Minta penyemak imbas Kerja anda dan ejen akan memilih profil Chrome yang betul."
-    },
-    "setup": {
-      "headline": "Sambungkan ejen yang sudah anda gunakan",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop atau mana-mana klien MCP. Semuanya berjalan pada komputer anda."
+    "agents": {
+      "headline": "Kerahkan beberapa ejen serentak",
+      "subline": "Beri setiap satu tugasnya sendiri. Semuanya bekerja serentak dalam penyemak imbas yang sudah anda gunakan."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Tempah meja",
     "confirmation": "Meja untuk {guests} orang telah ditempah atas nama {name}. Jumpa malam ini!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Profil Chrome ini untuk kerja. Namakannya Kerja.",
-    "reply": "Selesai. Apabila anda meminta penyemak imbas Kerja anda, saya akan menggunakan profil ini.",
-    "name": "Kerja"
   },
   "video": {
     "tagline": "Biarkan ejen AI anda menggunakan penyemak imbas anda sendiri.",

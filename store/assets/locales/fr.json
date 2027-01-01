@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Réservez une table en une phrase",
+      "subline": "Votre agent remplit le formulaire sur un site où vous êtes connecté, et vous demande votre accord dans la page avant de réserver."
+    },
     "tabs": {
       "headline": "Laissez votre agent IA ranger vos onglets",
       "subline": "Prévisualisez un plan de regroupement, appliquez-le en une étape et annulez-le si vous changez d'avis."
     },
-    "pages": {
-      "headline": "Votre agent agit dans de vraies pages web",
-      "subline": "Il lit la page, remplit les formulaires et clique sur les boutons, dans le navigateur que vous utilisez déjà."
-    },
-    "profiles": {
-      "headline": "Nommez vos profils de navigateur",
-      "subline": "Demandez votre navigateur Travail et votre agent choisit le bon profil Chrome."
-    },
-    "setup": {
-      "headline": "Connectez l'agent que vous utilisez déjà",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop ou tout client MCP. Tout s'exécute sur votre ordinateur."
+    "agents": {
+      "headline": "Faites travailler plusieurs agents à la fois",
+      "subline": "Confiez à chacun sa tâche. Ils travaillent tous en même temps, dans le navigateur que vous utilisez déjà."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Réserver",
     "confirmation": "Table pour {guests} réservée au nom de {name}. À ce soir !",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Ce profil Chrome est pour le travail. Appelle-le Travail.",
-    "reply": "C'est fait. Quand vous demanderez votre navigateur Travail, j'utiliserai ce profil.",
-    "name": "Travail"
   },
   "video": {
     "tagline": "Laissez votre agent IA utiliser le navigateur que vous utilisez déjà.",

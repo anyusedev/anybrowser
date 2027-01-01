@@ -221,11 +221,12 @@ export function testBridge(): Promise<TestBridge> {
 export interface ServerProcess {
   entry: string;
   env?: Record<string, string>;
+  cwd?: string;
 }
 
 export const withoutInstanceLine = (content: ToolContent[]) => content.filter(({ text }) => !text?.startsWith('Browser instance: '));
 
-const serverUnderTest: ServerProcess = {
+export const serverUnderTest: ServerProcess = {
   entry: SERVER_ENTRY,
   ...(!SERVER_RUNS_LAUNCHER && { env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } }),
 };
@@ -237,6 +238,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
     command: process.execPath,
     args: [server.entry],
     env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
+    cwd: server.cwd,
     stderr: 'ignore',
   });
   await client.connect(transport);
@@ -300,6 +302,7 @@ export interface HarnessOptions {
   colorScheme?: 'light' | 'dark';
   agentName?: string;
   agentVersion?: string;
+  agentFolder?: string;
 }
 
 export const removeProfile = (profile: string) => rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
@@ -354,7 +357,7 @@ export async function startHarness(options: HarnessOptions = {}): Promise<Harnes
   };
 
   try {
-    const launchAgent = () => startAgent(options.agentName, options.agentVersion);
+    const launchAgent = () => startAgent(options.agentName, options.agentVersion, { ...serverUnderTest, cwd: options.agentFolder });
     agent = await launchAgent();
     main = await launchProfile(extensionDir, options);
     const { context } = main;

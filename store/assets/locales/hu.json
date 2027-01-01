@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Foglaljon asztalt egyetlen mondattal",
+      "subline": "Ügynöke kitölti az űrlapot egy webhelyen, ahová Ön be van jelentkezve, és foglalás előtt az oldalon megkérdezi Önt."
+    },
     "tabs": {
       "headline": "Bízza MI-ügynökére a lapok rendezését",
       "subline": "Nézze meg a csoportosítási tervet, alkalmazza egy lépésben, és vonja vissza, ha meggondolja magát."
     },
-    "pages": {
-      "headline": "Ügynöke valódi weboldalakon dolgozik",
-      "subline": "Elolvassa az oldalt, kitölti az űrlapokat és gombokra kattint a már megszokott böngészőjében."
-    },
-    "profiles": {
-      "headline": "Nevezze el böngészőprofiljait",
-      "subline": "Kérje a Munka böngészőt, és ügynöke a megfelelő Chrome-profilt választja."
-    },
-    "setup": {
-      "headline": "Csatlakoztassa a már használt ügynökét",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop vagy bármely MCP-kompatibilis ügynök. Minden a saját gépén fut."
+    "agents": {
+      "headline": "Dolgoztasson egyszerre több ügynököt",
+      "subline": "Adjon mindegyiknek saját feladatot. Mind egyszerre dolgoznak a már megszokott böngészőjében."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Asztal foglalása",
     "confirmation": "Asztal lefoglalva {guests} főre, {name} nevére. Várjuk ma este!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Ez a Chrome-profil a munkához kell. Legyen a neve Munka.",
-    "reply": "Kész. Ha a Munka böngészőt kéri, ezt a profilt fogom használni.",
-    "name": "Munka"
   },
   "video": {
     "tagline": "Engedje, hogy MI-ügynöke a már megszokott böngészőjét használja.",

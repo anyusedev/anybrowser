@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Rezervujte stôl jednou vetou",
+      "subline": "Váš agent vyplní formulár na webe, kde ste prihlásení, a pred rezerváciou sa vás opýta priamo na stránke."
+    },
     "tabs": {
       "headline": "Nechajte AI agenta upratať vaše karty",
       "subline": "Pozrite si plán zoskupenia, použite ho jedným krokom a ak si to rozmyslíte, vráťte ho späť."
     },
-    "pages": {
-      "headline": "Váš agent pracuje so skutočnými stránkami",
-      "subline": "Číta stránku, vypĺňa formuláre a kliká na tlačidlá v prehliadači, ktorý už používate."
-    },
-    "profiles": {
-      "headline": "Pomenujte profily prehliadača",
-      "subline": "Požiadajte o prehliadač Práca a agent vyberie správny profil Chrome."
-    },
-    "setup": {
-      "headline": "Pripojte agenta, ktorého už používate",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop alebo ľubovoľný klient MCP. Všetko beží vo vašom počítači."
+    "agents": {
+      "headline": "Zapojte viacerých agentov naraz",
+      "subline": "Každému dajte vlastnú úlohu. Všetci pracujú súčasne v prehliadači, ktorý už používate."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Rezervovať stôl",
     "confirmation": "Stôl pre {guests} osoby na meno {name} je rezervovaný. Tešíme sa na vás večer!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Tento profil Chrome je na prácu. Pomenuj ho Práca.",
-    "reply": "Hotovo. Keď požiadate o prehliadač Práca, použijem tento profil.",
-    "name": "Práca"
   },
   "video": {
     "tagline": "Nechajte AI agenta používať prehliadač, ktorý už používate.",

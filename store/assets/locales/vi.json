@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Đặt bàn chỉ bằng một câu",
+      "subline": "Tác nhân điền biểu mẫu trên trang web bạn đã đăng nhập và hỏi bạn ngay trong trang trước khi đặt."
+    },
     "tabs": {
       "headline": "Để tác nhân AI sắp xếp thẻ cho bạn",
       "subline": "Xem trước kế hoạch nhóm thẻ, áp dụng trong một bước và hoàn tác nếu bạn đổi ý."
     },
-    "pages": {
-      "headline": "Tác nhân làm việc trên trang web thật",
-      "subline": "Tác nhân đọc trang, điền biểu mẫu và nhấp nút ngay trong trình duyệt bạn đang dùng."
-    },
-    "profiles": {
-      "headline": "Đặt tên cho hồ sơ trình duyệt",
-      "subline": "Yêu cầu dùng trình duyệt Công việc và tác nhân sẽ chọn đúng hồ sơ Chrome."
-    },
-    "setup": {
-      "headline": "Kết nối tác nhân bạn đang dùng",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop hoặc ứng dụng khách MCP bất kỳ. Mọi thứ chạy trên máy của bạn."
+    "agents": {
+      "headline": "Cho nhiều tác nhân làm việc cùng lúc",
+      "subline": "Giao cho mỗi tác nhân một việc riêng. Tất cả làm việc cùng lúc trong trình duyệt bạn đang dùng."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Đặt bàn",
     "confirmation": "Đã đặt bàn cho {guests} người, đứng tên {name}. Hẹn gặp bạn tối nay!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Hồ sơ Chrome này dùng cho công việc. Hãy đặt tên là Công việc.",
-    "reply": "Xong. Khi bạn yêu cầu trình duyệt Công việc, tôi sẽ dùng hồ sơ này.",
-    "name": "Công việc"
   },
   "video": {
     "tagline": "Để tác nhân AI dùng trình duyệt bạn vẫn dùng hằng ngày.",

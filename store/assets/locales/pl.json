@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Zarezerwuj stolik jednym zdaniem",
+      "subline": "Twój agent wypełnia formularz w witrynie, w której masz aktywną sesję, i przed rezerwacją pyta Cię na stronie."
+    },
     "tabs": {
       "headline": "Pozwól agentowi AI uporządkować karty",
       "subline": "Zobacz plan grupowania, zastosuj go jednym krokiem i cofnij, jeśli zmienisz zdanie."
     },
-    "pages": {
-      "headline": "Twój agent działa na prawdziwych stronach",
-      "subline": "Czyta stronę, wypełnia formularze i klika przyciski w przeglądarce, której już używasz."
-    },
-    "profiles": {
-      "headline": "Nazwij profile przeglądarki",
-      "subline": "Poproś o przeglądarkę Praca, a agent wybierze właściwy profil Chrome."
-    },
-    "setup": {
-      "headline": "Połącz agenta, którego już używasz",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop lub dowolny klient MCP. Wszystko działa na Twoim komputerze."
+    "agents": {
+      "headline": "Zleć pracę kilku agentom naraz",
+      "subline": "Daj każdemu osobne zadanie. Wszyscy pracują jednocześnie w przeglądarce, której już używasz."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Zarezerwuj",
     "confirmation": "Stolik dla {guests} osób zarezerwowany na nazwisko {name}. Do zobaczenia wieczorem!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Ten profil Chrome jest do pracy. Nazwij go Praca.",
-    "reply": "Gotowe. Gdy poprosisz o przeglądarkę Praca, użyję tego profilu.",
-    "name": "Praca"
   },
   "video": {
     "tagline": "Pozwól agentowi AI korzystać z przeglądarki, której już używasz.",

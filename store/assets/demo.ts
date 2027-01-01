@@ -1,31 +1,46 @@
-import { createServer } from 'node:http';
+import type { BrowserContext } from 'playwright';
+import { AZULEJO_TILES, chartArt, hotelArt, lisbonArt, pastaArt, reportArt, trayArt } from './art.ts';
 import { escapeHtml } from './html.ts';
 import { textDirection, topics, type Locale, type Topic } from './locale.ts';
 
 export interface DemoSite {
-  url(path: string): string;
-  tabPath(topic: Topic, index: number): string;
-  close(): Promise<void>;
+  pages: Map<string, string>;
+  tabUrl(topic: Topic, index: number): string;
 }
 
-const tabPath = (topic: Topic, index: number) => `/tab/${topic}/${index}`;
+const ARTWORK: Record<Topic, Array<() => string>> = { travel: [lisbonArt, hotelArt, lisbonArt], work: [chartArt, reportArt, reportArt], recipes: [pastaArt, trayArt] };
+const ADDRESSES: Record<Topic, string[]> = {
+  travel: ['flights.example.com/lisbon', 'stays.example.com/alfama', 'guides.example.com/lisbon'],
+  work: ['dashboard.example.com/q3', 'docs.example.com/q3-report', 'docs.example.com/meeting-notes'],
+  recipes: ['recipes.example.com/weeknight-pasta', 'recipes.example.com/tray-bake'],
+};
+export const BOOKING_URL = 'https://casaazul.example.com/';
+const DISPLAY_FONT = "'Iowan Old Style', Charter, Caladea, Georgia, serif";
 
-function articlePage(locale: Locale, title: string) {
+const tabUrl = (topic: Topic, index: number) => `https://${ADDRESSES[topic][index]!}`;
+
+export const shownAddress = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
+
+function articlePage(locale: Locale, topic: Topic, index: number, title: string) {
   return `<!doctype html>
 <html lang="${locale.languageTag}" dir="${textDirection(locale.languageTag)}">
   <head>
     <meta charset="utf-8" />
     <title>${escapeHtml(title)}</title>
     <style>
-      body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #1f2937; }
-      main { max-width: 720px; margin: 48px auto; padding: 0 24px; }
-      .line { height: 12px; border-radius: 6px; background: #e5e7eb; margin: 14px 0; }
+      body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #211d2e; background: #fffdf9; }
+      .art svg { display: block; width: 100%; height: 300px; }
+      @media (max-width: 400px) { .art svg { height: 244px; } }
+      main { padding: 24px 30px; }
+      h1 { margin: 0 0 18px; font: 700 30px/1.2 ${DISPLAY_FONT}; text-wrap: balance; }
+      .line { height: 11px; border-radius: 6px; background: #e9e4da; margin: 13px 0; }
     </style>
   </head>
   <body>
+    <div class="art">${ARTWORK[topic][index]!()}</div>
     <main>
       <h1>${escapeHtml(title)}</h1>
-      <div class="line"></div><div class="line" style="width: 82%"></div><div class="line" style="width: 64%"></div>
+      <div class="line"></div><div class="line" style="width: 86%"></div><div class="line" style="width: 94%"></div><div class="line" style="width: 58%"></div>
     </main>
   </body>
 </html>`;
@@ -40,27 +55,30 @@ function bookingPage(locale: Locale) {
     <title>${escapeHtml(text.restaurant)}</title>
     <style>
       * { box-sizing: border-box; }
-      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #292524; background: #fdf8f3; }
-      .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 28px 36px 64px; }
-      .hero h1 { margin: 0; font: 600 34px/1.2 Georgia, 'Times New Roman', serif; letter-spacing: 0.5px; }
-      .tiles { display: flex; gap: 6px; margin-top: 12px; }
-      .tiles span { width: 14px; height: 14px; border-radius: 3px; background: #fbbf24; }
-      .tiles span:nth-child(2n) { background: #fff; opacity: 0.85; }
-      .card { margin: -40px 36px 0; background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); }
-      h2 { margin: 0 0 16px; font-size: 20px; }
-      form { display: grid; grid-template-columns: 1fr 120px; gap: 14px 16px; }
-      label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #57534e; }
-      input { font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; color: #1c1917; }
-      .when { grid-column: 1 / -1; font-size: 15px; color: #44403c; }
-      button { grid-column: 1 / -1; font: inherit; font-weight: 600; padding: 11px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; }
-      #confirmation { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: #dcfce7; color: #166534; font-weight: 600; }
+      body { margin: 0; font: 17px/1.45 system-ui, sans-serif; color: #1b2436; background: #eef4fb; }
+      .hero { height: 150px; background: ${AZULEJO_TILES}; }
+      .hero div { display: inline-block; padding: 12px 34px 14px; background: #1d4fb8; color: #fff; }
+      .hero h1 { margin: 0; font: 700 38px/1.1 ${DISPLAY_FONT}; }
+      .hero p { display: flex; align-items: center; gap: 8px; margin: 7px 0 0; font: 600 15px/22px system-ui, sans-serif; }
+      .hero i { width: 22px; height: 22px; border-radius: 50%; background: #ffc21a; color: #1b2436; font: 700 12px/22px system-ui, sans-serif; text-align: center; }
+      .card { position: relative; margin: -48px 34px 0; background: #fff; border-radius: 16px; padding: 24px 28px 26px; box-shadow: 0 12px 30px rgba(20, 50, 110, 0.18); }
+      h2 { margin: 0 0 14px; font-size: 23px; line-height: 1.25; }
+      form { display: grid; grid-template-columns: 1fr 140px; gap: 14px 16px; }
+      label { display: flex; flex-direction: column; gap: 5px; font-size: 15px; font-weight: 600; color: #4a5670; }
+      input { font: inherit; font-weight: 500; font-size: 19px; padding: 9px 13px; border: 1.5px solid #c3cee0; border-radius: 9px; color: #1b2436; width: 100%; }
+      input:focus { outline: 3px solid #9dbcf5; border-color: #1d4fb8; }
+      .when { grid-column: 1 / -1; font-size: 17px; }
+      button { grid-column: 1 / -1; font: inherit; font-size: 18px; font-weight: 650; padding: 12px; border: 0; border-radius: 10px; background: #1d4fb8; color: #fff; }
+      #confirmation { margin-top: 14px; padding: 11px 16px; border-radius: 10px; background: #d6f5e0; color: #0d5a30; font-weight: 650; }
       #confirmation[hidden] { display: none; }
     </style>
   </head>
   <body>
     <div class="hero">
-      <h1>${escapeHtml(text.restaurant)}</h1>
-      <div class="tiles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div>
+        <h1>${escapeHtml(text.restaurant)}</h1>
+        <p><i>${escapeHtml([...text.guestName][0]!)}</i>${escapeHtml(text.guestName)}</p>
+      </div>
     </div>
     <div class="card">
       <h2>${escapeHtml(text.heading)}</h2>
@@ -87,29 +105,14 @@ function bookingPage(locale: Locale) {
 </html>`;
 }
 
-export function serveDemo(locale: Locale): Promise<DemoSite> {
-  const routes = new Map<string, string>([['/booking', bookingPage(locale)]]);
+export async function serveDemo(context: BrowserContext, locale: Locale): Promise<DemoSite> {
+  const pages = new Map<string, string>([[BOOKING_URL, bookingPage(locale)]]);
   for (const topic of topics) {
-    locale.strings.tabs.pages[topic].forEach((title, index) => routes.set(tabPath(topic, index), articlePage(locale, title)));
+    locale.strings.tabs.pages[topic].forEach((title, index) => pages.set(tabUrl(topic, index), articlePage(locale, topic, index, title)));
   }
-
-  const server = createServer((request, response) => {
-    const page = routes.get(new URL(request.url ?? '/', 'http://localhost').pathname);
-    if (!page) {
-      response.writeHead(404).end('Not found');
-      return;
-    }
-    response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(page);
+  await context.route(/^https:/, (route) => {
+    const body = pages.get(route.request().url());
+    return body ? route.fulfill({ contentType: 'text/html; charset=utf-8', body }) : route.fulfill({ status: 404, body: '' });
   });
-
-  return new Promise((ready) =>
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address() as { port: number };
-      ready({
-        url: (path) => `http://127.0.0.1:${port}${path}`,
-        tabPath,
-        close: () => new Promise((done) => server.close(() => done())),
-      });
-    }),
-  );
+  return { pages, tabUrl };
 }

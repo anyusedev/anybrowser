@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Rezervirajte stol jednom rečenicom",
+      "subline": "Vaš agent ispunjava obrazac na web-lokaciji na kojoj ste prijavljeni i pita vas na stranici prije rezervacije."
+    },
     "tabs": {
       "headline": "Neka AI agent pospremi vaše kartice",
       "subline": "Pregledajte plan grupiranja, primijenite ga u jednom koraku i poništite ako se predomislite."
     },
-    "pages": {
-      "headline": "Vaš agent radi na stvarnim web-stranicama",
-      "subline": "Čita stranicu, ispunjava obrasce i klikće gumbe u pregledniku koji već koristite."
-    },
-    "profiles": {
-      "headline": "Dajte nazive profilima preglednika",
-      "subline": "Zatražite preglednik Posao i vaš agent odabire pravi Chrome profil."
-    },
-    "setup": {
-      "headline": "Povežite agenta kojeg već koristite",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop ili bilo koji agent kompatibilan s MCP-om. Sve radi na vašem računalu."
+    "agents": {
+      "headline": "Zaposlite više agenata odjednom",
+      "subline": "Svakom dajte njegov zadatak. Svi rade istodobno u pregledniku koji već koristite."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Rezerviraj stol",
     "confirmation": "Stol za {guests} osobe rezerviran je na ime {name}. Vidimo se večeras!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Ovaj Chrome profil je za posao. Nazovi ga Posao.",
-    "reply": "Gotovo. Kada zatražite preglednik Posao, koristit ću ovaj profil.",
-    "name": "Posao"
   },
   "video": {
     "tagline": "Neka vaš AI agent koristi preglednik koji već koristite.",

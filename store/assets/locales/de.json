@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Mit einem Satz einen Tisch reservieren",
+      "subline": "Ihr Agent füllt das Formular auf einer Website aus, bei der Sie angemeldet sind, und fragt Sie vor dem Reservieren direkt auf der Seite."
+    },
     "tabs": {
       "headline": "Lassen Sie Ihren KI-Agenten Ihre Tabs aufräumen",
       "subline": "Gruppierungsplan ansehen, in einem Schritt anwenden und bei Bedarf rückgängig machen."
     },
-    "pages": {
-      "headline": "Ihr Agent arbeitet in echten Webseiten",
-      "subline": "Er liest die Seite, füllt Formulare aus und klickt Schaltflächen – in dem Browser, den Sie schon nutzen."
-    },
-    "profiles": {
-      "headline": "Benennen Sie Ihre Browserprofile",
-      "subline": "Fragen Sie nach Ihrem Browser „Arbeit“, und Ihr Agent wählt das richtige Chrome-Profil."
-    },
-    "setup": {
-      "headline": "Verbinden Sie den Agenten, den Sie schon nutzen",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop oder jeder MCP-Client. Alles läuft auf Ihrem Computer."
+    "agents": {
+      "headline": "Mehrere Agenten gleichzeitig arbeiten lassen",
+      "subline": "Geben Sie jedem eine eigene Aufgabe. Alle arbeiten gleichzeitig in dem Browser, den Sie schon nutzen."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Tisch reservieren",
     "confirmation": "Tisch für {guests} auf den Namen {name} reserviert. Bis heute Abend!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Dieses Chrome-Profil ist für die Arbeit. Nenn es Arbeit.",
-    "reply": "Erledigt. Wenn Sie nach Ihrem Browser „Arbeit“ fragen, nutze ich dieses Profil.",
-    "name": "Arbeit"
   },
   "video": {
     "tagline": "Lassen Sie Ihren KI-Agenten den Browser nutzen, den Sie schon verwenden.",

@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Boka bord med en enda mening",
+      "subline": "Din agent fyller i formuläret på en webbplats där du är inloggad och frågar dig på sidan innan den bokar."
+    },
     "tabs": {
       "headline": "Låt din AI-agent städa bland dina flikar",
       "subline": "Förhandsgranska en grupperingsplan, tillämpa den i ett steg och ångra den om du ändrar dig."
     },
-    "pages": {
-      "headline": "Din agent arbetar på riktiga webbsidor",
-      "subline": "Den läser sidan, fyller i formulär och klickar på knappar i webbläsaren du redan använder."
-    },
-    "profiles": {
-      "headline": "Namnge dina webbläsarprofiler",
-      "subline": "Be om webbläsaren Jobb så väljer din agent rätt Chrome-profil."
-    },
-    "setup": {
-      "headline": "Anslut agenten du redan använder",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop eller valfri MCP-klient. Allt körs på din dator."
+    "agents": {
+      "headline": "Sätt flera agenter i arbete samtidigt",
+      "subline": "Ge var och en en egen uppgift. Alla arbetar samtidigt i webbläsaren du redan använder."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Boka bord",
     "confirmation": "Bord för {guests} bokat i namnet {name}. Välkommen i kväll!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Den här Chrome-profilen är för jobbet. Kalla den Jobb.",
-    "reply": "Klart. När du ber om webbläsaren Jobb använder jag den här profilen.",
-    "name": "Jobb"
   },
   "video": {
     "tagline": "Låt din AI-agent använda webbläsaren du redan använder.",

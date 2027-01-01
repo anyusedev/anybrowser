@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Broneerige laud ühe lausega",
+      "subline": "Teie agent täidab vormi saidil, kuhu olete sisse logitud, ja küsib enne broneerimist teilt otse lehel."
+    },
     "tabs": {
       "headline": "Laske AI-agendil oma vahelehed korraldada",
       "subline": "Vaadake rühmitamisplaani eelvaadet, rakendage see ühe sammuga ja võtke tagasi, kui meelt muudate."
     },
-    "pages": {
-      "headline": "Teie agent töötab päris veebilehtedel",
-      "subline": "See loeb lehte, täidab vorme ja klõpsab nuppe brauseris, mida juba kasutate."
-    },
-    "profiles": {
-      "headline": "Pange brauseriprofiilidele nimed",
-      "subline": "Küsige brauserit Töö ja agent valib õige Chrome'i profiili."
-    },
-    "setup": {
-      "headline": "Ühendage agent, mida juba kasutate",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop või mis tahes MCP-klient. Kõik töötab teie arvutis."
+    "agents": {
+      "headline": "Pange mitu agenti korraga tööle",
+      "subline": "Andke igaühele oma ülesanne. Kõik töötavad samal ajal brauseris, mida juba kasutate."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Broneeri laud",
     "confirmation": "Laud {guests} inimesele on broneeritud nimele {name}. Kohtumiseni õhtul!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "See Chrome'i profiil on tööks. Pane selle nimeks Töö.",
-    "reply": "Valmis. Kui küsite brauserit Töö, kasutan seda profiili.",
-    "name": "Töö"
   },
   "video": {
     "tagline": "Laske AI-agendil kasutada brauserit, mida te juba kasutate.",

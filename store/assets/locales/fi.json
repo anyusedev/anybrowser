@@ -1,20 +1,16 @@
 {
   "captions": {
+    "booking": {
+      "headline": "Varaa pöytä yhdellä lauseella",
+      "subline": "Agenttisi täyttää lomakkeen sivustolla, jolle olet kirjautunut, ja kysyy sinulta sivulla ennen varaamista."
+    },
     "tabs": {
       "headline": "Anna tekoälyagentin siivota välilehtesi",
       "subline": "Esikatsele ryhmittelysuunnitelmaa, toteuta se yhdellä kertaa ja kumoa, jos muutat mielesi."
     },
-    "pages": {
-      "headline": "Agenttisi toimii oikeilla verkkosivuilla",
-      "subline": "Se lukee sivun, täyttää lomakkeita ja klikkaa painikkeita selaimessa, jota jo käytät."
-    },
-    "profiles": {
-      "headline": "Nimeä selainprofiilisi",
-      "subline": "Pyydä Työ-selainta, niin agenttisi valitsee oikean Chrome-profiilin."
-    },
-    "setup": {
-      "headline": "Yhdistä agentti, jota jo käytät",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop tai muu MCP-yhteensopiva agentti. Kaikki toimii omalla koneellasi."
+    "agents": {
+      "headline": "Laita useita agentteja töihin yhtä aikaa",
+      "subline": "Anna jokaiselle oma tehtävä. Kaikki toimivat samaan aikaan selaimessa, jota jo käytät."
     }
   },
   "chat": {
@@ -47,11 +43,6 @@
     "submit": "Varaa",
     "confirmation": "Pöytä {guests} hengelle varattu nimellä {name}. Nähdään tänä iltana!",
     "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Tämä Chrome-profiili on työkäyttöön. Nimeä se Työ.",
-    "reply": "Valmis. Kun pyydät Työ-selainta, käytän tätä profiilia.",
-    "name": "Työ"
   },
   "video": {
     "tagline": "Anna tekoälyagenttisi käyttää selainta, jota jo käytät.",

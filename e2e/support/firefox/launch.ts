@@ -3,7 +3,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { firefox, type BrowserContext } from 'playwright';
-import { extensionOrigin } from '@anybrowser/protocol';
+import { extensionOrigin } from '../../../packages/protocol/src/browsers.ts';
 import { FIREFOX_ADDON_ID } from '../../../packages/extension/src/firefoxManifest.ts';
 import { freePort, removeProfile } from '../harness.ts';
 import { evaluateInExtensionPage } from './extensionPages.ts';
@@ -35,7 +35,7 @@ export function remoteInstallPreferences(extensionUuid: string): Preferences {
   };
 }
 
-export async function launchFirefoxWithExtension(extensionDir: string): Promise<FirefoxProfile> {
+export async function launchFirefoxWithExtension(extensionDir: string, options: { deviceScaleFactor?: number } = {}): Promise<FirefoxProfile> {
   const profile = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-firefox-'));
   const extensionUuid = randomUUID();
   const debuggerPort = await freePort();
@@ -48,6 +48,7 @@ export async function launchFirefoxWithExtension(extensionDir: string): Promise<
   try {
     context = await firefox.launchPersistentContext(profile, {
       headless: true,
+      deviceScaleFactor: options.deviceScaleFactor,
       proxy: LOCAL_ONLY_PROXY,
       args: ['-start-debugger-server', String(debuggerPort)],
       firefoxUserPrefs: { ...remoteInstallPreferences(extensionUuid), ...downloadPreferences(join(profile, 'downloads')) },
