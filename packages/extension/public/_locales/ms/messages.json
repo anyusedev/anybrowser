@@ -382,5 +382,50 @@
   },
   "auditUnknownAgent": {
     "message": "Ejen tidak diketahui"
+  },
+  "anyuseTitle": {
+    "message": "Gunakan penyemak imbas ini dari mana-mana sahaja"
+  },
+  "anyuseHint": {
+    "message": "Ejen di web atau pada peranti lain boleh menggunakan penyemak imbas ini melalui anyuse. Anda meluluskan setiap ejen. Perkara yang dilihatnya melalui pelayan anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Sambung ke anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Putuskan sambungan"
+  },
+  "anyuseCompareCode": {
+    "message": "Luluskan penyemak imbas ini pada halaman yang dibuka jika halaman itu menunjukkan kod yang sama."
+  },
+  "anyuseOpenApproval": {
+    "message": "Buka halaman kelulusan"
+  },
+  "anyuseConnecting": {
+    "message": "Menyambung ke anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Disambungkan ke anyuse sebagai $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Tambahkan alamat pelayan MCP ini pada ejen anda:"
+  },
+  "anyuseDeclined": {
+    "message": "Permintaan ditolak atau kod telah tamat tempoh. Sambung semula untuk mendapatkan kod baharu."
+  },
+  "anyuseRemoved": {
+    "message": "Penyemak imbas ini telah dialih keluar daripada akaun anyuse anda."
+  },
+  "anyuseReplaced": {
+    "message": "Dimatikan kerana salinan profil penyemak imbas ini telah bersambung sebagai ganti."
+  },
+  "anyuseOutdated": {
+    "message": "Kemas kini penyemak imbas anda dan sambungan ini untuk bersambung ke anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse tidak dapat dicapai sekarang. Cuba lagi nanti."
+  },
+  "anyusePrivacy": {
+    "message": "Penyemak imbas ini disambungkan ke anyuse. Ejen yang anda luluskan di sana boleh mengurus tab anda, serta membaca dan bertindak dalam halaman web. Perkara yang diminta dan dilihat oleh ejen melalui pelayan anyuse. Memutuskan sambungan akan menghentikannya serta-merta."
   }
 }

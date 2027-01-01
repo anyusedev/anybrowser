@@ -126,6 +126,9 @@ export const methodsOf = (browser: Browser): ReadonlySet<string> =>
     ...((askBrowsers as readonly string[]).includes(browser) ? [ASK_SHOW_METHOD, ASK_WAIT_METHOD, ASK_CANCEL_METHOD] : []),
   ]);
 
+export const methodsOfServices = (services: readonly string[]): string[] =>
+  rpcs.filter((rpc) => services.includes(rpc.parent.typeName)).map((rpc) => methodOf(rpcNameOf(rpc)));
+
 const SHARED_PACKAGE = 'browser';
 const packageOf = ({ typeName }: DescService) => typeName.split('.')[1];
 

@@ -382,5 +382,50 @@
   },
   "auditUnknownAgent": {
     "message": "Unbekannter Agent"
+  },
+  "anyuseTitle": {
+    "message": "Diesen Browser von überall verwenden"
+  },
+  "anyuseHint": {
+    "message": "Agenten im Web oder auf einem anderen Gerät können diesen Browser über anyuse verwenden. Sie genehmigen jeden Agenten. Was er sieht, läuft über den Server von anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Mit anyuse verbinden"
+  },
+  "anyuseDisconnect": {
+    "message": "Verbindung trennen"
+  },
+  "anyuseCompareCode": {
+    "message": "Genehmigen Sie diesen Browser auf der geöffneten Seite, wenn sie denselben Code zeigt."
+  },
+  "anyuseOpenApproval": {
+    "message": "Genehmigungsseite öffnen"
+  },
+  "anyuseConnecting": {
+    "message": "Verbindung mit anyuse wird hergestellt…"
+  },
+  "anyuseConnected": {
+    "message": "Mit anyuse verbunden als $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Fügen Sie Ihrem Agenten diese MCP-Serveradresse hinzu:"
+  },
+  "anyuseDeclined": {
+    "message": "Die Anfrage wurde abgelehnt oder der Code ist abgelaufen. Verbinden Sie sich erneut, um einen neuen Code zu erhalten."
+  },
+  "anyuseRemoved": {
+    "message": "Dieser Browser wurde aus Ihrem anyuse-Konto entfernt."
+  },
+  "anyuseReplaced": {
+    "message": "Ausgeschaltet, weil sich stattdessen eine Kopie dieses Browserprofils verbunden hat."
+  },
+  "anyuseOutdated": {
+    "message": "Aktualisieren Sie Ihren Browser und diese Erweiterung, um sich mit anyuse zu verbinden."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse ist gerade nicht erreichbar. Versuchen Sie es später erneut."
+  },
+  "anyusePrivacy": {
+    "message": "Dieser Browser ist mit anyuse verbunden. Agenten, die Sie dort genehmigen, können Ihre Tabs verwalten sowie Webseiten lesen und bedienen. Was sie anfordern und sehen, läuft über den Server von anyuse. Wenn Sie die Verbindung trennen, endet das sofort."
   }
 }

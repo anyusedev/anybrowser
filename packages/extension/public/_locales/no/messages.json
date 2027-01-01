@@ -382,5 +382,50 @@
   },
   "auditUnknownAgent": {
     "message": "Ukjent agent"
+  },
+  "anyuseTitle": {
+    "message": "Bruk denne nettleseren hvor som helst fra"
+  },
+  "anyuseHint": {
+    "message": "Agenter på nettet eller på en annen enhet kan bruke denne nettleseren via anyuse. Du godkjenner hver agent. Det den ser, går gjennom serveren til anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Koble til anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Koble fra"
+  },
+  "anyuseCompareCode": {
+    "message": "Godkjenn denne nettleseren på siden som ble åpnet, hvis den viser den samme koden."
+  },
+  "anyuseOpenApproval": {
+    "message": "Åpne godkjenningssiden"
+  },
+  "anyuseConnecting": {
+    "message": "Kobler til anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Koblet til anyuse som $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Legg til denne MCP-serveradressen i agenten din:"
+  },
+  "anyuseDeclined": {
+    "message": "Forespørselen ble avslått, eller koden er utløpt. Koble til på nytt for å få en ny kode."
+  },
+  "anyuseRemoved": {
+    "message": "Denne nettleseren ble fjernet fra anyuse-kontoen din."
+  },
+  "anyuseReplaced": {
+    "message": "Slått av fordi en kopi av denne nettleserprofilen koblet seg til i stedet."
+  },
+  "anyuseOutdated": {
+    "message": "Oppdater nettleseren og denne utvidelsen for å koble til anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Får ikke kontakt med anyuse akkurat nå. Prøv igjen senere."
+  },
+  "anyusePrivacy": {
+    "message": "Denne nettleseren er koblet til anyuse. Agenter du godkjenner der, kan administrere fanene dine og lese og handle på nettsider. Det de ber om og ser, går gjennom serveren til anyuse. Dette stopper med en gang du kobler fra."
   }
 }

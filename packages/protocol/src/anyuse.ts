@@ -1,6 +1,5 @@
 import { z } from 'zod';
 
-export const ANYUSE_URL = 'https://api.anyuse.dev';
 export const ANYUSE_CONNECT_PATH = '/connect';
 export const ANYUSE_PAIR_PATH = '/connect/pair';
 export const ANYUSE_PAIR_POLL_PATH = '/connect/pair/poll';

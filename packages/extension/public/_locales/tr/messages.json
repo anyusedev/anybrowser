@@ -382,5 +382,50 @@
   },
   "auditUnknownAgent": {
     "message": "Bilinmeyen ajan"
+  },
+  "anyuseTitle": {
+    "message": "Bu tarayıcıyı her yerden kullanın"
+  },
+  "anyuseHint": {
+    "message": "Web'deki veya başka bir cihazdaki ajanlar bu tarayıcıyı anyuse üzerinden kullanabilir. Her ajanı siz onaylarsınız. Ajanın gördükleri anyuse sunucusundan geçer."
+  },
+  "anyuseConnect": {
+    "message": "anyuse'a bağlan"
+  },
+  "anyuseDisconnect": {
+    "message": "Bağlantıyı kes"
+  },
+  "anyuseCompareCode": {
+    "message": "Açılan sayfada aynı kod görünüyorsa bu tarayıcıyı orada onaylayın."
+  },
+  "anyuseOpenApproval": {
+    "message": "Onay sayfasını aç"
+  },
+  "anyuseConnecting": {
+    "message": "anyuse'a bağlanılıyor…"
+  },
+  "anyuseConnected": {
+    "message": "anyuse'a $1 olarak bağlı"
+  },
+  "anyuseAddAddress": {
+    "message": "Bu MCP sunucusu adresini ajanınıza ekleyin:"
+  },
+  "anyuseDeclined": {
+    "message": "İstek reddedildi veya kodun süresi doldu. Yeni bir kod almak için tekrar bağlanın."
+  },
+  "anyuseRemoved": {
+    "message": "Bu tarayıcı anyuse hesabınızdan kaldırıldı."
+  },
+  "anyuseReplaced": {
+    "message": "Bunun yerine bu tarayıcı profilinin bir kopyası bağlandığı için kapatıldı."
+  },
+  "anyuseOutdated": {
+    "message": "anyuse'a bağlanmak için tarayıcınızı ve bu uzantıyı güncelleyin."
+  },
+  "anyuseUnreachable": {
+    "message": "Şu anda anyuse'a ulaşılamıyor. Daha sonra tekrar deneyin."
+  },
+  "anyusePrivacy": {
+    "message": "Bu tarayıcı anyuse'a bağlı. Orada onayladığınız ajanlar sekmelerinizi yönetebilir, web sayfalarını okuyabilir ve bu sayfalarda işlem yapabilir. İstedikleri ve gördükleri anyuse sunucusundan geçer. Bağlantıyı kesmek bunu hemen durdurur."
   }
 }

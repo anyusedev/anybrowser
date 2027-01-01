@@ -10,7 +10,7 @@ Open it from **Activity log** under Privacy on the setup page. New calls appear 
 | --- | --- |
 | `time`, `durationMs` | When the call arrived and how long it took. |
 | `tool`, `method` | The tool the agent used, and the bridge method behind it. |
-| `agent` | The name and version the agent reports for itself, its session id and start time, its project folder and the bridge server version. `null` when the call did not say. |
+| `agent` | The name and version the agent reports for itself, its session id and start time, its project folder and the bridge server version. `null` when the call did not say. For an agent that came through [anyuse](anyuse-connection.md), the project is "anyuse" and its path is the server's host. |
 | `tabs` | The title and URL of each tab the call acted on, as they were before it ran, or of the tab it opened. Up to 50. |
 | `params` | What the agent asked for: addresses, search words, scripts, DevTools commands, chat messages, questions to you. Cut after 100,000 characters, with the full length noted. |
 | `outcome`, `error` | `succeeded`, `failed` with the error, or `unfinished` when no result was recorded. |

@@ -430,5 +430,50 @@
   },
   "auditUnknownAgent": {
     "message": "وكيل غير معروف"
+  },
+  "anyuseTitle": {
+    "message": "استخدم هذا المتصفح من أي مكان"
+  },
+  "anyuseHint": {
+    "message": "يمكن للوكلاء على الويب أو على جهاز آخر استخدام هذا المتصفح عبر anyuse. أنت من يوافق على كل وكيل. ما يراه الوكيل يمر عبر خادم anyuse."
+  },
+  "anyuseConnect": {
+    "message": "الاتصال بـ anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "قطع الاتصال"
+  },
+  "anyuseCompareCode": {
+    "message": "وافق على هذا المتصفح في الصفحة التي فُتحت إذا كانت تعرض الرمز نفسه."
+  },
+  "anyuseOpenApproval": {
+    "message": "فتح صفحة الموافقة"
+  },
+  "anyuseConnecting": {
+    "message": "جارٍ الاتصال بـ anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "متصل بـ anyuse باسم $1"
+  },
+  "anyuseAddAddress": {
+    "message": "أضف عنوان خادم MCP هذا إلى وكيلك:"
+  },
+  "anyuseDeclined": {
+    "message": "رُفض الطلب أو انتهت صلاحية الرمز. اتصل مجددًا للحصول على رمز جديد."
+  },
+  "anyuseRemoved": {
+    "message": "أُزيل هذا المتصفح من حسابك على anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "تم إيقاف الاتصال لأن نسخة من ملف المتصفح الشخصي هذا اتصلت بدلاً منه."
+  },
+  "anyuseOutdated": {
+    "message": "حدّث متصفحك وهذه الإضافة للاتصال بـ anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "يتعذر الوصول إلى anyuse حاليًا. حاول مرة أخرى لاحقًا."
+  },
+  "anyusePrivacy": {
+    "message": "هذا المتصفح متصل بـ anyuse. يمكن للوكلاء الذين توافق عليهم هناك إدارة علامات التبويب وقراءة صفحات الويب والتصرف فيها. ما يطلبونه وما يرونه يمر عبر خادم anyuse. قطع الاتصال يوقف ذلك فورًا."
   }
 }

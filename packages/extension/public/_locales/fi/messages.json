@@ -382,5 +382,50 @@
   },
   "auditUnknownAgent": {
     "message": "Tuntematon agentti"
+  },
+  "anyuseTitle": {
+    "message": "Käytä tätä selainta mistä tahansa"
+  },
+  "anyuseHint": {
+    "message": "Verkossa tai toisella laitteella olevat agentit voivat käyttää tätä selainta anyusen kautta. Sinä hyväksyt jokaisen agentin. Se, mitä agentti näkee, kulkee anyusen palvelimen kautta."
+  },
+  "anyuseConnect": {
+    "message": "Yhdistä anyuseen"
+  },
+  "anyuseDisconnect": {
+    "message": "Katkaise yhteys"
+  },
+  "anyuseCompareCode": {
+    "message": "Hyväksy tämä selain avautuneella sivulla, jos siinä näkyy sama koodi."
+  },
+  "anyuseOpenApproval": {
+    "message": "Avaa hyväksymissivu"
+  },
+  "anyuseConnecting": {
+    "message": "Yhdistetään anyuseen…"
+  },
+  "anyuseConnected": {
+    "message": "Yhdistetty anyuseen nimellä $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Lisää tämä MCP-palvelimen osoite agenttiisi:"
+  },
+  "anyuseDeclined": {
+    "message": "Pyyntö hylättiin tai koodi vanheni. Hanki uusi koodi yhdistämällä uudelleen."
+  },
+  "anyuseRemoved": {
+    "message": "Tämä selain poistettiin anyuse-tililtäsi."
+  },
+  "anyuseReplaced": {
+    "message": "Poistettu käytöstä, koska tämän selainprofiilin kopio muodosti yhteyden sen sijaan."
+  },
+  "anyuseOutdated": {
+    "message": "Yhdistä anyuseen päivittämällä selaimesi ja tämä laajennus."
+  },
+  "anyuseUnreachable": {
+    "message": "Anyuseen ei saada juuri nyt yhteyttä. Yritä myöhemmin uudelleen."
+  },
+  "anyusePrivacy": {
+    "message": "Tämä selain on yhdistetty anyuseen. Siellä hyväksymäsi agentit voivat hallita välilehtiäsi sekä lukea verkkosivuja ja toimia niillä. Se, mitä ne pyytävät ja näkevät, kulkee anyusen palvelimen kautta. Yhteyden katkaiseminen lopettaa tämän heti."
   }
 }

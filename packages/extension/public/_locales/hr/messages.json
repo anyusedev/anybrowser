@@ -394,5 +394,50 @@
   },
   "auditUnknownAgent": {
     "message": "Nepoznati agent"
+  },
+  "anyuseTitle": {
+    "message": "Koristite ovaj preglednik s bilo kojeg mjesta"
+  },
+  "anyuseHint": {
+    "message": "Agenti na webu ili na drugom uređaju mogu koristiti ovaj preglednik putem usluge anyuse. Vi odobravate svakog agenta. Ono što agent vidi prolazi kroz poslužitelj usluge anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Poveži s uslugom anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Prekini vezu"
+  },
+  "anyuseCompareCode": {
+    "message": "Odobrite ovaj preglednik na otvorenoj stranici ako prikazuje isti kôd."
+  },
+  "anyuseOpenApproval": {
+    "message": "Otvori stranicu za odobrenje"
+  },
+  "anyuseConnecting": {
+    "message": "Povezivanje s uslugom anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Povezano s uslugom anyuse kao $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Dodajte ovu adresu MCP poslužitelja svojem agentu:"
+  },
+  "anyuseDeclined": {
+    "message": "Zahtjev je odbijen ili je kôd istekao. Povežite se ponovno da biste dobili novi kôd."
+  },
+  "anyuseRemoved": {
+    "message": "Ovaj je preglednik uklonjen s vašeg računa za anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Isključeno jer se umjesto njega povezala kopija ovog profila preglednika."
+  },
+  "anyuseOutdated": {
+    "message": "Ažurirajte preglednik i ovo proširenje da biste se povezali s uslugom anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Usluga anyuse trenutačno nije dostupna. Pokušajte ponovno kasnije."
+  },
+  "anyusePrivacy": {
+    "message": "Ovaj je preglednik povezan s uslugom anyuse. Agenti koje ondje odobrite mogu upravljati vašim karticama te čitati web-stranice i raditi na njima. Ono što traže i vide prolazi kroz poslužitelj usluge anyuse. Prekidom veze to se odmah zaustavlja."
   }
 }
