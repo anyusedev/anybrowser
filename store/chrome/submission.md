@@ -115,6 +115,10 @@ Analytics is on by default in configured release builds and can be disabled on t
 
 Privacy policy URL: https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md
 
+Homepage URL: https://anyuse.dev/anybrowser/
+
+Support URL: https://github.com/anyusedev/anybrowser/issues
+
 The dashboard declarations state that data is not sold or transferred outside approved use cases, used for unrelated purposes, or used to determine creditworthiness or for lending. Verify these statements against current behaviour before submitting.
 
 ## Reviewer Test Instructions

@@ -1,6 +1,6 @@
 # Chrome Web Store releases
 
-Copy-ready dashboard fields and reviewer instructions live in [store/chrome/submission.md](../store/chrome/submission.md).
+Copy-ready dashboard fields and reviewer instructions live in [store/chrome/submission.md](../store/chrome/submission.md). Record each submission and reviewer question in the [submission log](../store/submission-log.md).
 
 The store listing is managed in the [developer dashboard](https://chrome.google.com/webstore/devconsole/10394421-983d-4910-9716-1828882027b8/kmhcfgambmbglmgdjmdlkhcfkfpkddgb/edit).
 

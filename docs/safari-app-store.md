@@ -1,6 +1,6 @@
 # Mac App Store releases
 
-Safari only loads extensions that come inside a signed Mac app, so the Safari extension ships as the anybrowser app on the Mac App Store. Copy-ready App Store Connect fields and reviewer instructions live in [store/safari/submission.md](../store/safari/submission.md).
+Safari only loads extensions that come inside a signed Mac app, so the Safari extension ships as the anybrowser app on the Mac App Store. Copy-ready App Store Connect fields and reviewer instructions live in [store/safari/submission.md](../store/safari/submission.md). Record each submission and reviewer question in the [submission log](../store/submission-log.md).
 
 The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps/6855116526/distribution) under team `EV27867DV2`:
 
