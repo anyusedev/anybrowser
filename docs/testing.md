@@ -203,7 +203,7 @@ No account is needed. `e2e/support/modelServer.ts` stands in for the model. It s
 
 The versions are pinned in `e2e/agents/package.json` and `e2e/agents/requirements.txt`, apart from the workspaces so that a normal `npm ci` does not download them. Raise them now and then, because a new version can change how an agent reads its settings or a tool's result.
 
-`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Three agents are not covered: Claude Desktop is an app without a command line, and Cursor and Google Antigravity only run signed in. `integrations/install/agents.test.ts` checks the files written for them.
+`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Codex waits one second for MCP servers before its first turn and then goes on without their tools, which a busy machine can exceed, so its entry allows 30 seconds. Three agents are not covered: Claude Desktop is an app without a command line, and Cursor and Google Antigravity only run signed in. `integrations/install/agents.test.ts` checks the files written for them.
 
 ## Safari
 
