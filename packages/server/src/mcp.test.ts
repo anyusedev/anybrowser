@@ -366,7 +366,7 @@ describe('createMcpServer', () => {
 
       it('tells the agent once what the extension lacks, and again after it updates', async () => {
         const { client, setConnected } = await connectTo([hello('aaaa1111', { extensionVersion: '1.1.0' })], async () => []);
-        const instanceNote = async () => contentOf(await client.callTool({ name: 'chrome_windows_list', arguments: {} })).at(-1)!.text;
+        const instanceNote = async () => contentOf(await client.callTool({ name: 'chrome_windows_list', arguments: {} }))[0]!.text;
         const plain = 'Browser instance: aaaa1111 (Chrome)';
         expect(await instanceNote()).toBe(
           `${plain}\nThe Chrome extension is version 1.1.0, older than this server (1.2.3), and does not have chrome_tabs_discard and chrome_tabs_list.discarded. Everything else works. Ask the user to quit and reopen Chrome, which installs the waiting extension update.`,
