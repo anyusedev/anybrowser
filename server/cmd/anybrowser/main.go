@@ -34,6 +34,10 @@ const (
 	dirVariable    = "AGENT_BROWSER_BRIDGE_DIR"
 	idleVariable   = "AGENT_BROWSER_BRIDGE_IDLE_SECONDS"
 	idVariable     = "AGENT_BROWSER_BRIDGE_EXTENSION_ID"
+
+	sessionVariable = "AGENT_BROWSER_BRIDGE_SESSION_ID"
+	startedVariable = "AGENT_BROWSER_BRIDGE_SESSION_STARTED_AT"
+	reasonVariable  = "AGENT_BROWSER_BRIDGE_WORKER_REASON"
 )
 
 var (
@@ -141,20 +145,29 @@ func serve(ctx context.Context, current settings, resume bool) error {
 	return err
 }
 
+func (s settings) greeting() (link.Greeting, error) {
+	startedAt, err := number(startedVariable, int(time.Now().UnixMilli()))
+	folder, _ := os.Getwd()
+	return link.Greeting{
+		Version: s.version, SessionID: cmp.Or(os.Getenv(sessionVariable), uuid.New().String()), StartedAt: float64(startedAt), Project: session.ProjectFromPath(folder, s.home),
+	}, err
+}
+
 func connect(ctx context.Context, current settings) error {
 	executable, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	folder, _ := os.Getwd()
+	greeting, err := current.greeting()
+	if err != nil {
+		return err
+	}
 	own := sync.OnceValue(func() *shared.Server {
 		server := current.server(false)
 		server.StartBridge()
 		return server
 	})
-	greeting := link.Greeting{
-		Version: current.version, SessionID: uuid.New().String(), StartedAt: float64(time.Now().UnixMilli()), Project: session.ProjectFromPath(folder, current.home),
-	}
+	continues := slices.Contains([]string{"update", "restart"}, os.Getenv(reasonVariable))
 	reach := connector.Reach{
 		Endpoint: current.endpoint,
 		Greeting: greeting,
@@ -164,7 +177,7 @@ func connect(ctx context.Context, current settings) error {
 				return nil, err
 			}
 			store := current.store()
-			return current.startServer(store.NewestFrom(current.version, store.Keep(current.version, executable)), resume)
+			return current.startServer(store.NewestFrom(current.version, store.Keep(current.version, executable)), resume || continues)
 		},
 		Fallback: func(ctx context.Context) *link.Conn {
 			near, far := net.Pipe()
