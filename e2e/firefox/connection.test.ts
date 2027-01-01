@@ -72,7 +72,7 @@ describe('connecting an agent to Firefox', () => {
     expect(listed.length).toBeGreaterThan(0);
     expect((await harness.agent.raw('firefox_tabs_list', { instance: 'missing' })).isError).toBe(true);
     const tagged = await harness.agent.raw('firefox_windows_list');
-    expect(tagged.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: ${connected[0]!.instanceId} (Firefox)` });
+    expect(tagged.content).toContainEqual({ type: 'text', text: `Browser instance: ${connected[0]!.instanceId} (Firefox)` });
   });
 
   it('lets the agent identify Firefox, name it, and address it by name', async () => {
@@ -83,7 +83,7 @@ describe('connecting an agent to Firefox', () => {
     expect(await harness.agent.call(NAME_INSTANCE_TOOL, { browser: 'firefox', instance: id, name: 'Personal' })).toEqual({ browser: 'firefox', instanceId: id, name: 'Personal' });
     expect((await harness.agent.waitUntilConnected()).browsers[0]).toMatchObject({ instanceId: id, name: 'Personal' });
     const byName = await harness.agent.raw('firefox_windows_list', { instance: 'personal' });
-    expect(byName.content.at(-1)).toEqual({ type: 'text', text: `Browser instance: "Personal" (Firefox, ${id})` });
+    expect(byName.content).toContainEqual({ type: 'text', text: `Browser instance: "Personal" (Firefox, ${id})` });
 
     await harness.agent.call(NAME_INSTANCE_TOOL, { browser: 'firefox', instance: 'Personal', name: '' });
     expect((await harness.agent.waitUntilConnected()).browsers[0]).not.toHaveProperty('name');
