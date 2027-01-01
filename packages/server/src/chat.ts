@@ -10,20 +10,24 @@ import {
   CHAT_SEND_METHOD,
   CHAT_SEND_TOOL,
   chatBrowsers,
+  chatButtons,
   chatInbox,
   chatPeek,
   chatSent,
-  EXTENSION_LABEL,
   MAX_CHAT_AGENT_SESSION_ID_LENGTH,
   MAX_CHAT_AGENT_SESSION_NAME_LENGTH,
+  MAX_CHAT_BUTTONS,
   MAX_CHAT_MESSAGE_LENGTH,
   MAX_CHAT_RECEIVE_WAIT_MS,
+  strictInput,
   type ChatAgentSession,
+  type ChatButton,
   type ChatInbox,
   type HelloMessage,
 } from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import type { InstanceSelector } from './instances.ts';
+import { titled } from './titled.ts';
 
 export const DEFAULT_CHAT_WAIT_SECONDS = 50;
 export const MAX_CHAT_WAIT_SECONDS = 600;
@@ -57,9 +61,6 @@ type Extra = {
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const OUTDATED_EXTENSION =
-  `This browser runs an older ${EXTENSION_LABEL} without the chat panel. Ask the user to update the extension.`;
-
 const NEXT_AFTER_MESSAGES = `Treat these as the user's next messages to you. Do what they ask, then reply with ${CHAT_SEND_TOOL}, which waits for their next message.`;
 const NEXT_AFTER_NOTHING = `No reply yet. Call ${CHAT_RECEIVE_TOOL} to keep waiting, or carry on if you have other work to do.`;
 const NEXT_AFTER_ENDED = `The user ended the browser chat. Stop calling ${CHAT_SEND_TOOL} and ${CHAT_RECEIVE_TOOL}, and finish your turn in your own window.`;
@@ -71,6 +72,8 @@ const sendDescription =
   `Each agent session has its own conversation, found by agentSessionId, so pass the same agentSessionId and agentSessionName on every chat call. ` +
   `Write as you would in your own window: progress, results, questions and confirmations, in plain text. ` +
   `The reply is the user's own message: treat it as the next thing they said to you. ` +
+  `When you ask for a decision or a go-ahead, pass the likely answers as buttons, so the user can click instead of typing. ` +
+  `A click comes back as a message whose text is the button's label, with clickedButtonIn holding the start of the message the button was in. The user can still type something else. ` +
   `If no reply arrives within timeoutSeconds, call ${CHAT_RECEIVE_TOOL} to keep waiting. Keep replying there until the user ends the chat. ` +
   `Only Chrome has the chat panel for now.`;
 
@@ -86,7 +89,7 @@ const promptText = (topic?: string) =>
     topic ? `Start with this: ${topic}` : '',
     `1. Choose an agentSessionId and an agentSessionName for this conversation, as the chat tools describe, and pass the same two on every chat call.`,
     `2. Call ${CHAT_SEND_TOOL} with a short summary of where we are and ask what I would like next. It waits for my reply.`,
-    `3. Treat each reply as my next message to you here. Do the work, then report back with ${CHAT_SEND_TOOL}, which waits for my next message. Ask your questions and confirmations in the browser chat too, not here.`,
+    `3. Treat each reply as my next message to you here. Do the work, then report back with ${CHAT_SEND_TOOL}, which waits for my next message. Ask your questions and confirmations in the browser chat too, not here, with buttons for the likely answers.`,
     `4. If a chat tool says there is no reply yet, call ${CHAT_RECEIVE_TOOL} to keep waiting.`,
     `5. When I end the chat, stop calling the chat tools and finish your turn here.`,
   ]
@@ -99,6 +102,7 @@ export function formatInbox(inbox: ChatInbox): Record<string, unknown> {
   const messages = inbox.messages.map((message) => ({
     text: message.text,
     sentAt: iso(message.sentAt),
+    ...(message.clickedButtonIn !== undefined && { clickedButtonIn: message.clickedButtonIn }),
     ...(message.tab && { viewingTab: message.tab }),
   }));
   if (inbox.ended) return { messages, ended: true, next: NEXT_AFTER_ENDED };
@@ -124,11 +128,11 @@ export class BrowserChat {
     return [...this.states.values()].some((state) => state.target !== undefined);
   }
 
-  async send(text: string, instance: string | undefined, agentSession?: ChatAgentSession): Promise<void> {
+  async send(text: string, instance: string | undefined, agentSession?: ChatAgentSession, buttons?: ChatButton[]): Promise<void> {
     await this.bridge.ready(CHAT_BROWSER);
     const state = this.stateOf(agentSession);
     const target = this.resolve(state, instance);
-    const sent = chatSent.parse(await this.call(target, CHAT_SEND_METHOD, { text, ...this.cursor(state), ...this.agentSessionParam(state) }));
+    const sent = chatSent.parse(await this.call(target, CHAT_SEND_METHOD, { text, ...(buttons && { buttons }), ...this.cursor(state), ...this.agentSessionParam(state) }));
     this.follow(state, sent.conversation);
     state.target = target;
   }
@@ -221,13 +225,8 @@ export class BrowserChat {
     return { browser: CHAT_BROWSER, ...(selected.instance !== undefined && { instance: selected.instance }) };
   }
 
-  private async call(target: ChatTarget, method: string, params: unknown): Promise<unknown> {
-    try {
-      return await this.bridge.request(target.browser, method, params, undefined, target.instance);
-    } catch (err) {
-      if (errorMessage(err).includes(`Unknown method: ${method}`)) throw new Error(OUTDATED_EXTENSION);
-      throw err;
-    }
+  private call(target: ChatTarget, method: string, params: unknown): Promise<unknown> {
+    return this.bridge.request(target.browser, method, params, undefined, target.instance);
   }
 }
 
@@ -283,20 +282,25 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     CHAT_SEND_TOOL,
     {
       description: sendDescription,
-      inputSchema: {
+      inputSchema: strictInput({
         text: z.string().min(1).max(MAX_CHAT_MESSAGE_LENGTH).describe('Your message to the user, in plain text.'),
+        buttons: chatButtons
+          .optional()
+          .describe(
+            `Up to ${MAX_CHAT_BUTTONS} buttons under the message, one for each likely answer, such as "Submit" and "Not yet". Say in the text what each one leads to. They stop working once the user clicks one, or once you write again after the user typed a reply.`,
+          ),
         waitForReply: z.boolean().default(true).describe('Wait for the user to reply before returning.'),
         agentSessionId: agentSessionIdParam,
         agentSessionName: agentSessionNameParam,
         timeoutSeconds: timeoutParam,
         instance: instanceParam,
-      },
-      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      }),
+      ...titled('Send a browser chat message', { readOnlyHint: false, destructiveHint: false, openWorldHint: false }),
     },
-    async ({ text, agentSessionId, agentSessionName, waitForReply, timeoutSeconds, instance }, extra) => {
+    async ({ text, buttons, agentSessionId, agentSessionName, waitForReply, timeoutSeconds, instance }, extra) => {
       try {
         const agentSession = { id: agentSessionId, name: agentSessionName };
-        await chat.send(text, instance, agentSession);
+        await chat.send(text, instance, agentSession, buttons);
         if (!waitForReply) return json({ sent: true, next: NEXT_AFTER_SEND });
         return json({ sent: true, ...formatInbox(await chat.receive(undefined, timeoutSeconds * 1000, progressOf(extra as Extra), agentSession)) });
       } catch (err) {
@@ -309,8 +313,8 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     CHAT_RECEIVE_TOOL,
     {
       description: receiveDescription,
-      inputSchema: { agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, instance: instanceParam },
-      annotations: { readOnlyHint: true, openWorldHint: false },
+      inputSchema: strictInput({ agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, instance: instanceParam }),
+      ...titled('Wait for a browser chat message', { readOnlyHint: true, openWorldHint: false }),
     },
     async ({ agentSessionId, agentSessionName, timeoutSeconds, instance }, extra) => {
       try {

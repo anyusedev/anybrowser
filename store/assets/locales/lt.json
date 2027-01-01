@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Išleiskite naują versiją, kol darote ką nors kita",
+      "subline": "Jūsų agentas užpildo formą svetainėje, prie kurios esate prisijungę, ir atveria jums kortelę, kai reikia jūsų sutikimo."
+    },
     "tabs": {
       "headline": "Leiskite DI agentui sutvarkyti skirtukus",
       "subline": "Peržiūrėkite grupavimo planą, pritaikykite jį vienu žingsniu ir atšaukite, jei persigalvosite."
     },
-    "pages": {
-      "headline": "Jūsų agentas dirba tikruose tinklalapiuose",
-      "subline": "Jis skaito puslapį, pildo formas ir spustelėja mygtukus naršyklėje, kurią jau naudojate."
-    },
-    "profiles": {
-      "headline": "Pavadinkite savo naršyklės profilius",
-      "subline": "Paprašykite naršyklės Darbas, ir agentas pasirinks tinkamą Chrome profilį."
-    },
-    "setup": {
-      "headline": "Prijunkite agentą, kurį jau naudojate",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop ar bet kuris MCP klientas. Viskas veikia jūsų kompiuteryje."
+    "agents": {
+      "headline": "Įdarbinkite kelis agentus vienu metu",
+      "subline": "Kiekvienam duokite atskirą užduotį. Visi dirba tuo pačiu metu naršyklėje, kurią jau naudojate."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Greiti makaronai darbo dienos vakarui", "Orkaitėje keptos daržovės"]
     }
   },
-  "booking": {
-    "prompt": "Rezervuok šįvakar staliuką 4 asmenims restorane Casa Azul Ada Lovelace vardu.",
-    "reply": "Atlikta. Casa Azul patvirtino staliuką 4 asmenims Ada Lovelace vardu.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervuoti staliuką",
-    "name": "Vardas",
-    "guests": "Svečiai",
-    "when": "Kada",
-    "tonight": "Šįvakar, 19:30",
-    "submit": "Rezervuoti",
-    "confirmation": "Staliukas {guests} asmenims rezervuotas {name} vardu. Iki pasimatymo šįvakar!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Šis Chrome profilis skirtas darbui. Pavadink jį Darbas.",
-    "reply": "Atlikta. Kai paprašysite naršyklės Darbas, naudosiu šį profilį.",
-    "name": "Darbas"
+  "release": {
+    "prompt": "Paskelbk „Pocket Garden“ 2.0 versiją. Prieš paskelbdamas paklausk manęs.",
+    "reply": "Atlikta. „Pocket Garden 2.0“ paskelbta.",
+    "whatsNew": "Kas naujo",
+    "notes": "Laistymo priminimai",
+    "privacy": "Nerenka asmens duomenų",
+    "publish": "Skelbti",
+    "live": "„Pocket Garden 2.0“ paskelbta"
   },
   "video": {
     "tagline": "Leiskite DI agentui dirbti jūsų įprastoje naršyklėje.",

@@ -10,7 +10,6 @@ Some identifiers still use the old name, because released versions, user setting
 | `agent-browser-bridge.mcpb` | GitHub release file | The setup page of released extensions links to it under `releases/latest` |
 | `AGENT_BROWSER_BRIDGE_*` | Environment variables | A launcher from an older release passes them to a newer worker, and users may have set the port |
 | `agent-browser-bridge-reconnect` | Alarm in the extension | Chrome keeps alarms across updates, so a new name would leave the old alarm running |
-| `dev.agentbrowserbridge.app` | Safari app and extension bundle identifiers | Registered with Apple |
 
 On the Mac App Store the app is listed as **anybrowser: empower your agent**, because another app already has the name `anybrowser` there.
 

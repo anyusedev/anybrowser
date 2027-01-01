@@ -196,9 +196,12 @@ export const instanceParam = z
 
 const opensPages = new Set<Method>(['tabs.create', 'tabs.navigate', 'tabs.duplicate', 'windows.create', 'sessions.restore', 'downloads.download', 'search.query']);
 
-export function toolAnnotations(method: Method) {
+export const toolTitle = (browser: Browser, method: Method) => `${browserLabels[browser]}: ${toolDefinitions[method].title}`;
+
+export function toolAnnotations(browser: Browser, method: Method) {
   const def = toolDefinitions[method];
   return {
+    title: toolTitle(browser, method),
     readOnlyHint: def.readOnly,
     destructiveHint: 'destructive' in def ? def.destructive : false,
     openWorldHint: method.startsWith('page.') || method.startsWith('cdp.') || opensPages.has(method),

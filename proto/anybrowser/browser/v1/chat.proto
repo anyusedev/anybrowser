@@ -27,6 +27,12 @@ message ChatUserMessage {
   string text = 2;
   double sent_at = 3;
   ChatTab tab = 4;
+  optional string clicked_button_in = 5 [(lifecycle.v1.field).since = "0.9.0"];
+}
+
+message ChatButton {
+  string label = 1;
+  optional bool primary = 2;
 }
 
 message ChatServiceSendRequest {
@@ -34,6 +40,7 @@ message ChatServiceSendRequest {
   optional int32 after = 2;
   optional string conversation = 3;
   ChatAgentSession agent_session = 4;
+  repeated ChatButton buttons = 5 [(lifecycle.v1.field).since = "0.9.0"];
 }
 
 message ChatServiceSendResponse {

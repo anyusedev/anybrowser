@@ -69,6 +69,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .message.from-notice .text { padding: 2px 10px; color: var(--muted); font-size: 12px; background: transparent; border: 1px solid var(--border); border-radius: 999px; }
 .message.from-notice .meta { display: none; }
 
+.choices { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 3px; animation: ignore-clicks 0.4s; }
+@keyframes ignore-clicks { from, to { pointer-events: none; } }
+.choice {
+  max-width: 100%; padding: 5px 14px; font-weight: 500; overflow-wrap: anywhere; color: var(--accent-text);
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px;
+}
+.choice:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent-text); }
+.choice.primary { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+.choice.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.1); }
+.choice:disabled { color: var(--faint); cursor: default; }
+.choice.chosen { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent-text); }
+
 #composer { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
 .field {
   display: flex; align-items: flex-end; gap: 6px; padding-block: 6px; padding-inline: 12px 6px;

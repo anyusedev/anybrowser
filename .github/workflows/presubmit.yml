@@ -49,6 +49,7 @@ jobs:
           cache-dependency-path: server/go.sum
 
       - run: npm ci
+      - run: npm run build -w packages/server
       - run: test -z "$(gofmt -l .)"
         working-directory: server
       - run: go vet ./...

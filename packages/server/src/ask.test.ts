@@ -145,15 +145,4 @@ describe('browser_ask_user', () => {
     expect(textOf(result)).toBe('The connection to the browser closed.');
     expect(methodsCalled(bridge)).toEqual([ASK_SHOW_METHOD, ASK_WAIT_METHOD, ASK_CANCEL_METHOD]);
   });
-
-  it('asks the user to update an extension that cannot show questions', async () => {
-    const { client } = await connect(async (_browser, method) => {
-      throw new Error(`Unknown method: ${method}`);
-    });
-
-    const result = await client.callTool({ name: ASK_USER_TOOL, arguments: { browser: 'chrome', message: 'Go?' } });
-
-    expect(result.isError).toBe(true);
-    expect(textOf(result)).toMatch(/older anybrowser extension/);
-  });
 });

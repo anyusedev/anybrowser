@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "ሌላ ነገር እየሠሩ ሳለ ስሪት ይልቀቁ",
+      "subline": "ወኪልዎ አስቀድመው በገቡበት ጣቢያ ላይ ቅጹን ይሞላል፣ ፈቃድዎን ሲፈልግም ትሩን ያመጣልዎታል።"
+    },
     "tabs": {
       "headline": "የAI ወኪልዎ ትሮችዎን እንዲያደራጅ ይፍቀዱ",
       "subline": "የመቧደን ዕቅዱን አስቀድመው ይመልከቱ፣ በአንድ እርምጃ ይተግብሩት፣ ሐሳብዎን ከቀየሩም ይቀልብሱት።"
     },
-    "pages": {
-      "headline": "ወኪልዎ በእውነተኛ ድረ-ገጾች ላይ ይሠራል",
-      "subline": "አስቀድመው በሚጠቀሙበት አሳሽ ውስጥ ገጹን ያነባል፣ ቅጾችን ይሞላል፣ አዝራሮችንም ይጫናል።"
-    },
-    "profiles": {
-      "headline": "የአሳሽ መገለጫዎችዎን ይሰይሙ",
-      "subline": "የሥራ አሳሽዎን ይጠይቁ፣ ወኪልዎም ትክክለኛውን የChrome መገለጫ ይመርጣል።"
-    },
-    "setup": {
-      "headline": "አስቀድመው የሚጠቀሙበትን ወኪል ያገናኙ",
-      "subline": "Claude Code፣ Cursor፣ VS Code፣ Claude Desktop ወይም ማንኛውም የMCP ደንበኛ። ሁሉም ነገር በኮምፒውተርዎ ላይ ይሠራል።"
+    "agents": {
+      "headline": "ብዙ ወኪሎችን በአንድ ጊዜ ያሠሩ",
+      "subline": "ለእያንዳንዱ የራሱን ሥራ ይስጡ። ሁሉም አስቀድመው በሚጠቀሙበት አሳሽ ውስጥ በአንድ ጊዜ ይሠራሉ።"
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["ቀላል የሳምንት ቀን ፓስታ", "በምድጃ የተጠበሱ አትክልቶች"]
     }
   },
-  "booking": {
-    "prompt": "ዛሬ ማታ Casa Azul ላይ ለ4 ሰዎች ጠረጴዛ በAda Lovelace ስም ያዝ።",
-    "reply": "ተጠናቋል። Casa Azul በAda Lovelace ስም ለ4 ሰዎች ጠረጴዛ አረጋግጧል።",
-    "restaurant": "Casa Azul",
-    "heading": "ጠረጴዛ ማስያዝ",
-    "name": "ስም",
-    "guests": "እንግዶች",
-    "when": "መቼ",
-    "tonight": "ዛሬ ማታ፣ 19:30",
-    "submit": "ጠረጴዛ አስይዝ",
-    "confirmation": "ለ{guests} ሰዎች ጠረጴዛ በ{name} ስም ተይዟል። ዛሬ ማታ እንገናኝ!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "ይህ የChrome መገለጫ ለሥራ ነው። ሥራ ብለህ ሰይመው።",
-    "reply": "ተጠናቋል። የሥራ አሳሽዎን ሲጠይቁ ይህን መገለጫ እጠቀማለሁ።",
-    "name": "ሥራ"
+  "release": {
+    "prompt": "የPocket Gardenን ስሪት 2.0 አትም። ከመለቀቁ በፊት ጠይቀኝ።",
+    "reply": "ተጠናቋል። Pocket Garden 2.0 ተለቋል።",
+    "whatsNew": "ምን አዲስ ነገር አለ",
+    "notes": "የውሃ ማጠጫ አስታዋሾች",
+    "privacy": "የግል ውሂብ አይሰበስብም",
+    "publish": "አትም",
+    "live": "Pocket Garden 2.0 ተለቋል"
   },
   "video": {
     "tagline": "የAI ወኪልዎ አስቀድመው የሚጠቀሙበትን አሳሽ እንዲጠቀም ይፍቀዱ።",

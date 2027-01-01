@@ -1,85 +1,94 @@
-import { createServer } from 'node:http';
+import type { BrowserContext } from 'playwright';
+import { chartArt, gardenArt, hotelArt, lisbonArt, pastaArt, reportArt, trayArt } from './art.ts';
 import { escapeHtml } from './html.ts';
 import { textDirection, topics, type Locale, type Topic } from './locale.ts';
 
 export interface DemoSite {
-  url(path: string): string;
-  tabPath(topic: Topic, index: number): string;
-  close(): Promise<void>;
+  pages: Map<string, string>;
+  tabUrl(topic: Topic, index: number): string;
 }
 
-const tabPath = (topic: Topic, index: number) => `/tab/${topic}/${index}`;
+const ARTWORK: Record<Topic, Array<() => string>> = { travel: [lisbonArt, hotelArt, lisbonArt], work: [chartArt, reportArt, reportArt], recipes: [pastaArt, trayArt] };
+const ADDRESSES: Record<Topic, string[]> = {
+  travel: ['flights.example.com/lisbon', 'stays.example.com/alfama', 'guides.example.com/lisbon'],
+  work: ['dashboard.example.com/q3', 'docs.example.com/q3-report', 'docs.example.com/meeting-notes'],
+  recipes: ['recipes.example.com/weeknight-pasta', 'recipes.example.com/tray-bake'],
+};
+export const RELEASE_URL = 'https://console.example.com/pocket-garden';
+export const RELEASE_TITLE = 'Pocket Garden 2.0';
+const PUBLISHER = 'Ada Lovelace';
+const DISPLAY_FONT = "'Iowan Old Style', Charter, Caladea, Georgia, serif";
 
-function articlePage(locale: Locale, title: string) {
+const tabUrl = (topic: Topic, index: number) => `https://${ADDRESSES[topic][index]!}`;
+
+export const shownAddress = (url: string) => url.replace(/^https:\/\//, '').replace(/\/$/, '');
+
+function articlePage(locale: Locale, topic: Topic, index: number, title: string) {
   return `<!doctype html>
 <html lang="${locale.languageTag}" dir="${textDirection(locale.languageTag)}">
   <head>
     <meta charset="utf-8" />
     <title>${escapeHtml(title)}</title>
     <style>
-      body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #1f2937; }
-      main { max-width: 720px; margin: 48px auto; padding: 0 24px; }
-      .line { height: 12px; border-radius: 6px; background: #e5e7eb; margin: 14px 0; }
+      body { margin: 0; font: 16px/1.6 system-ui, sans-serif; color: #211d2e; background: #fffdf9; }
+      .art svg { display: block; width: 100%; height: 300px; }
+      @media (max-width: 400px) { .art svg { height: 244px; } }
+      main { padding: 24px 30px; }
+      h1 { margin: 0 0 18px; font: 700 30px/1.2 ${DISPLAY_FONT}; text-wrap: balance; }
+      .line { height: 11px; border-radius: 6px; background: #e9e4da; margin: 13px 0; }
     </style>
   </head>
   <body>
+    <div class="art">${ARTWORK[topic][index]!()}</div>
     <main>
       <h1>${escapeHtml(title)}</h1>
-      <div class="line"></div><div class="line" style="width: 82%"></div><div class="line" style="width: 64%"></div>
+      <div class="line"></div><div class="line" style="width: 86%"></div><div class="line" style="width: 94%"></div><div class="line" style="width: 58%"></div>
     </main>
   </body>
 </html>`;
 }
 
-function bookingPage(locale: Locale) {
-  const text = locale.strings.booking;
+function releasePage(locale: Locale) {
+  const text = locale.strings.release;
   return `<!doctype html>
 <html lang="${locale.languageTag}" dir="${textDirection(locale.languageTag)}">
   <head>
     <meta charset="utf-8" />
-    <title>${escapeHtml(text.restaurant)}</title>
+    <title>${RELEASE_TITLE}</title>
     <style>
       * { box-sizing: border-box; }
-      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #292524; background: #fdf8f3; }
-      .hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; padding: 28px 36px 64px; }
-      .hero h1 { margin: 0; font: 600 34px/1.2 Georgia, 'Times New Roman', serif; letter-spacing: 0.5px; }
-      .tiles { display: flex; gap: 6px; margin-top: 12px; }
-      .tiles span { width: 14px; height: 14px; border-radius: 3px; background: #fbbf24; }
-      .tiles span:nth-child(2n) { background: #fff; opacity: 0.85; }
-      .card { margin: -40px 36px 0; background: #fff; border-radius: 14px; padding: 24px 28px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); }
-      h2 { margin: 0 0 16px; font-size: 20px; }
-      form { display: grid; grid-template-columns: 1fr 120px; gap: 14px 16px; }
-      label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #57534e; }
-      input { font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid #d6d3d1; border-radius: 8px; color: #1c1917; }
-      .when { grid-column: 1 / -1; font-size: 15px; color: #44403c; }
-      button { grid-column: 1 / -1; font: inherit; font-weight: 600; padding: 11px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; }
-      #confirmation { margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: #dcfce7; color: #166534; font-weight: 600; }
-      #confirmation[hidden] { display: none; }
+      body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #14352a; background: #f6fbf7; }
+      .art svg { display: block; width: 100%; height: 196px; }
+      main { padding: 14px 26px; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      h1 { margin: 0; font: 700 27px/1.2 ${DISPLAY_FONT}; white-space: nowrap; }
+      header i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #ffc21a; font: 700 16px/34px system-ui, sans-serif; text-align: center; }
+      form { display: flex; flex-direction: column; gap: 12px; }
+      label { font-size: 15px; font-weight: 600; color: #3f5f52; }
+      .notes input { display: block; margin-top: 5px; font: 500 17px/1.4 system-ui, sans-serif; padding: 10px 12px; border: 1.5px solid #b9d3c4; border-radius: 9px; color: #14352a; width: 100%; background: #fff; }
+      .notes input:focus { outline: 3px solid #9fdcb9; border-color: #17794b; }
+      .privacy { display: flex; align-items: center; gap: 10px; }
+      .privacy input { flex: none; width: 21px; height: 21px; margin: 0; accent-color: #17794b; }
+      button { font: 650 17px/1.4 system-ui, sans-serif; padding: 11px; border: 0; border-radius: 10px; background: #17794b; color: #fff; }
+      #live { margin-top: 14px; padding: 11px 15px; border-radius: 10px; background: #14352a; color: #fff; font-weight: 650; }
+      #live[hidden] { display: none; }
     </style>
   </head>
   <body>
-    <div class="hero">
-      <h1>${escapeHtml(text.restaurant)}</h1>
-      <div class="tiles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    </div>
-    <div class="card">
-      <h2>${escapeHtml(text.heading)}</h2>
-      <form id="booking">
-        <label>${escapeHtml(text.name)}<input id="name" name="name" autocomplete="off" /></label>
-        <label>${escapeHtml(text.guests)}<input id="guests" name="guests" type="number" min="1" max="12" /></label>
-        <div class="when"><strong>${escapeHtml(text.when)}:</strong> ${escapeHtml(text.tonight)}</div>
-        <button type="submit">${escapeHtml(text.submit)}</button>
+    <div class="art">${gardenArt()}</div>
+    <main>
+      <header><h1>${RELEASE_TITLE}</h1><i title="${PUBLISHER}">${PUBLISHER[0]!}</i></header>
+      <form id="release">
+        <label class="notes">${escapeHtml(text.whatsNew)}<input id="notes" autocomplete="off" /></label>
+        <label class="privacy"><input id="privacy" type="checkbox" />${escapeHtml(text.privacy)}</label>
+        <button type="submit">${escapeHtml(text.publish)}</button>
       </form>
-      <div id="confirmation" role="status" hidden></div>
-    </div>
+      <div id="live" role="status" hidden>${escapeHtml(text.live)}</div>
+    </main>
     <script>
-      const template = ${JSON.stringify(text.confirmation)};
-      document.getElementById('booking').addEventListener('submit', (event) => {
+      document.getElementById('release').addEventListener('submit', (event) => {
         event.preventDefault();
-        const values = { name: document.getElementById('name').value, guests: document.getElementById('guests').value };
-        const confirmation = document.getElementById('confirmation');
-        confirmation.textContent = template.replace(/\\{(\\w+)\\}/g, (match, key) => values[key] ?? match);
-        confirmation.hidden = false;
+        document.getElementById('live').hidden = false;
         document.activeElement.blur();
       });
     </script>
@@ -87,29 +96,14 @@ function bookingPage(locale: Locale) {
 </html>`;
 }
 
-export function serveDemo(locale: Locale): Promise<DemoSite> {
-  const routes = new Map<string, string>([['/booking', bookingPage(locale)]]);
+export async function serveDemo(context: BrowserContext, locale: Locale): Promise<DemoSite> {
+  const pages = new Map<string, string>([[RELEASE_URL, releasePage(locale)]]);
   for (const topic of topics) {
-    locale.strings.tabs.pages[topic].forEach((title, index) => routes.set(tabPath(topic, index), articlePage(locale, title)));
+    locale.strings.tabs.pages[topic].forEach((title, index) => pages.set(tabUrl(topic, index), articlePage(locale, topic, index, title)));
   }
-
-  const server = createServer((request, response) => {
-    const page = routes.get(new URL(request.url ?? '/', 'http://localhost').pathname);
-    if (!page) {
-      response.writeHead(404).end('Not found');
-      return;
-    }
-    response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(page);
+  await context.route(/^https:/, (route) => {
+    const body = pages.get(route.request().url());
+    return body ? route.fulfill({ contentType: 'text/html; charset=utf-8', body }) : route.fulfill({ status: 404, body: '' });
   });
-
-  return new Promise((ready) =>
-    server.listen(0, '127.0.0.1', () => {
-      const { port } = server.address() as { port: number };
-      ready({
-        url: (path) => `http://127.0.0.1:${port}${path}`,
-        tabPath,
-        close: () => new Promise((done) => server.close(() => done())),
-      });
-    }),
-  );
+  return { pages, tabUrl };
 }

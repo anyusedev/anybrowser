@@ -8,11 +8,18 @@ import (
 	"slices"
 
 	"google.golang.org/protobuf/reflect/protoreflect"
+
+	"github.com/anyusedev/anybrowser/server/internal/schema"
 )
 
 type jsonWriter struct {
-	buffer bytes.Buffer
-	err    error
+	buffer           bytes.Buffer
+	err              error
+	extensionVersion string
+}
+
+func (w *jsonWriter) includes(field protoreflect.FieldDescriptor) bool {
+	return schema.IsInRelease(field, w.extensionVersion)
 }
 
 func (w *jsonWriter) raw(text string) { w.buffer.WriteString(text) }
@@ -66,7 +73,7 @@ func (w *jsonWriter) members(object *objectWriter, message protoreflect.Message,
 	fields := message.Descriptor().Fields()
 	for i := range fields.Len() {
 		field := fields.Get(i)
-		if field.JSONName() == except {
+		if field.JSONName() == except || !w.includes(field) {
 			continue
 		}
 		switch presenceOf(message, field) {

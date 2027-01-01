@@ -16,7 +16,7 @@ There are six layers. Presubmit runs all of them on every pull request.
 Tests live next to the code as `*.test.ts` and run with Vitest in a Node environment.
 
 - `packages/protocol/src/api.test.ts` checks the typed extension API against the tools: every tool has a method with the same parameters, and a sample of each method's parameters and results survives encoding unchanged. It also checks the `since`, `deprecated_since` and `removed_in` marks. `codec.test.ts` covers the protobuf and JSON connections. [protocol.md](protocol.md) describes both.
-- `packages/server/src/manifest.test.ts` checks that the browser tools exported to the [Go server](go-server.md) are the ones this server offers.
+- `packages/server/src/manifest.test.ts` checks that the tools and prompts exported to the [Go server](go-server.md) are the ones this server offers.
 - `packages/server/src/mcp.test.ts` connects a real MCP client to `createMcpServer` over an in-memory transport with a fake bridge. It checks the tool list against the protocol, the published schemas and annotations, the text, JSON and image result formats, and error results.
 - `packages/server/src/bridge.test.ts` runs hosts and relays on real local WebSockets. Besides routing, it covers extensions on the typed and the JSON protocol, and handing the bridge over to a newer server version, including requests in flight and other relays.
 - `packages/server/src/launcher.test.ts` drives the self-updating launcher with in-memory fake workers. It covers passing messages through, replaying the handshake to a new version, draining the old worker, routing cancellations, failed upgrades and update check timing. `docs/updates.md` describes the design.
@@ -27,7 +27,7 @@ Tests live next to the code as `*.test.ts` and run with Vitest in a Node environ
 
 ### Go server
 
-`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` or `npm run generate` first, because they read generated files. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
+`go test ./...` in `server/` runs the Go server's tests. Run `npm ci` and `npm run build -w packages/server` first, because they read generated files and start the built Node.js server. `internal/wire` encodes and decodes the samples in `packages/protocol/src/samples.ts` and compares the result with what the TypeScript code produced for them, so the two cannot drift apart. `internal/bridge` has the cases of `bridge.test.ts`, and shares a browser with a real Node.js server in both directions. `internal/session` has the cases of `mcp.test.ts`, `chat.test.ts`, `ask.test.ts`, `naming.test.ts` and `session.test.ts`, with a real MCP client and a stand-in for the browser connection. Presubmit runs these tests with the race detector and builds the server for macOS and Windows.
 
 ## Coverage
 
@@ -51,6 +51,7 @@ The tests are grouped by what a user does with the bridge, one folder each, with
 | | `status.test.ts` | The status tool, the full tool list for every browser, addressing the browser by instance id, identifying and naming a profile, and Safari and Firefox reported as not connected. |
 | | `profiles.test.ts` | Two Chrome profiles connected at once: separate instance ids, asking which one to use, routing calls and staying on the chosen one, addressing a profile by name, and dropping a profile whose browser closes. |
 | | `sessions.test.ts` | Several agent sessions sharing one browser: a second session relaying through the first, and the others carrying on when the session hosting the bridge ends. |
+| | `changedRelease.test.ts` | What an agent is told when the server or the extension is a later version with a tool, an argument, a value or a result field added or removed. See [compatibility.md](compatibility.md#what-agents-are-told). |
 | `tabs/` | `tabs.test.ts` | Listing and filtering tabs, grouping, moving, updating, duplicating, closing, waiting for a tab, creating, updating and closing windows, tab plans with undo, and error reporting. |
 | | `discard.test.ts` | Discarding tabs, the per-tab failure for a tab that is already discarded, and filtering discarded tabs. It starts Chromium as a plain process instead of through Playwright, because Chromium closes once a tab is discarded while Playwright is attached to the browser. Playwright's attachment also gives discarded tabs new ids, which does not happen otherwise. |
 | `page/` | `page.test.ts` | Snapshots, click, hover, typing, keys, scrolling, screenshots, waiting, evaluate, navigation, back and forward after a click and directly after a URL navigation, raw CDP, detaching, and the stale ref hint. |
@@ -70,7 +71,7 @@ Some behaviour is covered only by unit tests, because the end-to-end harness can
 
 - **An extension reloading to install an update.** Chromium does not reload an extension loaded with `--disable-extensions-except`, which the harness needs: after `chrome.runtime.reload()` the extension stays unloaded. `packages/server/src/bridge.test.ts` covers the server holding and repeating calls across a reload over real WebSockets, and `packages/extension/src/background/update.test.ts` and `carryOver.test.ts` cover the extension's side.
 - **Handing the bridge over to a newer server version.** Every server in a run is the same build. `bridge.test.ts` covers it, and `e2e/compatibility/servers.test.ts` does it with the released server.
-- **An extension older than the server.** `bridge.test.ts` and `outdated.test.ts` cover the messages. The [compatibility tests](compatibility.md) run the whole suite with the released extension.
+- **An extension older or newer than the server.** `bridge.test.ts` and `outdated.test.ts` cover the messages, and `e2e/connection/changedRelease.test.ts` checks them with a changed server and a changed extension. The [compatibility tests](compatibility.md) run the whole suite with the released extension.
 
 `npm run test:e2e:mcpb` runs the same suite against the Claude Desktop extension bundle (`integrations/claude-desktop/dist/server/index.js`) instead of the npm build. The bundle inlines every dependency, so this catches bundling problems that only show up once the extension connects. `npm run test:e2e:all` builds once and runs both, as the Vitest projects `npm` and `mcpb` in `vitest.e2e.config.ts`. Set `E2E_SERVER_ENTRY` with `--project npm` to point the suite at any other server entry.
 
@@ -96,7 +97,7 @@ AGENT_BROWSER_BRIDGE_PORT=17374 node packages/server/dist/index.js
 
 `npm run e2e:manual:chrome` does this for you, so you can try a change in Chrome by hand before a release. See [Trying a change in Chromium by hand](#trying-a-change-in-chromium-by-hand).
 
-`e2e/support/harness.ts` holds the shared setup. Add fixtures as plain HTML files in `e2e/support/fixtures/`. Put a new test file in the folder for the use case it covers, or start a new folder for a new one. `startHarness` returns `openAnotherProfile()` to launch a second Chromium profile with the extension, and also takes a browser locale, device scale factor, colour scheme and the MCP client name and version the agent reports. The tests use the defaults; the [store asset generator](chrome-web-store.md#store-assets) sets them.
+`e2e/support/harness.ts` holds the shared setup. Add fixtures as plain HTML files in `e2e/support/fixtures/`. Put a new test file in the folder for the use case it covers, or start a new folder for a new one. `startHarness` returns `openAnotherProfile()` to launch a second Chromium profile with the extension, and also takes a browser locale, device scale factor, colour scheme, the MCP client name and version the agent reports, and the server to start. Most tests use the defaults; the [store asset generator](store-assets.md) sets them.
 
 ### Stale element refs
 
@@ -151,7 +152,7 @@ Firefox reaches only `127.0.0.1`: every other address goes to a proxy port where
 - **Drive extension pages with Playwright.** Playwright does not see `moz-extension://` pages. `evaluateInExtensionPage` in `e2e/support/firefox/extensionPages.ts` runs an expression in one that is open, over the remote debugging port, which is how the activity log is tested. It cannot send real mouse or keyboard input. The setup page test serves the built page over HTTP to a second Firefox and gives it a stand-in for the extension API, as the Safari test does with Chromium (`e2e/support/servedSetupPage.ts`). It proves Firefox renders the page and picks the Firefox wording, not that the real page talks to the real background script. The tests do check that the real page opened, by its tab's title and address.
 - **Click the toolbar button**, for the same reason.
 - **Read or click inside the question popover.** It is a closed shadow root, and Firefox has no equivalent of the DevTools protocol calls the Chromium test uses to reach inside. The tests answer with the keyboard instead: Tab until focus enters the popover, then Enter, which Firefox reports as a trusted click (`e2e/support/firefox/askPopover.ts`). The popover's text is checked in Chromium only.
-- **See a desktop notification.** Headless Firefox drops it at once, so the test only checks that creating one succeeds without the options Firefox rejects.
+- **See a desktop notification.** Headless Firefox drops it at once, so the test only checks that creating one succeeds, and that an option only Chrome has is refused.
 - **Tell the keep-awake call from the reconnect alarm.** The idle test passes with either one alone, because the alarm fires every 30 seconds and usually resets Firefox's 30 second idle timer in time. It checks the outcome, that the connection never drops while idle. `bridgeClient.test.ts` and `traits.test.ts` check the keep-awake call itself.
 
 The [manual check](firefox.md#checking-by-hand) covers these before a release.
@@ -246,7 +247,7 @@ What the simulation does not prove: that real Safari behaves the way MDN and the
 
 On GitHub the job summary shows the converter's output, including any manifest keys the installed Safari does not support.
 
-`npm run build:safari` runs `packages/extension/scripts/build-safari.mjs`. Apple's `safari-web-extension-converter` gives the app a bundle identifier made from its name, which does not match the extension's `dev.agentbrowserbridge.app.Extension`, and Xcode refuses to build an extension whose identifier does not start with its app's. The script sets the app's identifier to `dev.agentbrowserbridge.app` after converting, and fails if the project holds any other identifier. It also sets the version, build number, minimum macOS version and App Store keys the release needs; see [Mac App Store releases](safari-app-store.md#how-the-app-is-built).
+`npm run build:safari` runs `packages/extension/scripts/build-safari.mjs`. Apple's `safari-web-extension-converter` gives the app a bundle identifier made from its name, which does not match the extension's `dev.anyuse.anybrowser.Extension`, and Xcode refuses to build an extension whose identifier does not start with its app's. The script sets the app's identifier to `dev.anyuse.anybrowser` after converting, and fails if the project holds any other identifier. It also sets the version, build number, minimum macOS version and App Store keys the release needs; see [Mac App Store releases](safari-app-store.md#how-the-app-is-built).
 
 The converter also builds the app icon by enlarging the extension's 128 pixel icon. The script replaces it with the icon set in `packages/extension/safari-app/AppIcon.appiconset`, which follows the macOS icon shape and has every size up to 1024 pixels, and uses the same artwork for the icon shown in the app's window. `npm run icons -w anybrowser-extension` draws that set, along with the extension's own icons, from `packages/extension/scripts/render-icons.mjs`. It needs Chrome; set `CHROME_PATH` if it is not in the default macOS location.
 

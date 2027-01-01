@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Phát hành bản mới trong lúc bạn làm việc khác",
+      "subline": "Tác nhân điền biểu mẫu trên trang web bạn đã đăng nhập và đưa thẻ đó ra trước mặt bạn khi cần bạn đồng ý."
+    },
     "tabs": {
       "headline": "Để tác nhân AI sắp xếp thẻ cho bạn",
       "subline": "Xem trước kế hoạch nhóm thẻ, áp dụng trong một bước và hoàn tác nếu bạn đổi ý."
     },
-    "pages": {
-      "headline": "Tác nhân làm việc trên trang web thật",
-      "subline": "Tác nhân đọc trang, điền biểu mẫu và nhấp nút ngay trong trình duyệt bạn đang dùng."
-    },
-    "profiles": {
-      "headline": "Đặt tên cho hồ sơ trình duyệt",
-      "subline": "Yêu cầu dùng trình duyệt Công việc và tác nhân sẽ chọn đúng hồ sơ Chrome."
-    },
-    "setup": {
-      "headline": "Kết nối tác nhân bạn đang dùng",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop hoặc ứng dụng khách MCP bất kỳ. Mọi thứ chạy trên máy của bạn."
+    "agents": {
+      "headline": "Cho nhiều tác nhân làm việc cùng lúc",
+      "subline": "Giao cho mỗi tác nhân một việc riêng. Tất cả làm việc cùng lúc trong trình duyệt bạn đang dùng."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Mì Ý nhanh cho ngày thường", "Rau củ nướng khay"]
     }
   },
-  "booking": {
-    "prompt": "Đặt bàn cho 4 người tại Casa Azul tối nay, đứng tên Ada Lovelace.",
-    "reply": "Xong. Casa Azul đã xác nhận bàn cho 4 người, đứng tên Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Đặt bàn",
-    "name": "Tên",
-    "guests": "Số khách",
-    "when": "Thời gian",
-    "tonight": "Tối nay, 19:30",
-    "submit": "Đặt bàn",
-    "confirmation": "Đã đặt bàn cho {guests} người, đứng tên {name}. Hẹn gặp bạn tối nay!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Hồ sơ Chrome này dùng cho công việc. Hãy đặt tên là Công việc.",
-    "reply": "Xong. Khi bạn yêu cầu trình duyệt Công việc, tôi sẽ dùng hồ sơ này.",
-    "name": "Công việc"
+  "release": {
+    "prompt": "Phát hành phiên bản 2.0 của Pocket Garden. Hỏi tôi trước khi phát hành.",
+    "reply": "Xong. Pocket Garden 2.0 đã phát hành.",
+    "whatsNew": "Có gì mới",
+    "notes": "Nhắc tưới cây",
+    "privacy": "Không thu thập dữ liệu cá nhân",
+    "publish": "Phát hành",
+    "live": "Pocket Garden 2.0 đã phát hành"
   },
   "video": {
     "tagline": "Để tác nhân AI dùng trình duyệt bạn vẫn dùng hằng ngày.",

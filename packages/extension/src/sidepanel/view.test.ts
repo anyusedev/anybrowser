@@ -71,6 +71,34 @@ describe('panelView', () => {
     expect(view.messages.map((message) => message.meta.split(' · ')[1])).toEqual([undefined, 'read by the agent', 'not read yet']);
   });
 
+  describe('buttons under a message', () => {
+    const question = { seq: 1, from: 'agent' as const, text: 'Submit?', at: NOW, buttons: [{ label: 'Submit', primary: true }, { label: 'Not yet' }] };
+    const buttonsOf = (extra: Partial<Conversation>, agents = [session('a')]) => panelView({ a: conversation('a', extra) }, agents, NOW).messages[0]!.buttons;
+    const closed = [
+      { label: 'Submit', look: 'plain', disabled: true },
+      { label: 'Not yet', look: 'plain', disabled: true },
+    ];
+
+    it('can be clicked while the agent is there, with the main one highlighted', () => {
+      expect(buttonsOf({ messages: [question] })).toEqual([
+        { label: 'Submit', look: 'primary', disabled: false },
+        { label: 'Not yet', look: 'plain', disabled: false },
+      ]);
+    });
+
+    it('show which one was chosen', () => {
+      expect(buttonsOf({ messages: [question, { seq: 2, from: 'user', text: 'Not yet', at: NOW, clickedIn: 1 }] })).toEqual([closed[0], { label: 'Not yet', look: 'chosen', disabled: true }]);
+    });
+
+    it('stop working once the conversation moved on or is over', () => {
+      const typed = { seq: 2, from: 'user' as const, text: 'Wait', at: NOW };
+      expect(buttonsOf({ messages: [question, typed] })[0]!.disabled).toBe(false);
+      expect(buttonsOf({ messages: [question, typed, { seq: 3, from: 'agent', text: 'Waiting', at: NOW }] })).toEqual(closed);
+      expect(buttonsOf({ messages: [question], ended: true })).toEqual(closed);
+      expect(buttonsOf({ messages: [question] }, [])).toEqual(closed);
+    });
+  });
+
   it('lists other conversations with their unseen messages', () => {
     const conversations = {
       a: conversation('a', { updatedAt: NOW }),

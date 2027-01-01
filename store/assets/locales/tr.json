@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Siz başka bir şey yaparken yeni sürüm yayınlayın",
+      "subline": "Ajanınız oturum açtığınız sitede formu doldurur ve onayınız gerektiğinde sekmeyi önünüze getirir."
+    },
     "tabs": {
       "headline": "Sekmelerinizi yapay zeka ajanınız düzenlesin",
       "subline": "Gruplama planını önizleyin, tek adımda uygulayın, fikrinizi değiştirirseniz geri alın."
     },
-    "pages": {
-      "headline": "Ajanınız gerçek web sayfalarında çalışır",
-      "subline": "Kullandığınız tarayıcıda sayfayı okur, formları doldurur ve düğmelere tıklar."
-    },
-    "profiles": {
-      "headline": "Tarayıcı profillerinize ad verin",
-      "subline": "İş tarayıcınızı isteyin, ajanınız doğru Chrome profilini seçsin."
-    },
-    "setup": {
-      "headline": "Zaten kullandığınız ajanı bağlayın",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop veya herhangi bir MCP istemcisi. Her şey kendi bilgisayarınızda çalışır."
+    "agents": {
+      "headline": "Birden çok ajanı aynı anda çalıştırın",
+      "subline": "Her birine kendi görevini verin. Hepsi kullandığınız tarayıcıda aynı anda çalışır."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Kolay hafta içi makarna", "Fırında sebze"]
     }
   },
-  "booking": {
-    "prompt": "Bu akşam Casa Azul'da Ada Lovelace adına 4 kişilik masa ayırt.",
-    "reply": "Tamamlandı. Casa Azul, Ada Lovelace adına 4 kişilik masayı onayladı.",
-    "restaurant": "Casa Azul",
-    "heading": "Masa ayırtın",
-    "name": "Ad",
-    "guests": "Kişi",
-    "when": "Ne zaman",
-    "tonight": "Bu akşam, 19.30",
-    "submit": "Masa ayırt",
-    "confirmation": "{name} adına {guests} kişilik masa ayrıldı. Bu akşam görüşmek üzere!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Bu Chrome profili iş için. Adını İş koy.",
-    "reply": "Tamamlandı. İş tarayıcınızı istediğinizde bu profili kullanacağım.",
-    "name": "İş"
+  "release": {
+    "prompt": "Pocket Garden'ın 2.0 sürümünü yayınla. Yayına girmeden önce bana sor.",
+    "reply": "Tamamlandı. Pocket Garden 2.0 yayında.",
+    "whatsNew": "Yenilikler",
+    "notes": "Sulama hatırlatıcıları",
+    "privacy": "Kişisel veri toplamaz",
+    "publish": "Yayınla",
+    "live": "Pocket Garden 2.0 yayında"
   },
   "video": {
     "tagline": "Zaten kullandığınız tarayıcıyı yapay zeka ajanınıza bırakın.",

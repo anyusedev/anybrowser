@@ -1,20 +1,16 @@
 {
   "captions": {
+    "release": {
+      "headline": "Vydajte novú verziu, kým robíte niečo iné",
+      "subline": "Váš agent vyplní formulár na webe, kde ste prihlásení, a keď potrebuje váš súhlas, ukáže vám príslušnú kartu."
+    },
     "tabs": {
       "headline": "Nechajte AI agenta upratať vaše karty",
       "subline": "Pozrite si plán zoskupenia, použite ho jedným krokom a ak si to rozmyslíte, vráťte ho späť."
     },
-    "pages": {
-      "headline": "Váš agent pracuje so skutočnými stránkami",
-      "subline": "Číta stránku, vypĺňa formuláre a kliká na tlačidlá v prehliadači, ktorý už používate."
-    },
-    "profiles": {
-      "headline": "Pomenujte profily prehliadača",
-      "subline": "Požiadajte o prehliadač Práca a agent vyberie správny profil Chrome."
-    },
-    "setup": {
-      "headline": "Pripojte agenta, ktorého už používate",
-      "subline": "Claude Code, Cursor, VS Code, Claude Desktop alebo ľubovoľný klient MCP. Všetko beží vo vašom počítači."
+    "agents": {
+      "headline": "Zapojte viacerých agentov naraz",
+      "subline": "Každému dajte vlastnú úlohu. Všetci pracujú súčasne v prehliadači, ktorý už používate."
     }
   },
   "chat": {
@@ -35,23 +31,14 @@
       "recipes": ["Rýchle cestoviny na všedný večer", "Pečená zelenina z plechu"]
     }
   },
-  "booking": {
-    "prompt": "Rezervuj na dnes večer stôl pre 4 v Casa Azul na meno Ada Lovelace.",
-    "reply": "Hotovo. Casa Azul potvrdila stôl pre 4 na meno Ada Lovelace.",
-    "restaurant": "Casa Azul",
-    "heading": "Rezervácia stola",
-    "name": "Meno",
-    "guests": "Počet osôb",
-    "when": "Kedy",
-    "tonight": "Dnes, 19:30",
-    "submit": "Rezervovať stôl",
-    "confirmation": "Stôl pre {guests} osoby na meno {name} je rezervovaný. Tešíme sa na vás večer!",
-    "guestName": "Ada Lovelace"
-  },
-  "profiles": {
-    "prompt": "Tento profil Chrome je na prácu. Pomenuj ho Práca.",
-    "reply": "Hotovo. Keď požiadate o prehliadač Práca, použijem tento profil.",
-    "name": "Práca"
+  "release": {
+    "prompt": "Publikuj verziu 2.0 aplikácie Pocket Garden. Spýtaj sa ma, skôr než vyjde.",
+    "reply": "Hotovo. Pocket Garden 2.0 je vonku.",
+    "whatsNew": "Čo je nové",
+    "notes": "Pripomienky polievania",
+    "privacy": "Nezhromažďuje osobné údaje",
+    "publish": "Publikovať",
+    "live": "Pocket Garden 2.0 je vonku"
   },
   "video": {
     "tagline": "Nechajte AI agenta používať prehliadač, ktorý už používate.",

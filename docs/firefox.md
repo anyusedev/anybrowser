@@ -118,13 +118,15 @@ See [testing.md](testing.md#firefox). In short: unit tests cover each module abo
 
 ## Before publishing
 
-The extension is not on addons.mozilla.org yet. Before the first submission, decide these, because they are hard to change later:
+The extension is not on addons.mozilla.org yet. The listing text and reviewer notes are in [store/firefox/submission.md](../store/firefox/submission.md). Before the first submission, decide these, because they are hard to change later:
 
-- **The add-on id.** `FIREFOX_ADDON_ID` in `firefoxManifest.ts` is `anybrowser@lanxiao.dev`. Once a version is published under an id, the id cannot change without publishing a new listing.
+- **The add-on id.** `FIREFOX_ADDON_ID` in `firefoxManifest.ts` is `anybrowser@anyuse.dev`. Once a version is published under an id, the id cannot change without publishing a new listing.
 - **The data declaration.** `data_collection_permissions.required` lists `browsingActivity` and `bookmarksInfo`, because tab titles, URLs, history and bookmarks go to the local MCP server and from there to the agent the user chose. Check this against Mozilla's current definitions when submitting.
 - **Source code.** addons.mozilla.org asks for the source of a bundled extension. The repository at the release commit, with `npm ci` and `npm run build:firefox -w anybrowser-extension`, reproduces the package.
 
 The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to each GitHub release. That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
+
+The screenshots and video for the listing are in [`store/listing/firefox/`](../store/listing/firefox); see [Store assets](store-assets.md).
 
 ### Release order
 
