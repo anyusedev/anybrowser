@@ -7,9 +7,9 @@ The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps
 | Field | Value |
 | --- | --- |
 | Apple ID | 6837496354 |
-| SKU | agent-browser-bridge |
-| App bundle ID | `dev.agentbrowserbridge.app` |
-| Extension bundle ID | `dev.agentbrowserbridge.app.Extension` |
+| SKU | anybrowser |
+| App bundle ID | `dev.anyuse.anybrowser` |
+| Extension bundle ID | `dev.anyuse.anybrowser.Extension` |
 
 ## How the app is built
 
@@ -17,7 +17,7 @@ The app is managed in [App Store Connect](https://appstoreconnect.apple.com/apps
 
 | Setting | Value | Why |
 | --- | --- | --- |
-| App bundle identifier | `dev.agentbrowserbridge.app` | The extension's identifier must start with the app's |
+| App bundle identifier | `dev.anyuse.anybrowser` | The extension's identifier must start with the app's |
 | Version (`MARKETING_VERSION`) | `version` in `packages/extension/package.json` | The App Store version matches the Chrome release |
 | Build number (`CURRENT_PROJECT_VERSION`) | `--build-number`, default 1 | Every upload needs a new, higher build number |
 | Minimum macOS (`MACOSX_DEPLOYMENT_TARGET`) | 14.0 | The converter uses the installed SDK's version, which would hide the app from older Macs |
@@ -41,7 +41,7 @@ Add `--no-upload` to write the signed package to `packages/extension/safari-rele
 
 ## One-time setup
 
-1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list), register the App IDs `dev.agentbrowserbridge.app` and `dev.agentbrowserbridge.app.Extension`.
+1. In [Certificates, Identifiers & Profiles](https://developer.apple.com/account/resources/identifiers/list), register the App IDs `dev.anyuse.anybrowser` and `dev.anyuse.anybrowser.Extension`.
 2. In [App Store Connect](https://appstoreconnect.apple.com/apps), create a new macOS app with the name, bundle ID and SKU from the [submission copy](../store/safari/submission.md#app-information). Fill in App Information, Pricing and Availability, App Privacy and the age rating from the same file.
 3. On the Mac you release from, sign in to Xcode under **Settings > Accounts** with an Apple account in the team.
 

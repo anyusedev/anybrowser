@@ -87,7 +87,7 @@ try {
   const [app] = findBySuffix(join(derivedData, 'Build', 'Products'), '.app').filter((path) => !path.includes('.app/'));
   const appInfo = JSON.parse(execFileSync('plutil', ['-convert', 'json', '-o', '-', join(app, 'Contents', 'Info.plist')], { encoding: 'utf-8' }));
   const expectedAppInfo = {
-    CFBundleIdentifier: 'dev.agentbrowserbridge.app',
+    CFBundleIdentifier: 'dev.anyuse.anybrowser',
     CFBundleShortVersionString: version,
     LSApplicationCategoryType: 'public.app-category.developer-tools',
     LSMinimumSystemVersion: '14.0',
