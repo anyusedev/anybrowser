@@ -19,7 +19,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 | Privacy policy URL | https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md |
 | Support URL | https://github.com/anyusedev/anybrowser/issues |
 | Marketing URL | https://github.com/anyusedev/anybrowser |
-| Copyright | 2026 Lan Xiao |
+| Copyright | 2026 anyuse.dev |
 
 ## Promotional text (170 characters)
 
