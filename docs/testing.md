@@ -1,12 +1,13 @@
 # Testing
 
-There are five layers. Presubmit runs all of them on every pull request.
+There are six layers. Presubmit runs all of them on every pull request.
 
 | Layer | Command | What it proves |
 | --- | --- | --- |
 | Unit and contract | `npm test` | Logic in each package, in Node, with fakes for `chrome.*` |
 | Coverage gate | `npm run test:coverage` | The same tests, failing if coverage drops below the thresholds |
 | End-to-end | `npm run test:e2e` | The built extension and the built MCP server working together in real Chromium, in real [Firefox](#firefox), and in a [simulated Safari](#safari) |
+| [Real agents](#real-agents) | `npm run test:e2e:agents` | The install command sets up real agents, and each one then reaches a real browser |
 | [Compatibility](compatibility.md) | `npm run test:compatibility` | The released extension with this server, and the released server with this extension |
 | Safari app build | `npm run test:safari-app -w anybrowser-extension` | Apple's converter accepts the built extension and Xcode builds the Safari app. macOS only |
 
@@ -182,6 +183,22 @@ claude mcp add anybrowser-dev -e AGENT_BROWSER_BRIDGE_PORT=17374 -e AGENT_BROWSE
 `AGENT_BROWSER_BRIDGE_WORKER=1` runs the local server directly instead of through the [self-updating launcher](updates.md#launcher-and-worker), which would otherwise swap to a newer published version. Rerun the script after a change to rebuild, then restart the agent session so it loads the new server.
 
 It uses Playwright's Chromium, not Google Chrome, because Chrome's release builds no longer accept `--load-extension`. To try the build in your own Chrome, use **Load unpacked** on `.manual/chrome/extension` after one run instead.
+
+## Real agents
+
+`e2e/agents/agents.test.ts` checks that an agent works after the [install command](install-command.md). For each agent, in an empty home folder, it:
+
+1. writes the agent's own settings, such as which model to use, so the command has an existing file to change,
+2. runs the built `install <agent>`,
+3. starts the real agent with one prompt and waits for the browser's tab list to reach its model.
+
+No account is needed. `e2e/support/modelServer.ts` stands in for the model. It speaks the four formats the agents use (chat completions, responses, messages and Gemini's) and asks for `chrome_tabs_list`. Chromium and the extension are the same as in the other end-to-end tests. Agents start the server with `npx`, which would download the last release, so a stand-in `npx` comes first on the `PATH` and starts this checkout's server. It refuses any other command, so a wrong entry fails the test.
+
+`npm run agents:install` downloads the agents, about 4 GB, and needs Python 3.11 to 3.13 for Hermes Agent. Then run `npm run test:e2e:agents`. Add `-- -t codex` to run one.
+
+The versions are pinned in `e2e/agents/package.json` and `e2e/agents/requirements.txt`, apart from the workspaces so that a normal `npm ci` does not download them. Raise them now and then, because a new version can change how an agent reads its settings or a tool's result.
+
+`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Three agents are not covered: Claude Desktop is an app without a command line, and Cursor and Google Antigravity only run signed in. `integrations/install/agents.test.ts` checks the files written for them.
 
 ## Safari
 

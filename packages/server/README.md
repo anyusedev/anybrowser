@@ -6,7 +6,7 @@ It needs Node.js 20 or later, and the anybrowser extension in your browser. [Add
 
 ## Connect your agent
 
-Run this in a terminal and pick your agents from the list. It knows Claude Code, Claude Desktop, Codex, Cursor and VS Code:
+Run this in a terminal and pick your agents from the list. It knows Claude Code, Claude Desktop, Codex, Cursor, VS Code, OpenCode, Hermes Agent, OpenClaw, Pi, Google Antigravity, Cline, Kilo Code, Qwen Code, Kimi Code and Gemini CLI:
 
 ```bash
 npx -y @anyusedev/anybrowser@latest install
