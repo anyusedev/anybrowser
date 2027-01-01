@@ -39,6 +39,19 @@ Older servers send no `agentSessionId`. Their conversations are keyed by the bri
 - **End chat** tells the agent the chat is over. It stops using the chat tools and finishes its turn in its own window. Asking the agent to continue in the browser starts the conversation again.
 - **Remove** deletes a conversation that has ended or whose agent has disconnected.
 
+## Buttons
+
+When the agent asks for a decision, it can put up to six buttons under its message, such as **Submit** and **Not yet**. Clicking one sends its label as your reply, so you don't have to type it. You can always type something else instead.
+
+- The button you chose stays highlighted, and your reply appears below it. Each message takes one click.
+- If you type a reply, the buttons stay until the agent writes again. After that the conversation has moved on, so they turn grey. This keeps a button for an old version of a question from being clicked by mistake.
+- A question with buttons stays open while you answer another one with a click, so the agent can ask several things at once.
+- Buttons ignore clicks for the first moment after the conversation changes, so a click meant for something else does not land on them by accident.
+
+The agent passes them as `buttons` to `browser_chat_send`, each with a `label` and, for the main choice, `primary`. A click comes back like any other message, with the label as its `text` and the start of the agent's message in `clickedButtonIn`, so the agent can tell which question you answered.
+
+Buttons need version 0.9.0 of the extension. With an older one, the agent is told to send the message without them, as [compatibility](compatibility.md#what-agents-are-told) describes.
+
 ## Appearance
 
 The chat panel and the setup page follow the system's light or dark setting, which Chrome also passes to its side panel. They share one set of colours, defined in `packages/extension/src/theme.css`.

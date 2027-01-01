@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Page } from 'playwright';
 import { CHAT_RECEIVE_TOOL, CHAT_SEND_TOOL } from '@anybrowser/protocol';
-import { extensionIsBefore, startHarness, type Harness } from '../support/harness.ts';
+import { extensionIsBefore, serverIsBefore, startHarness, type Harness } from '../support/harness.ts';
 
 let harness: Harness;
 let panel: Page;
@@ -22,7 +22,7 @@ afterAll(async () => {
 
 interface Inbox {
   sent?: boolean;
-  messages: Array<{ text: string; sentAt: string; viewingTab?: { title: string; url: string } }>;
+  messages: Array<{ text: string; sentAt: string; clickedButtonIn?: string; viewingTab?: { title: string; url: string } }>;
   ended?: boolean;
   next: string;
 }
@@ -73,6 +73,25 @@ describe('the browser chat panel', () => {
     expect(inbox.messages).toEqual([expect.objectContaining({ text: 'Pin the inbox please', viewingTab: expect.objectContaining({ url: expect.stringContaining('sidepanel') }) })]);
     expect(inbox.next).toContain(CHAT_SEND_TOOL);
     await panel.waitForSelector('.message.from-user .meta >> text=read by the agent');
+  });
+
+  it.skipIf(extensionIsBefore('0.9.0') || serverIsBefore('0.9.0'))('shows buttons under a message and hands the click back to the agent', async () => {
+    const question = 'Version 0.9.0 is ready. Submit it to the store?';
+    const answered = harness.agent.call<Inbox>(CHAT_SEND_TOOL, { ...ME, text: question, buttons: [{ label: 'Submit', primary: true }, { label: 'Not yet' }], timeoutSeconds: 60 });
+    const choices = panel.locator('.message.from-agent', { hasText: question }).locator('.choice');
+    await expect.poll(() => choices.allTextContents()).toEqual(['Submit', 'Not yet']);
+    await choices.nth(1).click();
+    const inbox = await answered;
+    expect(inbox.messages).toEqual([expect.objectContaining({ text: 'Not yet', clickedButtonIn: question })]);
+    await panel.waitForSelector('.message.from-user >> text=Not yet');
+    expect(await choices.nth(0).isDisabled()).toBe(true);
+    expect(await choices.nth(1).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it.runIf(extensionIsBefore('0.9.0') && !serverIsBefore('0.9.0'))('tells the agent that an older extension has no buttons', async () => {
+    const refused = await harness.agent.raw(CHAT_SEND_TOOL, { ...ME, text: 'Submit?', buttons: [{ label: 'Submit' }], waitForReply: false });
+    expect(refused.isError).toBe(true);
+    expect(refused.text).toContain(`does not support buttons in ${CHAT_SEND_TOOL}. Nothing was sent to the browser.`);
   });
 
   it('tells the agent about messages sent while it works', async () => {

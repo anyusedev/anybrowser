@@ -23,6 +23,10 @@ export const MAX_CHAT_MESSAGE_LENGTH = 20_000;
 export const MAX_CHAT_RECEIVE_WAIT_MS = 20_000;
 export const MAX_CHAT_AGENT_SESSION_ID_LENGTH = 200;
 export const MAX_CHAT_AGENT_SESSION_NAME_LENGTH = 100;
+export const MAX_CHAT_BUTTONS = 6;
+export const MAX_CHAT_BUTTON_LABEL_LENGTH = 40;
+
+export const chatSendToolArguments = ['text', 'buttons'] as const;
 
 const cursor = z.number().int().nonnegative().optional();
 const conversationId = z.string().optional();
@@ -32,8 +36,20 @@ export const chatAgentSession = z.object({
   name: z.string().min(1).max(MAX_CHAT_AGENT_SESSION_NAME_LENGTH).optional(),
 });
 
+export const chatButton = z.strictObject({
+  label: z.string().trim().min(1).max(MAX_CHAT_BUTTON_LABEL_LENGTH).describe('What the button says, such as "Submit" or "Not yet". It is also the reply you get when the user clicks it.'),
+  primary: z.boolean().optional().describe('Highlight this button as the main choice. Use it on one button at most.'),
+});
+
+export const chatButtons = z
+  .array(chatButton)
+  .min(1)
+  .max(MAX_CHAT_BUTTONS)
+  .refine((buttons) => new Set(buttons.map(({ label }) => label)).size === buttons.length, 'Each button needs its own label.');
+
 export const chatSendParams = z.object({
   text: z.string().min(1).max(MAX_CHAT_MESSAGE_LENGTH),
+  buttons: chatButtons.optional(),
   after: cursor,
   conversation: conversationId,
   agentSession: chatAgentSession.optional(),
@@ -53,6 +69,7 @@ export const chatUserMessage = z.object({
   text: z.string(),
   sentAt: z.number(),
   tab: chatTab.optional(),
+  clickedButtonIn: z.string().optional(),
 });
 
 export const chatInbox = z.object({
@@ -73,6 +90,7 @@ export const chatPeek = z.object({
 });
 
 export type ChatAgentSession = z.infer<typeof chatAgentSession>;
+export type ChatButton = z.infer<typeof chatButton>;
 export type ChatTab = z.infer<typeof chatTab>;
 export type ChatUserMessage = z.infer<typeof chatUserMessage>;
 export type ChatInbox = z.infer<typeof chatInbox>;

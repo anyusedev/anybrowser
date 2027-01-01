@@ -110,6 +110,72 @@ describe('ChatStore', () => {
     expect((await store.receive(agent('session-1'), { waitMs: 0 })).messages).toEqual([]);
   });
 
+  describe('buttons under a message', () => {
+    const buttons = [{ label: 'Submit', primary: true }, { label: 'Not yet' }];
+    const ask = (store: ChatStore, text = 'Submit 0.9.0 to the store?') => store.dispatch(CHAT_SEND_METHOD, { text, buttons }, agent());
+    const texts = async (store: ChatStore) => (await store.receive(agent(), { waitMs: 0 })).messages.map((message) => message.text);
+
+    it('hands a click to the agent as a reply that names the message it belongs to', async () => {
+      const { store } = setup();
+      await ask(store);
+      await store.userClicks('session-1', 1, 'Submit', { title: 'Store', url: 'https://store.example/' });
+      expect((await store.receive(agent(), { waitMs: 0 })).messages).toEqual([
+        { seq: 2, text: 'Submit', sentAt: 1_000, tab: { title: 'Store', url: 'https://store.example/' }, clickedButtonIn: 'Submit 0.9.0 to the store?' },
+      ]);
+    });
+
+    it('quotes only the start of a long message', async () => {
+      const { store } = setup();
+      await ask(store, 'x'.repeat(300));
+      await store.userClicks('session-1', 1, 'Submit');
+      expect((await store.receive(agent(), { waitMs: 0 })).messages[0]!.clickedButtonIn).toBe(`${'x'.repeat(199)}…`);
+    });
+
+    it('takes one click per message and only on a button it has', async () => {
+      const { store } = setup();
+      await ask(store);
+      await expect(store.userClicks('session-1', 1, 'Delete')).rejects.toThrow();
+      await expect(store.userClicks('session-1', 7, 'Submit')).rejects.toThrow();
+      await store.userClicks('session-1', 1, 'Not yet');
+      await expect(store.userClicks('session-1', 1, 'Submit')).rejects.toThrow();
+      expect(await texts(store)).toEqual(['Not yet']);
+    });
+
+    it('keeps an earlier question open while the user answers a later one with a click', async () => {
+      const { store } = setup();
+      await ask(store, 'Submit to Chrome?');
+      await ask(store, 'Submit to Firefox?');
+      await store.userClicks('session-1', 2, 'Submit');
+      await store.agentSays(agent(), 'Submitted to Firefox.');
+      await store.userClicks('session-1', 1, 'Not yet');
+      expect(await texts(store)).toEqual(['Submit', 'Not yet']);
+    });
+
+    it('closes the question once the agent has written again after a typed reply', async () => {
+      const { store } = setup();
+      await ask(store);
+      await store.userSays('session-1', 'Change the title first');
+      await ask(store, 'Title changed. Submit now?');
+      await expect(store.userClicks('session-1', 1, 'Submit')).rejects.toThrow();
+      await store.userClicks('session-1', 3, 'Submit');
+      expect(await texts(store)).toEqual(['Change the title first', 'Submit']);
+    });
+
+    it('takes no click once the chat has ended or is gone', async () => {
+      const { store } = setup();
+      await ask(store);
+      await store.end('session-1');
+      await expect(store.userClicks('session-1', 1, 'Submit')).rejects.toThrow('This chat has ended');
+      await store.remove('session-1');
+      await expect(store.userClicks('session-1', 1, 'Submit')).rejects.toThrow('no longer exists');
+    });
+
+    it('refuses buttons that cannot be told apart', async () => {
+      const { store } = setup();
+      await expect(store.dispatch(CHAT_SEND_METHOD, { text: 'Go?', buttons: [{ label: 'Yes' }, { label: 'Yes ' }] }, agent())).rejects.toThrow('Each button needs its own label.');
+    });
+  });
+
   describe('when the agent read an earlier conversation for the same session', () => {
     async function restarted() {
       const { store, storage } = setup();

@@ -42,7 +42,17 @@ describe('gapsOf', () => {
   });
 
   it('counts the services that the first typed release brought as present in the JSON extension before it', () => {
-    expect(gapsOf(extension('0.7.0'))).toEqual(gapsOf(extension('1.1.0')));
+    expect(gapsOf(extension('0.7.0')).missingTools).toEqual(gapsOf(extension('1.1.0')).missingTools);
+  });
+
+  it('names the chat buttons, but not what the server itself adds to a chat message', () => {
+    restore();
+    restore = withLifecycle({
+      'anybrowser.browser.v1.ChatService/Send buttons': { since: '1.2.0' },
+      'anybrowser.browser.v1.ChatService/Send after': { since: '1.2.0' },
+    });
+    expect(gapsOf(extension('1.1.0')).missingArguments).toEqual(['browser_chat_send.buttons']);
+    expect(gapsOf(extension('1.1.0', 'firefox')).missingArguments).toEqual([]);
   });
 
   it('believes the services the extension lists', () => {

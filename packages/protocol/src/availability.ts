@@ -1,8 +1,8 @@
 import type { DescEnum, DescField, DescMessage, DescMethod } from '@bufbuild/protobuf';
 import { apiServicesNewestFirst, methodOf, methodsOf, rpcNameOf } from './api.ts';
 import { ASK_USER_TOOL, isAskMethod } from './ask.ts';
-import { browserSupports, browserTool, browserToolName, isBrowser } from './browsers.ts';
-import { chatToolNames, isChatMethod } from './chat.ts';
+import { browserSupports, browserTool, browserToolName, isBrowser, type Browser } from './browsers.ts';
+import { CHAT_SEND_METHOD, chatSendToolArguments, chatToolNames, isChatMethod } from './chat.ts';
 import { isInRelease, laterRelease } from './lifecycle.ts';
 import { enumValueOf } from './mapping.ts';
 import type { HelloMessage } from './messages.ts';
@@ -52,6 +52,11 @@ export function toolNameOf(browser: string, method: string): string {
   return isBrowser(browser) && method in toolDefinitions ? browserToolName(browser, method as Method) : method;
 }
 
+function argumentsOf(browser: Browser, method: string): readonly string[] {
+  if (method === CHAT_SEND_METHOD) return chatSendToolArguments;
+  return browserSupports(browser, method) ? Object.keys(browserTool(browser, method).params) : [];
+}
+
 export interface Gaps {
   missingTools: string[];
   missingArguments: string[];
@@ -65,9 +70,9 @@ export function gapsOf(extension: Extension): Gaps {
   const missingTools = new Set(methods.filter((method) => !rpcs.has(method)).map((method) => toolNameOf(browser, method)));
   const missingArguments = methods.flatMap((method) => {
     const rpc = rpcs.get(method);
-    if (!rpc || !browserSupports(browser, method)) return [];
-    const { params } = browserTool(browser, method);
-    return rpc.input.fields.filter((field) => field.jsonName in params && !isInRelease(field, extensionVersion)).map(({ jsonName }) => `${browserToolName(browser, method)}.${jsonName}`);
+    if (!rpc) return [];
+    const names = argumentsOf(browser, method);
+    return rpc.input.fields.filter((field) => names.includes(field.jsonName) && !isInRelease(field, extensionVersion)).map(({ jsonName }) => `${toolNameOf(browser, method)}.${jsonName}`);
   });
   return { missingTools: [...missingTools], missingArguments };
 }
