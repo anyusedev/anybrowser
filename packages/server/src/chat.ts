@@ -13,11 +13,11 @@ import {
   chatInbox,
   chatPeek,
   chatSent,
-  EXTENSION_LABEL,
   MAX_CHAT_AGENT_SESSION_ID_LENGTH,
   MAX_CHAT_AGENT_SESSION_NAME_LENGTH,
   MAX_CHAT_MESSAGE_LENGTH,
   MAX_CHAT_RECEIVE_WAIT_MS,
+  strictInput,
   type ChatAgentSession,
   type ChatInbox,
   type HelloMessage,
@@ -57,9 +57,6 @@ type Extra = {
 
 const errorMessage = (err: unknown) => (err instanceof Error ? err.message : String(err));
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-const OUTDATED_EXTENSION =
-  `This browser runs an older ${EXTENSION_LABEL} without the chat panel. Ask the user to update the extension.`;
 
 const NEXT_AFTER_MESSAGES = `Treat these as the user's next messages to you. Do what they ask, then reply with ${CHAT_SEND_TOOL}, which waits for their next message.`;
 const NEXT_AFTER_NOTHING = `No reply yet. Call ${CHAT_RECEIVE_TOOL} to keep waiting, or carry on if you have other work to do.`;
@@ -222,13 +219,8 @@ export class BrowserChat {
     return { browser: CHAT_BROWSER, ...(selected.instance !== undefined && { instance: selected.instance }) };
   }
 
-  private async call(target: ChatTarget, method: string, params: unknown): Promise<unknown> {
-    try {
-      return await this.bridge.request(target.browser, method, params, undefined, target.instance);
-    } catch (err) {
-      if (errorMessage(err).includes(`Unknown method: ${method}`)) throw new Error(OUTDATED_EXTENSION);
-      throw err;
-    }
+  private call(target: ChatTarget, method: string, params: unknown): Promise<unknown> {
+    return this.bridge.request(target.browser, method, params, undefined, target.instance);
   }
 }
 
@@ -284,14 +276,14 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     CHAT_SEND_TOOL,
     {
       description: sendDescription,
-      inputSchema: {
+      inputSchema: strictInput({
         text: z.string().min(1).max(MAX_CHAT_MESSAGE_LENGTH).describe('Your message to the user, in plain text.'),
         waitForReply: z.boolean().default(true).describe('Wait for the user to reply before returning.'),
         agentSessionId: agentSessionIdParam,
         agentSessionName: agentSessionNameParam,
         timeoutSeconds: timeoutParam,
         instance: instanceParam,
-      },
+      }),
       ...titled('Send a browser chat message', { readOnlyHint: false, destructiveHint: false, openWorldHint: false }),
     },
     async ({ text, agentSessionId, agentSessionName, waitForReply, timeoutSeconds, instance }, extra) => {
@@ -310,7 +302,7 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     CHAT_RECEIVE_TOOL,
     {
       description: receiveDescription,
-      inputSchema: { agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, instance: instanceParam },
+      inputSchema: strictInput({ agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, instance: instanceParam }),
       ...titled('Wait for a browser chat message', { readOnlyHint: true, openWorldHint: false }),
     },
     async ({ agentSessionId, agentSessionName, timeoutSeconds, instance }, extra) => {

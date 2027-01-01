@@ -32,6 +32,10 @@ describe('dispatch', () => {
     await expect(dispatch('instance.setName', undefined)).rejects.toThrow(/Invalid params/);
   });
 
+  it('rejects arguments it does not know instead of ignoring them', async () => {
+    await expect(dispatch('tabs.list', { openedAfter: 1 })).rejects.toThrow(/does not know every argument or value passed to tabs\.list, so nothing was done/);
+  });
+
   it('rejects unknown methods', async () => {
     await expect(dispatch('instance.explode', {})).rejects.toThrow('Unknown method: instance.explode');
     await expect(dispatch('instance.explode', {}, 'firefox')).rejects.toThrow('Unknown method: instance.explode');

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import {
@@ -16,9 +16,11 @@ import {
   NAME_INSTANCES_PROMPT,
   PROTOCOL_VERSION,
   SERVER_NAME,
+  servicesFor,
   STATUS_TOOL,
   type HelloMessage,
 } from '@anybrowser/protocol';
+import { withLifecycle } from '../../protocol/src/testLifecycle.ts';
 import type { BridgeStatus, ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
 
@@ -238,7 +240,23 @@ describe('createMcpServer', () => {
     expect(bridge.request).not.toHaveBeenCalled();
   });
 
+  it('refuses an argument the tool does not take and lists those it does', async () => {
+    const { client, bridge } = await connect();
+    const result = await client.callTool({ name: 'chrome_tabs_duplicate', arguments: { tabId: 1, position: 'end' } });
+    expect(result.isError).toBe(true);
+    expect(contentOf(result)[0]!.text).toMatch(/Unknown argument position\. It takes tabId and instance\.$/);
+    expect(bridge.request).not.toHaveBeenCalled();
+  });
+
+  it('says so when a tool from an earlier version is gone', async () => {
+    const { client } = await connect();
+    const result = await client.callTool({ name: 'chrome_tabs_fold', arguments: { tabId: 1 } });
+    expect(result.isError).toBe(true);
+    expect(contentOf(result)[0]!.text).toMatch(/chrome_tabs_fold not found/);
+  });
+
   describe('with named browser instances', () => {
+
     const hello = (instanceId: string, extra: Partial<HelloMessage> = {}): HelloMessage => ({
       type: 'hello',
       protocolVersion: PROTOCOL_VERSION,
@@ -335,6 +353,43 @@ describe('createMcpServer', () => {
       expect(JSON.parse(contentOf(status)[0]!.text!).browsers[0]).not.toHaveProperty('notice');
     });
 
+    describe('whose extension lacks something the server has', () => {
+      let restoreLifecycle: () => void;
+      beforeEach(() => {
+        restoreLifecycle = withLifecycle({
+          'anybrowser.browser.v1.TabsService/Discard': { since: '1.2.0' },
+          'anybrowser.browser.v1.TabsService/List discarded': { since: '1.2.0' },
+        });
+      });
+      afterEach(() => restoreLifecycle());
+
+      it('lists in the status what the extension lacks, without its services', async () => {
+        const { client } = await connectTo([hello('aaaa1111', { extensionVersion: '1.1.0', services: servicesFor('chrome') }), hello('bbbb2222', { extensionVersion: '1.2.3' })]);
+        const status = JSON.parse(contentOf(await client.callTool({ name: STATUS_TOOL, arguments: {} }))[0]!.text!);
+        expect(status.browsers[0]).toMatchObject({
+          missingTools: ['chrome_tabs_discard'],
+          missingArguments: ['chrome_tabs_list.discarded'],
+          notice: 'The Chrome extension is version 1.1.0, older than this server (1.2.3). Ask the user to quit and reopen Chrome, which installs the waiting extension update.',
+        });
+        for (const key of ['missingTools', 'missingArguments', 'notice']) expect(status.browsers[1]).not.toHaveProperty(key);
+        expect(status.browsers[0]).not.toHaveProperty('services');
+      });
+
+      it('tells the agent once what the extension lacks, and again after it updates', async () => {
+        const { client, setConnected } = await connectTo([hello('aaaa1111', { extensionVersion: '1.1.0' })], async () => []);
+        const instanceNote = async () => contentOf(await client.callTool({ name: 'chrome_windows_list', arguments: {} }))[0]!.text;
+        const plain = 'Browser instance: aaaa1111 (Chrome)';
+        expect(await instanceNote()).toBe(
+          `${plain}\nThe Chrome extension is version 1.1.0, older than this server (1.2.3), and does not have chrome_tabs_discard and chrome_tabs_list.discarded. Everything else works. Ask the user to quit and reopen Chrome, which installs the waiting extension update.`,
+        );
+        expect(await instanceNote()).toBe(plain);
+        setConnected([hello('aaaa1111', { extensionVersion: '1.1.1' })]);
+        expect(await instanceNote()).toContain('version 1.1.1');
+        setConnected([hello('aaaa1111', { extensionVersion: '1.2.0' })]);
+        expect(await instanceNote()).toBe(plain);
+      });
+    });
+
     it('explains how to proceed when nothing is connected', async () => {
       const { client } = await connectTo([]);
       const result = await client.callTool({ name: IDENTIFY_INSTANCES_TOOL, arguments: {} });
@@ -382,14 +437,6 @@ describe('createMcpServer', () => {
       }
     });
 
-    it('asks for an extension update when the browser cannot be named by an agent', async () => {
-      const { client } = await connectTo([hello('aaaa1111')], async () => {
-        throw new Error('Unknown method: instance.setName');
-      });
-      const result = await client.callTool({ name: NAME_INSTANCE_TOOL, arguments: { browser: 'chrome', instance: 'aaaa1111', name: 'Work' } });
-      expect(result.isError).toBe(true);
-      expect(contentOf(result)[0]!.text).toMatch(/older anybrowser extension/);
-    });
 
     it('reports other naming failures as they are', async () => {
       const { client } = await connectTo([hello('aaaa1111')], async () => {

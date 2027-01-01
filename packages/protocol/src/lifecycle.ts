@@ -2,10 +2,10 @@ import { getExtension, hasExtension, type DescEnumValue, type DescField, type De
 import { SUPPORTED_RELEASES } from './constants.ts';
 import { enum_value, field, method, service, type Lifecycle } from './gen/anybrowser/lifecycle/v1/lifecycle_pb.ts';
 
-type Marked = DescService | DescMethod | DescField | DescEnumValue;
+export type Marked = DescService | DescMethod | DescField | DescEnumValue;
 type Release = [number, number, number];
 
-function markedLifecycle(element: Marked): Lifecycle | undefined {
+export function markedLifecycle(element: Marked): Lifecycle | undefined {
   switch (element.kind) {
     case 'service':
       return optionOf(element.proto.options, service);
@@ -31,6 +31,21 @@ function releaseOf(version: string): Release | undefined {
 }
 
 const compare = (a: Release, b: Release) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+
+export function laterRelease(a: string, b: string): string {
+  const [first, second] = [releaseOf(a), releaseOf(b)];
+  return first && second && compare(first, second) < 0 ? b : a;
+}
+
+export function isInRelease(element: Marked, version: string): boolean {
+  const release = releaseOf(version);
+  const lifecycle = markedLifecycle(element);
+  if (!release || !lifecycle) return true;
+  const since = releaseOf(lifecycle.since);
+  const removedIn = releaseOf(lifecycle.removedIn);
+  return (!since || compare(release, since) >= 0) && (!removedIn || compare(release, removedIn) < 0);
+}
+
 const staysLongEnough = (deprecated: Release, removed: Release) => removed[0] > deprecated[0] || (removed[0] === deprecated[0] && removed[1] - deprecated[1] >= SUPPORTED_RELEASES);
 
 function problemsOf(element: Marked, name: string, inheritedSince: string | undefined, currentVersion: string): string[] {

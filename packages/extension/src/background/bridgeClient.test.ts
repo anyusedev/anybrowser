@@ -1,3 +1,4 @@
+import { create, toBinary } from '@bufbuild/protobuf';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import WebSocketClient, { WebSocketServer, type WebSocket as ServerSocket } from 'ws';
 import {
@@ -9,6 +10,7 @@ import {
   serverCodec,
   type ExtensionToServer,
 } from '@anybrowser/protocol';
+import { ServerMessageSchema } from '../../../protocol/src/gen/anybrowser/bridge/v1/bridge_pb.ts';
 import { BridgeClient, type ConnectionState } from './bridgeClient.ts';
 
 type Dispatch = ConstructorParameters<typeof BridgeClient>[1];
@@ -428,6 +430,12 @@ describe('protocol choice', () => {
     socket!.send(codec.encode({ type: 'request', id: '3', method: 'tabs.close', params: { tabIds: [1] } }));
     await until(() => received.length === 4);
     expect(received[3]).toMatchObject({ type: 'response', id: '3', ok: false });
+
+    const method = 'anybrowser.browser.v1.TabsService/Close';
+    socket!.send(toBinary(ServerMessageSchema, create(ServerMessageSchema, { message: { case: 'request', value: { id: '4', method, payload: new Uint8Array([0x98, 0x06, 1]) } } })));
+    await until(() => received.length === 5);
+    expect(received[4]).toMatchObject({ type: 'response', id: '4', ok: false, error: expect.stringContaining('does not know every argument or value passed to tabs.close') });
+    expect(dispatch).toHaveBeenCalledTimes(3);
     expect(textFrames).toBe(0);
   });
 });
