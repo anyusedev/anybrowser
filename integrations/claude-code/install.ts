@@ -1,9 +1,8 @@
-import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { SERVER_NAME } from '@anybrowser/protocol';
-import { existingEntry, type Agent } from '../install/agent.ts';
-import { addToJsonConfig, serversIn } from '../install/jsonConfig.ts';
+import type { Agent } from '../install/agent.ts';
 import { findCommand, type Machine } from '../install/machine.ts';
+import { settingsFileAgent } from '../install/settingsFile.ts';
 import { launch } from '../launch.ts';
 
 const findClaude = (machine: Machine) =>
@@ -12,17 +11,23 @@ const findClaude = (machine: Machine) =>
 
 const userConfig = ({ env, home }: Machine) => join(env.CLAUDE_CONFIG_DIR || home, '.claude.json');
 
-export const claudeCode: Agent = {
+const withoutCommand = settingsFileAgent({
   id: 'claude-code',
   label: 'Claude Code',
-  isFound: (machine) => existsSync(userConfig(machine)) || findClaude(machine) !== undefined,
+  files: (machine) => [userConfig(machine)],
+  foundBy: { paths: (machine) => [userConfig(machine)] },
+  entry: { type: 'stdio', ...launch },
+});
+
+export const claudeCode: Agent = {
+  ...withoutCommand,
+  isFound: (machine) => withoutCommand.isFound(machine) || findClaude(machine) !== undefined,
   install(machine) {
     const claude = findClaude(machine);
-    const config = userConfig(machine);
-    if (!claude) return addToJsonConfig(config, { type: 'stdio', ...launch });
-    const existing = existingEntry(serversIn(config) ?? {});
+    if (!claude) return withoutCommand.install(machine);
+    const existing = withoutCommand.existing(machine);
     if (existing) return existing;
     const { ok, output } = machine.run(claude, ['mcp', 'add', '--scope', 'user', SERVER_NAME, '--', launch.command, ...launch.args]);
-    return ok ? { status: 'added', where: config } : { status: 'failed', reason: output || 'claude mcp add failed.' };
+    return ok ? { status: 'added', where: userConfig(machine) } : { status: 'failed', reason: output || 'claude mcp add failed.' };
   },
 };

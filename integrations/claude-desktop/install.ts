@@ -1,9 +1,8 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Agent } from '../install/agent.ts';
-import { addToJsonConfig } from '../install/jsonConfig.ts';
 import { appDataFolder, type Machine } from '../install/machine.ts';
-import { launch } from '../launch.ts';
+import { settingsFileAgent } from '../install/settingsFile.ts';
 
 const MICROSOFT_STORE_FOLDER = 'AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude';
 const BUNDLE_FOLDER = /anybrowser|agent-browser-bridge/;
@@ -18,13 +17,14 @@ function hasBundle(folder: string): boolean {
   return existsSync(extensions) && readdirSync(extensions).some((name) => BUNDLE_FOLDER.test(name));
 }
 
-export const claudeDesktop: Agent = {
+const settingsFile = settingsFileAgent({
   id: 'claude-desktop',
   label: 'Claude Desktop',
-  isFound: (machine) => existsSync(claudeFolder(machine)),
-  install(machine) {
-    const folder = claudeFolder(machine);
-    if (hasBundle(folder)) return { status: 'present', as: 'a Claude Desktop extension' };
-    return addToJsonConfig(join(folder, 'claude_desktop_config.json'), launch);
-  },
+  files: (machine) => [join(claudeFolder(machine), 'claude_desktop_config.json')],
+});
+
+export const claudeDesktop: Agent = {
+  ...settingsFile,
+  install: (machine) =>
+    hasBundle(claudeFolder(machine)) ? { status: 'present', as: 'a Claude Desktop extension' } : settingsFile.install(machine),
 };

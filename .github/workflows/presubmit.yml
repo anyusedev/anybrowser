@@ -166,6 +166,36 @@ jobs:
       - run: npx playwright install --no-shell chromium
       - run: npm run test:e2e:all -- e2e/safari
 
+  e2e-agents:
+    name: End-to-end with real agents
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            e2e/agents/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: e2e/agents/requirements.txt
+
+      - run: npm ci
+      - name: Install the browser and the agents
+        run: |
+          npm run agents:install &
+          AGENTS=$!
+          npx playwright install --no-shell chromium
+          wait "$AGENTS"
+      - run: npm run test:e2e:agents
+
   compatibility-releases:
     name: List supported releases
     runs-on: ubuntu-latest

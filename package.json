@@ -26,6 +26,8 @@
     "test:e2e:mcpb": "npm run build && npm run pack:mcpb -w @anybrowser/integrations && vitest run --config vitest.e2e.config.ts --project mcpb",
     "test:e2e:go": "npm run build && npm run build:go && vitest run --config vitest.e2e.config.ts --project go",
     "test:e2e:all": "npm run build && npm run build:go && npm run pack:mcpb -w @anybrowser/integrations && vitest run --config vitest.e2e.config.ts",
+    "agents:install": "npm ci --prefix e2e/agents --no-audit --no-fund && python3 -m venv e2e/agents/.venv && e2e/agents/.venv/bin/pip install --quiet --requirement e2e/agents/requirements.txt",
+    "test:e2e:agents": "npm run build && vitest run --config vitest.agents.config.ts",
     "test:compatibility": "npm run build && npm run build:go && node compatibility/endToEnd.ts",
     "test:compatibility:api": "node compatibility/api.ts",
     "e2e:manual:chrome": "npm run build && node e2e/manual/chrome.ts",

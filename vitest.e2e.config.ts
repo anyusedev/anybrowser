@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
 const suite = {
-  include: ['e2e/!(compatibility|package)/**/*.test.ts'],
+  include: ['e2e/!(compatibility|agents|package)/**/*.test.ts'],
   environment: 'node' as const,
   testTimeout: 30_000,
   hookTimeout: 60_000,

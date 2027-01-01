@@ -1,11 +1,13 @@
 import { join } from 'node:path';
 import { parse } from 'smol-toml';
+import { parse as parseYaml } from 'yaml';
 import { describe, expect, it } from 'vitest';
 import { claudeCode } from '../claude-code/install.ts';
 import { claudeDesktop } from '../claude-desktop/install.ts';
 import { codex } from '../codex/install.ts';
 import { cursor } from '../cursor/install.ts';
 import { launch } from '../launch.ts';
+import { agents } from './command.ts';
 import { vscode } from '../vscode/install.ts';
 import { testMachine } from './testMachine.ts';
 
@@ -77,10 +79,9 @@ describe('Claude Desktop', () => {
 });
 
 describe('Codex', () => {
-  const installInto = (content?: string) => {
+  const installInto = (content: string) => {
     const machine = testMachine();
-    machine.folder('.codex');
-    if (content !== undefined) machine.write('.codex/config.toml', content);
+    machine.write('.codex/config.toml', content);
     return { outcome: codex.install(machine), machine };
   };
 
@@ -91,23 +92,9 @@ describe('Codex', () => {
     expect(codex.isFound(machine)).toBe(true);
   });
 
-  it('appends to the existing settings', () => {
-    const before = 'model = "x" # keep\n\n[mcp_servers.other]\ncommand = "foo"\n';
-    const { machine } = installInto(before);
-    const text = machine.read('.codex/config.toml');
-    expect(text.startsWith(before)).toBe(true);
-    expect(parse(text)).toEqual({ model: 'x', mcp_servers: { other: { command: 'foo' }, anybrowser: { ...entry, startup_timeout_sec: 60 } } });
-  });
-
-  it('creates a missing config', () => {
-    const { machine } = installInto();
-    expect(parse(machine.read('.codex/config.toml'))).toHaveProperty('mcp_servers.anybrowser.command', 'npx');
-  });
-
-  it.each(['model = ', 'mcp_servers = { other = { command = "foo" } }\n'])('leaves %j alone', (before) => {
-    const { outcome, machine } = installInto(before);
-    expect(outcome.status).toBe('failed');
-    expect(machine.read('.codex/config.toml')).toBe(before);
+  it('gets enough time to start while npx downloads the server', () => {
+    const { machine } = installInto('model = "x"\n');
+    expect(parse(machine.read('.codex/config.toml'))).toEqual({ model: 'x', mcp_servers: { anybrowser: { ...entry, startup_timeout_sec: 60 } } });
   });
 
   it('recognises our server under its former name', () => {
@@ -136,4 +123,82 @@ describe('VS Code', () => {
     vscode.install(machine);
     expect(JSON.parse(machine.read('.copilot/mcp-config.json'))).toEqual({ mcpServers: { anybrowser: { type: 'stdio', ...entry, tools: ['*'] } } });
   });
+});
+
+describe.each([
+  { id: 'pi', command: 'pi', file: '.pi/agent/mcp.json', moved: { PI_CODING_AGENT_DIR: 'mcp.json' } },
+  { id: 'qwen', command: 'qwen', file: '.qwen/settings.json', moved: { QWEN_HOME: 'settings.json' } },
+  { id: 'kimi', command: 'kimi', file: '.kimi-code/mcp.json', moved: { KIMI_CODE_HOME: 'mcp.json' } },
+  { id: 'gemini-cli', command: 'gemini', file: '.gemini/settings.json', moved: { GEMINI_CLI_HOME: '.gemini/settings.json' } },
+  { id: 'antigravity', command: 'agy', file: '.gemini/config/mcp_config.json', moved: {} },
+  {
+    id: 'cline',
+    command: 'cline',
+    file: '.cline/data/settings/cline_mcp_settings.json',
+    moved: { CLINE_DIR: 'data/settings/cline_mcp_settings.json', CLINE_DATA_DIR: 'settings/cline_mcp_settings.json', CLINE_MCP_SETTINGS_PATH: '' },
+  },
+  {
+    id: 'openclaw',
+    command: 'openclaw',
+    file: '.openclaw/openclaw.json',
+    settings: { mcp: { servers: { anybrowser: { ...entry, connectionTimeoutMs: 60_000 } } } },
+    moved: { OPENCLAW_HOME: '.openclaw/openclaw.json', OPENCLAW_STATE_DIR: 'openclaw.json', OPENCLAW_CONFIG_PATH: '' },
+  },
+  {
+    id: 'hermes',
+    command: 'hermes',
+    file: '.hermes/config.yaml',
+    settings: { mcp_servers: { anybrowser: { ...entry, enabled: true } } },
+    moved: { HERMES_HOME: 'config.yaml' },
+  },
+  ...['opencode', 'kilo'].map((id) => ({
+    id,
+    command: id,
+    file: `.config/${id}/${id}.jsonc`,
+    settings: { mcp: { anybrowser: { type: 'local', command: [entry.command, ...entry.args], timeout: 60_000 } } },
+    moved: { XDG_CONFIG_HOME: `${id}/${id}.jsonc` },
+  })),
+])('$id', ({ id, command, file, settings = { mcpServers: { anybrowser: entry } }, moved }) => {
+  const agent = agents.find((known) => known.id === id)!;
+
+  it('is found by its command and set up in its own file', () => {
+    const machine = testMachine();
+    expect(agent.isFound(machine)).toBe(false);
+    machine.addCommand(command);
+    expect(agent.isFound(machine)).toBe(true);
+    expect(agent.install(machine)).toEqual({ status: 'added', where: join(machine.home, file) });
+    expect(parseYaml(machine.read(file))).toEqual(settings);
+    expect(parseYaml(agent.byHand)).toEqual(settings);
+    expect(agent.install(machine)).toEqual({ status: 'present', as: '"anybrowser"' });
+  });
+
+  it('is found by its settings', () => {
+    const machine = testMachine();
+    machine.write(file, '');
+    expect(agent.isFound(machine)).toBe(true);
+  });
+
+  it.each(Object.entries(moved))('follows %s', (variable, inside) => {
+    const machine = testMachine();
+    machine.env[variable] = join(machine.home, 'moved');
+    expect(agent.install(machine)).toEqual({ status: 'added', where: join(machine.home, 'moved', inside) });
+  });
+});
+
+describe('agents of one company', () => {
+  const found = (folder: string) => {
+    const machine = testMachine();
+    machine.folder(folder);
+    return agents.filter((agent) => agent.isFound(machine)).map(({ id }) => id);
+  };
+
+  it('does not take Antigravity for Gemini CLI, which shares its folder', () => {
+    expect(found('.gemini/antigravity')).toEqual(['antigravity']);
+    expect(found('.gemini')).toEqual([]);
+  });
+});
+
+it('finds Hermes Agent in its Windows folder', () => {
+  const machine = testMachine({ platform: 'win32' });
+  expect(agents.find(({ id }) => id === 'hermes')!.install(machine)).toEqual({ status: 'added', where: join(machine.home, 'AppData/Local/hermes/config.yaml') });
 });

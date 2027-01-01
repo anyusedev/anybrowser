@@ -79,7 +79,8 @@ describe('install command', () => {
     const { code, output } = await run(machine, ['--all']);
     expect(code).toBe(1);
     expect(output).toContain('✗ Codex');
-    expect(output).toContain('"mcpServers"');
+    expect(output).toContain('To set up Codex by hand');
+    expect(output).toContain('[mcp_servers.anybrowser]');
     expect(machine.has('.cursor/mcp.json')).toBe(true);
   });
 
