@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { methods, toolDefinitions, type Method } from './tools.ts';
+import { methods, STATUS_TOOL, toolDefinitions, type Method } from './tools.ts';
 
 export const browserApis = {
   chrome: methods,
@@ -186,3 +186,26 @@ export function browserTool(browser: Browser, method: Method) {
   const params: Record<string, z.ZodType> = Object.fromEntries(Object.entries(shape).filter(([name]) => !unsupported.has(name)));
   return { description: variant?.description ?? namedAfter(browser, def.description), params };
 }
+
+export const instanceParam = z
+  .string()
+  .optional()
+  .describe(
+    `Which browser instance to use: its instanceId from ${STATUS_TOOL}, or the name the user gave it, such as "Work". Needed when several instances of this browser are connected, such as two profiles or Chrome and Edge. Once given, later calls without it stay on the same instance.`,
+  );
+
+const opensPages = new Set<Method>(['tabs.create', 'tabs.navigate', 'tabs.duplicate', 'windows.create', 'sessions.restore', 'downloads.download', 'search.query']);
+
+export function toolAnnotations(method: Method) {
+  const def = toolDefinitions[method];
+  return {
+    readOnlyHint: def.readOnly,
+    destructiveHint: 'destructive' in def ? def.destructive : false,
+    openWorldHint: method.startsWith('page.') || method.startsWith('cdp.') || opensPages.has(method),
+  };
+}
+
+export const toolOutput = (method: Method) => {
+  const def = toolDefinitions[method];
+  return 'output' in def ? def.output : 'json';
+};

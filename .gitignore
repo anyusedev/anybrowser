@@ -4,6 +4,9 @@ node_modules/
 # Generated protobuf code
 packages/protocol/src/gen/
 
+# Generated schema for the Go server
+server/internal/schema/gen/
+
 # Build output
 dist/
 packages/extension/safari/
