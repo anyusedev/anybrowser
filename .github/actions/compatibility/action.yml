@@ -5,6 +5,10 @@ inputs:
   check:
     description: extension, server or api
     required: true
+  release:
+    description: Test only this release of the extension or server, instead of every supported one
+    required: false
+    default: ''
 
 runs:
   using: composite
@@ -22,10 +26,11 @@ runs:
       shell: bash
 
     - if: inputs.check != 'api'
-      run: npm run test:compatibility -- "$CHECK"
+      run: npm run test:compatibility -- "$CHECK" ${RELEASE:+"$RELEASE"}
       shell: bash
       env:
         CHECK: ${{ inputs.check }}
+        RELEASE: ${{ inputs.release }}
         GH_TOKEN: ${{ github.token }}
 
     - if: inputs.check == 'api'
