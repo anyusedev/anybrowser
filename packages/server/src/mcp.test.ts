@@ -151,6 +151,17 @@ describe('createMcpServer', () => {
     expect(annotations('chrome_cdp_send')).toMatchObject({ destructiveHint: true, openWorldHint: true });
   });
 
+  it('gives every tool its own title', async () => {
+    const { client } = await connect();
+    const { tools } = await client.listTools();
+    for (const tool of tools) {
+      expect(tool.title, tool.name).toBeTruthy();
+      expect(tool.annotations?.title, tool.name).toBe(tool.title);
+    }
+    expect(new Set(tools.map(({ title }) => title)).size).toBe(tools.length);
+    expect(tools.find(({ name }) => name === 'firefox_tabs_list')!.title).toBe('Firefox: List tabs');
+  });
+
   it('reports the bridge status as JSON', async () => {
     const { client } = await connect();
     const result = await client.callTool({ name: STATUS_TOOL, arguments: {} });

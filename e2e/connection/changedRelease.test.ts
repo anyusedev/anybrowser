@@ -24,7 +24,7 @@ const addedTool: Change[] = [
     find: '  rpc Discard(',
     replace: `  rpc Fold(TabsServiceCloseRequest) returns (TabsServiceCloseResponse) {\n    option (lifecycle.v1.method).since = "${CHANGED_VERSION}";\n  }\n  rpc Discard(`,
   },
-  { file: TOOLS, find: "  'tabs.discard': {", replace: "  'tabs.fold': { description: 'Fold tabs.', params: z.object({ tabIds: z.array(tabId) }), readOnly: false },\n  'tabs.discard': {" },
+  { file: TOOLS, find: "  'tabs.discard': {", replace: "  'tabs.fold': { title: 'Fold tabs', description: 'Fold tabs.', params: z.object({ tabIds: z.array(tabId) }), readOnly: false },\n  'tabs.discard': {" },
   { file: SAMPLES, find: "  'tabs.close': {", replace: "  'tabs.fold': { params: { tabIds: [1] }, results: [{ closed: [1] }] },\n  'tabs.close': {" },
 ];
 
@@ -42,16 +42,9 @@ const addedResultField: Change[] = [
   { file: TABS_PROTO, find: '  bool pinned = 7;', replace: `  bool sleeping = 50 [(lifecycle.v1.field).since = "${CHANGED_VERSION}"];\n  bool pinned = 7;` },
 ];
 
-const DUPLICATE_TOOL = `  'tabs.duplicate': {
-    description: 'Duplicate a tab next to it, with its back and forward history. Returns the new tab.',
-    params: z.object({ tabId }),
-    readOnly: false,
-  },
-`;
-
 const removedTool: Change[] = [
   { file: TABS_PROTO, find: '  rpc Duplicate(TabsServiceDuplicateRequest) returns (TabsServiceDuplicateResponse);\n', replace: '' },
-  { file: TOOLS, find: DUPLICATE_TOOL, replace: '' },
+  { file: TOOLS, find: /  'tabs\.duplicate': \{\n.*?\n  \},\n/s, replace: '' },
   { file: 'packages/protocol/src/browsers.ts', find: "    'tabs.duplicate',\n", replace: '' },
   { file: 'packages/protocol/src/browsers.ts', find: "    'tabs.duplicate',\n", replace: '' },
   { file: SAMPLES, find: "  'tabs.duplicate': { params: { tabId: 1 }, results: [tab] },\n", replace: '' },

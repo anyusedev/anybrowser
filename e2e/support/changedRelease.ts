@@ -12,7 +12,7 @@ export const CHANGED_VERSION = '99.0.0';
 
 export interface Change {
   file: string;
-  find: string;
+  find: string | RegExp;
   replace: string;
 }
 
@@ -33,7 +33,8 @@ function linkDependencies(root: string) {
 function applyChange(root: string, { file, find, replace }: Change) {
   const path = join(root, file);
   const before = readFileSync(path, 'utf-8');
-  if (!before.includes(find)) throw new Error(`${file} no longer contains "${find}", so update the change in the test.`);
+  const found = typeof find === 'string' ? before.includes(find) : find.test(before);
+  if (!found) throw new Error(`${file} no longer contains ${find}, so update the change in the test.`);
   writeFileSync(path, before.replace(find, () => replace));
 }
 

@@ -13,6 +13,7 @@ import {
 } from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
 import { findInstance } from './instances.ts';
+import { titled } from './titled.ts';
 
 interface ListedTab {
   windowId?: number;
@@ -101,7 +102,7 @@ export function registerNamingTools(server: McpServer, bridge: ExtensionBridge, 
         browser: z.enum(browsers as [string, ...string[]]).optional().describe('Only show instances of this browser.'),
         sampleSize: z.number().int().min(1).max(20).default(DEFAULT_SAMPLE_SIZE).describe('How many tabs to show per instance.'),
       }),
-      annotations: { readOnlyHint: true },
+      ...titled('Identify browser instances', { readOnlyHint: true }),
     },
     async ({ browser, sampleSize }) => {
       const instances = connected().filter((hello) => browser === undefined || hello.browser === browser);
@@ -120,7 +121,7 @@ export function registerNamingTools(server: McpServer, bridge: ExtensionBridge, 
         instance: z.string().describe(`The instanceId from ${IDENTIFY_INSTANCES_TOOL} or ${STATUS_TOOL}, or the instance's current name.`),
         name: z.string().max(MAX_INSTANCE_NAME_LENGTH).describe('The name the user chose, such as "Work". Empty removes the name.'),
       }),
-      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      ...titled('Name a browser instance', { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }),
     },
     async ({ browser, instance, name }) => {
       try {
