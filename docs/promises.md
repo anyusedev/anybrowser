@@ -221,6 +221,18 @@ These were drafted from the README and the docs, and the owner confirms or edits
   - `packages/extension/src/background/analytics.test.ts#sends nothing after the user opts out`
   - `packages/extension/src/background/analytics.test.ts#accepts only known page events`
 
+### P20. An extension and a server from different releases agree on a wire format: the typed binary protocol when both speak it, JSON otherwise.
+
+- Serves: I3
+- Assumes: A6
+- Status: checked
+- Evidence:
+  - `packages/protocol/src/codec.test.ts#prefers protobuf, falls back to JSON and ignores others`
+  - `packages/protocol/src/codec.test.ts#offers JSON first, which servers that do not know the protocols select`
+  - `packages/server/src/bridge.test.ts#is chosen for extensions that offer it, and JSON for the rest`
+  - `packages/server/src/bridge.test.ts#serves a typed and a JSON extension side by side, also through a relay`
+  - `packages/extension/src/background/bridgeClient.test.ts#speaks JSON to a server from before the typed protocol`
+
 ## Assumptions
 
 ### A1. A released method's `readOnly` flag never changes, and a released method is never removed.
@@ -267,3 +279,12 @@ This is how agents' clients behave, not something the bridge controls. The chat 
 - Status: unchecked
 - Pinned:
   - `packages/server/src/chat.ts#export const DEFAULT_CHAT_WAIT_SECONDS = 50;`
+
+### A6. The extension keeps offering the JSON protocol, and the server keeps accepting it, while any supported release needs it.
+
+Servers from before the typed protocol select the first subprotocol offered, and older extensions offer none, so both rely on JSON; see `docs/protocol.md`.
+
+- Status: unchecked
+- Pinned:
+  - `packages/protocol/src/codec.ts#export const EXTENSION_SUBPROTOCOLS = [JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL];`
+  - `packages/protocol/src/codec.ts#[PROTOBUF_SUBPROTOCOL, JSON_SUBPROTOCOL].find((protocol) => offered.has(protocol)) ?? false;`

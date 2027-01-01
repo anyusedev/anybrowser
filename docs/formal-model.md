@@ -132,6 +132,7 @@ Before changing the protocol, decide how to handle these: for example, accept bo
 - The extension update waits for requests to finish before reloading. In the code it gives up after `MAX_UPDATE_WAIT_MS` (a minute) and reloads anyway, which can cut off a call that is still running.
 - One extension instance and one method at a time. Routing between several browsers and instances, `replaceSameInstance()`, and the launcher's worker replacement are not modelled.
 - The browser chat's carry-over and cursor across extension updates.
+- The wire format. Each connection picks the typed binary protocol or JSON when it opens, and either side falls back to JSON, so the choice never keeps an extension from connecting. It is covered by unit tests instead; see P20 and A6 in `docs/promises.md`. Extensions are still turned away when their `PROTOCOL_VERSION` differs, which the model does cover.
 
 ## Keeping the model current
 
