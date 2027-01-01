@@ -29,6 +29,7 @@ func (b *Bridge) ready(ctx context.Context, browser string) error {
 		if deadline.IsZero() {
 			return ctx.Err()
 		}
+		PassTurn(ctx)
 		changed := b.changed
 		b.mu.Unlock()
 		timer := time.NewTimer(time.Until(deadline))

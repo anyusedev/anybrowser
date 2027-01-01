@@ -2,6 +2,7 @@ package session
 
 import (
 	"context"
+	"net"
 	"reflect"
 	"runtime"
 	"testing"
@@ -98,10 +99,10 @@ func TestEndsSessionsWhenTheServerStops(t *testing.T) {
 	fake := newBridge(nil)
 	server := startServer(fake, 0)
 	ctx, stop := context.WithCancel(t.Context())
-	clientSide, serverSide := mcp.NewInMemoryTransports()
+	clientSide, serverSide := net.Pipe()
 	served := make(chan error, 1)
 	go func() { served <- server.Serve(ctx, serverSide, Identity{}) }()
-	if _, err := plainClient().Connect(t.Context(), clientSide, nil); err != nil {
+	if _, err := plainClient().Connect(t.Context(), &mcp.IOTransport{Reader: clientSide, Writer: clientSide}, nil); err != nil {
 		t.Fatal(err)
 	}
 	stop()

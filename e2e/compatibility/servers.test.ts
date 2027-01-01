@@ -1,8 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { STATUS_TOOL } from '@anybrowser/protocol';
-import { BUILT_SERVER_ENTRY, RELEASED_SERVER_VERSION, startAgent, startHarness, type Agent, type BridgeStatus, type Harness, type Tab } from '../support/harness.ts';
-
-const BUILT_SERVER = { entry: BUILT_SERVER_ENTRY, env: { AGENT_BROWSER_BRIDGE_WORKER: '1' } };
+import { builtServer, RELEASED_SERVER_VERSION, startAgent, startHarness, type Agent, type BridgeStatus, type Harness, type Tab } from '../support/harness.ts';
 
 let harness: Harness;
 let released: Agent;
@@ -11,7 +9,7 @@ let built: Agent;
 beforeAll(async () => {
   harness = await startHarness();
   released = harness.agent;
-  built = await startAgent('e2e-built', '0.0.0', BUILT_SERVER);
+  built = await startAgent('e2e-built', '0.0.0', builtServer);
 });
 
 afterAll(async () => {
@@ -41,12 +39,14 @@ describe.runIf(RELEASED_SERVER_VERSION)('agent sessions on the released server a
     await built.close();
     await released.waitUntilConnected();
     expect(await tabIds(released)).not.toEqual([]);
-    expect(await roleOf(released)).toBe('host');
+    await expect.poll(() => roleOf(released), { timeout: 15_000 }).toBe('host');
+    await released.waitUntilConnected();
+    expect(await tabIds(released)).not.toEqual([]);
   });
 
   it('lets the released server join this one', async () => {
     await released.close();
-    built = await startAgent('e2e-built-first', '0.0.0', BUILT_SERVER);
+    built = await startAgent('e2e-built-first', '0.0.0', builtServer);
     await built.waitUntilConnected();
     released = await startAgent('e2e-released-second');
     await expectToServe(built, released);

@@ -2,6 +2,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import type { ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
+import pkg from '../package.json' with { type: 'json' };
 
 const ARGUMENT_PLACEHOLDER = '{argument}';
 
@@ -37,5 +38,5 @@ export async function surface() {
 
 export async function sharedSurface() {
   const { tools, ...rest } = await surface();
-  return { ...rest, tools: tools.filter(({ name }) => name.startsWith('browser_')) };
+  return { version: pkg.version, ...rest, tools: tools.filter(({ name }) => name.startsWith('browser_')) };
 }

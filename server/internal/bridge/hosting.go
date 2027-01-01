@@ -1,6 +1,7 @@
 package bridge
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -11,6 +12,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -265,9 +267,15 @@ func (b *Bridge) attachRelay(from *relay) {
 	b.logf("Agent session joined (%d relayed)", len(b.relays))
 	b.sendStatus(from)
 	b.run(from.socket, func(frame wire.Frame) {
-		if message, ok := wire.DecodeFromRelay(frame); ok {
-			b.onRelayMessage(from, message)
+		message, ok := wire.DecodeFromRelay(frame)
+		if !ok {
+			return
 		}
+		if request, ok := message.(wire.RelayRequest); ok {
+			b.serveInTurn(from, request)
+			return
+		}
+		b.onRelayMessage(from, message)
 	}, func() { b.relayClosed(from) })
 }
 
@@ -279,18 +287,31 @@ func (b *Bridge) onRelayMessage(from *relay, message wire.RelayMessage) {
 		from.agent = &message.Agent
 		b.broadcastAgents()
 		b.considerHandover(from, message.Agent)
-	case wire.RelayRequest:
-		b.spawn(func() { b.serveRelay(from, message) })
 	}
 }
 
-func (b *Bridge) serveRelay(from *relay, request wire.RelayRequest) {
+func (b *Bridge) serveInTurn(from *relay, request wire.RelayRequest) {
+	passed := make(chan struct{})
+	pass := sync.OnceFunc(func() { close(passed) })
+	b.mu.Lock()
+	b.spawn(func() {
+		defer pass()
+		b.serveRelay(WithTurn(b.ctx, pass), from, request)
+	})
+	b.mu.Unlock()
+	select {
+	case <-passed:
+	case <-b.ctx.Done():
+	}
+}
+
+func (b *Bridge) serveRelay(ctx context.Context, from *relay, request wire.RelayRequest) {
 	call := Call{Browser: request.Browser, Instance: request.Instance, Method: request.Method, Params: request.Params, Agent: request.Agent}
 	if call.Browser == "" {
 		call.Browser = "chrome"
 	}
 	response := wire.Response{ID: request.ID}
-	result, err := b.Request(b.ctx, call)
+	result, err := b.Request(ctx, call)
 	if b.ctx.Err() != nil {
 		return
 	}

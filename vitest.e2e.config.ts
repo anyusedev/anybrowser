@@ -14,6 +14,7 @@ export default defineConfig({
     projects: [
       { test: { ...suite, name: 'npm' } },
       { test: { ...suite, name: 'mcpb', env: { E2E_SERVER_ENTRY: 'integrations/claude-desktop/dist/server/index.js' } } },
+      { test: { ...suite, name: 'go', env: { E2E_SERVER_ENTRY: 'server/dist/anybrowser' } } },
     ],
   },
 });
