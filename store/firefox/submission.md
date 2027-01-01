@@ -25,7 +25,7 @@ Control your own browser with any AI agent you like: let Claude Code, Cursor, VS
 
 ### Other languages
 
-Mozilla fills these in from the package description, which for 0.8.0 wrongly mentioned web pages. These replaced it. They had no native speaker review.
+Mozilla fills these in from the package description. Replace them with these, which had no native speaker review.
 
 | Locale | Summary |
 | --- | --- |

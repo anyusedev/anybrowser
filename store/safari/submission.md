@@ -13,6 +13,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 | Primary category | Developer Tools |
 | Secondary category | Productivity |
 | Price | Free |
+| Release | Automatically after approval |
 | Availability | United States, United Kingdom, Canada, Australia, New Zealand, Ireland, Singapore, Hong Kong, Macau and Taiwan. More countries follow gradually. China mainland needs AI-generated content and security filings first |
 | EU trader status | Not a trader under the Digital Services Act |
 | Content rights | Does not contain, show or access third-party content |
@@ -76,7 +77,7 @@ Answer **None** or **No** to every question, including Unrestricted Web Access: 
 
 Sign-in required: No.
 
-Keep terminal commands out of these notes. The first submission asked reviewers to run the MCP Inspector with `npx`, and App Review stopped to ask why users need that command (guideline 2.1). The paragraph about the earlier entry is only needed for 0.8.0.
+Keep terminal commands out of these notes: App Review asks why users need them (guideline 2.1). Remove the last paragraph once the app is approved.
 
 If App Review asks for a way to test without an AI agent, reply with these steps, which need Node.js 20 or later: run `npx -y @modelcontextprotocol/inspector npx -y @anyusedev/anybrowser@latest` in Terminal, click **Connect** in the page that opens, then **Tools > List Tools**, and run `safari_tabs_list`.
 
