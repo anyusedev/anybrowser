@@ -1,14 +1,40 @@
 import { CHROME_WEB_STORE_URL } from '@anybrowser/protocol';
+import { antigravity } from '../antigravity/install.ts';
 import { claudeCode } from '../claude-code/install.ts';
 import { claudeDesktop } from '../claude-desktop/install.ts';
+import { cline } from '../cline/install.ts';
 import { codex } from '../codex/install.ts';
 import { cursor } from '../cursor/install.ts';
-import { installCommand, mcpJsonConfig } from '../launch.ts';
+import { geminiCli } from '../gemini-cli/install.ts';
+import { hermes } from '../hermes/install.ts';
+import { kilo } from '../kilo/install.ts';
+import { kimi } from '../kimi/install.ts';
+import { openclaw } from '../openclaw/install.ts';
+import { opencode } from '../opencode/install.ts';
+import { pi } from '../pi/install.ts';
+import { qwen } from '../qwen/install.ts';
 import { vscode } from '../vscode/install.ts';
+import { installCommand } from '../launch.ts';
 import type { Agent, Outcome } from './agent.ts';
 import type { Machine } from './machine.ts';
 
-export const agents: Agent[] = [claudeCode, claudeDesktop, codex, cursor, vscode];
+export const agents: Agent[] = [
+  claudeCode,
+  claudeDesktop,
+  codex,
+  cursor,
+  vscode,
+  opencode,
+  hermes,
+  openclaw,
+  pi,
+  antigravity,
+  cline,
+  kilo,
+  qwen,
+  kimi,
+  geminiCli,
+];
 
 export interface Terminal {
   print(text: string): void;
@@ -66,13 +92,16 @@ function setUp(chosen: Agent[], machine: Machine, print: Terminal['print']): num
   const results = [...new Set(chosen)].map((agent) => ({ agent, outcome: attempt(agent, machine) }));
   for (const { agent, outcome } of results) print(describe(agent.label, outcome));
   const added = results.filter(({ outcome }) => outcome.status === 'added');
-  const failed = results.some(({ outcome }) => outcome.status === 'failed');
-  if (failed) print(`\nTo set an agent up by hand, add this to its MCP configuration:\n${mcpJsonConfig}`);
+  const failed = results.filter(({ outcome }) => outcome.status === 'failed').map(({ agent }) => agent);
+  for (const byHand of new Set(failed.map((agent) => agent.byHand))) {
+    const labels = failed.filter((agent) => agent.byHand === byHand).map(({ label }) => label);
+    print(`\nTo set up ${labels.join(', ')} by hand, add this to its settings:\n${byHand}`);
+  }
   if (added.length > 0) {
     print(`\nRestart ${added.map(({ agent }) => agent.label).join(', ')} or start a new session to load the browser tools.`);
     print(`If your browser does not have the anybrowser extension yet, add it from ${CHROME_WEB_STORE_URL}`);
   }
-  return failed ? 1 : 0;
+  return failed.length > 0 ? 1 : 0;
 }
 
 export async function runInstall(args: string[], machine: Machine, { print, ask }: Terminal): Promise<number> {

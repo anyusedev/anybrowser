@@ -1,4 +1,5 @@
 import { SERVER_NAME, SERVER_PACKAGE } from '@anybrowser/protocol';
+import { isObject } from './formats/format.ts';
 import type { Machine } from './machine.ts';
 
 export type Outcome =
@@ -9,17 +10,16 @@ export type Outcome =
 export interface Agent {
   id: string;
   label: string;
+  byHand: string;
   isFound(machine: Machine): boolean;
   install(machine: Machine): Outcome;
 }
 
 const PACKAGES = [SERVER_PACKAGE, 'agent-browser-bridge-mcp'];
 
-export const isObject = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const startsOurServer = (entry: unknown) => {
+const startsOurServer = (entry: unknown): boolean => {
   if (!isObject(entry)) return false;
+  if (isObject(entry.transport)) return startsOurServer(entry.transport);
   const words = [entry.command, entry.args].flat().filter((word) => typeof word === 'string');
   return words.some((word) => PACKAGES.some((name) => word === name || word.startsWith(`${name}@`)));
 };
