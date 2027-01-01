@@ -406,5 +406,50 @@
   },
   "auditUnknownAgent": {
     "message": "Nieznany agent"
+  },
+  "anyuseTitle": {
+    "message": "Używaj tej przeglądarki z dowolnego miejsca"
+  },
+  "anyuseHint": {
+    "message": "Agenci w internecie lub na innym urządzeniu mogą korzystać z tej przeglądarki przez anyuse. Każdego agenta zatwierdzasz Ty. To, co widzi agent, przechodzi przez serwer anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Połącz z anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Rozłącz"
+  },
+  "anyuseCompareCode": {
+    "message": "Zatwierdź tę przeglądarkę na otwartej stronie, jeśli widać na niej ten sam kod."
+  },
+  "anyuseOpenApproval": {
+    "message": "Otwórz stronę zatwierdzania"
+  },
+  "anyuseConnecting": {
+    "message": "Łączenie z anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Połączono z anyuse jako $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Dodaj ten adres serwera MCP do swojego agenta:"
+  },
+  "anyuseDeclined": {
+    "message": "Prośba została odrzucona lub kod wygasł. Połącz się ponownie, aby otrzymać nowy kod."
+  },
+  "anyuseRemoved": {
+    "message": "Ta przeglądarka została usunięta z Twojego konta anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Wyłączono, ponieważ zamiast niej połączyła się kopia tego profilu przeglądarki."
+  },
+  "anyuseOutdated": {
+    "message": "Zaktualizuj przeglądarkę i to rozszerzenie, aby połączyć się z anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Nie można teraz połączyć się z anyuse. Spróbuj ponownie później."
+  },
+  "anyusePrivacy": {
+    "message": "Ta przeglądarka jest połączona z anyuse. Zatwierdzeni tam agenci mogą zarządzać Twoimi kartami oraz czytać strony internetowe i wykonywać na nich działania. To, o co proszą i co widzą, przechodzi przez serwer anyuse. Rozłączenie natychmiast to zatrzymuje."
   }
 }

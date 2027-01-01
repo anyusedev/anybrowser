@@ -57,6 +57,7 @@ describe('the packaged extension', () => {
     expect(visibleText).toContain('With Chrome open, ask your agent:');
     expect(visibleText).not.toMatch(/With Safari open|Safari tabs/);
     expect(await page.locator('[data-browser="safari"]:visible').count()).toBe(0);
+    expect(await page.locator('#anyuse:visible').count()).toBe(0);
 
     expect(await page.textContent('#claude-code-cmd')).toContain(INSTALLED_PACKAGE);
     expect(JSON.parse((await page.textContent('#json-config'))!)).toBeTypeOf('object');

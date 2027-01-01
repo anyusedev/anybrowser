@@ -406,5 +406,50 @@
   },
   "auditUnknownAgent": {
     "message": "Neznan agent"
+  },
+  "anyuseTitle": {
+    "message": "Uporabljajte ta brskalnik od koder koli"
+  },
+  "anyuseHint": {
+    "message": "Agenti v spletu ali v drugi napravi lahko uporabljajo ta brskalnik prek storitve anyuse. Vsakega agenta odobrite vi. Kar agent vidi, gre prek strežnika anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Poveži s storitvijo anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Prekini povezavo"
+  },
+  "anyuseCompareCode": {
+    "message": "Odobrite ta brskalnik na strani, ki se je odprla, če prikazuje isto kodo."
+  },
+  "anyuseOpenApproval": {
+    "message": "Odpri stran za odobritev"
+  },
+  "anyuseConnecting": {
+    "message": "Povezovanje s storitvijo anyuse …"
+  },
+  "anyuseConnected": {
+    "message": "Povezano s storitvijo anyuse kot $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Dodajte ta naslov strežnika MCP svojemu agentu:"
+  },
+  "anyuseDeclined": {
+    "message": "Zahteva je bila zavrnjena ali pa je koda potekla. Znova se povežite, da dobite novo kodo."
+  },
+  "anyuseRemoved": {
+    "message": "Ta brskalnik je bil odstranjen iz vašega računa anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Izklopljeno, ker se je namesto njega povezala kopija tega profila brskalnika."
+  },
+  "anyuseOutdated": {
+    "message": "Za povezavo s storitvijo anyuse posodobite brskalnik in to razširitev."
+  },
+  "anyuseUnreachable": {
+    "message": "Storitev anyuse trenutno ni dosegljiva. Poskusite znova pozneje."
+  },
+  "anyusePrivacy": {
+    "message": "Ta brskalnik je povezan s storitvijo anyuse. Agenti, ki jih tam odobrite, lahko upravljajo vaše zavihke ter berejo spletne strani in na njih izvajajo dejanja. Kar zahtevajo in vidijo, gre prek strežnika anyuse. Prekinitev povezave to takoj ustavi."
   }
 }

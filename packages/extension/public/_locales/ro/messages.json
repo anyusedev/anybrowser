@@ -394,5 +394,50 @@
   },
   "auditUnknownAgent": {
     "message": "Agent necunoscut"
+  },
+  "anyuseTitle": {
+    "message": "Folosiți acest browser de oriunde"
+  },
+  "anyuseHint": {
+    "message": "Agenții de pe web sau de pe alt dispozitiv pot folosi acest browser prin anyuse. Dvs. aprobați fiecare agent. Ceea ce vede agentul trece prin serverul anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Conectați-vă la anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Deconectați"
+  },
+  "anyuseCompareCode": {
+    "message": "Aprobați acest browser pe pagina care s-a deschis, dacă afișează același cod."
+  },
+  "anyuseOpenApproval": {
+    "message": "Deschideți pagina de aprobare"
+  },
+  "anyuseConnecting": {
+    "message": "Se conectează la anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Conectat la anyuse ca $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Adăugați această adresă de server MCP la agentul dvs.:"
+  },
+  "anyuseDeclined": {
+    "message": "Solicitarea a fost refuzată sau codul a expirat. Conectați-vă din nou pentru a primi un cod nou."
+  },
+  "anyuseRemoved": {
+    "message": "Acest browser a fost eliminat din contul dvs. anyuse."
+  },
+  "anyuseReplaced": {
+    "message": "Dezactivat, deoarece s-a conectat în locul lui o copie a acestui profil de browser."
+  },
+  "anyuseOutdated": {
+    "message": "Actualizați browserul și această extensie pentru a vă conecta la anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "Momentan, anyuse nu poate fi accesat. Încercați din nou mai târziu."
+  },
+  "anyusePrivacy": {
+    "message": "Acest browser este conectat la anyuse. Agenții pe care îi aprobați acolo vă pot gestiona filele și pot citi pagini web și acționa în ele. Ceea ce cer și văd trece prin serverul anyuse. Deconectarea oprește imediat acest lucru."
   }
 }

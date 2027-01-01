@@ -510,5 +510,65 @@
   "auditUnknownAgent": {
     "message": "Unknown agent",
     "description": "Shown in place of the agent name when a call did not say which agent sent it"
+  },
+  "anyuseTitle": {
+    "message": "Use this browser from anywhere",
+    "description": "Heading on the setup page, above the button that connects to anyuse. anyuse is the name of a cloud service."
+  },
+  "anyuseHint": {
+    "message": "Agents on the web or on another device can use this browser through anyuse. You approve each agent. What it sees passes through anyuse's server.",
+    "description": "Under the heading, before the user connects."
+  },
+  "anyuseConnect": {
+    "message": "Connect to anyuse",
+    "description": "Button."
+  },
+  "anyuseDisconnect": {
+    "message": "Disconnect",
+    "description": "Button that ends the connection to anyuse at once."
+  },
+  "anyuseCompareCode": {
+    "message": "Approve this browser on the page that opened, if it shows the same code.",
+    "description": "Under a code such as ABCD-EFGH. A tab with the anyuse website opened at the same time."
+  },
+  "anyuseOpenApproval": {
+    "message": "Open the approval page",
+    "description": "Link, for when the tab did not open."
+  },
+  "anyuseConnecting": {
+    "message": "Connecting to anyuse…",
+    "description": "Status."
+  },
+  "anyuseConnected": {
+    "message": "Connected to anyuse as $1",
+    "description": "Status, and tooltip of the toolbar button. $1 is the name the user gave this browser, such as Work."
+  },
+  "anyuseAddAddress": {
+    "message": "Add this MCP server address to your agent:",
+    "description": "Above an address with a copy button."
+  },
+  "anyuseDeclined": {
+    "message": "The request was declined or the code expired. Connect again to get a new code.",
+    "description": "Shown after connecting failed."
+  },
+  "anyuseRemoved": {
+    "message": "This browser was removed from your anyuse account.",
+    "description": "Shown when the connection ended."
+  },
+  "anyuseReplaced": {
+    "message": "Turned off, because a copy of this browser profile connected instead.",
+    "description": "Shown when the connection ended."
+  },
+  "anyuseOutdated": {
+    "message": "Update your browser and this extension to connect to anyuse.",
+    "description": "Shown when the browser or the extension is too old."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse can't be reached right now. Try again later.",
+    "description": "Shown after connecting failed."
+  },
+  "anyusePrivacy": {
+    "message": "This browser is connected to anyuse. Agents you approve there can manage your tabs, and read and act in web pages. What they ask for and see passes through anyuse's server. Disconnecting stops this at once.",
+    "description": "Privacy section of the setup page, while connected to anyuse."
   }
 }

@@ -382,5 +382,50 @@
   },
   "auditUnknownAgent": {
     "message": "Onbekende agent"
+  },
+  "anyuseTitle": {
+    "message": "Gebruik deze browser overal vandaan"
+  },
+  "anyuseHint": {
+    "message": "Agents op internet of op een ander apparaat kunnen deze browser via anyuse gebruiken. Jij keurt elke agent goed. Wat een agent ziet, gaat via de server van anyuse."
+  },
+  "anyuseConnect": {
+    "message": "Verbinden met anyuse"
+  },
+  "anyuseDisconnect": {
+    "message": "Verbinding verbreken"
+  },
+  "anyuseCompareCode": {
+    "message": "Keur deze browser goed op de geopende pagina als daar dezelfde code staat."
+  },
+  "anyuseOpenApproval": {
+    "message": "Goedkeuringspagina openen"
+  },
+  "anyuseConnecting": {
+    "message": "Verbinden met anyuse…"
+  },
+  "anyuseConnected": {
+    "message": "Verbonden met anyuse als $1"
+  },
+  "anyuseAddAddress": {
+    "message": "Voeg dit MCP-serveradres toe aan je agent:"
+  },
+  "anyuseDeclined": {
+    "message": "Het verzoek is afgewezen of de code is verlopen. Maak opnieuw verbinding om een nieuwe code te krijgen."
+  },
+  "anyuseRemoved": {
+    "message": "Deze browser is verwijderd uit je anyuse-account."
+  },
+  "anyuseReplaced": {
+    "message": "Uitgeschakeld, omdat in plaats daarvan een kopie van dit browserprofiel verbinding heeft gemaakt."
+  },
+  "anyuseOutdated": {
+    "message": "Update je browser en deze extensie om verbinding te maken met anyuse."
+  },
+  "anyuseUnreachable": {
+    "message": "anyuse is nu niet bereikbaar. Probeer het later opnieuw."
+  },
+  "anyusePrivacy": {
+    "message": "Deze browser is verbonden met anyuse. Agents die je daar goedkeurt, kunnen je tabbladen beheren en webpagina's lezen en bedienen. Wat ze vragen en zien, gaat via de server van anyuse. Als je de verbinding verbreekt, stopt dit meteen."
   }
 }

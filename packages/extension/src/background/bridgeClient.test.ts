@@ -132,6 +132,21 @@ describe('BridgeClient', () => {
     expect(introduced.status.instanceId).toBe('abc12345');
   });
 
+  it('connects again when the server stops answering pings, if asked to notice', async () => {
+    const port = await listen();
+    const client = new BridgeClient(`ws://127.0.0.1:${port}`, async () => null, () => {}, { maxQuietPings: 3 });
+    clients.push(client);
+    client.connect();
+    await until(() => peers.length === 1 && client.status.state === 'connected');
+    await vi.advanceTimersByTimeAsync(40_000);
+    peers[0]!.socket.send(JSON.stringify({ type: 'pong' }));
+    await new Promise((resolve) => setImmediate(resolve));
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(client.status.state).toBe('connected');
+    await vi.advanceTimersByTimeAsync(61_000);
+    await until(() => peers.length === 2);
+  });
+
   it('keeps a single socket when asked to connect again', async () => {
     const { client, states } = await connected();
     client.connect();

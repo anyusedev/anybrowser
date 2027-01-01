@@ -61,6 +61,16 @@ Do not bump `PROTOCOL_VERSION` to make a change. The server closes a JSON connec
 
 The extension API has versions of its own, in its Protocol Buffers packages. [protocol.md](protocol.md) describes how to change it without breaking a supported release.
 
+### The direct connection to anyuse
+
+anyuse has the test that runs its real server with the real extension. It is in anyuse's repository, which is private, so the workflows here cannot run it. Before publishing an extension that can [connect to anyuse](anyuse-connection.md), run it against the built zip, in a checkout of anyuse's default branch with Docker running:
+
+```bash
+cd golang/e2e && ANYBROWSER_EXTENSION=/absolute/path/to/anybrowser-<version>.zip go test -count=1 -run Extension ./...
+```
+
+A folder with the built extension works in place of the zip. Until both sides are finished, it only checks that the extension starts.
+
 ## Version numbers
 
 On `main`, `packages/extension/package.json` and `packages/server/package.json` hold the next version to release, not the last one released. Marks in the [extension API](protocol.md#marking-when-something-changed) use the extension's version.
