@@ -237,7 +237,7 @@ describe('tab management in Firefox through the built server and extension', () 
     expect(created.tabs).toHaveLength(2);
 
     const updated = await call<WindowSummary>('firefox_windows_update', { windowId: created.id, state: 'normal', drawAttention: true });
-    expect(updated).toMatchObject({ id: created.id, state: 'normal' });
+    expect(updated).toMatchObject({ id: created.id, state: 'normal', tabCount: 2 });
 
     const moved = await call<{ id: number; tabs: Tab[] }>('firefox_windows_create', { tabId: created.tabs[1]!.id });
     expect(idsOf(moved.tabs)).toEqual([created.tabs[1]!.id]);
