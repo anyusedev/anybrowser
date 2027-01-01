@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -35,17 +36,39 @@ type agentSession struct {
 	Name string `json:"name"`
 }
 
+type chatButton struct {
+	Label   string `json:"label"`
+	Primary *bool  `json:"primary,omitempty"`
+}
+
 type chatArguments struct {
-	Text             string  `json:"text"`
-	WaitForReply     bool    `json:"waitForReply"`
-	AgentSessionID   string  `json:"agentSessionId"`
-	AgentSessionName string  `json:"agentSessionName"`
-	TimeoutSeconds   float64 `json:"timeoutSeconds"`
-	Instance         string  `json:"instance"`
+	Text             string       `json:"text"`
+	Buttons          []chatButton `json:"buttons"`
+	WaitForReply     bool         `json:"waitForReply"`
+	AgentSessionID   string       `json:"agentSessionId"`
+	AgentSessionName string       `json:"agentSessionName"`
+	TimeoutSeconds   float64      `json:"timeoutSeconds"`
+	Instance         string       `json:"instance"`
 }
 
 func (a chatArguments) agent() agentSession {
 	return agentSession{a.AgentSessionID, a.AgentSessionName}
+}
+
+func (a chatArguments) checkButtons() error {
+	labels := make(map[string]bool)
+	for i := range a.Buttons {
+		label := strings.TrimSpace(a.Buttons[i].Label)
+		if label == "" {
+			return errors.New("Each button needs a label.")
+		}
+		if labels[label] {
+			return errors.New("Each button needs its own label.")
+		}
+		labels[label] = true
+		a.Buttons[i].Label = label
+	}
+	return nil
 }
 
 func seconds(count float64) time.Duration { return time.Duration(count * float64(time.Second)) }
@@ -57,10 +80,11 @@ type chatTab struct {
 
 type chatInbox struct {
 	Messages []struct {
-		Seq    int      `json:"seq"`
-		Text   string   `json:"text"`
-		SentAt float64  `json:"sentAt"`
-		Tab    *chatTab `json:"tab"`
+		Seq             int      `json:"seq"`
+		Text            string   `json:"text"`
+		SentAt          float64  `json:"sentAt"`
+		Tab             *chatTab `json:"tab"`
+		ClickedButtonIn *string  `json:"clickedButtonIn"`
 	} `json:"messages"`
 	Ended        bool   `json:"ended"`
 	Conversation string `json:"conversation"`
@@ -195,9 +219,10 @@ func (c *chat) send(ctx context.Context, arguments chatArguments) error {
 		Conversation string `json:"conversation"`
 	}
 	params := struct {
-		Text string `json:"text"`
+		Text    string       `json:"text"`
+		Buttons []chatButton `json:"buttons,omitempty"`
 		chatCursor
-	}{arguments.Text, c.cursor(state)}
+	}{arguments.Text, arguments.Buttons, c.cursor(state)}
 	if err := c.call(ctx, target, chatSendMethod, params, &sent); err != nil {
 		return err
 	}
@@ -289,9 +314,10 @@ func (c *chat) pendingNote(ctx context.Context) string {
 }
 
 type chatMessage struct {
-	Text       string   `json:"text"`
-	SentAt     string   `json:"sentAt"`
-	ViewingTab *chatTab `json:"viewingTab,omitempty"`
+	Text            string   `json:"text"`
+	SentAt          string   `json:"sentAt"`
+	ClickedButtonIn *string  `json:"clickedButtonIn,omitempty"`
+	ViewingTab      *chatTab `json:"viewingTab,omitempty"`
 }
 
 type chatReply struct {
@@ -305,7 +331,7 @@ func replyOf(inbox chatInbox, sent bool) chatReply {
 	reply := chatReply{Sent: sent, Messages: []chatMessage{}, Ended: inbox.Ended, Next: nextAfterNothing}
 	for _, message := range inbox.Messages {
 		at := time.UnixMilli(int64(message.SentAt)).UTC().Format(timestampFormat)
-		reply.Messages = append(reply.Messages, chatMessage{message.Text, at, message.Tab})
+		reply.Messages = append(reply.Messages, chatMessage{message.Text, at, message.ClickedButtonIn, message.Tab})
 	}
 	switch {
 	case inbox.Ended:
@@ -323,6 +349,9 @@ func (c toolCall) reportWaitingForReply(ctx context.Context) func(int) {
 func sendChat(ctx context.Context, call toolCall) (*mcp.CallToolResult, error) {
 	arguments, err := decode[chatArguments](call.arguments)
 	if err != nil {
+		return nil, err
+	}
+	if err := arguments.checkButtons(); err != nil {
 		return nil, err
 	}
 	if err := call.chat.send(ctx, arguments); err != nil {

@@ -51,9 +51,20 @@ var suffixes = sync.OnceValue(func() map[string]string {
 	return byMethod
 })
 
-func IsBrowserTool(method string) bool {
+func TakesArguments(method string) bool {
 	_, ok := suffixes()[method]
-	return ok
+	return ok || schema.Load().SharedArguments[method] != nil
+}
+
+func argumentsOf(browser, method string) map[string]bool {
+	if offered, ok := offeredTools()[toolKey{browser, method}]; ok {
+		return offered.parameters
+	}
+	arguments := make(map[string]bool)
+	for _, name := range schema.Load().SharedArguments[method] {
+		arguments[name] = true
+	}
+	return arguments
 }
 
 func ToolName(browser, method string) string {
@@ -110,7 +121,7 @@ func GapsOf(hello wire.Hello) Gaps {
 			}
 			continue
 		}
-		parameters := offeredTools()[toolKey{hello.Browser, method}].parameters
+		parameters := argumentsOf(hello.Browser, method)
 		fields := input.Fields()
 		for i := range fields.Len() {
 			field := fields.Get(i)

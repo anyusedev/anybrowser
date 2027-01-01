@@ -42,7 +42,7 @@ func TestGapsOf(t *testing.T) {
 		{"Safari", extension("safari", "1.1.0"), Gaps{Tools: []string{"browser_ask_user"}}},
 		{"Firefox", extension("firefox", "1.1.0"), Gaps{[]string{"firefox_tabs_discard", "browser_ask_user"}, []string{"firefox_tabs_list.discarded"}}},
 		{"unknown browser", extension("opera", "1.0.0"), Gaps{}},
-		{"before the typed API", extension("chrome", "0.7.0"), before},
+		{"before the typed API", extension("chrome", "0.7.0"), Gaps{before.Tools, append(before.Arguments, "browser_chat_send.buttons")}},
 		{"lists its services", withoutPlans, Gaps{Tools: []string{"chrome_plan_apply", "chrome_plan_undo"}}},
 		{"unreadable version", extension("chrome", "next"), Gaps{}},
 	} {
@@ -50,6 +50,19 @@ func TestGapsOf(t *testing.T) {
 		if !slices.Equal(got.Tools, test.want.Tools) || !slices.Equal(got.Arguments, test.want.Arguments) {
 			t.Errorf("%s: got %v, want %v", test.name, got, test.want)
 		}
+	}
+}
+
+func TestNamesChatButtonsButNotWhatTheServerAdds(t *testing.T) {
+	schematest.Mark(t, map[protoreflect.FullName]schema.Lifecycle{
+		"anybrowser.browser.v1.ChatServiceSendRequest.buttons": {Since: "1.2.0"},
+		"anybrowser.browser.v1.ChatServiceSendRequest.after":   {Since: "1.2.0"},
+	})
+	if got := GapsOf(extension("chrome", "1.1.0")).Arguments; !slices.Equal(got, []string{"browser_chat_send.buttons"}) {
+		t.Errorf("got %v for Chrome", got)
+	}
+	if got := GapsOf(extension("firefox", "1.1.0")).Arguments; len(got) > 0 {
+		t.Errorf("got %v for Firefox", got)
 	}
 }
 

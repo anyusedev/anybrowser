@@ -1,6 +1,7 @@
 package session
 
 import (
+	"strings"
 	"sync"
 	"testing"
 	"testing/synctest"
@@ -107,6 +108,36 @@ func TestPostsAMessageAndReturnsTheReply(t *testing.T) {
 	wantParams(t, panel.sends, `[{"text":"What next?"}]`)
 	wantParams(t, panel.gets, `[{"waitMs":20000}]`)
 	wantJSON(t, mustMarshal(t, panel.agents), `[{"id":"agent-1","name":"Tidy tabs"},{"id":"agent-1","name":"Tidy tabs"}]`)
+}
+
+func TestPassesButtonsOnAndSaysWhichOneWasClicked(t *testing.T) {
+	click := said(2, "Not yet")
+	click["clickedButtonIn"] = "Submit it?"
+	agent, panel := connectChat(t, inbox("", click))
+	answer := agent.succeed(chatSendTool, me(object{"text": "Submit it?", "buttons": []object{{"label": " Submit ", "primary": true}, {"label": "Not yet"}}}))
+	wantJSON(t, answer[0], `{"sent":true,"next":`+mustMarshal(t, nextAfterMessages)+`,"messages":[
+		{"text":"Not yet","sentAt":"1970-01-01T00:00:00.000Z","clickedButtonIn":"Submit it?"}]}`)
+	wantParams(t, panel.sends, `[{"text":"Submit it?","buttons":[{"label":"Submit","primary":true},{"label":"Not yet"}]}]`)
+}
+
+func TestRefusesButtonsThatCannotBeToldApart(t *testing.T) {
+	agent, panel := connectChat(t)
+	for _, test := range []struct {
+		labels []string
+		want   string
+	}{
+		{[]string{"Yes", " Yes"}, "Each button needs its own label."},
+		{[]string{"  "}, "Each button needs a label."},
+	} {
+		buttons := make([]object, len(test.labels))
+		for i, label := range test.labels {
+			buttons[i] = object{"label": label}
+		}
+		if got := agent.fail(chatSendTool, me(object{"text": "Submit it?", "buttons": buttons})); !strings.Contains(got, test.want) {
+			t.Errorf("got %s, want %s", got, test.want)
+		}
+	}
+	wantParams(t, panel.sends, `null`)
 }
 
 func TestKeepsWaitingInRoundsFromTheLastMessage(t *testing.T) {

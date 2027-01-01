@@ -59,12 +59,12 @@ func TestUnsupportedArguments(t *testing.T) {
 }
 
 func TestGapsNoteStaysShort(t *testing.T) {
-	complete := wire.Hello{Browser: "chrome", ExtensionVersion: "0.8.0"}
-	if note := GapsNote(complete, "0.9.0"); note != "" {
+	complete := wire.Hello{Browser: "chrome", ExtensionVersion: "1.0.0"}
+	if note := GapsNote(complete, "1.1.0"); note != "" {
 		t.Errorf("got %s", note)
 	}
 	complete.Services = slices.DeleteFunc(slices.Clone(schema.Load().Services), func(name string) bool { return strings.HasSuffix(name, "PageService") })
-	note := GapsNote(complete, "0.9.0")
+	note := GapsNote(complete, "1.1.0")
 	if !regexp.MustCompile(`does not have chrome_page_\w+(, chrome_page_\w+){9} and \d+ more that browser_status lists\. Everything else works\.`).MatchString(note) {
 		t.Errorf("got %s", note)
 	}

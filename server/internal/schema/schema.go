@@ -49,29 +49,30 @@ type Tool struct {
 }
 
 type Manifest struct {
-	ServerName              string            `json:"serverName"`
-	ServerPackage           string            `json:"serverPackage"`
-	ExtensionLabel          string            `json:"extensionLabel"`
-	ChromeWebStoreURL       string            `json:"chromeWebStoreUrl"`
-	DefaultPort             int               `json:"defaultPort"`
-	ProtocolVersion         int               `json:"protocolVersion"`
-	FirstTypedRelease       string            `json:"firstTypedRelease"`
-	ReplacedCloseCode       int               `json:"replacedCloseCode"`
-	JSONSubprotocol         string            `json:"jsonSubprotocol"`
-	ProtobufSubprotocol     string            `json:"protobufSubprotocol"`
-	Browsers                []Browser         `json:"browsers"`
-	Services                []string          `json:"services"`
-	IdentifyInstancesTool   string            `json:"identifyInstancesTool"`
-	NameInstanceTool        string            `json:"nameInstanceTool"`
-	SharedTools             map[string]string `json:"sharedTools"`
-	MethodAliases           map[string]string `json:"methodAliases"`
-	BareResults             map[string]string `json:"bareResults"`
-	InlinedResults          map[string]string `json:"inlinedResults"`
-	EnumText                map[string]string `json:"enumText"`
-	OmittedWhenEmpty        []string          `json:"omittedWhenEmpty"`
-	OmittedWhenEmptyWithout map[string]string `json:"omittedWhenEmptyWithout"`
-	NullWhenUnset           []string          `json:"nullWhenUnset"`
-	Tools                   []Tool            `json:"tools"`
+	ServerName              string              `json:"serverName"`
+	ServerPackage           string              `json:"serverPackage"`
+	ExtensionLabel          string              `json:"extensionLabel"`
+	ChromeWebStoreURL       string              `json:"chromeWebStoreUrl"`
+	DefaultPort             int                 `json:"defaultPort"`
+	ProtocolVersion         int                 `json:"protocolVersion"`
+	FirstTypedRelease       string              `json:"firstTypedRelease"`
+	ReplacedCloseCode       int                 `json:"replacedCloseCode"`
+	JSONSubprotocol         string              `json:"jsonSubprotocol"`
+	ProtobufSubprotocol     string              `json:"protobufSubprotocol"`
+	Browsers                []Browser           `json:"browsers"`
+	Services                []string            `json:"services"`
+	IdentifyInstancesTool   string              `json:"identifyInstancesTool"`
+	NameInstanceTool        string              `json:"nameInstanceTool"`
+	SharedTools             map[string]string   `json:"sharedTools"`
+	SharedArguments         map[string][]string `json:"sharedArguments"`
+	MethodAliases           map[string]string   `json:"methodAliases"`
+	BareResults             map[string]string   `json:"bareResults"`
+	InlinedResults          map[string]string   `json:"inlinedResults"`
+	EnumText                map[string]string   `json:"enumText"`
+	OmittedWhenEmpty        []string            `json:"omittedWhenEmpty"`
+	OmittedWhenEmptyWithout map[string]string   `json:"omittedWhenEmptyWithout"`
+	NullWhenUnset           []string            `json:"nullWhenUnset"`
+	Tools                   []Tool              `json:"tools"`
 }
 
 type PromptArgument struct {

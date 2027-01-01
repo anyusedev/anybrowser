@@ -324,7 +324,7 @@ func (b *Bridge) explained(connected *wire.Hello, call Call, send func() (*pendi
 	}
 	hello := *connected
 	tool := availability.ToolName(hello.Browser, call.Method)
-	if availability.IsBrowserTool(call.Method) {
+	if availability.TakesArguments(call.Method) {
 		if unsupported := availability.UnsupportedArguments(hello, call.Method, call.Params); len(unsupported) > 0 {
 			return nil, errors.New(instances.UnsupportedArguments(hello, tool, unsupported, b.options.Version))
 		}

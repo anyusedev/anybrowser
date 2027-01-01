@@ -205,7 +205,7 @@ func TestStatus(t *testing.T) {
 	old.ExtensionVersion = "0.3.0"
 	fake.connect(old, chrome("bbbb2222", "Work"))
 	wantJSON(t, status(), `{"state":"connected","role":"host","port":17373,"browsers":[
-		{"type":"hello","protocolVersion":1,"extensionVersion":"0.3.0","userAgent":"test","browser":"chrome","instanceId":"aaaa1111","label":"Chrome",
+		{"type":"hello","protocolVersion":1,"extensionVersion":"0.3.0","userAgent":"test","browser":"chrome","instanceId":"aaaa1111","label":"Chrome","missingArguments":["browser_chat_send.buttons"],
 			"notice":"The Chrome extension is version 0.3.0, which cannot install updates while it is connected to an agent. Tell the user to quit and reopen Chrome to install the latest version."},
 		{"type":"hello","protocolVersion":1,"extensionVersion":"1.0.0","userAgent":"test","browser":"chrome","instanceId":"bbbb2222","label":"Chrome","name":"Work"}]}`)
 
