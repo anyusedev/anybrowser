@@ -1,8 +1,10 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { listOf } from '../../packages/protocol/src/browsers.ts';
 import { STATUS_TOOL } from '../../packages/protocol/src/tools.ts';
 import { buildChangedRelease, CHANGED_VERSION, type Change, type ChangedRelease } from '../support/changedRelease.ts';
 import {
   EXTENSION_VERSION,
+  extensionIsBefore,
   RELEASED_EXTENSION_VERSION,
   RELEASED_SERVER_VERSION,
   serverIsBefore,
@@ -56,6 +58,7 @@ const removedArgument: Change[] = [
 ];
 
 const tabsList = 'chrome_tabs_list';
+const missingArguments = [`${tabsList}.openedAfter`, ...(extensionIsBefore('0.9.0') ? ['browser_chat_send.buttons'] : [])];
 const withoutIt = `Nothing was sent to the browser. Call ${tabsList} again without it.`;
 
 describe.skipIf(RELEASED_SERVER_VERSION)('a server with a changed API and an older extension', () => {
@@ -77,10 +80,10 @@ describe.skipIf(RELEASED_SERVER_VERSION)('a server with a changed API and an old
     expect(browsers[0]).toMatchObject({
       extensionVersion: EXTENSION_VERSION,
       missingTools: ['chrome_tabs_fold'],
-      missingArguments: [`${tabsList}.openedAfter`],
+      missingArguments,
       notice: expect.stringContaining(`The Chrome extension is version ${EXTENSION_VERSION}, older than this server (${CHANGED_VERSION}).`),
     });
-    expect((await harness.agent.raw(tabsList)).text).toContain('does not have chrome_tabs_fold and chrome_tabs_list.openedAfter. Everything else works.');
+    expect((await harness.agent.raw(tabsList)).text).toContain(`does not have ${listOf(['chrome_tabs_fold', ...missingArguments])}. Everything else works.`);
     expect((await harness.agent.raw(tabsList)).text).not.toContain('does not have');
   });
 

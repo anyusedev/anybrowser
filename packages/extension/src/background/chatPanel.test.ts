@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AgentInfo, AgentSession } from '@anybrowser/protocol';
+import { CHAT_SEND_METHOD, type AgentInfo, type AgentSession } from '@anybrowser/protocol';
 import { CHAT_PANEL_PORT, ChatPanel } from './chatPanel.ts';
 import { englishI18n } from '../test/englishI18n.ts';
 
@@ -126,8 +126,12 @@ describe('ChatPanel', () => {
     const panel = new ChatPanel();
     expect(panel.handles({ type: 'CHAT_POST', key: 'a', text: 'hi' })).toBe(true);
     expect(panel.handles({ type: 'CHAT_POST', key: '', text: 'hi' })).toBe(false);
+    expect(panel.handles({ type: 'CHAT_CLICK', key: 'a', seq: 1, label: 'Submit' })).toBe(true);
+    expect(panel.handles({ type: 'CHAT_CLICK', key: 'a', label: 'Submit' })).toBe(false);
     expect(panel.handles({ type: 'GET_STATUS' })).toBe(false);
-    await panel.store.agentSays(agent('a'), 'What next?');
+    await panel.store.dispatch(CHAT_SEND_METHOD, { text: 'Submit?', buttons: [{ label: 'Submit' }] }, agent('a'));
+    await panel.handle({ type: 'CHAT_CLICK', key: 'a', seq: 1, label: 'Submit' });
+    expect((await panel.store.conversations()).a!.messages.at(-1)).toMatchObject({ from: 'user', text: 'Submit', clickedIn: 1 });
     await panel.handle({ type: 'CHAT_POST', key: 'a', text: 'Group my tabs' });
     await panel.handle({ type: 'CHAT_REMOVE', key: 'a' });
     expect(await panel.store.conversations()).toEqual({});

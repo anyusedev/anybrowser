@@ -2,7 +2,7 @@ import type { AgentSession, ChatTab } from '@anybrowser/protocol';
 import type { ConnectionStatus } from '../background/bridgeClient.ts';
 import { CHAT_STORAGE_KEY, type Conversations } from '../background/chat.ts';
 import { CHAT_PANEL_PORT, type ChatPanelMessage } from '../background/chatPanel.ts';
-import { canSubmit, panelView, type ConversationOption, type MessageView, type PanelView } from './view.ts';
+import { canSubmit, panelView, type ButtonView, type ConversationOption, type MessageView, type PanelView } from './view.ts';
 import { t } from '../i18n/messages.ts';
 import { localizePage } from '../i18n/page.ts';
 
@@ -46,10 +46,32 @@ function showError(error: unknown) {
   errorText.hidden = false;
 }
 
+function buttonElement(message: MessageView, { label, look, disabled }: ButtonView, index: number): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = `${message.key}-button-${index}`;
+  button.className = `choice ${look}`;
+  button.textContent = label;
+  button.disabled = disabled;
+  if (look === 'chosen') button.setAttribute('aria-pressed', 'true');
+  button.addEventListener('click', () => void click(message.seq, label));
+  return button;
+}
+
+function buttonGroup(message: MessageView, describedBy: string): HTMLElement {
+  const group = document.createElement('div');
+  group.className = 'choices';
+  group.role = 'group';
+  group.setAttribute('aria-labelledby', describedBy);
+  group.append(...message.buttons.map((button, index) => buttonElement(message, button, index)));
+  return group;
+}
+
 function renderMessages(messages: MessageView[]) {
   const signature = JSON.stringify(messages);
   if (signature === renderedMessages) return;
   renderedMessages = signature;
+  const focusedId = document.activeElement?.id;
   const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
   list.replaceChildren(
     ...messages.map((message) => {
@@ -57,14 +79,16 @@ function renderMessages(messages: MessageView[]) {
       item.className = `message from-${message.from}`;
       const text = document.createElement('div');
       text.className = 'text';
+      text.id = `${message.key}-text`;
       text.textContent = message.text;
       const meta = document.createElement('span');
       meta.className = 'meta';
       meta.textContent = message.meta;
-      item.append(text, meta);
+      item.append(text, ...(message.buttons.length ? [buttonGroup(message, text.id)] : []), meta);
       return item;
     }),
   );
+  if (focusedId) document.getElementById(focusedId)?.focus({ preventScroll: true });
   if (atBottom || messages.at(-1)?.from === 'user') list.scrollTop = list.scrollHeight;
 }
 
@@ -132,17 +156,15 @@ async function currentTab(): Promise<ChatTab | undefined> {
   return tab?.url ? { title: tab.title ?? '', url: tab.url } : undefined;
 }
 
-async function send() {
-  const text = input.value.trim();
-  if (!view || !canSubmit(view, text, sending) || selected === undefined) return;
+async function reply(postReply: (key: string, viewing: { tab?: ChatTab }) => Promise<void>) {
+  if (sending || selected === undefined) return;
+  const key = selected;
   sending = true;
   errorText.hidden = true;
   render();
   try {
     const tab = await currentTab();
-    await post({ type: 'CHAT_POST', key: selected, text, ...(tab && { tab }) });
-    input.value = '';
-    fitInput();
+    await postReply(key, tab ? { tab } : {});
   } catch (error) {
     showError(error);
   } finally {
@@ -151,6 +173,18 @@ async function send() {
     input.focus();
   }
 }
+
+async function send() {
+  const text = input.value.trim();
+  if (!view || !canSubmit(view, text, sending)) return;
+  await reply(async (key, viewing) => {
+    await post({ type: 'CHAT_POST', key, text, ...viewing });
+    input.value = '';
+    fitInput();
+  });
+}
+
+const click = (seq: number, label: string) => reply((key, viewing) => post({ type: 'CHAT_CLICK', key, seq, label, ...viewing }));
 
 function connectPort() {
   const port = chrome.runtime.connect({ name: CHAT_PANEL_PORT });

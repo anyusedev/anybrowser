@@ -78,6 +78,6 @@ describe('gapsNote', () => {
   });
 
   it('is empty when nothing is missing', () => {
-    expect(gapsNote(hello('0.8.0'), '0.9.0')).toBeUndefined();
+    expect(gapsNote(hello('1.0.0'), '1.1.0')).toBeUndefined();
   });
 });

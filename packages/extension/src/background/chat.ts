@@ -8,6 +8,7 @@ import {
   MAX_CHAT_MESSAGE_LENGTH,
   type AgentInfo,
   type ChatAgentSession,
+  type ChatButton,
   type ChatInbox,
   type ChatPeek,
   type ChatPeekParams,
@@ -22,6 +23,7 @@ export const CHAT_STORAGE_KEY = 'chat.conversations';
 export const MAX_MESSAGES_PER_CONVERSATION = 500;
 export const MAX_CONVERSATIONS = 20;
 export const PAST_CONVERSATION_KEEP_MS = 24 * 60 * 60_000;
+const MAX_QUOTED_LENGTH = 200;
 const LISTEN_GRACE_MS = 5_000;
 export const RECONNECT_GRACE_MS = 10 * 60_000;
 
@@ -33,7 +35,11 @@ export interface ChatMessage {
   text: string;
   at: number;
   tab?: ChatTab;
+  buttons?: ChatButton[];
+  clickedIn?: number;
 }
+
+type MessageDetails = Pick<ChatMessage, 'tab' | 'buttons' | 'clickedIn'>;
 
 export interface ConversationAgent {
   client?: string;
@@ -104,6 +110,23 @@ export const totalUnseen = (conversations: Conversations) => Object.values(conve
 const userMessagesAfter = (conversation: Conversation, after: number) =>
   conversation.messages.filter((message) => message.from === 'user' && message.seq > after);
 
+export const clickedLabel = (conversation: Conversation, message: ChatMessage) => conversation.messages.find((reply) => reply.clickedIn === message.seq)?.text;
+
+function hasMovedOnFrom(conversation: Conversation, { seq }: ChatMessage): boolean {
+  const typed = conversation.messages.find((message) => message.from === 'user' && message.clickedIn === undefined && message.seq > seq);
+  return typed !== undefined && conversation.messages.some((message) => message.from === 'agent' && message.seq > typed.seq);
+}
+
+export const canClick = (conversation: Conversation, message: ChatMessage) =>
+  message.buttons !== undefined && clickedLabel(conversation, message) === undefined && !hasMovedOnFrom(conversation, message);
+
+const quoted = (text: string) => (text.length > MAX_QUOTED_LENGTH ? `${text.slice(0, MAX_QUOTED_LENGTH - 1)}…` : text);
+
+const quotedMessage = (conversation: Conversation, seq: number | undefined) => {
+  const message = conversation.messages.find((candidate) => candidate.seq === seq);
+  return message && quoted(message.text);
+};
+
 const newConversationId = () => crypto.randomUUID();
 
 const withId = (conversation: Conversation) => {
@@ -129,6 +152,13 @@ const pruneConversations = (all: Conversations, now: number) => {
   const sessions = Object.values(all).sort((a, b) => b.updatedAt - a.updatedAt);
   for (const stale of sessions.slice(MAX_CONVERSATIONS)) delete all[stale.key];
 };
+
+function openConversation(all: Conversations, key: string): Conversation {
+  const conversation = all[key];
+  if (!conversation) throw new Error(t('chatConversationGone'));
+  if (conversation.ended) throw new Error(t('chatEndedError'));
+  return conversation;
+}
 
 export class ChatStore {
   private cache?: Promise<Conversations>;
@@ -161,8 +191,8 @@ export class ChatStore {
   async dispatch(method: string, params: unknown, agent: AgentInfo | null): Promise<unknown> {
     switch (method) {
       case CHAT_SEND_METHOD: {
-        const { text, after, conversation, agentSession } = parse(chatSendParams, method, params);
-        return this.agentSays(agent, text, agentSession, after, conversation);
+        const { text, buttons, after, conversation, agentSession } = parse(chatSendParams, method, params);
+        return this.agentSays(agent, text, agentSession, after, conversation, buttons);
       }
       case CHAT_RECEIVE_METHOD:
         return this.receive(agent, parse(chatReceiveParams, method, params));
@@ -173,13 +203,13 @@ export class ChatStore {
     }
   }
 
-  async agentSays(agent: AgentInfo | null, text: string, agentSession?: ChatAgentSession, after?: number, cursorConversation?: string): Promise<ChatSent> {
+  async agentSays(agent: AgentInfo | null, text: string, agentSession?: ChatAgentSession, after?: number, cursorConversation?: string, buttons?: ChatButton[]): Promise<ChatSent> {
     const key = conversationKey(agent, agentSession);
     const { conversation, message } = await this.update((all) => {
       const conversation = this.ensure(all, key, agent, agentSession);
       this.acknowledge(conversation, after, cursorConversation);
       conversation.ended = false;
-      const message = this.append(conversation, 'agent', text);
+      const message = this.append(conversation, 'agent', text, { buttons });
       return { conversation: structuredClone(conversation), message };
     });
     this.options.onAgentMessage?.(conversation, message);
@@ -201,7 +231,10 @@ export class ChatStore {
         if (messages.length) conversation.delivered = Math.max(conversation.delivered, messages.at(-1)!.seq);
         if (!ready) return undefined;
         return {
-          messages: messages.map(({ seq, text, at, tab }) => ({ seq, text, sentAt: at, ...(tab && { tab }) })),
+          messages: messages.map(({ seq, text, at, tab, clickedIn }) => {
+            const clickedButtonIn = quotedMessage(conversation, clickedIn);
+            return { seq, text, sentAt: at, ...(tab && { tab }), ...(clickedButtonIn !== undefined && { clickedButtonIn }) };
+          }),
           ended: conversation.ended,
           conversation: conversation.id,
         };
@@ -226,10 +259,17 @@ export class ChatStore {
     if (!trimmed) return;
     if (trimmed.length > MAX_CHAT_MESSAGE_LENGTH) throw new Error(plural('chatTooLong', MAX_CHAT_MESSAGE_LENGTH));
     await this.update((all) => {
-      const conversation = all[key];
-      if (!conversation) throw new Error(t('chatConversationGone'));
-      if (conversation.ended) throw new Error(t('chatEndedError'));
-      this.append(conversation, 'user', trimmed, tab);
+      this.append(openConversation(all, key), 'user', trimmed, { tab });
+    });
+    this.wake(key);
+  }
+
+  async userClicks(key: string, seq: number, label: string, tab?: ChatTab): Promise<void> {
+    await this.update((all) => {
+      const conversation = openConversation(all, key);
+      const message = conversation.messages.find((candidate) => candidate.seq === seq);
+      if (!message?.buttons?.some((button) => button.label === label) || !canClick(conversation, message)) throw new Error(t('chatError'));
+      this.append(conversation, 'user', label, { tab, clickedIn: seq });
     });
     this.wake(key);
   }
@@ -346,8 +386,16 @@ export class ChatStore {
     return after;
   }
 
-  private append(conversation: Conversation, from: ChatAuthor, text: string, tab?: ChatTab): ChatMessage {
-    const message: ChatMessage = { seq: conversation.nextSeq++, from, text, at: this.now(), ...(tab && { tab }) };
+  private append(conversation: Conversation, from: ChatAuthor, text: string, { tab, buttons, clickedIn }: MessageDetails = {}): ChatMessage {
+    const message: ChatMessage = {
+      seq: conversation.nextSeq++,
+      from,
+      text,
+      at: this.now(),
+      ...(tab && { tab }),
+      ...(buttons && { buttons }),
+      ...(clickedIn !== undefined && { clickedIn }),
+    };
     conversation.messages.push(message);
     conversation.messages.splice(0, Math.max(0, conversation.messages.length - MAX_MESSAGES_PER_CONVERSATION));
     conversation.updatedAt = message.at;
