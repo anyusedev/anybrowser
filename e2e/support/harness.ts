@@ -87,7 +87,7 @@ export function freePort(): Promise<number> {
 
 function requireBuild() {
   for (const path of [join(EXTENSION_DIST, 'manifest.json'), SERVER_ENTRY]) {
-    if (!existsSync(path)) throw new Error(`Missing ${path}. Run "npm run build" first, or use "npm run test:e2e".`);
+    if (!existsSync(path)) throw new Error(`Missing ${path}. Run "npm run build" first, or use "npm run test:e2e" or "npm run test:e2e:mcpb".`);
   }
 }
 
@@ -96,8 +96,7 @@ export interface TestBridge {
   extensionDir: string;
 }
 
-const BRIDGE_PORT_ENV = 'E2E_BRIDGE_PORT';
-const EXTENSION_DIR_ENV = 'E2E_EXTENSION_DIR';
+const TEST_BRIDGES_ENV = 'E2E_TEST_BRIDGES';
 
 function requireOnlyTestPort({ port, extensionDir }: TestBridge) {
   const background = readFileSync(join(extensionDir, 'background.js'), 'utf-8');
@@ -106,9 +105,9 @@ function requireOnlyTestPort({ port, extensionDir }: TestBridge) {
   }
 }
 
-async function freeTestPort(): Promise<number> {
+async function freeTestPort(taken: number[] = []): Promise<number> {
   let port = await freePort();
-  while (port === DEFAULT_PORT) port = await freePort();
+  while (port === DEFAULT_PORT || taken.includes(port)) port = await freePort();
   return port;
 }
 
@@ -139,15 +138,31 @@ export function removeTestBridge({ extensionDir }: TestBridge) {
   rmSync(extensionDir, { recursive: true, force: true });
 }
 
-export function shareTestBridge({ port, extensionDir }: TestBridge) {
-  process.env[BRIDGE_PORT_ENV] = String(port);
-  process.env[EXTENSION_DIR_ENV] = extensionDir;
+export async function createTestBridges(count: number): Promise<TestBridge[]> {
+  const bridges: TestBridge[] = [];
+  try {
+    while (bridges.length < count) {
+      const port = await freeTestPort(bridges.map((bridge) => bridge.port));
+      bridges.push(await createTestBridge({ port }));
+    }
+    return bridges;
+  } catch (error) {
+    bridges.forEach(removeTestBridge);
+    throw error;
+  }
+}
+
+export function shareTestBridges(bridges: TestBridge[]) {
+  process.env[TEST_BRIDGES_ENV] = JSON.stringify(bridges);
 }
 
 function sharedTestBridge(): TestBridge | undefined {
-  const port = Number(process.env[BRIDGE_PORT_ENV]);
-  const extensionDir = process.env[EXTENSION_DIR_ENV];
-  return port && extensionDir ? { port, extensionDir } : undefined;
+  const shared = process.env[TEST_BRIDGES_ENV];
+  if (!shared) return undefined;
+  const worker = Number(process.env.VITEST_POOL_ID);
+  const bridge = (JSON.parse(shared) as TestBridge[])[worker - 1];
+  if (!bridge) throw new Error(`The run has no test copy of the extension for Vitest worker ${process.env.VITEST_POOL_ID}.`);
+  return bridge;
 }
 
 async function ownTestBridge(): Promise<TestBridge> {
@@ -157,6 +172,7 @@ async function ownTestBridge(): Promise<TestBridge> {
 }
 
 async function resolveTestBridge(): Promise<TestBridge> {
+  requireBuild();
   const shared = sharedTestBridge();
   if (!shared) return ownTestBridge();
   requireOnlyTestPort(shared);
