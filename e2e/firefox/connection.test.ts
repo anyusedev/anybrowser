@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { browserApis, browserToolName, IDENTIFY_INSTANCES_TOOL, methods, NAME_INSTANCE_TOOL, PROTOCOL_VERSION } from '@anybrowser/protocol';
-import { EXTENSION_VERSION, sleep, type Tab } from '../support/harness.ts';
+import { EXTENSION_VERSION, RELEASED_SERVER_VERSION, sleep, type Tab } from '../support/harness.ts';
 import { startFirefoxHarness, type FirefoxHarness } from '../support/firefox/harness.ts';
 import { encodePacket, PacketReader } from '../support/firefox/remoteDebugging.ts';
 import { openSetupPageInFirefox } from '../support/firefox/setupPage.ts';
@@ -40,7 +40,9 @@ describe('connecting an agent to Firefox', () => {
   it('offers the Firefox tools under their own names and nothing Firefox cannot do', async () => {
     const { tools } = await harness.agent.client.listTools();
     const offered = tools.map((tool) => tool.name).filter((name) => name.startsWith('firefox_'));
-    expect(offered.sort()).toEqual(browserApis.firefox.map((method) => browserToolName('firefox', method)).sort());
+    const expected = browserApis.firefox.map((method) => browserToolName('firefox', method));
+    if (RELEASED_SERVER_VERSION) expect(offered.filter((name) => !expected.includes(name))).toEqual([]);
+    else expect(offered.sort()).toEqual(expected.sort());
 
     const missing = methods.filter((method) => !(browserApis.firefox as readonly string[]).includes(method)).map((method) => browserToolName('firefox', method));
     expect(missing).toEqual(expect.arrayContaining(['firefox_page_snapshot', 'firefox_reading_list_query', 'firefox_sessions_get_devices']));

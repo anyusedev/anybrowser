@@ -48,7 +48,7 @@ describe('UsageTracker', () => {
     expect(events()[0]).toEqual({
       event: 'tool_called',
       properties: expect.objectContaining({
-        app: 'agent-browser-bridge',
+        app: 'anybrowser',
         client_name: 'cursor',
         client_version: '1.5',
         server_version: '0.2.0',
