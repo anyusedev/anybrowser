@@ -13,7 +13,7 @@ Copy for App Store Connect. Review it against the build and the [privacy policy]
 | Primary category | Developer Tools |
 | Secondary category | Productivity |
 | Price | Free |
-| Availability | Every country or region except China mainland, which needs AI-generated content and security filings |
+| Availability | United States, United Kingdom, Canada, Australia, New Zealand, Ireland, Singapore, Hong Kong, Macau and Taiwan. More countries follow gradually. China mainland needs AI-generated content and security filings first |
 | EU trader status | Not a trader under the Digital Services Act |
 | Content rights | Does not contain, show or access third-party content |
 | Privacy policy URL | https://github.com/anyusedev/anybrowser/blob/main/PRIVACY.md |
