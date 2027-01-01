@@ -174,22 +174,29 @@ These were drafted from the README and the docs, and the owner confirms or edits
 - Evidence:
   - `packages/server/src/chat.test.ts#waits under a minute by default, so clients that stop calls after 60 seconds do not time out`
 
-### P15. Only the user's own click on the confirm button lets the agent go ahead after asking in the page; the web page cannot confirm or read the answer.
+### P15. Only the user's own click on the confirm button lets the agent go ahead after asking; neither the agent nor the web page can confirm the question or read the answer.
 
 - Serves: I2
 - Status: partly checked
-- Note: the check that only clicks the browser marks as the user's own (`event.isTrusted`) count has no test.
+- Note: checked in Chromium, where the question is a window of the extension's own. In Safari and Firefox it is a popover in the page: agents have no page tools there, and the page is kept out because the popover runs in the extension's isolated world and counts only clicks the browser marks as the user's own (`event.isTrusted`). Neither has a test. Until 0.9.0 an agent could confirm its own question in Chrome with its page tools, although this promise was already listed; see `docs/asking.md`.
 - Evidence:
-  - `packages/extension/src/background/ask.test.ts#shows the popover in an isolated world and reads the answer from that same world`
-  - `e2e/ask/ask.test.ts#keeps the answer away from the page and removes the question when nobody answers in time`
+  - `e2e/ask/ask.test.ts#cannot read, click, type in or script the window with the question`
+  - `e2e/ask/ask.test.ts#cannot move, close, copy or navigate the window with the question`
+  - `e2e/ask/ask.test.ts#finds no question in the page to answer with the mouse, the keyboard or DevTools`
+  - `e2e/ask/ask.test.ts#cannot answer from its own copy of the question page`
+  - `packages/extension/src/background/askWindow.test.ts#turns away every other page that connects`
+  - `packages/extension/src/ask/deliberate.test.ts#ignores every kind of input in the first moment after the question appears`
 
-### P16. Asking the user in the page always ends in an answer: confirmed, cancelled, navigated, tab closed, timed out or expired.
+### P16. Asking the user always ends in an answer: confirmed, cancelled, navigated, tab closed, timed out or expired.
 
 - Serves: I2
 - Status: checked
 - Evidence:
-  - `e2e/ask/ask.test.ts#shows the question in the tab and returns confirmed when the user clicks the confirm button`
-  - `packages/extension/src/background/ask.test.ts#reports navigated when the question disappears from an open tab`
+  - `e2e/ask/ask.test.ts#shows the question and returns confirmed when the user clicks the confirm button`
+  - `e2e/ask/ask.test.ts#asks in the active tab when no tabId is given and returns cancelled`
+  - `e2e/ask/ask.test.ts#takes closing the window as a no`
+  - `e2e/ask/ask.test.ts#returns navigated when the page changes before the user answers`
+  - `e2e/ask/ask.test.ts#removes the question when nobody answers in time`
   - `packages/extension/src/background/ask.test.ts#reports tabClosed when the tab goes away`
   - `packages/extension/src/background/ask.test.ts#answers expired for a question it does not know, such as after a restart`
 
