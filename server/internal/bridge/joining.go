@@ -25,18 +25,18 @@ type upstream struct {
 	links     map[string]*socket
 }
 
-func (b *Bridge) dialHost() (*socket, error) {
+func (b *Bridge) dialHost() (*socket, string, error) {
 	ctx, cancel := context.WithTimeout(b.ctx, dialTimeout)
 	defer cancel()
-	conn, _, err := websocket.Dial(ctx, "ws://"+b.address()+relayPath, &websocket.DialOptions{HTTPClient: withoutProxy})
+	conn, answer, err := websocket.Dial(ctx, "ws://"+b.address()+relayPath, &websocket.DialOptions{HTTPClient: withoutProxy})
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
-	return newSocket(conn), nil
+	return newSocket(conn), answer.Header.Get(challengeHeader), nil
 }
 
 func (b *Bridge) join() error {
-	dialled, err := b.dialHost()
+	dialled, challenge, err := b.dialHost()
 	if err != nil {
 		return err
 	}
@@ -52,6 +52,7 @@ func (b *Bridge) join() error {
 	b.failure = ""
 	b.logf("Another agent session hosts the bridge; relaying through it on port %d", b.port)
 	b.run(host.socket, func(frame wire.Frame) { b.onHostFrame(host, frame) }, func() { b.hostClosed(host) })
+	b.prove(host.socket, challenge)
 	b.announceAgents(host)
 	b.notifyChange()
 	return nil
@@ -98,7 +99,7 @@ func (b *Bridge) announceAgents(host *upstream) {
 }
 
 func (b *Bridge) link(host *upstream, sessionID string) {
-	dialled, err := b.dialHost()
+	dialled, challenge, err := b.dialHost()
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if err != nil {
@@ -117,6 +118,7 @@ func (b *Bridge) link(host *upstream, sessionID string) {
 			b.startTakeOver(host)
 		}
 	}, func() {})
+	b.prove(dialled, challenge)
 	b.announce(dialled, agent)
 }
 

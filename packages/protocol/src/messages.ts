@@ -96,9 +96,11 @@ export const relayStatusMessage = z.object({
 /** Relay → host: the relaying agent session, sent on joining and whenever it changes. */
 export const relayAgentMessage = z.object({ type: z.literal('agent'), agent: agentInfo });
 
+export const relayProofMessage = z.object({ type: z.literal('proof'), proof: z.string() });
+
 export const relayHandoverMessage = z.object({ type: z.literal('handover') });
 
-export const relayToHost = z.union([requestMessage, relayAgentMessage]);
+export const relayToHost = z.union([requestMessage, relayAgentMessage, relayProofMessage]);
 export const hostToRelay = z.union([responseMessage, relayStatusMessage, relayHandoverMessage]);
 
 export type RelayStatusMessage = z.infer<typeof relayStatusMessage>;

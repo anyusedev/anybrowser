@@ -65,8 +65,12 @@ func New(options Options) *Server {
 	if options.Resume {
 		timing.StartupGrace = startupGrace
 	}
+	secret, err := options.Endpoint.Secret()
+	if err != nil {
+		options.Log("Could not read the secret that agent sessions share: " + err.Error())
+	}
 	browsers := bridge.New(bridge.Options{
-		Port: options.Endpoint.Port, ExtensionID: options.ExtensionID, Version: options.Version, Timing: timing, Log: options.Log,
+		Port: options.Endpoint.Port, ExtensionID: options.ExtensionID, Version: options.Version, Secret: secret, Timing: timing, Log: options.Log,
 	})
 	return &Server{
 		options:  options,

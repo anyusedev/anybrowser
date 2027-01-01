@@ -34,6 +34,7 @@ import {
 } from '@anybrowser/protocol';
 import { describeInstance, identifyHint } from './instances.ts';
 import { missingToolMessage, unsupportedArgumentsMessage } from './outdated.ts';
+import { CHALLENGE_HEADER, isProof, newChallenge, proofOf } from './secret.ts';
 import { isNewerVersion } from './version.ts';
 
 export interface BridgeOptions {
@@ -49,6 +50,7 @@ export interface BridgeOptions {
   startupGraceMs?: number;
   log?: (msg: string) => void;
   agentInfo?: () => AgentInfo;
+  secret?: string;
 }
 
 export type BridgeRole = 'host' | 'relay';
@@ -117,6 +119,8 @@ export class ExtensionBridge {
   private wss?: WebSocketServer;
   private extensions = new Map<WebSocket, HelloMessage | undefined>();
   private relays = new Map<WebSocket, AgentInfo | undefined>();
+  private challenges = new WeakMap<IncomingMessage, string>();
+  private proven = new WeakSet<WebSocket>();
   private activity = new Map<string, AgentActivity>();
   private broadcastTimer?: NodeJS.Timeout;
 
@@ -492,8 +496,14 @@ export class ExtensionBridge {
         this.notifyChange();
         resolve(this.boundPort);
       });
+      wss.on('headers', (headers, req) => {
+        if (req.url !== RELAY_PATH) return;
+        const challenge = newChallenge();
+        this.challenges.set(req, challenge);
+        headers.push(`${CHALLENGE_HEADER}: ${challenge}`);
+      });
       wss.on('connection', (socket, req) => {
-        if (req.url === RELAY_PATH) this.attachRelay(socket);
+        if (req.url === RELAY_PATH) this.attachRelay(socket, this.challenges.get(req));
         else this.attachExtension(socket);
       });
     });
@@ -512,6 +522,10 @@ export class ExtensionBridge {
     return new Promise((resolve, reject) => {
       const ws = new WebSocket(`ws://${this.hostname}:${this.port}${RELAY_PATH}`);
       let opened = false;
+      let challenge: string | undefined;
+      ws.once('upgrade', ({ headers }) => {
+        challenge = [headers[CHALLENGE_HEADER]].flat()[0];
+      });
       ws.on('error', (err) => {
         if (!opened) reject(err);
       });
@@ -523,6 +537,7 @@ export class ExtensionBridge {
         this.error = undefined;
         this.boundPort = this.port;
         this.log(`Another agent session hosts the bridge; relaying through it on port ${this.port}`);
+        this.proveItself(ws, challenge);
         this.announceAgent(ws);
         this.notifyChange();
         resolve();
@@ -545,6 +560,23 @@ export class ExtensionBridge {
         this.scheduleEstablish(Math.random() * 300);
       });
     });
+  }
+
+  private proveItself(upstream: WebSocket, challenge: string | undefined) {
+    const { secret } = this.opts;
+    if (!secret || !challenge) return;
+    const message: RelayToHost = { type: 'proof', proof: proofOf(secret, this.port, challenge) };
+    upstream.send(JSON.stringify(message));
+  }
+
+  private checkProof(socket: WebSocket, proof: string, challenge: string | undefined) {
+    const { secret } = this.opts;
+    if (secret && challenge && this.boundPort !== undefined && isProof(proof, secret, this.boundPort, challenge)) this.proven.add(socket);
+  }
+
+  private noteUnproven(socket: WebSocket, agent: AgentInfo) {
+    if (!this.opts.secret || this.proven.has(socket) || this.relays.get(socket)) return;
+    this.log(`The agent session with server ${agent.serverVersion} did not prove that it runs as this user. A later version will refuse it.`);
   }
 
   private handleHostMessage(upstream: WebSocket, msg: HostToRelay) {
@@ -621,7 +653,7 @@ export class ExtensionBridge {
     }
   }
 
-  private attachRelay(socket: WebSocket) {
+  private attachRelay(socket: WebSocket, challenge: string | undefined) {
     this.relays.set(socket, undefined);
     this.log(`Agent session joined (${this.relays.size} relayed)`);
     socket.on('error', (err) => this.log(`Relay connection error: ${errorMessage(err)}`));
@@ -629,7 +661,12 @@ export class ExtensionBridge {
     socket.on('message', (raw) => {
       const msg = this.parse(raw, relayToHost);
       if (!msg) return;
+      if (msg.type === 'proof') {
+        this.checkProof(socket, msg.proof, challenge);
+        return;
+      }
       if (msg.type === 'agent') {
+        this.noteUnproven(socket, msg.agent);
         this.relays.set(socket, msg.agent);
         this.broadcastAgents();
         this.considerHandover(socket, msg.agent);

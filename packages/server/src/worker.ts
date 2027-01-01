@@ -3,6 +3,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { DEFAULT_PORT, type AgentProject } from '@anybrowser/protocol';
 import { ExtensionBridge } from './bridge.ts';
 import { createMcpServer } from './mcp.ts';
+import { loadSecret } from './secret.ts';
 import { projectFromPath, sessionIdentity, trackProject } from './session.ts';
 import pkg from '../package.json' with { type: 'json' };
 
@@ -17,6 +18,15 @@ function keepRunningOnErrors() {
   process.on('unhandledRejection', (reason) => log(`Unhandled rejection, still running: ${describe(reason)}`));
 }
 
+function secretIfReadable(): string | undefined {
+  try {
+    return loadSecret();
+  } catch (err) {
+    log(`Could not read the secret that agent sessions share: ${describe(err)}`);
+    return undefined;
+  }
+}
+
 export async function runWorker() {
   keepRunningOnErrors();
   const port = Number(process.env.AGENT_BROWSER_BRIDGE_PORT ?? DEFAULT_PORT);
@@ -29,6 +39,7 @@ export async function runWorker() {
     ...(TAKES_OVER_SESSION.has(process.env.AGENT_BROWSER_BRIDGE_WORKER_REASON ?? '') && { startupGraceMs: TAKE_OVER_GRACE_MS }),
     log,
     version: pkg.version,
+    secret: secretIfReadable(),
     agentInfo: () => {
       const client = server.server.getClientVersion();
       return {

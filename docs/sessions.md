@@ -23,6 +23,24 @@ Hovering over a card shows the session id and the bridge server version.
 - It starts again when another server takes over hosting.
 - It is forgotten when the session disconnects.
 
+## Who may join
+
+Sessions share the browser through the server that holds port 17373. Any program on the computer can reach that port, including programs of other user accounts. Servers therefore prove that they run as the same user, with a secret that only this user can read:
+
+1. The first server to start writes a random secret to `~/.anybrowser/secret`. On Windows the folder is in the user's profile.
+2. When a session joins, the server that holds the port sends a random challenge in the `X-Anybrowser-Challenge` header of its WebSocket answer.
+3. The joining session first sends a `proof` message: the HMAC-SHA-256 of `<port>:<challenge>` with the secret as the key. The secret itself never leaves the file, and a proof is no use for another connection.
+
+**For now, a session without a valid proof may still join.** The server only writes a line to its log. Servers up to 0.8.0 know no secret, and agents can keep them running for days. Once the three [supported releases](compatibility.md) all send a proof, the server can refuse sessions without one.
+
+What this does not do:
+
+- It does not stop a program that runs as the same user, which can read the file.
+- It does not check who holds the port. A program that took it first can answer a session with anything it likes.
+- It does not check the browser extension, which cannot read files. The server accepts extensions by the origin the browser reports.
+
+`packages/server/src/secret.ts` and `server/internal/bridge/proof.go` do the same in both servers.
+
 ## Claude Desktop
 
 Claude Desktop starts one bridge server for its chat and one for all of its Code sessions, rather than one for each session. Every Code session in the app therefore appears as the same agent session, with the same card. Desktop also restarts that server after a tool call fails or times out, which gives it a new session id. The browser chat copes with both because each agent passes its own `agentSessionId` on chat calls, as [chat.md](chat.md#which-agent-a-conversation-belongs-to) explains.

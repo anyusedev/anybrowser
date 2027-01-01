@@ -244,7 +244,8 @@ export const createSharedServerDir = () => {
   return dir;
 };
 
-const sharedServerEnv = (dir = process.env[SHARED_SERVER_DIR_ENV] ?? createSharedServerDir()) => ({
+const sharedServerDir = () => process.env[SHARED_SERVER_DIR_ENV] ?? createSharedServerDir();
+const sharedServerEnv = (dir = sharedServerDir()) => ({
   AGENT_BROWSER_BRIDGE_DIR: dir,
   AGENT_BROWSER_BRIDGE_IDLE_SECONDS: '1',
 });
@@ -267,7 +268,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
   const client = new Client({ name, version });
   const transport = new StdioClientTransport({
     ...(isScript(server.entry) ? { command: process.execPath, args: [server.entry] } : { command: server.entry, args: [] }),
-    env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), ...server.env },
+    env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), AGENT_BROWSER_BRIDGE_DIR: sharedServerDir(), ...server.env },
     cwd: server.cwd,
     stderr: 'ignore',
   });

@@ -2,11 +2,12 @@ package bridge
 
 import (
 	"context"
+	"crypto/rand"
 	"errors"
 	"fmt"
 	"io"
 	"log"
-	"math/rand/v2"
+	mathrand "math/rand/v2"
 	"net"
 	"net/http"
 	"slices"
@@ -67,7 +68,7 @@ func (b *Bridge) establish() error {
 		if joining = b.join(); joining == nil {
 			return nil
 		}
-		if !b.pause(50*time.Millisecond + rand.N(200*time.Millisecond)) {
+		if !b.pause(50*time.Millisecond + mathrand.N(200*time.Millisecond)) {
 			return errStopped
 		}
 	}
@@ -153,26 +154,34 @@ func (b *Bridge) accept(server *http.Server, w http.ResponseWriter, r *http.Requ
 		http.Error(w, http.StatusText(http.StatusUnauthorized), http.StatusUnauthorized)
 		return
 	}
+	isRelay := r.RequestURI == relayPath
+	var challenge string
+	if isRelay {
+		challenge = rand.Text()
+		w.Header().Set(challengeHeader, challenge)
+	}
 	conn, err := websocket.Accept(w, r, &websocket.AcceptOptions{Subprotocols: wire.Subprotocols(), InsecureSkipVerify: true})
 	if err != nil {
 		return
 	}
-	if !b.attach(server, newSocket(conn), conn.Subprotocol(), r.RequestURI == relayPath) {
+	attach := func() {
+		b.attachExtension(&extension{socket: newSocket(conn), codec: wire.NewCodec(conn.Subprotocol())})
+	}
+	if isRelay {
+		attach = func() { b.attachRelay(&relay{socket: newSocket(conn), challenge: challenge}) }
+	}
+	if !b.attach(server, attach) {
 		_ = conn.CloseNow()
 	}
 }
 
-func (b *Bridge) attach(server *http.Server, accepted *socket, subprotocol string, isRelay bool) bool {
+func (b *Bridge) attach(server *http.Server, attach func()) bool {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if b.stopped || b.server != server {
 		return false
 	}
-	if isRelay {
-		b.attachRelay(&relay{socket: accepted})
-	} else {
-		b.attachExtension(&extension{socket: accepted, codec: wire.NewCodec(subprotocol)})
-	}
+	attach()
 	return true
 }
 
@@ -283,7 +292,10 @@ func (b *Bridge) onRelayMessage(from *relay, message wire.RelayMessage) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	switch message := message.(type) {
+	case wire.RelayProof:
+		b.checkProof(from, message.Proof)
 	case wire.RelayAgent:
+		b.noteUnproven(from, message.Agent)
 		from.agent = &message.Agent
 		b.broadcastAgents()
 		b.considerHandover(from, message.Agent)
