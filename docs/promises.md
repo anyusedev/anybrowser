@@ -1,6 +1,6 @@
 # Promise ledger
 
-This file is the single list of what Agent Browser Bridge is for, what it promises its users, and what those promises rely on. Agents and people change the code; this list is how anyone can tell whether a change kept the product true to what it was meant to be.
+This file is the single list of what anybrowser is for, what it promises its users, and what those promises rely on. Agents and people change the code; this list is how anyone can tell whether a change kept the product true to what it was meant to be.
 
 It has three layers:
 
@@ -233,6 +233,13 @@ These were drafted from the README and the docs, and the owner confirms or edits
   - `packages/server/src/bridge.test.ts#serves a typed and a JSON extension side by side, also through a relay`
   - `packages/extension/src/background/bridgeClient.test.ts#speaks JSON to a server from before the typed protocol`
 
+### P21. An agent set up under the product's former name, Agent Browser Bridge, keeps working and keeps getting updates after the rename to anybrowser.
+
+- Serves: I3
+- Assumes: A7
+- Status: unchecked
+- Note: Nothing runs an agent set up under the former name against a new release. Launchers up to 0.7.0 look for updates under `agent-browser-bridge-mcp`, so this rests on every release being published under that name too; see A7 and `docs/naming.md`.
+
 ## Assumptions
 
 ### A1. A released method's `readOnly` flag never changes, and a released method is never removed.
@@ -288,3 +295,12 @@ Servers from before the typed protocol select the first subprotocol offered, and
 - Pinned:
   - `packages/protocol/src/codec.ts#export const EXTENSION_SUBPROTOCOLS = [JSON_SUBPROTOCOL, PROTOBUF_SUBPROTOCOL];`
   - `packages/protocol/src/codec.ts#[PROTOBUF_SUBPROTOCOL, JSON_SUBPROTOCOL].find((protocol) => offered.has(protocol)) ?? false;`
+
+### A7. Every release of the MCP server is published to npm under its former name, `agent-browser-bridge-mcp`, as well as `@anyusedev/anybrowser`.
+
+The publish workflow does this. If it stops, agents set up before the rename stay on the last version published under the former name.
+
+- Status: unchecked
+- Pinned:
+  - `.github/workflows/publish-npm.yml#for ENTRY in "current $CURRENT" "former agent-browser-bridge-mcp"; do`
+  - `.github/workflows/publish-npm.yml#npm pkg set name=agent-browser-bridge-mcp "bin.agent-browser-bridge-mcp=dist/index.js"`
