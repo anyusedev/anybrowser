@@ -128,7 +128,7 @@ The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to 
 
 ### Release order
 
-An MCP server from before Firefox support refuses the extension's connection, because it does not accept the `moz-extension://` origin. So for the first Firefox release only, publish the npm package before the Firefox extension reaches users. After that, the usual order in [npm-publishing.md](npm-publishing.md#release-order) applies, with addons.mozilla.org as one more store to wait for.
+An MCP server from before Firefox support refuses the extension's connection, because it does not accept the `moz-extension://` origin. So for the first Firefox release only, publish the npm package before the Firefox extension reaches users. After that, the two can be released in any order, as [npm-publishing.md](npm-publishing.md#release-order) describes.
 
 ### Checking by hand
 

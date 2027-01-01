@@ -147,7 +147,7 @@ describe('site build with analytics', () => {
   it('passes the PostHog key, host and app tag to the site script', async () => {
     const html = await readFile(path.join(analyticsDir, 'docs/chat/index.html'), 'utf8');
     expect(html).toContain(
-      '<script src="../../site.js" defer data-posthog-key="phc_example" data-posthog-host="https://eu.i.posthog.com" data-app="agent-browser-bridge-site"></script>',
+      '<script src="../../site.js" defer data-posthog-key="phc_example" data-posthog-host="https://eu.i.posthog.com" data-app="anybrowser-site"></script>',
     );
   });
 });

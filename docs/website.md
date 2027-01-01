@@ -26,7 +26,7 @@ For agents and AI search, every page also has a Markdown copy at `index.md` next
 
 The site counts visits and install intent with PostHog in cookieless mode, in the same PostHog project as the extension. The [privacy policy](../PRIVACY.md#website) describes it for visitors.
 
-`site/site.js` is the only script on the site. It adds a **Copy** button to each code block and, when the build was given a PostHog key, loads the PostHog web SDK from `eu-assets.i.posthog.com` with cookies, storage, autocapture, session recording, heatmaps, surveys and feature flags all off. Every event carries `app: agent-browser-bridge-site`, which keeps the site apart from the extension's `agent-browser-bridge` events.
+`site/site.js` is the only script on the site. It adds a **Copy** button to each code block and, when the build was given a PostHog key, loads the PostHog web SDK from `eu-assets.i.posthog.com` with cookies, storage, autocapture, session recording, heatmaps, surveys and feature flags all off. Every event carries `app: anybrowser-site`, which keeps the site apart from the extension's `anybrowser` events. Events from before the rename carry the old tags; see [Names](naming.md#posthog).
 
 | Event | When | Properties |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Links to the Chrome Web Store get `utm_source=website`, with `utm_medium=html` o
 
 The build turns analytics on only when `SITE_POSTHOG_KEY` is set; `SITE_POSTHOG_HOST` defaults to `https://eu.i.posthog.com`. The Publish website workflow sets both. Local builds without the key ship the same pages with the copy buttons and no analytics.
 
-Cookieless events are dropped unless the PostHog project has cookieless tracking turned on, under **Settings > Project > Web analytics**. The **Agent Browser Bridge** dashboard in PostHog has a Website section built from these events.
+Cookieless events are dropped unless the PostHog project has cookieless tracking turned on, under **Settings > Project > Web analytics**. The **anybrowser** dashboard in PostHog has a Website section built from these events.
 
 ## Building and deploying
 

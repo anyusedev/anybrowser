@@ -21,7 +21,7 @@ export interface AnalyticsConfig {
   randomId?: () => string;
 }
 
-export const APP_TAG = 'agent-browser-bridge';
+export const APP_TAG = 'anybrowser';
 
 export class Analytics {
   constructor(private readonly config: AnalyticsConfig) {}
@@ -47,7 +47,7 @@ export class Analytics {
             ...properties,
             app: APP_TAG,
             extension_version: this.config.version,
-            $lib: 'agent-browser-bridge-extension',
+            $lib: 'anybrowser-extension',
             $process_person_profile: false,
           },
         }),
