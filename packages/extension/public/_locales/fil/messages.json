@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Hinihintay ang sagot mo"
   },
-  "chatStatusWorking": {
-    "message": "Gumagana"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Gumagana: ginamit ang $1 $2"
+  "chatStatusAway": {
+    "message": "Tiningnan ng agent ang chat na ito $1"
   },
   "chatStatusDisconnected": {
     "message": "Nadiskonekta ang agent"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter para ipadala, Shift+Enter para sa bagong linya."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Babasahin ng agent ang mensahe mo sa susunod nitong pagtingin sa chat."
   },
   "chatHintDisconnected": {

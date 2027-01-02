@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "আপনার উত্তরের অপেক্ষায়"
   },
-  "chatStatusWorking": {
-    "message": "কাজ করছে"
-  },
-  "chatStatusWorkingTool": {
-    "message": "কাজ করছে: $2 $1 ব্যবহার করেছে"
+  "chatStatusAway": {
+    "message": "এজেন্ট $1 এই চ্যাট দেখেছে"
   },
   "chatStatusDisconnected": {
     "message": "এজেন্টের কানেকশন বিচ্ছিন্ন হয়েছে"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "পাঠাতে Enter, নতুন লাইনের জন্য Shift+Enter টিপুন।"
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "এজেন্ট পরের বার চ্যাট দেখার সময় আপনার মেসেজ পড়বে।"
   },
   "chatHintDisconnected": {

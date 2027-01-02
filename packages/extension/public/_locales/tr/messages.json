@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Yanıtınız bekleniyor"
   },
-  "chatStatusWorking": {
-    "message": "Çalışıyor"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Çalışıyor: $2 $1 kullanıldı"
+  "chatStatusAway": {
+    "message": "Ajan bu sohbeti $1 kontrol etti"
   },
   "chatStatusDisconnected": {
     "message": "Ajanın bağlantısı kesildi"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Göndermek için Enter, yeni satır için Shift+Enter."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Ajan, sohbeti bir sonraki kontrol edişinde mesajınızı okur."
   },
   "chatHintDisconnected": {

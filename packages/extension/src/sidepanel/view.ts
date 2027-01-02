@@ -1,8 +1,8 @@
 import type { AgentSession } from '@anybrowser/protocol';
-import { canClick, clickedLabel, isListening, isReconnecting, unseenCount, type ChatMessage, type Conversation, type Conversations } from '../background/chat.ts';
+import { canClick, clickedLabel, isListening, isReconnecting, totalUnseen, unseenCount, type ChatMessage, type Conversation, type Conversations } from '../background/chat.ts';
 import { clockTime, plural, relativeTime, t, type MessageKey } from '../i18n/messages.ts';
 
-export type ConversationState = 'waiting' | 'working' | 'reconnecting' | 'disconnected' | 'ended';
+export type ConversationState = 'waiting' | 'away' | 'reconnecting' | 'disconnected' | 'ended';
 
 export type ConversationGroup = 'open' | 'past';
 
@@ -30,6 +30,7 @@ export interface MessageView {
 export interface PanelView {
   options: ConversationOption[];
   pickConversation: boolean;
+  unseenElsewhere: number;
   selected?: string;
   title: string;
   state?: ConversationState;
@@ -41,11 +42,14 @@ export interface PanelView {
   canRemove: boolean;
 }
 
-const CHAT_TOOL_PREFIX = 'browser_chat_';
+export interface PanelChoice {
+  chosen?: string;
+  shown?: string;
+}
 
 const STATUS = {
   waiting: 'chatStatusWaiting',
-  working: 'chatStatusWorking',
+  away: 'chatStatusAway',
   reconnecting: 'chatStatusReconnecting',
   disconnected: 'chatStatusDisconnected',
   ended: 'chatStatusEnded',
@@ -53,7 +57,7 @@ const STATUS = {
 
 const HINT = {
   waiting: 'chatHintWaiting',
-  working: 'chatHintWorking',
+  away: 'chatHintAway',
   reconnecting: 'chatHintReconnecting',
   disconnected: 'chatHintDisconnected',
   ended: 'chatHintEnded',
@@ -62,7 +66,7 @@ const HINT = {
 export function conversationState(conversation: Conversation, agents: AgentSession[], now: number): ConversationState {
   if (conversation.ended) return 'ended';
   if (!agents.some((agent) => agent.sessionId === conversation.sessionId)) return isReconnecting(conversation, now) ? 'reconnecting' : 'disconnected';
-  return isListening(conversation, now) ? 'waiting' : 'working';
+  return isListening(conversation, now) ? 'waiting' : 'away';
 }
 
 const groupOf = (state: ConversationState): ConversationGroup => (state === 'ended' || state === 'disconnected' ? 'past' : 'open');
@@ -73,14 +77,17 @@ function sortedByGroup(conversations: Conversations, agents: AgentSession[], now
     .sort((a, b) => Number(a.group === 'past') - Number(b.group === 'past') || b.conversation.updatedAt - a.conversation.updatedAt);
 }
 
-export function chooseConversation(conversations: Conversations, agents: AgentSession[], now: number, preferred?: string): string | undefined {
-  if (preferred !== undefined && conversations[preferred]) return preferred;
-  return sortedByGroup(conversations, agents, now)[0]?.conversation.key;
+export function chooseConversation(conversations: Conversations, agents: AgentSession[], now: number, { chosen, shown }: PanelChoice = {}): string | undefined {
+  if (chosen !== undefined && conversations[chosen]) return chosen;
+  const sorted = sortedByGroup(conversations, agents, now);
+  const stillOpen = sorted.find(({ conversation, group }) => conversation.key === shown && group === 'open');
+  return (stillOpen ?? sorted[0])?.conversation.key;
 }
 
-function statusText(state: ConversationState, agent: AgentSession | undefined, now: number): string {
-  if (state !== 'working' || !agent?.activity || agent.activity.lastTool.startsWith(CHAT_TOOL_PREFIX)) return t(STATUS[state]);
-  return t('chatStatusWorkingTool', agent.activity.lastTool, relativeTime(agent.activity.lastUsedAt, now));
+const lastCheckedAt = ({ checkedAt, messages, updatedAt }: Conversation) => checkedAt ?? messages.filter((message) => message.from === 'agent').at(-1)?.at ?? updatedAt;
+
+function statusText(state: ConversationState, conversation: Conversation, now: number): string {
+  return state === 'away' ? t(STATUS.away, relativeTime(lastCheckedAt(conversation), now)) : t(STATUS[state]);
 }
 
 function messageMeta(message: ChatMessage, conversation: Conversation): string {
@@ -98,26 +105,26 @@ function buttonViews(message: ChatMessage, conversation: Conversation, canSend: 
   });
 }
 
-export function panelView(conversations: Conversations, agents: AgentSession[], now: number, preferred?: string): PanelView {
-  const selected = chooseConversation(conversations, agents, now, preferred);
+export function panelView(conversations: Conversations, agents: AgentSession[], now: number, choice: PanelChoice = {}): PanelView {
+  const selected = chooseConversation(conversations, agents, now, choice);
   const options = sortedByGroup(conversations, agents, now).map(({ conversation, group }) => {
     const unseen = conversation.key === selected ? 0 : unseenCount(conversation);
     return { key: conversation.key, label: unseen ? plural('chatUnseen', unseen, conversation.title) : conversation.title, group };
   });
   const conversation = selected === undefined ? undefined : conversations[selected];
   if (!conversation) {
-    return { options, pickConversation: false, title: t('chatTitle'), status: '', messages: [], canSend: false, composerHint: '', canEnd: false, canRemove: false };
+    return { options, pickConversation: false, unseenElsewhere: 0, title: t('chatTitle'), status: '', messages: [], canSend: false, composerHint: '', canEnd: false, canRemove: false };
   }
   const state = conversationState(conversation, agents, now);
   const canSend = groupOf(state) === 'open';
-  const agent = agents.find((candidate) => candidate.sessionId === conversation.sessionId);
   return {
     options,
     pickConversation: options.length > 1,
+    unseenElsewhere: totalUnseen(conversations) - unseenCount(conversation),
     selected,
     title: conversation.title,
     state,
-    status: statusText(state, agent, now),
+    status: statusText(state, conversation, now),
     messages: conversation.messages.map((message) => ({
       key: `${conversation.key}-${message.seq}`,
       seq: message.seq,

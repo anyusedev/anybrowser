@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Wartet auf Ihre Antwort"
   },
-  "chatStatusWorking": {
-    "message": "Arbeitet"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Arbeitet: $1 $2 verwendet"
+  "chatStatusAway": {
+    "message": "Agent hat diesen Chat $1 geprüft"
   },
   "chatStatusDisconnected": {
     "message": "Agent getrennt"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Eingabetaste zum Senden, Umschalt + Eingabetaste für eine neue Zeile."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Der Agent liest Ihre Nachricht, wenn er das nächste Mal den Chat prüft."
   },
   "chatHintDisconnected": {

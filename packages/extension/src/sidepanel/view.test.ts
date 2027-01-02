@@ -40,13 +40,28 @@ describe('panelView', () => {
     expect(view).toMatchObject({ selected: 'a', state: 'waiting', status: 'Waiting for your reply', canSend: true, canEnd: true, canRemove: false });
   });
 
-  it('shows what a working agent last did', () => {
-    const agents = [session('a', { activity: { lastUsedAt: NOW - 10_000, lastTool: 'chrome_page_click', calls: 3, instances: [] } })];
-    const view = panelView({ a: conversation('a') }, agents, NOW);
-    expect(view).toMatchObject({ state: 'working', status: 'Working: used chrome_page_click just now', canSend: true });
+  it('shows when an agent that is not waiting last used this chat', () => {
+    const view = panelView({ a: conversation('a', { checkedAt: NOW - 5 * 60_000 }) }, [session('a')], NOW);
+    expect(view).toMatchObject({ state: 'away', status: 'Agent checked this chat 5 minutes ago', canSend: true });
     expect(view.composerHint).toMatch(/reads your message when it next checks/);
-    const chatting = [session('a', { activity: { lastUsedAt: NOW, lastTool: 'browser_chat_receive', calls: 4, instances: [] } })];
-    expect(panelView({ a: conversation('a') }, chatting, NOW).status).toBe('Working');
+  });
+
+  it('keeps the activity of other agent sessions on the same connection out of the status', () => {
+    const shared = [session('desktop', { activity: { lastUsedAt: NOW, lastTool: 'chrome_page_click', calls: 3, instances: [] } })];
+    const conversations = {
+      a: conversation('a', { sessionId: 'desktop', checkedAt: NOW - 3 * 60 * 60_000 }),
+      b: conversation('b', { sessionId: 'desktop', checkedAt: NOW, listeningUntil: NOW + 1_000 }),
+    };
+    expect(panelView(conversations, shared, NOW, { chosen: 'a' }).status).toBe('Agent checked this chat 3 hours ago');
+    expect(panelView(conversations, shared, NOW, { chosen: 'b' }).status).toBe('Waiting for your reply');
+  });
+
+  it('dates a conversation kept from an older version by the last message of its agent', () => {
+    const messages = [
+      { seq: 1, from: 'agent' as const, text: 'What next?', at: NOW - 10 * 60_000 },
+      { seq: 2, from: 'user' as const, text: 'Group tabs', at: NOW },
+    ];
+    expect(panelView({ a: conversation('a', { messages }) }, [session('a')], NOW).status).toBe('Agent checked this chat 10 minutes ago');
   });
 
   it('keeps the chat open while a dropped agent reconnects', () => {
@@ -110,6 +125,7 @@ describe('panelView', () => {
       { key: 'b', label: 'claude-code in b (1 new)', group: 'open' },
     ]);
     expect(view.pickConversation).toBe(true);
+    expect(view.unseenElsewhere).toBe(1);
   });
 
   it('lists open conversations before the ones that ended or lost their agent', () => {
@@ -153,8 +169,16 @@ describe('chooseConversation', () => {
     };
     const agents = [session('old')];
     expect(chooseConversation(conversations, agents, NOW)).toBe('old');
-    expect(chooseConversation(conversations, agents, NOW, 'ended')).toBe('ended');
-    expect(chooseConversation(conversations, agents, NOW, 'missing')).toBe('old');
+    expect(chooseConversation(conversations, agents, NOW, { chosen: 'ended' })).toBe('ended');
+    expect(chooseConversation(conversations, agents, NOW, { chosen: 'missing' })).toBe('old');
+  });
+
+  it('stays on the open conversation being shown when another agent writes', () => {
+    const conversations = { shown: conversation('shown', { updatedAt: NOW - 100 }), other: conversation('other', { updatedAt: NOW }) };
+    const agents = [session('shown'), session('other')];
+    expect(chooseConversation(conversations, agents, NOW, { shown: 'shown' })).toBe('shown');
+    expect(chooseConversation(conversations, agents, NOW)).toBe('other');
+    expect(chooseConversation(conversations, [session('other')], NOW, { shown: 'shown' })).toBe('other');
   });
 });
 

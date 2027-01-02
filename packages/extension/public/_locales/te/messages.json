@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "మీ రిప్లయి కోసం వేచి ఉంది"
   },
-  "chatStatusWorking": {
-    "message": "పని చేస్తోంది"
-  },
-  "chatStatusWorkingTool": {
-    "message": "పని చేస్తోంది: $2 $1 ఉపయోగించింది"
+  "chatStatusAway": {
+    "message": "ఏజెంట్ $1 ఈ చాట్‌ను చెక్ చేసింది"
   },
   "chatStatusDisconnected": {
     "message": "ఏజెంట్ డిస్‌కనెక్ట్ అయింది"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "పంపడానికి Enter, కొత్త లైన్ కోసం Shift+Enter నొక్కండి."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "ఏజెంట్ తర్వాతిసారి చాట్‌ను చెక్ చేసినప్పుడు మీ మెసేజ్‌ను చదువుతుంది."
   },
   "chatHintDisconnected": {

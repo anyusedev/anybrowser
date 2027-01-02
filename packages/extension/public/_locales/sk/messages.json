@@ -281,11 +281,8 @@
   "chatStatusWaiting": {
     "message": "Čaká na vašu odpoveď"
   },
-  "chatStatusWorking": {
-    "message": "Pracuje"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Pracuje: použil $1 $2"
+  "chatStatusAway": {
+    "message": "Agent skontroloval tento čet $1"
   },
   "chatStatusDisconnected": {
     "message": "Agent je odpojený"
@@ -299,7 +296,7 @@
   "chatHintWaiting": {
     "message": "Enter odošle správu, Shift+Enter vloží nový riadok."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agent si vašu správu prečíta, keď nabudúce skontroluje čet."
   },
   "chatHintDisconnected": {

@@ -351,13 +351,9 @@
     "message": "Waiting for your reply",
     "description": "The agent is waiting for the user's message."
   },
-  "chatStatusWorking": {
-    "message": "Working",
-    "description": "The agent is busy."
-  },
-  "chatStatusWorkingTool": {
-    "message": "Working: used $1 $2",
-    "description": "The agent is busy. $1 is a tool name such as chrome_tabs_list, $2 a relative time such as 5 minutes ago."
+  "chatStatusAway": {
+    "message": "Agent checked this chat $1",
+    "description": "The agent is not waiting for a message. $1 is when it last used this chat, a relative time such as just now or 5 minutes ago."
   },
   "chatStatusDisconnected": {
     "message": "Agent disconnected",
@@ -375,9 +371,9 @@
     "message": "Enter to send, Shift+Enter for a new line.",
     "description": "Keyboard hint under the message box. Enter and Shift are key names."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "The agent reads your message when it next checks the chat.",
-    "description": "Hint under the message box while the agent is busy."
+    "description": "Hint under the message box while the agent is not waiting for a message."
   },
   "chatHintDisconnected": {
     "message": "This agent session has closed.",

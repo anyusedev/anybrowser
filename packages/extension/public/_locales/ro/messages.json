@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "Se așteaptă răspunsul dvs."
   },
-  "chatStatusWorking": {
-    "message": "Lucrează"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Lucrează: a folosit $1 $2"
+  "chatStatusAway": {
+    "message": "Agentul a verificat acest chat $1"
   },
   "chatStatusDisconnected": {
     "message": "Agent deconectat"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Enter pentru a trimite, Shift+Enter pentru un rând nou."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agentul vă va citi mesajul când verifică din nou chatul."
   },
   "chatHintDisconnected": {

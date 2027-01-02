@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "In attesa della tua risposta"
   },
-  "chatStatusWorking": {
-    "message": "Al lavoro"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Al lavoro: ha usato $1 $2"
+  "chatStatusAway": {
+    "message": "L'agente ha controllato questa chat $1"
   },
   "chatStatusDisconnected": {
     "message": "Agente disconnesso"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Invio per inviare, Maiusc+Invio per andare a capo."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "L'agente leggerà il tuo messaggio la prossima volta che controlla la chat."
   },
   "chatHintDisconnected": {

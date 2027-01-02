@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Odottaa vastaustasi"
   },
-  "chatStatusWorking": {
-    "message": "Työskentelee"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Työskentelee: käytti työkalua $1 $2"
+  "chatStatusAway": {
+    "message": "Agentti tarkisti tämän keskustelun $1"
   },
   "chatStatusDisconnected": {
     "message": "Agentin yhteys katkesi"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter lähettää, Shift+Enter lisää rivinvaihdon."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agentti lukee viestisi, kun se seuraavan kerran tarkistaa keskustelun."
   },
   "chatHintDisconnected": {

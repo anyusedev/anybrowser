@@ -60,6 +60,19 @@ describe('ChatStore', () => {
     }
   });
 
+  it('remembers when the agent last used each conversation, not when the user did', async () => {
+    const { store, storage, advance } = setup();
+    const chat = (id: string) => ({ agentSession: { id, name: id } });
+    await store.dispatch(CHAT_SEND_METHOD, { text: 'Hi', ...chat('a') }, agent());
+    await store.dispatch(CHAT_SEND_METHOD, { text: 'Hi', ...chat('b') }, agent());
+    advance(1_000);
+    await store.dispatch(CHAT_RECEIVE_METHOD, { waitMs: 0, ...chat('b') }, agent());
+    advance(1_000);
+    await store.userSays('agent-session:a', 'Hello');
+    await store.dispatch(CHAT_PEEK_METHOD, chat('a'), agent());
+    expect(stored(storage)).toMatchObject({ 'agent-session:a': { checkedAt: 1_000 }, 'agent-session:b': { checkedAt: 2_000 } });
+  });
+
   it('shows the agent as listening while it waits', async () => {
     const { store, storage } = setup();
     vi.useFakeTimers();

@@ -281,11 +281,8 @@
   "chatStatusWaiting": {
     "message": "Czeka na Twoją odpowiedź"
   },
-  "chatStatusWorking": {
-    "message": "Pracuje"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Pracuje: użył $1 $2"
+  "chatStatusAway": {
+    "message": "Agent sprawdził ten czat $1"
   },
   "chatStatusDisconnected": {
     "message": "Agent rozłączony"
@@ -299,7 +296,7 @@
   "chatHintWaiting": {
     "message": "Enter – wyślij, Shift+Enter – nowy wiersz."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agent przeczyta Twoją wiadomość, gdy następnym razem sprawdzi czat."
   },
   "chatHintDisconnected": {

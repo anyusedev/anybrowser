@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "S'està esperant la teva resposta"
   },
-  "chatStatusWorking": {
-    "message": "Treballant"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Treballant: darrer ús de $1 $2"
+  "chatStatusAway": {
+    "message": "L'agent ha consultat aquest xat $1"
   },
   "chatStatusDisconnected": {
     "message": "Agent desconnectat"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Retorn per enviar, Maj+Retorn per a una línia nova."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "L'agent llegirà el teu missatge la propera vegada que consulti el xat."
   },
   "chatHintDisconnected": {

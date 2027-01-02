@@ -281,11 +281,8 @@
   "chatStatusWaiting": {
     "message": "Ждёт вашего ответа"
   },
-  "chatStatusWorking": {
-    "message": "Работает"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Работает: вызвал $1 $2"
+  "chatStatusAway": {
+    "message": "Агент проверил этот чат $1"
   },
   "chatStatusDisconnected": {
     "message": "Агент отключился"
@@ -299,7 +296,7 @@
   "chatHintWaiting": {
     "message": "Enter — отправить, Shift+Enter — новая строка."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Агент прочитает ваше сообщение, когда в следующий раз проверит чат."
   },
   "chatHintDisconnected": {

@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "Чека ваш одговор"
   },
-  "chatStatusWorking": {
-    "message": "Ради"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Ради: користио је $1 $2"
+  "chatStatusAway": {
+    "message": "Агент је проверио ово ћаскање $1"
   },
   "chatStatusDisconnected": {
     "message": "Веза са агентом је прекинута"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Enter за слање, Shift+Enter за нови ред."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Агент ће прочитати вашу поруку када следећи пут провери ћаскање."
   },
   "chatHintDisconnected": {

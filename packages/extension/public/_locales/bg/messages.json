@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Изчаква вашия отговор"
   },
-  "chatStatusWorking": {
-    "message": "Работи"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Работи: извика $1 $2"
+  "chatStatusAway": {
+    "message": "Агентът провери този чат $1"
   },
   "chatStatusDisconnected": {
     "message": "Агентът прекъсна връзката"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter за изпращане, Shift+Enter за нов ред."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Агентът ще прочете съобщението ви, когато следващия път провери чата."
   },
   "chatHintDisconnected": {

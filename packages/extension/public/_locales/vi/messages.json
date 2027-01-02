@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Đang chờ bạn trả lời"
   },
-  "chatStatusWorking": {
-    "message": "Đang làm việc"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Đang làm việc: đã dùng $1 $2"
+  "chatStatusAway": {
+    "message": "Tác nhân đã kiểm tra cuộc trò chuyện này $1"
   },
   "chatStatusDisconnected": {
     "message": "Tác nhân đã ngắt kết nối"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Nhấn Enter để gửi, Shift+Enter để xuống dòng."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Tác nhân sẽ đọc tin nhắn của bạn vào lần kiểm tra cuộc trò chuyện tiếp theo."
   },
   "chatHintDisconnected": {

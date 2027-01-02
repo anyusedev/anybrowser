@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "ನಿಮ್ಮ ಪ್ರತ್ಯುತ್ತರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ"
   },
-  "chatStatusWorking": {
-    "message": "ಕೆಲಸ ಮಾಡುತ್ತಿದೆ"
-  },
-  "chatStatusWorkingTool": {
-    "message": "ಕೆಲಸ ಮಾಡುತ್ತಿದೆ: $2 $1 ಬಳಸಿದೆ"
+  "chatStatusAway": {
+    "message": "ಏಜೆಂಟ್ $1 ಈ ಚಾಟ್ ಪರಿಶೀಲಿಸಿದೆ"
   },
   "chatStatusDisconnected": {
     "message": "ಏಜೆಂಟ್ ಡಿಸ್‌ಕನೆಕ್ಟ್ ಆಗಿದೆ"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "ಕಳುಹಿಸಲು Enter, ಹೊಸ ಸಾಲಿಗಾಗಿ Shift+Enter ಒತ್ತಿರಿ."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "ಮುಂದಿನ ಬಾರಿ ಚಾಟ್ ಪರಿಶೀಲಿಸಿದಾಗ ಏಜೆಂಟ್ ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಓದುತ್ತದೆ."
   },
   "chatHintDisconnected": {

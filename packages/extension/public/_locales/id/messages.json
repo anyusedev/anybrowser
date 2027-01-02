@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Menunggu balasan Anda"
   },
-  "chatStatusWorking": {
-    "message": "Sedang bekerja"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Sedang bekerja: menggunakan $1 $2"
+  "chatStatusAway": {
+    "message": "Agen memeriksa chat ini $1"
   },
   "chatStatusDisconnected": {
     "message": "Agen terputus"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter untuk mengirim, Shift+Enter untuk baris baru."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agen akan membaca pesan Anda saat memeriksa chat lagi."
   },
   "chatHintDisconnected": {

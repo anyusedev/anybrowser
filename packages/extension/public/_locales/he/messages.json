@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "ממתין לתשובה שלך"
   },
-  "chatStatusWorking": {
-    "message": "עובד"
-  },
-  "chatStatusWorkingTool": {
-    "message": "עובד: השתמש ב-$1 $2"
+  "chatStatusAway": {
+    "message": "הסוכן בדק את הצ'אט הזה $1"
   },
   "chatStatusDisconnected": {
     "message": "הסוכן התנתק"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Enter לשליחה, Shift+Enter לשורה חדשה."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "הסוכן יקרא את ההודעה שלך בפעם הבאה שהוא יבדוק את הצ'אט."
   },
   "chatHintDisconnected": {

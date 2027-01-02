@@ -281,11 +281,8 @@
   "chatStatusWaiting": {
     "message": "Чекає на вашу відповідь"
   },
-  "chatStatusWorking": {
-    "message": "Працює"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Працює: викликав $1 $2"
+  "chatStatusAway": {
+    "message": "Агент перевірив цей чат $1"
   },
   "chatStatusDisconnected": {
     "message": "Агент від’єднався"
@@ -299,7 +296,7 @@
   "chatHintWaiting": {
     "message": "Enter — надіслати, Shift+Enter — новий рядок."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Агент прочитає ваше повідомлення, коли наступного разу перевірить чат."
   },
   "chatHintDisconnected": {

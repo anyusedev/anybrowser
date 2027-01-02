@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "የእርስዎን ምላሽ በመጠበቅ ላይ"
   },
-  "chatStatusWorking": {
-    "message": "በመሥራት ላይ"
-  },
-  "chatStatusWorkingTool": {
-    "message": "በመሥራት ላይ፦ $1ን $2 ተጠቅሟል"
+  "chatStatusAway": {
+    "message": "ወኪሉ ይህን ውይይት ያየው፦ $1"
   },
   "chatStatusDisconnected": {
     "message": "የወኪሉ ግንኙነት ተቋርጧል"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "ለመላክ Enter፣ ለአዲስ መስመር Shift+Enter።"
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "ወኪሉ ውይይቱን በሚቀጥለው ጊዜ ሲፈትሽ መልዕክትዎን ያነባል።"
   },
   "chatHintDisconnected": {
