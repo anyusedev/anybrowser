@@ -36,6 +36,8 @@ Entries are deleted after 7 days. You can choose 1, 7, 30 or 90 days, export the
 
 Versions with a **Connect to anyuse** button on the setup page can also be used by agents that do not run on your computer. This is off until you press the button and approve the browser in your anyuse account. It is available in Chrome and other Chromium browsers.
 
+When you open app.anyuse.dev in a Chromium browser, that page can ask the extension whether it is installed, so that it shows only the setup steps you still need. The extension answers with its version and whether it has this button. No other website or extension gets an answer.
+
 To add the browser to your account, the extension sends anyuse (api.anyuse.dev) the name of this browser profile, or the browser's name if you gave it none, your operating system, and a public key. The matching private key stays in the extension's storage and cannot be exported. While connected, the extension also sends its version and the browser user-agent string, and the server sees your IP address, as with any connection.
 
 Agents that you approve in anyuse can then list, open, move and close tabs, and read and act in web pages. For this the extension sends tab titles and URLs, page contents, screenshots and the results of scripts to anyuse's server, which passes them to the agent that asked. The extension refuses every other request on this connection, including history, bookmarks, downloads and raw DevTools Protocol commands. These calls are in the activity log too.

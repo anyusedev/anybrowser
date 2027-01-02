@@ -43,5 +43,8 @@
   "side_panel": {
     "default_path": "src/sidepanel/index.html"
   },
+  "externally_connectable": {
+    "matches": ["https://app.anyuse.dev/*"]
+  },
   "minimum_chrome_version": "116"
 }

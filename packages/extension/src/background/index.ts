@@ -6,6 +6,7 @@ import { t } from '../i18n/messages.ts';
 import { deviceKeys } from './anyuse/keyStore.ts';
 import { platformName } from './anyuse/pairing.ts';
 import { RemoteAccess } from './anyuse/remoteAccess.ts';
+import { isAnyuseAppAsking, type InstalledAnswer } from './anyuse/webApp.ts';
 import { ANYUSE_CHANGED, ANYUSE_CONNECT, ANYUSE_DISCONNECT, ANYUSE_GET_STATUS, type AnyuseStatus } from './anyuse/status.ts';
 import { AuditLog, AUDIT_CHANGED, AUDIT_RETENTION_KEY, retentionDays } from './audit.ts';
 import { AuditStore } from './auditStore.ts';
@@ -296,6 +297,11 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     void analytics.capture(message.event, (message.properties ?? {}) as Properties);
   }
   return false;
+});
+
+chrome.runtime.onMessageExternal?.addListener((message, sender, respond: (answer: InstalledAnswer) => void) => {
+  if (!isAnyuseAppAsking(message, sender)) return;
+  respond({ version: chrome.runtime.getManifest().version, canConnect: remote !== undefined });
 });
 
 client.connect();
