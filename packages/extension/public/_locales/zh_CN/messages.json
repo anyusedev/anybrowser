@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "等待您回复"
   },
-  "chatStatusWorking": {
-    "message": "正在工作"
-  },
-  "chatStatusWorkingTool": {
-    "message": "正在工作：$2使用了 $1"
+  "chatStatusAway": {
+    "message": "智能体$1查看过此聊天"
   },
   "chatStatusDisconnected": {
     "message": "智能体已断开连接"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "按 Enter 发送，按 Shift+Enter 换行。"
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "智能体下次查看聊天时会读到您的消息。"
   },
   "chatHintDisconnected": {

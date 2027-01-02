@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Αναμονή για την απάντησή σας"
   },
-  "chatStatusWorking": {
-    "message": "Εργάζεται"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Εργάζεται: χρησιμοποίησε το $1 $2"
+  "chatStatusAway": {
+    "message": "Ο πράκτορας έλεγξε αυτή τη συνομιλία $1"
   },
   "chatStatusDisconnected": {
     "message": "Ο πράκτορας αποσυνδέθηκε"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter για αποστολή, Shift+Enter για νέα γραμμή."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Ο πράκτορας θα διαβάσει το μήνυμά σας την επόμενη φορά που θα ελέγξει τη συνομιλία."
   },
   "chatHintDisconnected": {

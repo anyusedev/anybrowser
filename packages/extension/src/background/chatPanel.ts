@@ -49,6 +49,15 @@ export class ChatPanel {
     void this.store.conversations().then((all) => this.reflect(all));
   }
 
+  async openFromToolbar(windowId: number): Promise<boolean> {
+    try {
+      await sidePanel()!.open({ windowId });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   agentsChanged(agents: AgentSession[]) {
     const liveSessions = new Set(agents.flatMap((agent) => (agent.sessionId === undefined ? [] : [agent.sessionId])));
     void this.store.sessionsChanged(liveSessions).catch(() => undefined);

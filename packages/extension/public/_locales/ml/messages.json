@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "നിങ്ങളുടെ മറുപടിക്കായി കാത്തിരിക്കുന്നു"
   },
-  "chatStatusWorking": {
-    "message": "പ്രവർത്തിക്കുന്നു"
-  },
-  "chatStatusWorkingTool": {
-    "message": "പ്രവർത്തിക്കുന്നു: $2 $1 ഉപയോഗിച്ചു"
+  "chatStatusAway": {
+    "message": "ഏജന്റ് $1 ഈ ചാറ്റ് പരിശോധിച്ചു"
   },
   "chatStatusDisconnected": {
     "message": "ഏജന്റ് വിച്ഛേദിക്കപ്പെട്ടു"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "അയയ്ക്കാൻ Enter, പുതിയ വരിക്ക് Shift+Enter അമർത്തുക."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "അടുത്ത തവണ ചാറ്റ് പരിശോധിക്കുമ്പോൾ ഏജന്റ് നിങ്ങളുടെ സന്ദേശം വായിക്കും."
   },
   "chatHintDisconnected": {

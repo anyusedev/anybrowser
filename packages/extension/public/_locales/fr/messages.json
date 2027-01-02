@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "En attente de votre réponse"
   },
-  "chatStatusWorking": {
-    "message": "En cours"
-  },
-  "chatStatusWorkingTool": {
-    "message": "En cours : $1 utilisé $2"
+  "chatStatusAway": {
+    "message": "L'agent a consulté ce chat $1"
   },
   "chatStatusDisconnected": {
     "message": "Agent déconnecté"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Entrée pour envoyer, Maj+Entrée pour aller à la ligne."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "L'agent lira votre message la prochaine fois qu'il consultera le chat."
   },
   "chatHintDisconnected": {

@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "返信を待っています"
   },
-  "chatStatusWorking": {
-    "message": "作業中"
-  },
-  "chatStatusWorkingTool": {
-    "message": "作業中: $1 を使用（$2）"
+  "chatStatusAway": {
+    "message": "エージェントの最終確認: $1"
   },
   "chatStatusDisconnected": {
     "message": "エージェントとの接続が切れました"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter で送信、Shift+Enter で改行します。"
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "エージェントが次にチャットを確認したときに、メッセージが読まれます。"
   },
   "chatHintDisconnected": {

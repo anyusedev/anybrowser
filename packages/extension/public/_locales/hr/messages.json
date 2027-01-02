@@ -272,11 +272,8 @@
   "chatStatusWaiting": {
     "message": "Čeka vaš odgovor"
   },
-  "chatStatusWorking": {
-    "message": "Radi"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Radi: upotrijebio je $1 $2"
+  "chatStatusAway": {
+    "message": "Agent je provjerio ovaj chat $1"
   },
   "chatStatusDisconnected": {
     "message": "Agent je prekinuo vezu"
@@ -290,7 +287,7 @@
   "chatHintWaiting": {
     "message": "Enter za slanje, Shift+Enter za novi redak."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agent će pročitati vašu poruku kad sljedeći put provjeri chat."
   },
   "chatHintDisconnected": {

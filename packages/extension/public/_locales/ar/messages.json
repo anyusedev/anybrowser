@@ -299,11 +299,8 @@
   "chatStatusWaiting": {
     "message": "في انتظار ردك"
   },
-  "chatStatusWorking": {
-    "message": "جارٍ العمل"
-  },
-  "chatStatusWorkingTool": {
-    "message": "جارٍ العمل: استخدم $1 $2"
+  "chatStatusAway": {
+    "message": "آخر مرة تحقق فيها الوكيل من هذه الدردشة: $1"
   },
   "chatStatusDisconnected": {
     "message": "انقطع اتصال الوكيل"
@@ -317,7 +314,7 @@
   "chatHintWaiting": {
     "message": "اضغط Enter للإرسال وShift+Enter لإضافة سطر جديد."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "سيقرأ الوكيل رسالتك عندما يتحقق من الدردشة في المرة القادمة."
   },
   "chatHintDisconnected": {

@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "तुमच्या उत्तराची प्रतीक्षा करत आहे"
   },
-  "chatStatusWorking": {
-    "message": "काम करत आहे"
-  },
-  "chatStatusWorkingTool": {
-    "message": "काम करत आहे: $2 $1 वापरले"
+  "chatStatusAway": {
+    "message": "एजंटने $1 हा चॅट तपासला"
   },
   "chatStatusDisconnected": {
     "message": "एजंट डिस्कनेक्ट झाला"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "पाठवण्यासाठी Enter, नवीन ओळीसाठी Shift+Enter दाबा."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "एजंट पुढच्या वेळी चॅट तपासेल तेव्हा तुमचा मेसेज वाचेल."
   },
   "chatHintDisconnected": {

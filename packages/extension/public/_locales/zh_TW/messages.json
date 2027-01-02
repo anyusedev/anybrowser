@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "等待你的回覆"
   },
-  "chatStatusWorking": {
-    "message": "作業中"
-  },
-  "chatStatusWorkingTool": {
-    "message": "作業中：$2使用了 $1"
+  "chatStatusAway": {
+    "message": "代理程式$1查看過此聊天"
   },
   "chatStatusDisconnected": {
     "message": "代理程式已中斷連線"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "按 Enter 鍵傳送，按 Shift+Enter 鍵換行。"
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "代理程式下次查看聊天時就會讀取你的訊息。"
   },
   "chatHintDisconnected": {

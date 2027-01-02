@@ -60,6 +60,7 @@ export interface Conversation {
   delivered: number;
   seenByUser: number;
   listeningUntil: number;
+  checkedAt?: number;
   ended: boolean;
   updatedAt: number;
 }
@@ -335,6 +336,7 @@ export class ChatStore {
       existing.title = agentSession?.name ?? (existing.agentSessionId === undefined ? title : existing.title);
       existing.sessionId = sessionId;
       existing.agent = agentOf(agent);
+      existing.checkedAt = this.now();
       delete existing.goneAt;
       return withId(existing);
     }
@@ -351,6 +353,7 @@ export class ChatStore {
       delivered: 0,
       seenByUser: 0,
       listeningUntil: 0,
+      checkedAt: this.now(),
       ended: false,
       updatedAt: this.now(),
     };

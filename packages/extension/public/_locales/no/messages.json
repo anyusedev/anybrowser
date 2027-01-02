@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Venter på svaret ditt"
   },
-  "chatStatusWorking": {
-    "message": "Jobber"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Jobber: brukte $1 $2"
+  "chatStatusAway": {
+    "message": "Agenten sjekket denne chatten $1"
   },
   "chatStatusDisconnected": {
     "message": "Agenten er frakoblet"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter sender, Skift+Enter gir ny linje."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agenten leser meldingen din neste gang den sjekker chatten."
   },
   "chatHintDisconnected": {

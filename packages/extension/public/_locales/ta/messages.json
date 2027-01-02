@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "உங்கள் பதிலுக்காகக் காத்திருக்கிறது"
   },
-  "chatStatusWorking": {
-    "message": "செயல்படுகிறது"
-  },
-  "chatStatusWorkingTool": {
-    "message": "செயல்படுகிறது: $2 $1 பயன்படுத்தப்பட்டது"
+  "chatStatusAway": {
+    "message": "ஏஜென்ட் $1 இந்த அரட்டையைப் பார்த்தது"
   },
   "chatStatusDisconnected": {
     "message": "ஏஜென்ட் துண்டிக்கப்பட்டது"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "அனுப்ப Enter, புதிய வரிக்கு Shift+Enter அழுத்தவும்."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "அடுத்த முறை அரட்டையைப் பார்க்கும்போது ஏஜென்ட் உங்கள் மெசேஜைப் படிக்கும்."
   },
   "chatHintDisconnected": {

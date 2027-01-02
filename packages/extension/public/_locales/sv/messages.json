@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Väntar på ditt svar"
   },
-  "chatStatusWorking": {
-    "message": "Arbetar"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Arbetar: använde $1 $2"
+  "chatStatusAway": {
+    "message": "Agenten kollade den här chatten $1"
   },
   "chatStatusDisconnected": {
     "message": "Agenten är frånkopplad"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter skickar, Skift+Enter ger en ny rad."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agenten läser ditt meddelande nästa gång den kollar chatten."
   },
   "chatHintDisconnected": {

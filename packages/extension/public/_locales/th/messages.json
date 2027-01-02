@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "กำลังรอคำตอบจากคุณ"
   },
-  "chatStatusWorking": {
-    "message": "กำลังทำงาน"
-  },
-  "chatStatusWorkingTool": {
-    "message": "กำลังทำงาน: ใช้ $1 $2"
+  "chatStatusAway": {
+    "message": "เอเจนต์ตรวจสอบแชทนี้$1"
   },
   "chatStatusDisconnected": {
     "message": "เอเจนต์ยกเลิกการเชื่อมต่อแล้ว"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "กด Enter เพื่อส่ง และ Shift+Enter เพื่อขึ้นบรรทัดใหม่"
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "เอเจนต์จะอ่านข้อความของคุณเมื่อตรวจสอบแชทครั้งถัดไป"
   },
   "chatHintDisconnected": {

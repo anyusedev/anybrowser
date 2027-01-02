@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Inasubiri jibu lako"
   },
-  "chatStatusWorking": {
-    "message": "Inafanya kazi"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Inafanya kazi: ilitumia $1 $2"
+  "chatStatusAway": {
+    "message": "Wakala aliangalia gumzo hili $1"
   },
   "chatStatusDisconnected": {
     "message": "Wakala ametenganishwa"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter ili kutuma, Shift+Enter kwa mstari mpya."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Wakala atasoma ujumbe wako atakapoangalia gumzo tena."
   },
   "chatHintDisconnected": {

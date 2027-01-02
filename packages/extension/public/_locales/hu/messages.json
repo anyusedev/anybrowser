@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Az Ön válaszára vár"
   },
-  "chatStatusWorking": {
-    "message": "Dolgozik"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Dolgozik – legutóbb: $1 ($2)"
+  "chatStatusAway": {
+    "message": "Az ügynök $1 ellenőrizte ezt a csevegést"
   },
   "chatStatusDisconnected": {
     "message": "Az ügynök kapcsolata megszakadt"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Küldés: Enter, új sor: Shift+Enter."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Az ügynök akkor olvassa el az üzenetét, amikor legközelebb ellenőrzi a csevegést."
   },
   "chatHintDisconnected": {

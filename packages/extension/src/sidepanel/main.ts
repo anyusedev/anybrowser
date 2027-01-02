@@ -4,7 +4,7 @@ import { CHAT_STORAGE_KEY, type Conversations } from '../background/chat.ts';
 import { CHAT_PANEL_PORT, type ChatPanelMessage } from '../background/chatPanel.ts';
 import { CONTROLLER_STORAGE_KEY, HAND_BACK_MESSAGE } from '../background/takeOver.ts';
 import { canSubmit, panelView, type ButtonView, type ConversationOption, type MessageView, type PanelView } from './view.ts';
-import { t } from '../i18n/messages.ts';
+import { t, uiLocale } from '../i18n/messages.ts';
 import { localizePage } from '../i18n/page.ts';
 
 const REFRESH_MS = 5_000;
@@ -17,6 +17,7 @@ localizePage();
 const title = $('title');
 const pickerBox = $('picker');
 const picker = $<HTMLSelectElement>('conversation');
+const unseenBadge = $('unseen');
 const status = $('status');
 const empty = $('empty');
 const list = $<HTMLOListElement>('messages');
@@ -36,6 +37,7 @@ let chosen: string | undefined;
 let selected: string | undefined;
 let sending = false;
 let renderedMessages = '';
+let renderedOptions = '';
 let view: PanelView | undefined;
 
 async function post(message: ChatPanelMessage) {
@@ -122,15 +124,26 @@ function pickerItems(options: ConversationOption[]): HTMLElement[] {
   });
 }
 
+const isPickerOpen = () => CSS.supports('selector(:open)') && picker.matches(':open');
+
+function renderPicker({ options, unseenElsewhere }: PanelView) {
+  unseenBadge.hidden = unseenElsewhere === 0;
+  unseenBadge.textContent = unseenElsewhere.toLocaleString(uiLocale());
+  const signature = JSON.stringify([selected, options]);
+  if (signature === renderedOptions || isPickerOpen()) return;
+  renderedOptions = signature;
+  picker.replaceChildren(...pickerItems(options));
+}
+
 function render() {
-  view = panelView(conversations, agents, Date.now(), chosen);
+  view = panelView(conversations, agents, Date.now(), { chosen, shown: selected });
   selected = view.selected;
   document.body.dataset.state = view.state ?? 'none';
   title.textContent = view.title;
   title.title = view.title;
   title.hidden = view.pickConversation;
   pickerBox.hidden = !view.pickConversation;
-  picker.replaceChildren(...pickerItems(view.options));
+  renderPicker(view);
   status.textContent = view.status;
   empty.hidden = view.selected !== undefined;
   list.hidden = view.selected === undefined;

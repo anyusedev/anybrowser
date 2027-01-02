@@ -9,7 +9,7 @@ Start it from the agent, once:
 - run the server's `continue_in_browser` prompt (in Claude Code, type `/continue_in_browser` and pick it from the list), or
 - tell the agent "let's continue in the browser chat".
 
-The agent posts a message with `browser_chat_send`. The toolbar button shows a badge with the number of messages you haven't read. If no chat panel is open, Chrome also shows a desktop notification. In Chrome, clicking the toolbar button always opens the chat panel. The gear button at the top of the panel opens the setup page.
+The agent posts a message with `browser_chat_send`. The toolbar button shows a badge with the number of messages you haven't read. If no chat panel is open, Chrome also shows a desktop notification. In Chrome, clicking the toolbar button opens the chat panel, and clicking it again closes it. Chrome does this itself once the extension's background script has run for the first time. A click before that reaches the extension, which opens the panel too. Only if Chrome refuses does the setup page open instead. The gear button at the top of the panel opens the setup page.
 
 Chrome only lets an extension open its side panel after you click something, so the agent can't open the panel for you.
 
@@ -32,9 +32,9 @@ Older servers send no `agentSessionId`. Their conversations are keyed by the bri
 ## Talking in the panel
 
 - **Enter** or the send button sends your message and **Shift+Enter** starts a new line. The message box grows as you write.
-- The status line under the title shows whether the agent is **waiting for your reply**, **working**, **reconnecting** (its connection dropped a moment ago), **disconnected** (its session has closed) or the chat has **ended**. While it works, it also shows the last browser tool it used.
+- The status line under the title shows whether the agent is **waiting for your reply**, **reconnecting** (its connection dropped a moment ago), **disconnected** (its session has closed) or the chat has **ended**. When the agent is connected but not waiting, it shows when the agent last checked this chat. The line never shows browser tools, because several agent sessions can share one connection and a tool call does not say which of them made it. The [setup page](sessions.md) lists that activity for each connection.
 - You can write while the agent is working. Messages wait until it next checks the chat. Each one shows **not read yet** until the agent reads it, then **read by the agent**.
-- Each agent session has its own conversation. With several, the title becomes a list: pick a conversation from it. The list shows how many new messages each has, with open chats first and chats that ended or whose agent disconnected under **Past chats**.
+- Each agent session has its own conversation. With several, the title becomes a list: pick a conversation from it. The list shows how many new messages each has, and a number next to the title counts the new messages in the other conversations. The panel stays on the conversation you are reading when another agent writes, until that conversation is over. Open chats come first, and chats that ended or whose agent disconnected are under **Past chats**.
 - The button next to the title is **End chat** while the chat runs and **Remove** once it is over. Once a chat is over, the message box is replaced by a note on how to chat again.
 - **End chat** tells the agent the chat is over. It stops using the chat tools and finishes its turn in its own window. Asking the agent to continue in the browser starts the conversation again.
 - **Remove** deletes a conversation that has ended or whose agent has disconnected.
@@ -82,7 +82,7 @@ For conversations without an `agentSessionId`, that match is a best guess: two s
 
 ## Limits
 
-- **The agent must be listening.** If the agent ends its turn instead of calling a chat tool, your messages wait in the panel until something makes it check again: you, in its own window, or the next browser tool it uses. The panel then shows the agent as working rather than waiting.
+- **The agent must be listening.** If the agent ends its turn instead of calling a chat tool, your messages wait in the panel until something makes it check again: you, in its own window, or the next browser tool it uses. The panel then shows when the agent last checked the chat instead of that it is waiting.
 - **Permission prompts still appear in the agent's window.** If your agent asks before each tool call, you still switch back to approve them. Allowing this server's tools in your agent avoids that, and the agent then asks for confirmations in the chat.
 - **A long chat is one long agent turn.** The agent's context grows with every message. Some agents limit how many tool calls a turn can make, and then pause until you tell them to continue in their own window.
 - **Chrome only.** Safari and Firefox have no side panel API, and an in-page chat for Safari is planned. The chat tools report this when no Chrome is connected.

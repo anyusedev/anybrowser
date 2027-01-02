@@ -281,11 +281,8 @@
   "chatStatusWaiting": {
     "message": "Čaka na vaš odgovor"
   },
-  "chatStatusWorking": {
-    "message": "Dela"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Dela: uporabil je $1 $2"
+  "chatStatusAway": {
+    "message": "Agent je preveril ta klepet $1"
   },
   "chatStatusDisconnected": {
     "message": "Povezava z agentom je prekinjena"
@@ -299,7 +296,7 @@
   "chatHintWaiting": {
     "message": "Enter za pošiljanje, Shift+Enter za novo vrstico."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agent bo prebral vaše sporočilo, ko bo naslednjič preveril klepet."
   },
   "chatHintDisconnected": {

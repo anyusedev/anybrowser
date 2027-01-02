@@ -281,11 +281,8 @@
   "chatStatusWaiting": {
     "message": "Laukia jūsų atsakymo"
   },
-  "chatStatusWorking": {
-    "message": "Dirba"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Dirba: naudojo $1 $2"
+  "chatStatusAway": {
+    "message": "Agentas patikrino šį pokalbį $1"
   },
   "chatStatusDisconnected": {
     "message": "Agentas atsijungė"
@@ -299,7 +296,7 @@
   "chatHintWaiting": {
     "message": "Enter – siųsti, Shift+Enter – nauja eilutė."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agentas perskaitys jūsų žinutę, kai kitą kartą patikrins pokalbį."
   },
   "chatHintDisconnected": {

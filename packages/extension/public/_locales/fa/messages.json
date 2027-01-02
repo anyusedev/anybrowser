@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "در انتظار پاسخ شما"
   },
-  "chatStatusWorking": {
-    "message": "در حال کار"
-  },
-  "chatStatusWorkingTool": {
-    "message": "در حال کار: $2 از $1 استفاده کرد"
+  "chatStatusAway": {
+    "message": "عامل $1 این گفتگو را بررسی کرد"
   },
   "chatStatusDisconnected": {
     "message": "اتصال عامل قطع شد"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter برای ارسال، Shift+Enter برای خط جدید."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "عامل دفعه بعد که گفتگو را بررسی کند، پیام شما را می‌خواند."
   },
   "chatHintDisconnected": {

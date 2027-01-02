@@ -137,6 +137,34 @@ describe('the browser chat panel', () => {
     expect(await height()).toBe(single);
   });
 
+  it.skipIf(extensionIsBefore('0.9.0'))('opens the conversation list from its arrow and keeps it open while agents use the browser', async () => {
+    const isOpen = () => panel.locator('#conversation').evaluate((element) => element.matches(':open'));
+    const box = (await panel.locator('#picker').boundingBox())!;
+    await panel.mouse.click(box.x + box.width - 9, box.y + box.height / 2);
+    await expect.poll(isOpen).toBe(true);
+    const listed = await panel.locator('#conversation option').elementHandles();
+    await harness.agent.call(CHAT_SEND_TOOL, { agentSessionId: 'e2e-agent-3', agentSessionName: 'Third chat', text: 'Anyone there?', waitForReply: false });
+    await expect.poll(() => panel.textContent('#unseen')).toBe('1');
+    expect(await isOpen()).toBe(true);
+    expect(await Promise.all(listed.map((option) => option.evaluate((element) => element.isConnected)))).toEqual([true, true]);
+    await panel.keyboard.press('Escape');
+    await expect.poll(isOpen).toBe(false);
+  });
+
+  it.skipIf(extensionIsBefore('0.9.0'))('stays on the conversation being shown and describes only that one', async () => {
+    await panel.waitForSelector('#conversation option >> text=Third chat (1 new)', { state: 'attached', timeout: 10_000 });
+    expect(await panel.locator('#conversation option:checked').textContent()).toBe('Second chat');
+    await harness.agent.call('chrome_windows_list');
+    expect(await panel.textContent('#status')).toBe('Agent checked this chat just now');
+    await panel.selectOption('#conversation', { label: 'Third chat (1 new)' });
+    await panel.waitForSelector('.message.from-agent >> text=Anyone there?');
+    await panel.waitForSelector('#unseen', { state: 'hidden' });
+    await panel.click('#end');
+    await panel.waitForSelector('#remove:visible');
+    await panel.click('#remove');
+    await expect.poll(() => panel.locator('#conversation option').count()).toBe(2);
+  });
+
   it('removes a finished conversation from the panel', async () => {
     await panel.selectOption('#conversation', { label: 'Tidy my tabs' });
     await panel.click('#remove');

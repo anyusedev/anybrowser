@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Wacht op je antwoord"
   },
-  "chatStatusWorking": {
-    "message": "Bezig"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Bezig: $1 gebruikt $2"
+  "chatStatusAway": {
+    "message": "Agent heeft deze chat $1 gecontroleerd"
   },
   "chatStatusDisconnected": {
     "message": "Verbinding met agent verbroken"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Enter om te verzenden, Shift+Enter voor een nieuwe regel."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "De agent leest je bericht wanneer hij de chat weer controleert."
   },
   "chatHintDisconnected": {

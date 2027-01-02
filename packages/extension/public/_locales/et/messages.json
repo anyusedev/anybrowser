@@ -263,11 +263,8 @@
   "chatStatusWaiting": {
     "message": "Ootab teie vastust"
   },
-  "chatStatusWorking": {
-    "message": "Töötab"
-  },
-  "chatStatusWorkingTool": {
-    "message": "Töötab: kasutas tööriista $1 $2"
+  "chatStatusAway": {
+    "message": "Agent kontrollis seda vestlust $1"
   },
   "chatStatusDisconnected": {
     "message": "Agendi ühendus katkes"
@@ -281,7 +278,7 @@
   "chatHintWaiting": {
     "message": "Saatmiseks vajutage Enter, uue rea jaoks Shift+Enter."
   },
-  "chatHintWorking": {
+  "chatHintAway": {
     "message": "Agent loeb teie sõnumit, kui ta järgmine kord vestlust kontrollib."
   },
   "chatHintDisconnected": {

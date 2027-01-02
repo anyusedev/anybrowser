@@ -92,6 +92,15 @@ describe('ChatPanel', () => {
     expect(chrome.fake.sidePanel.setPanelBehavior).toHaveBeenCalledTimes(1);
   });
 
+  it('opens the panel in the clicked window when Chrome leaves the click to the extension, and says when Chrome refuses', async () => {
+    const panel = new ChatPanel();
+    const opening = panel.openFromToolbar(3);
+    expect(chrome.fake.sidePanel.open).toHaveBeenCalledWith({ windowId: 3 });
+    expect(await opening).toBe(true);
+    chrome.fake.sidePanel.open.mockRejectedValueOnce(new Error('No active side panel for windowId: 3'));
+    expect(await panel.openFromToolbar(3)).toBe(false);
+  });
+
   it('notifies about agent messages only while no chat panel is open', async () => {
     const panel = new ChatPanel();
     await panel.store.agentSays(agent('a'), 'x'.repeat(300));
