@@ -117,7 +117,7 @@
     "message": "Di Safari, agen Anda dapat membuka, mengatur, dan menutup jendela, serta membuka, menavigasi, beralih, menyematkan, membisukan, menduplikasi, memindahkan, dan menutup tab. Grup tab, histori, bookmark, dan kontrol halaman tersedia di Chrome. Jika judul dan alamat tab tidak muncul, beri ekstensi akses situs web di Safari melalui Pengaturan > Ekstensi."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Di Firefox, agen Anda dapat mengatur tab, grup tab, dan jendela, membuka kembali tab yang baru ditutup, serta menelusuri histori, bookmark, dan download Anda. Kontrol halaman dan panel chat tersedia di Chrome."
+    "message": "Di Firefox, agen Anda dapat mengatur tab, grup tab, dan jendela, membuka kembali tab yang baru ditutup, serta menelusuri histori, bookmark, dan download Anda. Agen juga dapat melakukan chat dengan Anda di sidebar. Kontrol halaman tersedia di Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Fitur yang digunakan dan versi ekstensi, untuk membantu meningkatkan ekstensi."

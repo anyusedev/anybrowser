@@ -112,7 +112,10 @@ const sharedApiCalls: Record<string, Partial<Record<Browser, readonly string[]>>
     firefox: ['scripting.executeScript', 'notifications.create', 'notifications.clear'],
     safari: ['scripting.executeScript'],
   },
-  [CHAT_SEND_TOOL]: { chrome: ['sidePanel.setPanelBehavior', 'sidePanel.open', 'notifications.create', 'notifications.clear'] },
+  [CHAT_SEND_TOOL]: {
+    chrome: ['sidePanel.setPanelBehavior', 'sidePanel.open', 'notifications.create', 'notifications.clear'],
+    firefox: ['sidebarAction.toggle', 'sidebarAction.open', 'notifications.create', 'notifications.clear'],
+  },
   [WATCH_TOOL]: { chrome: ['tabs.get', ...DEBUGGER] },
 };
 
@@ -205,7 +208,7 @@ const capabilities: { can: string; methods?: readonly Method[]; shared?: Partial
     shared: { chrome: [ASK_USER_TOOL], firefox: [ASK_USER_TOOL], safari: [ASK_USER_TOOL] },
   },
   { can: '[Show you its tabs live](docs/live-view.md), and let you take over, in apps that support MCP Apps', shared: { chrome: [WATCH_TOOL] } },
-  { can: '[Chat with you](docs/chat.md) in the side panel', shared: { chrome: [CHAT_SEND_TOOL, CHAT_RECEIVE_TOOL] } },
+  { can: '[Chat with you](docs/chat.md) in the side panel or sidebar', shared: { chrome: [CHAT_SEND_TOOL, CHAT_RECEIVE_TOOL], firefox: [CHAT_SEND_TOOL, CHAT_RECEIVE_TOOL] } },
   {
     can: 'Tell your [browsers and profiles](docs/profiles.md) apart by name',
     shared: Object.fromEntries(browsers.map((browser) => [browser, [STATUS_TOOL, IDENTIFY_INSTANCES_TOOL, NAME_INSTANCE_TOOL]])),

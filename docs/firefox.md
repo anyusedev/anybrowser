@@ -14,6 +14,7 @@ The extension runs in Firefox 140 and later on the desktop. It is the same code 
 | Bookmarks | `firefox_bookmarks_search`, `_get_recent`, `_get_children`, `_get_sub_tree`, `_create`, `_update`, `_move`, `_remove`, `_remove_tree` |
 | Downloads | `firefox_downloads_search`, `_download`, `_show`, `_erase` |
 | Other | `firefox_top_sites_get`, `firefox_search_query`, `firefox_notifications_create`, `_clear` |
+| Chatting with the user | `browser_chat_send`, `browser_chat_receive`, in Firefox's sidebar; see [chat.md](chat.md) |
 | Asking the user | `browser_ask_user` with `browser: "firefox"`; see [asking.md](asking.md) |
 
 Firefox does not offer these, because it has no API for them:
@@ -21,7 +22,6 @@ Firefox does not offer these, because it has no API for them:
 - Page control (`page_*` and `cdp_*`). It needs `chrome.debugger`, which Firefox does not have.
 - The Reading List.
 - Tabs on other signed-in devices (`sessions_get_devices`).
-- The chat panel, which is built on Chrome's side panel.
 - The live view, which uses Chrome's `debugger` API.
 
 The server does not list a `firefox_` tool for these, and the extension refuses one if it is asked anyway.
@@ -61,6 +61,7 @@ Shared code does not ask which browser it runs in. Each difference has one home:
 | Which tools a browser has, what their descriptions and parameters say | `packages/protocol/src/browsers.ts` |
 | What history, sessions, bookmarks, downloads, top sites and notifications look like in the [extension API](protocol.md) | `proto/anybrowser/firefox/v1`, modelled on Firefox's own API |
 | Which extension origin belongs to which browser | `extensionSchemes` in the same file; the server accepts only these |
+| Opening the chat: Chrome's side panel or Firefox's sidebar | `packages/extension/src/background/panelHost.ts` |
 | Calls that need different handling in Firefox | `packages/extension/src/background/firefox/handlers.ts`, layered over the shared handlers by `handlersFor(browser)` |
 | Match patterns with ports | `packages/extension/src/background/firefox/urlPatterns.ts` |
 | Back and forward at the ends of history | `packages/extension/src/background/firefox/history.ts` |
@@ -86,7 +87,8 @@ To add a tool to Firefox, add its method to `browserApis.firefox`, describe it i
 | `browser_specific_settings.gecko.id` | Firefox needs a fixed id for Manifest V3. See [Before publishing](#before-publishing). |
 | `strict_min_version` 140.0 | Tab groups arrived in 139, and `data_collection_permissions` in 140. |
 | `data_collection_permissions` | addons.mozilla.org requires new extensions to declare what data leaves the browser. |
-| No `minimum_chrome_version` or `side_panel` | Chrome only. |
+| `sidebar_action` in place of `side_panel` | Firefox shows the chat page in its sidebar. `open_at_install` is off, because the setup page opens then. |
+| No `minimum_chrome_version` | Chrome only. |
 
 `firefoxManifest.test.ts` checks every permission and manifest key against MDN's browser compatibility data for the minimum version, and fails if MDN starts listing one of the dropped permissions as supported, which is the cue to offer that feature in Firefox.
 
@@ -137,10 +139,11 @@ An MCP server from before Firefox support refuses the extension's connection, be
 
 The end-to-end tests run Firefox headless with a temporary add-on. Before a release, also check once in a normal Firefox window:
 
-1. The setup page opens after installing and its status turns green once an agent session starts. The toolbar button shows the connected icon, and clicking it opens the setup page.
+1. The setup page opens after installing and its status turns green once an agent session starts. The toolbar button shows the connected icon, and clicking it opens the chat in the sidebar. The gear button there opens the setup page.
 2. `browser_status` lists Firefox with the right extension version.
 3. A tab plan applies and undoes, and the groups look right in the tab bar.
 4. `browser_ask_user` shows the popover in a page and a desktop notification, and a mouse click on each button reaches the agent.
 5. `firefox_notifications_create` shows a notification.
 6. Leave Firefox idle for a few minutes, then call a tool again.
-7. End the agent session and start a new one. Firefox reconnects within about 30 seconds.
+7. With the sidebar closed, let the agent send a chat message. A notification appears, and clicking it brings the window to the front.
+8. End the agent session and start a new one. Firefox reconnects within about 30 seconds.

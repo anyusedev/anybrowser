@@ -135,10 +135,10 @@ describe('servicesFor', () => {
     expect(servicesFor('safari')).toEqual(['Windows', 'Tabs', 'Ask', 'Instance'].map((name) => `anybrowser.browser.v1.${name}Service`));
   });
 
-  it('leaves page control, chat, the live view, the Reading List and the debugger out of Firefox', () => {
+  it('leaves page control, the live view, the Reading List and the debugger out of Firefox', () => {
     const nameOf = (service: string) => service.split('.').at(-1);
     const inFirefox = new Set(servicesFor('firefox').map(nameOf));
-    expect(servicesFor('chrome').map(nameOf).filter((name) => !inFirefox.has(name)).sort()).toEqual(['ChatService', 'DebuggerService', 'LiveService', 'PageService', 'ReadingListService']);
+    expect(servicesFor('chrome').map(nameOf).filter((name) => !inFirefox.has(name)).sort()).toEqual(['DebuggerService', 'LiveService', 'PageService', 'ReadingListService']);
   });
 
   it.each(browsers)('covers every %s tool', (browser) => {

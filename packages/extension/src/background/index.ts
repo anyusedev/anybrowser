@@ -18,6 +18,7 @@ import { browserLabel, detectBrowser, INSTANCE_NAME_KEY, instanceName } from './
 import { isAttached, listenForDetach, onSessionEnded, send } from './debugger.ts';
 import { LiveView } from './live.ts';
 import { refuseOwnPages } from './ownPages.ts';
+import { panelHost } from './panelHost.ts';
 import { listenForPageToolEvents } from './pageTools.ts';
 import { HAND_BACK_MESSAGE, TakeOver } from './takeOver.ts';
 import { applyUpdatesWhenIdle } from './update.ts';
@@ -74,7 +75,10 @@ const usage = new UsageTracker({
 
 const carriedOver = restoreAfterReload(chrome.storage.session, chrome.storage.local).catch(() => undefined);
 
-const chatPanel = chrome.sidePanel ? new ChatPanel(carriedOver, toolbarBadge) : undefined;
+const chatHost = panelHost(chrome);
+const chatPanel = chatHost
+  ? new ChatPanel({ host: chatHost, ready: carriedOver, badge: toolbarBadge, notificationOptions: (options) => notificationOptions(browser, options) })
+  : undefined;
 
 const takeOver = (chrome as Partial<typeof chrome>).debugger
   ? new TakeOver(chrome.storage.session, {

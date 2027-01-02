@@ -61,8 +61,8 @@ func TestNamesChatButtonsButNotWhatTheServerAdds(t *testing.T) {
 	if got := GapsOf(extension("chrome", "1.1.0")).Arguments; !slices.Equal(got, []string{"browser_chat_send.buttons"}) {
 		t.Errorf("got %v for Chrome", got)
 	}
-	if got := GapsOf(extension("firefox", "1.1.0")).Arguments; len(got) > 0 {
-		t.Errorf("got %v for Firefox", got)
+	if got := GapsOf(extension("safari", "1.1.0")).Arguments; len(got) > 0 {
+		t.Errorf("got %v for Safari", got)
 	}
 }
 

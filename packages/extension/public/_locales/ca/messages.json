@@ -120,7 +120,7 @@
     "message": "A Safari, el teu agent pot obrir, organitzar i tancar finestres, i també obrir pestanyes, navegar-hi, canviar entre elles, fixar-les, silenciar-les, duplicar-les, moure-les i tancar-les. Els grups de pestanyes, l'historial, les adreces d'interès i el control de pàgines estan disponibles a Chrome. Si falten els títols i les adreces de les pestanyes, dona a l'extensió accés als llocs web a Safari, a Configuració > Extensions."
   },
   "welcomeFirefoxFootnote": {
-    "message": "A Firefox, el teu agent pot organitzar pestanyes, grups de pestanyes i finestres, tornar a obrir pestanyes tancades recentment i cercar a l'historial, les adreces d'interès i les baixades. El control de pàgines i el tauler de xat estan disponibles a Chrome."
+    "message": "A Firefox, el teu agent pot organitzar pestanyes, grups de pestanyes i finestres, tornar a obrir pestanyes tancades recentment i cercar a l'historial, les adreces d'interès i les baixades. També pot xatejar amb tu a la barra lateral. El control de pàgines està disponible a Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Quines funcions es fan servir i la versió de l'extensió, per ajudar a millorar l'extensió."

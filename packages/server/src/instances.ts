@@ -29,6 +29,7 @@ export interface Selection {
 
 export class InstanceSelector {
   private pinned = new Map<string, HelloMessage>();
+  lastBrowser?: string;
 
   constructor(private readonly connected: () => HelloMessage[]) {}
 
@@ -63,6 +64,7 @@ export class InstanceSelector {
 
   private pin(browser: string, hello: HelloMessage): Selection {
     this.pinned.set(browser, hello);
+    this.lastBrowser = browser;
     return { instance: hello.instanceId, answeredBy: hello };
   }
 }

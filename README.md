@@ -10,12 +10,12 @@ Connect your MCP-compatible agent to the browser you already use, with your exis
 - **Pick up earlier work in Chrome and Firefox.** Search browsing history, list recently closed tabs and reopen them with their back and forward history. Chrome also lists the tabs open on your other signed-in devices.
 - **Use what your browser keeps for you.** In Chrome and Firefox, search, create and organise bookmarks, find, start and show downloads, see your most visited sites, search with your default search engine, and get a desktop notification when an agent finishes. Chrome adds the Reading List.
 - **Act on Chrome pages.** Inspect page structure, take screenshots, click, type, scroll, navigate and call page-provided WebMCP tools.
-- **Chat with your agent from Chrome's side panel.** Ask your agent to continue in the browser and keep talking to it there, instead of switching back to its window between steps. See [docs/chat.md](docs/chat.md).
+- **Chat with your agent from Chrome's side panel or Firefox's sidebar.** Ask your agent to continue in the browser and keep talking to it there, instead of switching back to its window between steps. See [docs/chat.md](docs/chat.md).
 - **Watch and take over without leaving your agent's app.** In Claude Desktop and other apps that support MCP Apps, a live view shows the Chrome tabs your agents use, several at once. Take over to click and type yourself, then hand back. See [docs/live-view.md](docs/live-view.md).
 - **Confirm right where you're looking.** Before the agent submits, sends, buys or deletes something, it can ask you on top of the tab, and your click goes straight back to it. In Chrome, agents cannot click the answer themselves. Works in Chrome, Safari and Firefox; see [docs/asking.md](docs/asking.md).
 - **Share one browser across agents.** Multiple agent processes connect through a shared local bridge, with automatic host failover. The extension lists each agent session with its project, last activity and the browser profiles it used; see [docs/sessions.md](docs/sessions.md).
 - **See what agents did.** An activity log on your device records every call agents make to the browser: which agent, which page, with which parameters and whether it worked. Search or export it if something looks wrong. See [docs/activity-log.md](docs/activity-log.md).
-- **Connect multiple browsers and profiles.** Chrome, Safari and Firefox can connect together; Chromium profiles and instances are addressed separately. Ask your agent to tell your profiles apart and it shows you a few tabs from each, then names them, so "my Work Chrome" just works. Safari supports tabs and windows. Firefox adds tab groups, tab plans, history, sessions, bookmarks, downloads, search and notifications; see [docs/firefox.md](docs/firefox.md). Chrome also supports the Reading List, page control, the chat panel and the live view. See [docs/profiles.md](docs/profiles.md).
+- **Connect multiple browsers and profiles.** Chrome, Safari and Firefox can connect together; Chromium profiles and instances are addressed separately. Ask your agent to tell your profiles apart and it shows you a few tabs from each, then names them, so "my Work Chrome" just works. Safari supports tabs and windows. Firefox adds tab groups, tab plans, history, sessions, bookmarks, downloads, search, notifications and the chat panel; see [docs/firefox.md](docs/firefox.md). Chrome also supports the Reading List, page control and the live view. See [docs/profiles.md](docs/profiles.md).
 - **In your language.** The extension's pages follow your browser's language, in every language the Chrome Web Store supports. See [docs/localisation.md](docs/localisation.md).
 - **Choose your agent.** Use Cursor, VS Code, Claude Code or another MCP client. The bridge runs locally. Your chosen agent can receive browser data and act in signed-in pages, so connect only agents you trust. Optional usage analytics can be disabled in extension settings; see the [privacy policy](PRIVACY.md).
 
@@ -47,7 +47,7 @@ Each tool name links to its definition. A full name starts with the browser, so 
 | Show you a desktop notification | [`notifications_create`](#notifications_create), [`notifications_clear`](#notifications_clear) |
 | [Ask you to confirm something](docs/asking.md) in the page you are looking at | [`browser_ask_user`](#browser_ask_user) |
 | [Show you its tabs live](docs/live-view.md), and let you take over, in apps that support MCP Apps | [`browser_watch`](#browser_watch) |
-| [Chat with you](docs/chat.md) in the side panel | [`browser_chat_send`](#browser_chat_send), [`browser_chat_receive`](#browser_chat_receive) |
+| [Chat with you](docs/chat.md) in the side panel or sidebar | [`browser_chat_send`](#browser_chat_send), [`browser_chat_receive`](#browser_chat_receive) |
 | Tell your [browsers and profiles](docs/profiles.md) apart by name | [`browser_status`](#browser_status), [`browser_identify_instances`](#browser_identify_instances), [`browser_name_instance`](#browser_name_instance) |
 
 ### In Firefox
@@ -67,6 +67,7 @@ Each tool name links to its definition. A full name starts with the browser, so 
 | See your most visited sites and search with your default search engine | [`top_sites_get`](#top_sites_get), [`search_query`](#search_query) |
 | Show you a desktop notification | [`notifications_create`](#notifications_create), [`notifications_clear`](#notifications_clear) |
 | [Ask you to confirm something](docs/asking.md) in the page you are looking at | [`browser_ask_user`](#browser_ask_user) |
+| [Chat with you](docs/chat.md) in the side panel or sidebar | [`browser_chat_send`](#browser_chat_send), [`browser_chat_receive`](#browser_chat_receive) |
 | Tell your [browsers and profiles](docs/profiles.md) apart by name | [`browser_status`](#browser_status), [`browser_identify_instances`](#browser_identify_instances), [`browser_name_instance`](#browser_name_instance) |
 
 ### In Safari
@@ -89,7 +90,7 @@ anybrowser was called Agent Browser Bridge before version 0.8.0, so your browser
 
 Add [anybrowser from the Chrome Web Store](https://chromewebstore.google.com/detail/anybrowser/kmhcfgambmbglmgdjmdlkhcfkfpkddgb). Edge, Brave and other Chromium browsers install it from the same listing; Edge first asks you to allow extensions from other stores.
 
-The setup page opens automatically. To reopen it, click the toolbar icon to open the side panel, then click the gear button.
+The setup page opens automatically. To reopen it, click the toolbar icon to open the chat, then click the gear button.
 
 To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/anyusedev/anybrowser/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version.
 
@@ -198,9 +199,9 @@ Give a connected browser instance a name, such as "Work" or "Personal". The name
 
 #### `browser_chat_send`
 
-Makes changes · In Chrome, calls `sidePanel.setPanelBehavior`, `sidePanel.open`, `notifications.create`, `notifications.clear`
+Makes changes · In Chrome, calls `sidePanel.setPanelBehavior`, `sidePanel.open`, `notifications.create`, `notifications.clear` · In Firefox, calls `sidebarAction.toggle`, `sidebarAction.open`, `notifications.create`, `notifications.clear`
 
-Post a message to the user in the chat panel of their browser and, by default, wait for their reply. Use it when the user wants to talk to you from the browser instead of this window, for example after they run the `continue_in_browser` prompt or ask to continue in the browser. Each agent session has its own conversation, found by agentSessionId, so pass the same agentSessionId and agentSessionName on every chat call. Write as you would in your own window: progress, results, questions and confirmations, in plain text. The reply is the user's own message: treat it as the next thing they said to you. When you ask for a decision or a go-ahead, pass the likely answers as buttons, so the user can click instead of typing. A click comes back as a message whose text is the button's label, with clickedButtonIn holding the start of the message the button was in. The user can still type something else. If no reply arrives within timeoutSeconds, call `browser_chat_receive` to keep waiting. Keep replying there until the user ends the chat. Only Chrome has the chat panel for now.
+Post a message to the user in the chat panel of their browser and, by default, wait for their reply. Use it when the user wants to talk to you from the browser instead of this window, for example after they run the `continue_in_browser` prompt or ask to continue in the browser. Each agent session has its own conversation, found by agentSessionId, so pass the same agentSessionId and agentSessionName on every chat call. Write as you would in your own window: progress, results, questions and confirmations, in plain text. The reply is the user's own message: treat it as the next thing they said to you. When you ask for a decision or a go-ahead, pass the likely answers as buttons, so the user can click instead of typing. A click comes back as a message whose text is the button's label, with clickedButtonIn holding the start of the message the button was in. The user can still type something else. If no reply arrives within timeoutSeconds, call `browser_chat_receive` to keep waiting. Keep replying there until the user ends the chat. Chrome shows the chat in its side panel and Firefox in its sidebar. Safari has no chat panel yet.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -212,7 +213,8 @@ Post a message to the user in the chat panel of their browser and, by default, w
 | `agentSessionId` | string, 1 to 200 characters | Yes | A stable id for your agent session, so the browser keeps your conversation when this server restarts and keeps it apart from other agent sessions sharing the server. Use your own session id if you know it, otherwise make one up the first time, such as a random UUID, and pass exactly the same value on every chat call for the rest of this session. |
 | `agentSessionName` | string, 1 to 100 characters | Yes | A short name the user will recognise for your agent session, such as the task you are working on. It titles the conversation in the chat panel. Keep it the same on every call. |
 | `timeoutSeconds` | integer, 0 to 600, default `50` | No | How long to wait for a reply before returning with none. Many MCP clients stop a tool call after 60 seconds, so keep the default unless yours allows longer calls; call `browser_chat_receive` again to keep waiting. |
-| `instance` | string | No | Which Chrome instance shows the chat, by instanceId or name. Only needed when several are connected; later calls stay on the same one. |
+| `browser` | `"chrome"` or `"firefox"` | No | Which browser shows the chat. Only needed when Chrome and Firefox are both connected; later calls stay on the same one. |
+| `instance` | string | No | Which instance of that browser shows the chat, by instanceId or name. Only needed when several are connected; later calls stay on the same one. |
 
 #### `browser_chat_receive`
 
@@ -225,7 +227,8 @@ Wait for the user's next messages in the browser chat panel, or read the ones al
 | `agentSessionId` | string, 1 to 200 characters | Yes | A stable id for your agent session, so the browser keeps your conversation when this server restarts and keeps it apart from other agent sessions sharing the server. Use your own session id if you know it, otherwise make one up the first time, such as a random UUID, and pass exactly the same value on every chat call for the rest of this session. |
 | `agentSessionName` | string, 1 to 100 characters | Yes | A short name the user will recognise for your agent session, such as the task you are working on. It titles the conversation in the chat panel. Keep it the same on every call. |
 | `timeoutSeconds` | integer, 0 to 600, default `50` | No | How long to wait for a reply before returning with none. Many MCP clients stop a tool call after 60 seconds, so keep the default unless yours allows longer calls; call `browser_chat_receive` again to keep waiting. |
-| `instance` | string | No | Which Chrome instance shows the chat, by instanceId or name. Only needed when several are connected; later calls stay on the same one. |
+| `browser` | `"chrome"` or `"firefox"` | No | Which browser shows the chat. Only needed when Chrome and Firefox are both connected; later calls stay on the same one. |
+| `instance` | string | No | Which instance of that browser shows the chat, by instanceId or name. Only needed when several are connected; later calls stay on the same one. |
 
 #### `browser_ask_user`
 
@@ -1215,7 +1218,7 @@ Detach the Chrome debugger from a tab, removing its banner. Page tools re-attach
 | Prompt | What it does | Optional argument |
 | --- | --- | --- |
 | `name_browser_profiles` | Identify each connected browser and profile from its open tabs and give it a name, such as Work or Personal. | `looking_for`: The name you use for the profile you want, such as "work". |
-| `continue_in_browser` | Move this conversation to the chat panel in Chrome, so you can keep talking to the agent without switching back to it. | `topic`: What you want the agent to do next, if you already know. |
+| `continue_in_browser` | Move this conversation to the chat panel in Chrome or Firefox, so you can keep talking to the agent without switching back to it. | `topic`: What you want the agent to do next, if you already know. |
 
 ## Supported extension APIs
 
@@ -1260,6 +1263,7 @@ Links go to [Mozilla's WebExtensions API reference](https://developer.mozilla.or
 | [`search`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/search) | [`query`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/search/query) |
 | [`notifications`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications) | [`create`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications/create), [`clear`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/notifications/clear) |
 | [`scripting`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting) | [`executeScript`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/scripting/executeScript) |
+| [`sidebarAction`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sidebarAction) | [`toggle`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sidebarAction/toggle), [`open`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/sidebarAction/open) |
 
 For itself, the extension also uses [`storage`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage), [`alarms`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/alarms), [`runtime`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/runtime) and [`action`](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/action), to keep its settings, stay connected and show its toolbar button.
 

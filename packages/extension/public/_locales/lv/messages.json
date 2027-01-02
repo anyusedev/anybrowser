@@ -120,7 +120,7 @@
     "message": "Safari jūsu aģents var atvērt, izkārtot un aizvērt logus, kā arī atvērt cilnes, pāriet tajās uz citām lapām, pārslēgties starp tām, piespraust, izslēgt skaņu, dublēt, pārvietot un aizvērt tās. Ciļņu grupas, vēsture, grāmatzīmes un lapu vadība ir pieejama pārlūkprogrammā Chrome. Ja trūkst ciļņu nosaukumu un adrešu, piešķiriet paplašinājumam piekļuvi vietnēm Safari sadaļā Settings > Extensions."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Pārlūkprogrammā Firefox jūsu aģents var kārtot cilnes, ciļņu grupas un logus, atkārtoti atvērt nesen aizvērtas cilnes, kā arī meklēt jūsu vēsturē, grāmatzīmēs un lejupielādēs. Lapu vadība un tērzēšanas panelis ir pieejami pārlūkprogrammā Chrome."
+    "message": "Pārlūkprogrammā Firefox jūsu aģents var kārtot cilnes, ciļņu grupas un logus, atkārtoti atvērt nesen aizvērtas cilnes, kā arī meklēt jūsu vēsturē, grāmatzīmēs un lejupielādēs. Tas var arī tērzēt ar jums sānjoslā. Lapu vadība ir pieejama pārlūkprogrammā Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Kuras funkcijas tiek izmantotas un paplašinājuma versija, lai palīdzētu uzlabot paplašinājumu."

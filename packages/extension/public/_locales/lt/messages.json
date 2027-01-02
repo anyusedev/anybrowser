@@ -123,7 +123,7 @@
     "message": "Safari agentas gali atidaryti, išdėstyti ir uždaryti langus, taip pat atidaryti skirtukus, juose naršyti, juos perjungti, prisegti, nutildyti, dublikuoti, perkelti ir uždaryti. Skirtukų grupės, istorija, žymės ir puslapių valdymas pasiekiami Chrome. Jei trūksta skirtukų pavadinimų ir adresų, suteikite plėtiniui prieigą prie svetainių Safari skiltyje Settings > Extensions."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Naršyklėje Firefox agentas gali tvarkyti skirtukus, skirtukų grupes ir langus, iš naujo atidaryti neseniai uždarytus skirtukus ir ieškoti jūsų istorijoje, žymėse ir atsisiuntimuose. Puslapių valdymas ir pokalbių skydelis pasiekiami Chrome."
+    "message": "Naršyklėje Firefox agentas gali tvarkyti skirtukus, skirtukų grupes ir langus, iš naujo atidaryti neseniai uždarytus skirtukus ir ieškoti jūsų istorijoje, žymėse ir atsisiuntimuose. Jis taip pat gali kalbėtis su jumis šoninėje juostoje. Puslapių valdymas pasiekiamas Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Kurios funkcijos naudojamos ir plėtinio versija, kad būtų galima tobulinti plėtinį."

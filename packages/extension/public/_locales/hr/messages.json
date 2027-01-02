@@ -120,7 +120,7 @@
     "message": "U Safariju agent može otvarati, razmještati i zatvarati prozore te otvarati kartice, kretati se u njima, prebacivati se između njih, prikvačivati ih, isključivati im zvuk, duplicirati, premještati i zatvarati ih. Grupe kartica, povijest, oznake i upravljanje stranicama dostupni su u Chromeu. Ako nedostaju naslovi i adrese kartica, dajte proširenju pristup web-mjestima u Safariju u odjeljku Postavke > Proširenja."
   },
   "welcomeFirefoxFootnote": {
-    "message": "U Firefoxu agent može organizirati kartice, grupe kartica i prozore, ponovno otvarati nedavno zatvorene kartice te pretraživati vašu povijest, oznake i preuzimanja. Upravljanje stranicama i ploča za chat dostupni su u Chromeu."
+    "message": "U Firefoxu agent može organizirati kartice, grupe kartica i prozore, ponovno otvarati nedavno zatvorene kartice te pretraživati vašu povijest, oznake i preuzimanja. Može i razgovarati s vama na bočnoj traci. Upravljanje stranicama dostupno je u Chromeu."
   },
   "welcomeAnalyticsHint": {
     "message": "Koje se značajke upotrebljavaju i verzija proširenja, radi poboljšanja proširenja."

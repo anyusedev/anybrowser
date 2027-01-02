@@ -120,7 +120,7 @@
     "message": "En Safari, tu agente puede abrir, organizar y cerrar ventanas, y abrir pestañas, navegar en ellas, cambiar entre ellas, fijarlas, silenciarlas, duplicarlas, moverlas y cerrarlas. Los grupos de pestañas, el historial, los favoritos y el control de páginas están disponibles en Chrome. Si faltan los títulos y las direcciones de las pestañas, dale a la extensión acceso a sitios web en Safari, en Configuración > Extensiones."
   },
   "welcomeFirefoxFootnote": {
-    "message": "En Firefox, tu agente puede organizar pestañas, grupos de pestañas y ventanas, volver a abrir pestañas cerradas recientemente y buscar en tu historial, tus favoritos y tus descargas. El control de páginas y el panel de chat están disponibles en Chrome."
+    "message": "En Firefox, tu agente puede organizar pestañas, grupos de pestañas y ventanas, volver a abrir pestañas cerradas recientemente y buscar en tu historial, tus favoritos y tus descargas. También puede chatear contigo en la barra lateral. El control de páginas está disponible en Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Qué funciones se usan y la versión de la extensión, para ayudar a mejorar la extensión."

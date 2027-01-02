@@ -117,7 +117,7 @@
     "message": "Safaris saab agent aknaid avada, paigutada ja sulgeda ning vahelehti avada, neis liikuda, nende vahel vahetada, kinnitada, vaigistada, duplikeerida, teisaldada ja sulgeda. Vahelehtede rühmad, ajalugu, järjehoidjad ja lehtede juhtimine on saadaval Chrome'is. Kui vahelehtede pealkirjad ja aadressid puuduvad, andke laiendusele Safaris veebisaitidele juurdepääs jaotises Settings > Extensions."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Firefoxis saab agent korraldada vahelehti, vahelehtede rühmi ja aknaid, avada uuesti hiljuti suletud vahelehti ning otsida teie ajaloost, järjehoidjatest ja allalaadimistest. Lehtede juhtimine ja vestluspaneel on saadaval Chrome'is."
+    "message": "Firefoxis saab agent korraldada vahelehti, vahelehtede rühmi ja aknaid, avada uuesti hiljuti suletud vahelehti ning otsida teie ajaloost, järjehoidjatest ja allalaadimistest. Samuti saab ta teiega külgribal vestelda. Lehtede juhtimine on saadaval Chrome'is."
   },
   "welcomeAnalyticsHint": {
     "message": "Milliseid funktsioone kasutatakse ja laienduse versioon, et aidata laiendust täiustada."

@@ -117,7 +117,7 @@
     "message": "Safari'de ajanınız pencereleri açabilir, düzenleyebilir ve kapatabilir; sekmeleri açabilir, başka adreslere yönlendirebilir, sekmeler arasında geçiş yapabilir, sabitleyebilir, sesini kapatabilir, çoğaltabilir, taşıyabilir ve kapatabilir. Sekme grupları, geçmiş, yer işaretleri ve sayfa kontrolü Chrome'da kullanılabilir. Sekme başlıkları ve adresleri görünmüyorsa Safari'de Ayarlar > Uzantılar bölümünden uzantıya web sitesi erişimi verin."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Firefox'ta ajanınız sekmeleri, sekme gruplarını ve pencereleri düzenleyebilir, son kapatılan sekmeleri yeniden açabilir; geçmişinizde, yer işaretlerinizde ve indirmelerinizde arama yapabilir. Sayfa kontrolü ve sohbet paneli Chrome'da kullanılabilir."
+    "message": "Firefox'ta ajanınız sekmeleri, sekme gruplarını ve pencereleri düzenleyebilir, son kapatılan sekmeleri yeniden açabilir; geçmişinizde, yer işaretlerinizde ve indirmelerinizde arama yapabilir. Kenar çubuğunda sizinle sohbet de edebilir. Sayfa kontrolü Chrome'da kullanılabilir."
   },
   "welcomeAnalyticsHint": {
     "message": "Uzantının geliştirilmesine yardımcı olmak için hangi özelliklerin kullanıldığı ve uzantı sürümü."

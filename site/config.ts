@@ -28,7 +28,7 @@ export interface PageConfig {
 
 export const PAGES: PageConfig[] = [
   { source: 'README.md', slug: '', label: 'Overview' },
-  { source: 'docs/chat.md', slug: 'docs/chat/', label: 'Chat from the side panel' },
+  { source: 'docs/chat.md', slug: 'docs/chat/', label: 'Chat from the browser' },
   { source: 'docs/sessions.md', slug: 'docs/sessions/', label: 'Agent sessions' },
   { source: 'docs/activity-log.md', slug: 'docs/activity-log/', label: 'Activity log' },
   { source: 'docs/profiles.md', slug: 'docs/profiles/', label: 'Browsers and profiles' },

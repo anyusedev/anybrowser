@@ -115,3 +115,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #composer-hint:empty { display: none; }
 #composer:has(.field[hidden]) #composer-hint { text-align: center; padding: 4px 12px; }
 .error { color: var(--error); margin: 0; padding: 0 12px; font-size: 12px; }
+
+@media (max-width: 300px) {
+  header { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .heading { display: contents; }
+  #title, .picker, .icon-button { grid-row: 1; }
+  .status, .quiet { grid-row: 2; }
+  .icon-button, .quiet { justify-self: end; }
+}

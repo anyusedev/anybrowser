@@ -156,7 +156,7 @@
     "description": "Setup page in Safari: what the agent can do there. \"Settings > Extensions\" is the path in Safari's settings."
   },
   "welcomeFirefoxFootnote": {
-    "message": "In Firefox your agent can organise tabs, tab groups and windows, reopen recently closed tabs, and search your history, bookmarks and downloads. Page control and the chat panel are available in Chrome.",
+    "message": "In Firefox your agent can organise tabs, tab groups and windows, reopen recently closed tabs, and search your history, bookmarks and downloads. It can also chat with you in the sidebar. Page control is available in Chrome.",
     "description": "Setup page in Firefox: what the agent can do there."
   },
   "welcomeAnalyticsHint": {

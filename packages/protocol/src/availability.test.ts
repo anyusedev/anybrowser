@@ -52,7 +52,7 @@ describe('gapsOf', () => {
       'anybrowser.browser.v1.ChatService/Send after': { since: '1.2.0' },
     });
     expect(gapsOf(extension('1.1.0')).missingArguments).toEqual(['browser_chat_send.buttons']);
-    expect(gapsOf(extension('1.1.0', 'firefox')).missingArguments).toEqual([]);
+    expect(gapsOf(extension('1.1.0', 'safari')).missingArguments).toEqual([]);
   });
 
   it('believes the services the extension lists', () => {

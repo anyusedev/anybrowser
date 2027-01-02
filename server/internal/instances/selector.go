@@ -19,6 +19,7 @@ type Selector struct {
 
 	mu     sync.Mutex
 	pinned map[string]wire.Hello
+	last   string
 }
 
 func NewSelector(connected func() []wire.Hello) *Selector {
@@ -92,6 +93,12 @@ func (s *Selector) Select(browser, requested string) (Selection, error) {
 	return Selection{}, nil
 }
 
+func (s *Selector) LastBrowser() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.last
+}
+
 func (s *Selector) choose(browser, requested string, candidates []wire.Hello) (Selection, error) {
 	found, err := Find(candidates, browser, requested)
 	switch {
@@ -110,5 +117,6 @@ func (s *Selector) choose(browser, requested string, candidates []wire.Hello) (S
 
 func (s *Selector) pin(hello wire.Hello) Selection {
 	s.pinned[hello.Browser] = hello
+	s.last = hello.Browser
 	return Selection{Instance: hello.InstanceID, AnsweredBy: &hello}
 }

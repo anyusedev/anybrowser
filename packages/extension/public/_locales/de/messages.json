@@ -117,7 +117,7 @@
     "message": "In Safari kann Ihr Agent Fenster öffnen, anordnen und schließen sowie Tabs öffnen, darin Seiten aufrufen, zwischen ihnen wechseln, sie anpinnen, stummschalten, duplizieren, verschieben und schließen. Tabgruppen, Verlauf, Lesezeichen und die Steuerung von Webseiten sind in Chrome verfügbar. Wenn Tab-Titel und Adressen fehlen, erlauben Sie der Erweiterung in Safari unter „Einstellungen > Erweiterungen“ den Zugriff auf Websites."
   },
   "welcomeFirefoxFootnote": {
-    "message": "In Firefox kann Ihr Agent Tabs, Tabgruppen und Fenster organisieren, kürzlich geschlossene Tabs wieder öffnen sowie Ihren Verlauf, Ihre Lesezeichen und Ihre Downloads durchsuchen. Die Steuerung von Webseiten und das Chat-Panel sind in Chrome verfügbar."
+    "message": "In Firefox kann Ihr Agent Tabs, Tabgruppen und Fenster organisieren, kürzlich geschlossene Tabs wieder öffnen sowie Ihren Verlauf, Ihre Lesezeichen und Ihre Downloads durchsuchen. Außerdem kann er in der Seitenleiste mit Ihnen chatten. Die Steuerung von Webseiten ist in Chrome verfügbar."
   },
   "welcomeAnalyticsHint": {
     "message": "Welche Funktionen genutzt werden und die Version der Erweiterung, um die Erweiterung zu verbessern."

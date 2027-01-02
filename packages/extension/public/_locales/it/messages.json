@@ -120,7 +120,7 @@
     "message": "In Safari il tuo agente può aprire, disporre e chiudere finestre, e aprire schede, caricarvi pagine, passare dall'una all'altra, fissarle, disattivarne l'audio, duplicarle, spostarle e chiuderle. Gruppi di schede, cronologia, preferiti e controllo delle pagine sono disponibili in Chrome. Se i titoli e gli indirizzi delle schede non compaiono, concedi all'estensione l'accesso ai siti web in Safari, in Impostazioni > Estensioni."
   },
   "welcomeFirefoxFootnote": {
-    "message": "In Firefox il tuo agente può organizzare schede, gruppi di schede e finestre, riaprire le schede chiuse di recente e cercare nella cronologia, nei preferiti e nei download. Il controllo delle pagine e il pannello della chat sono disponibili in Chrome."
+    "message": "In Firefox il tuo agente può organizzare schede, gruppi di schede e finestre, riaprire le schede chiuse di recente e cercare nella cronologia, nei preferiti e nei download. Può anche chattare con te nella barra laterale. Il controllo delle pagine è disponibile in Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Quali funzionalità vengono usate e la versione dell'estensione, per contribuire a migliorare l'estensione."

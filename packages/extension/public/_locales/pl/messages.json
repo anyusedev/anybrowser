@@ -123,7 +123,7 @@
     "message": "W Safari agent może otwierać, rozmieszczać i zamykać okna, a także otwierać, przełączać, przypinać, wyciszać, duplikować, przenosić i zamykać karty oraz otwierać w nich adresy. Grupy kart, historia, zakładki i sterowanie stronami są dostępne w Chrome. Jeśli nie widać tytułów i adresów kart, przyznaj rozszerzeniu dostęp do witryn w Safari w sekcji Ustawienia > Rozszerzenia."
   },
   "welcomeFirefoxFootnote": {
-    "message": "W przeglądarce Firefox agent może porządkować karty, grupy kart i okna, ponownie otwierać ostatnio zamknięte karty oraz przeszukiwać historię, zakładki i pobrane pliki. Sterowanie stronami i panel czatu są dostępne w Chrome."
+    "message": "W przeglądarce Firefox agent może porządkować karty, grupy kart i okna, ponownie otwierać ostatnio zamknięte karty oraz przeszukiwać historię, zakładki i pobrane pliki. Może też rozmawiać z Tobą na czacie w panelu bocznym. Sterowanie stronami jest dostępne w Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Które funkcje są używane i wersja rozszerzenia – aby pomóc ulepszać rozszerzenie."

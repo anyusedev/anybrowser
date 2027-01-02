@@ -123,7 +123,7 @@
     "message": "V Safariju lahko agent odpira, razporeja in zapira okna ter odpira zavihke, v njih odpira druge strani, preklaplja med njimi, jih pripenja, utiša, podvaja, premika in zapira. Skupine zavihkov, zgodovina, zaznamki in upravljanje strani so na voljo v Chromu. Če manjkajo naslovi zavihkov in njihovi URL-ji, v Safariju v razdelku Settings > Extensions razširitvi omogočite dostop do spletnih mest."
   },
   "welcomeFirefoxFootnote": {
-    "message": "V Firefoxu lahko agent ureja zavihke, skupine zavihkov in okna, znova odpira nedavno zaprte zavihke ter išče po zgodovini, zaznamkih in prenosih. Upravljanje strani in plošča za klepet sta na voljo v Chromu."
+    "message": "V Firefoxu lahko agent ureja zavihke, skupine zavihkov in okna, znova odpira nedavno zaprte zavihke ter išče po zgodovini, zaznamkih in prenosih. Z vami lahko tudi klepeta v stranski vrstici. Upravljanje strani je na voljo v Chromu."
   },
   "welcomeAnalyticsHint": {
     "message": "Katere funkcije se uporabljajo in različica razširitve, da pomagate izboljšati razširitev."

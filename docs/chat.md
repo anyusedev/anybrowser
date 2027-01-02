@@ -1,6 +1,6 @@
 # Chatting with your agent from the browser
 
-The chat panel lets you keep talking to an agent from Chrome's side panel, so you don't have to switch back to the agent's window between steps. The agent posts its progress, results and questions there, and your replies go straight back to it.
+The chat panel lets you keep talking to an agent from your browser, so you don't have to switch back to the agent's window between steps. The agent posts its progress, results and questions there, and your replies go straight back to it. In Chrome the chat is in the side panel, and in Firefox it is in the sidebar.
 
 ## Start a chat
 
@@ -9,9 +9,17 @@ Start it from the agent, once:
 - run the server's `continue_in_browser` prompt (in Claude Code, type `/continue_in_browser` and pick it from the list), or
 - tell the agent "let's continue in the browser chat".
 
-The agent posts a message with `browser_chat_send`. The toolbar button shows a badge with the number of messages you haven't read. If no chat panel is open, Chrome also shows a desktop notification. In Chrome, clicking the toolbar button opens the chat panel, and clicking it again closes it. Chrome does this itself once the extension's background script has run for the first time. A click before that reaches the extension, which opens the panel too. Only if Chrome refuses does the setup page open instead. The gear button at the top of the panel opens the setup page.
+The agent posts a message with `browser_chat_send`. The toolbar button shows a badge with the number of messages you haven't read. If no chat panel is open, a desktop notification also appears. Clicking the toolbar button opens the chat panel, and clicking it again closes it. The gear button at the top of the panel opens the setup page.
 
-Chrome only lets an extension open its side panel after you click something, so the agent can't open the panel for you.
+Chrome opens and closes the panel itself once the extension's background script has run for the first time. A click before that reaches the extension, which opens the panel too. In both browsers, the setup page opens instead only if the browser refuses to open the panel.
+
+Browsers only let an extension open its panel after you click something, so the agent can't open it for you. In Firefox, clicking the notification doesn't count: it brings the window to the front, and you then click the toolbar button.
+
+Firefox puts the button of a new extension in its Extensions menu, the puzzle piece. To keep the button and its badge in view, click the gear next to anybrowser in that menu and choose **Pin to Toolbar**. **View > Sidebar > anybrowser** opens the chat too.
+
+## Which browser shows the chat
+
+If only one browser with the chat is connected, the chat opens there. With Chrome and Firefox both connected, it opens in the one whose tools the agent used last. If the agent has used neither, its first chat call fails with a message that asks it to choose, and it calls again with `browser` set to `chrome` or `firefox`. Later calls stay on the same browser. A browser whose extension is too old for the chat is only used when no other has it.
 
 ## Which agent a conversation belongs to
 
@@ -54,7 +62,7 @@ Buttons need version 0.9.0 of the extension. With an older one, the agent is tol
 
 ## Appearance
 
-The chat panel and the setup page follow the system's light or dark setting, which Chrome also passes to its side panel. They share one set of colours, defined in `packages/extension/src/theme.css`.
+The chat panel and the setup page follow the system's light or dark setting, which the browser also passes to its side panel or sidebar. They share one set of colours, defined in `packages/extension/src/theme.css`.
 
 ## How the agent hears you
 
@@ -66,7 +74,7 @@ MCP only lets the agent ask the server for things. The browser can't send the ag
 
 Behind the tools, the server asks the extension for new messages in rounds of up to 20 seconds and sends MCP progress notifications between rounds. A message is handed to the agent again until the server confirms the agent read it, so a cancelled tool call doesn't lose it.
 
-The server confirms what the agent read by sending a cursor: the number of the last message it read, and the id of the conversation that number belongs to. It sends the cursor when it waits for messages and also when it posts one, since an agent that writes back has read what came before. A new server starts without a cursor, so it may be handed the last messages again if the agent read them but hadn't confirmed it yet. Each conversation gets a new id when it is created, so if Chrome restarts or the conversation is removed while the agent session keeps running, the extension sees that the cursor belongs to a conversation that is gone and hands over the new conversation's messages from the start. The server then follows the new id. A server that sends no id gets the same treatment when its cursor is past the last message in the conversation.
+The server confirms what the agent read by sending a cursor: the number of the last message it read, and the id of the conversation that number belongs to. It sends the cursor when it waits for messages and also when it posts one, since an agent that writes back has read what came before. A new server starts without a cursor, so it may be handed the last messages again if the agent read them but hadn't confirmed it yet. Each conversation gets a new id when it is created, so if the browser restarts or the conversation is removed while the agent session keeps running, the extension sees that the cursor belongs to a conversation that is gone and hands over the new conversation's messages from the start. The server then follows the new id. A server that sends no id gets the same treatment when its cursor is past the last message in the conversation.
 
 ## When the agent's connection drops
 
@@ -85,12 +93,13 @@ For conversations without an `agentSessionId`, that match is a best guess: two s
 - **The agent must be listening.** If the agent ends its turn instead of calling a chat tool, your messages wait in the panel until something makes it check again: you, in its own window, or the next browser tool it uses. The panel then shows when the agent last checked the chat instead of that it is waiting.
 - **Permission prompts still appear in the agent's window.** If your agent asks before each tool call, you still switch back to approve them. Allowing this server's tools in your agent avoids that, and the agent then asks for confirmations in the chat.
 - **A long chat is one long agent turn.** The agent's context grows with every message. Some agents limit how many tool calls a turn can make, and then pause until you tell them to continue in their own window.
-- **Chrome only.** Safari and Firefox have no side panel API, and an in-page chat for Safari is planned. The chat tools report this when no Chrome is connected.
-- With several Chrome profiles connected, the chat uses the instance the session last used, or the one passed as `instance`.
+- **Not in Safari.** Safari has no side panel or sidebar for extensions. The chat tools report this when only Safari is connected.
+- **Firefox needs version 0.9.0 of the extension and the server.** With an older extension, the agent is told to continue in its own window.
+- With several profiles of one browser connected, the chat uses the instance the session last used, or the one passed as `instance`.
 
 ## Where messages are kept
 
-Conversations are kept in the extension's session storage. They stay in memory, and Chrome clears them when it quits. They are carried over when the extension updates itself, as [updates](updates.md#what-survives-an-update) describes. Each conversation keeps its last 500 messages. The extension keeps the 20 most recently used conversations, and drops a conversation a day after it ended or its agent disconnected.
+Conversations are kept in the extension's session storage. They stay in memory, and the browser clears them when it quits. They are carried over when the extension updates itself, as [updates](updates.md#what-survives-an-update) describes. Each conversation keeps its last 500 messages. The extension keeps the 20 most recently used conversations, and drops a conversation a day after it ended or its agent disconnected.
 
 Your messages go only to the agent session the conversation belongs to, through the local bridge. Each message includes the title and URL of the tab you were looking at when you sent it, so the agent knows what "this page" means. Chat text is never included in usage analytics. See the [privacy policy](../PRIVACY.md).
 
