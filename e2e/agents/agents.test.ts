@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import pluginServers from '../../integrations/agent-plugin/anybrowser/mcp.json' with { type: 'json' };
 import { launch } from '../../integrations/launch.ts';
 import { BUILT_SERVER_ENTRY, sleep, startHarness, testBridge, type Harness } from '../support/harness.ts';
 import { startModelServer, type ModelServer } from '../support/modelServer.ts';
@@ -13,7 +14,9 @@ import { listTabs, realAgents, type OwnCheck, type RealAgent } from './agents.ts
 const AGENT_TIMEOUT_MS = 60_000;
 const CHECK_OPTIONS = { timeout: 2 * AGENT_TIMEOUT_MS + 20_000 };
 
+const pluginServer = pluginServers.mcpServers.anybrowser;
 const talkingAgents = realAgents.flatMap(({ args, ...agent }) => (args ? [{ ...agent, args }] : []));
+const pluginAgents = talkingAgents.flatMap(({ installPlugin, ...agent }) => (installPlugin ? [{ ...agent, installPlugin }] : []));
 const checkedAgents = realAgents.flatMap(({ check, ...agent }) => (check ? [{ ...agent, check, checkCommand: check.args.join(' ') }] : []));
 
 let harness: Harness;
@@ -31,11 +34,15 @@ function npxThatStartsThisCheckout(port: number) {
   write(
     npx,
     `#!/bin/sh
-if [ "$*" != "${launch.args.join(' ')}" ]; then
-  echo "Unexpected: npx $*" >&2
-  exit 1
-fi
-AGENT_BROWSER_BRIDGE_PORT=${port} exec '${process.execPath}' '${BUILT_SERVER_ENTRY}'
+case "$*" in
+  "${launch.args.join(' ')}" | "${pluginServer.args.join(' ')}") ;;
+  *)
+    echo "Unexpected: npx $*" >&2
+    exit 1
+    ;;
+esac
+shift 2
+AGENT_BROWSER_BRIDGE_PORT=${port} exec '${process.execPath}' '${BUILT_SERVER_ENTRY}' "$@"
 `,
   );
   chmodSync(npx, 0o755);
@@ -49,10 +56,10 @@ function npxThatFails() {
 
 const pathStartingWith = (npxFolder: string, command: string) => [join(folder, npxFolder), dirname(command), process.env.PATH].join(delimiter);
 
-function homeFor({ id, command, settings, env }: RealAgent, name = id) {
+function homeFor({ id, command, settings, env }: RealAgent, name = id, modelId = id) {
   const home = join(folder, name);
   const project = join(home, 'project');
-  const url = model.urlFor(id);
+  const url = model.urlFor(modelId);
   mkdirSync(project, { recursive: true });
   for (const [path, content] of Object.entries(settings?.(url, project) ?? {})) write(join(home, path), content);
   const path = pathStartingWith('bin', command);
@@ -142,5 +149,18 @@ describe('after the install command', () => {
     expect(await run(), 'before the install command').not.toMatch(agent.check.success);
     install(agent.id, env);
     expect(await run()).toMatch(agent.check.success);
+  });
+});
+
+describe('after installing the shared plugin', () => {
+  it.concurrent.each(pluginAgents)('$id lists the tabs of a real browser', { timeout: 2 * AGENT_TIMEOUT_MS + 20_000 }, async (agent) => {
+    const modelId = `${agent.id}-plugin`;
+    const { project, env } = homeFor(agent, modelId, modelId);
+    model.expectCalls(modelId, agent.calls ?? listTabs);
+    const installed = await runUntil(NEVER, agent.command, agent.installPlugin, project, env);
+    expect(installed).toContain('It exited with 0.');
+
+    const gaveUp = await runUntil(model.received(modelId, tabUrl), agent.command, agent.args, project, env);
+    expect(gaveUp, `${agent.id} did not pass the tab list to its model`).toBeUndefined();
   });
 });

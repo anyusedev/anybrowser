@@ -42,6 +42,10 @@ Kilo Code is a fork of OpenCode. Both list servers under `mcp`, with the command
 
 Several other agents have such a command too. They are set up through their file instead, because that also works when only their app or editor extension is installed, and because some of those commands ask questions or start the server first.
 
+## Plugin for several agents
+
+`agent-plugin/anybrowser/` is a plugin in a format that several agents read, for their stores. See [docs/agent-plugin.md](../docs/agent-plugin.md).
+
 ## Files
 
 - `install.ts` says how the [install command](../docs/install-command.md) finds the agent and adds the server to it. It is bundled into the npm package.

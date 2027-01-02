@@ -33,7 +33,7 @@ func TestMissingTool(t *testing.T) {
 		},
 		{
 			wire.Hello{Browser: "chrome", ExtensionVersion: "0.12.0"}, "chrome_tabs_discard", "0.9.0",
-			"The Chrome extension is version 0.12.0, newer than this server (0.9.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server, then list the tools again.",
+			"The Chrome extension is version 0.12.0, newer than this server (0.9.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.",
 		},
 		{
 			wire.Hello{Browser: "chrome", Label: "Edge", ExtensionVersion: "0.9.0"}, "chrome_reading_list_query", "0.9.0",

@@ -93,7 +93,7 @@ afterEach(() => {
   for (const launcher of launchers.splice(0)) launcher.shutdown();
 });
 
-function harness(make: (version: string | null) => FakeWorker = (version) => fakeWorker(version ?? '1.0.0'), latest = async (): Promise<string | undefined> => undefined): Harness {
+function harness(make: (version: string | null) => FakeWorker = (version) => fakeWorker(version ?? '1.0.0'), latest = async (): Promise<string | undefined> => undefined, updatesItself?: boolean): Harness {
   const input = new PassThrough();
   const outputStream = new PassThrough();
   const output: Message[] = [];
@@ -112,6 +112,7 @@ function harness(make: (version: string | null) => FakeWorker = (version) => fak
     input,
     output: outputStream,
     version: '1.0.0',
+    updatesItself,
     spawnWorker: (version, reason) => {
       spawned.push(version);
       reasons.push(reason);
@@ -389,6 +390,20 @@ describe('Launcher', () => {
       expect(asked).toBe(1);
       await vi.advanceTimersByTimeAsync(60 * 60_000);
       expect(asked).toBe(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('never checks for updates when told not to update itself', async () => {
+    const latest = vi.fn(async () => '1.1.0');
+    const h = await initializedHarness(undefined, latest, false);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval'] });
+    try {
+      h.launcher.scheduleUpdateChecks();
+      await vi.advanceTimersByTimeAsync(3 * 60 * 60_000);
+      expect(latest).not.toHaveBeenCalled();
+      expect(h.spawned).toEqual([null]);
     } finally {
       vi.useRealTimers();
     }

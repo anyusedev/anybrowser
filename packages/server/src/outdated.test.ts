@@ -54,7 +54,7 @@ describe('updateNotice', () => {
 describe('messages for an extension that is not older', () => {
   it('says that a newer extension dropped the tool and how to update the server', () => {
     expect(missingToolMessage(hello('0.12.0'), 'chrome_tabs_discard', '0.9.0')).toBe(
-      'The Chrome extension is version 0.12.0, newer than this server (0.9.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server, then list the tools again.',
+      'The Chrome extension is version 0.12.0, newer than this server (0.9.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.',
     );
   });
 

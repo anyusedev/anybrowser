@@ -12,7 +12,7 @@ import (
 const (
 	selfUpdatingExtensionVersion = "0.4.0"
 	maxNamesInNote               = 10
-	updateServer                 = " Ask the user to restart this agent session, which starts the latest server, then list the tools again."
+	updateServer                 = " Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again."
 )
 
 var meanwhile = map[string]string{

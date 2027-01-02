@@ -209,6 +209,10 @@ The versions are pinned in `e2e/agents/package.json`, `e2e/agents/requirements.t
 
 `e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Codex waits one second for MCP servers before its first turn and then goes on without their tools, which a busy machine can exceed, so its entry allows 30 seconds. Cursor and Google Antigravity only talk to a model when signed in, so only their own checks run. Claude Desktop is an app without a command line, so nothing here starts it. `integrations/install/agents.test.ts` checks the file written for it.
 
+### The shared plugin
+
+For GitHub Copilot CLI, OpenClaw and Qwen Code, the test also installs the [shared plugin](agent-plugin.md) with the agent's own command instead of running `install`, and waits for the tab list in the same way. The stand-in `npx` accepts the command in the plugin's `mcp.json` too. In `agents.ts`, `installPlugin` holds the agent's command.
+
 ### The agents' own checks
 
 Each check runs in its own home folder after `install <agent>`, and has to fail when it should. Otherwise a check that always passes would prove nothing.

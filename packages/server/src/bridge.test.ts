@@ -455,7 +455,7 @@ describe('ExtensionBridge', () => {
       const port = await startBridge({ version: '1.3.0' });
       await connectTypedExtension(port, () => [], 'chrome', '1.5.0');
       await expect(bridge!.request('chrome', 'tabs.list', { audible: true })).rejects.toThrow(
-        'The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer supports audible in chrome_tabs_list. Nothing was sent to the browser. Call chrome_tabs_list again without it. Ask the user to restart this agent session, which starts the latest server, then list the tools again.',
+        'The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer supports audible in chrome_tabs_list. Nothing was sent to the browser. Call chrome_tabs_list again without it. Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.',
       );
     });
 
@@ -465,7 +465,7 @@ describe('ExtensionBridge', () => {
         throw new Error(`Unknown method: ${method}`);
       }, { extensionVersion: '1.5.0' });
       await expect(bridge!.request('chrome', 'tabs.discard', { tabIds: [1] })).rejects.toThrow(
-        'The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server, then list the tools again.',
+        'The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.',
       );
     });
 

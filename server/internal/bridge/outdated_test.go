@@ -61,12 +61,12 @@ func TestRefusesAnArgumentANewerExtensionDropped(t *testing.T) {
 	b := startBridge(t, versioned("1.3.0"))
 	connectTyped(t, b, "chrome", "1.5.0")
 	request(b, Call{Method: "tabs.list", Params: []byte(`{"audible":true}`)}).failsWith(t,
-		"The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer supports audible in chrome_tabs_list. Nothing was sent to the browser. Call chrome_tabs_list again without it. Ask the user to restart this agent session, which starts the latest server, then list the tools again.")
+		"The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer supports audible in chrome_tabs_list. Nothing was sent to the browser. Call chrome_tabs_list again without it. Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.")
 }
 
 func TestExplainsAToolANewerExtensionDropped(t *testing.T) {
 	b := startBridge(t, versioned("1.3.0"))
 	connectExtension(t, b, wire.Hello{Browser: "chrome", ExtensionVersion: "1.5.0"}, lacking)
 	request(b, Call{Method: "tabs.discard", Params: []byte(`{"tabIds":[1]}`)}).failsWith(t,
-		"The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server, then list the tools again.")
+		"The Chrome extension is version 1.5.0, newer than this server (1.3.0), and no longer has chrome_tabs_discard. Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.")
 }

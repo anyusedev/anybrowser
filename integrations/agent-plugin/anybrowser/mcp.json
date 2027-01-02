@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "anybrowser": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@anyusedev/anybrowser@0.9.0", "--no-update"]
+    }
+  }
+}

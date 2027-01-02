@@ -240,6 +240,7 @@ export function testBridge(): Promise<TestBridge> {
 
 export interface ServerProcess {
   entry: string;
+  args?: string[];
   env?: Record<string, string>;
   cwd?: string;
 }
@@ -277,7 +278,7 @@ export async function startAgent(name = 'e2e', version = '0.0.0', server = serve
   const { port } = await testBridge();
   const client = new Client({ name, version }, { capabilities });
   const transport = new StdioClientTransport({
-    ...(isScript(server.entry) ? { command: process.execPath, args: [server.entry] } : { command: server.entry, args: [] }),
+    ...(isScript(server.entry) ? { command: process.execPath, args: [server.entry, ...(server.args ?? [])] } : { command: server.entry, args: server.args ?? [] }),
     env: { ...getDefaultEnvironment(), AGENT_BROWSER_BRIDGE_PORT: String(port), AGENT_BROWSER_BRIDGE_DIR: sharedServerDir(), ...server.env },
     cwd: server.cwd,
     stderr: 'ignore',

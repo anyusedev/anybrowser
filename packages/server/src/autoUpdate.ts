@@ -10,7 +10,7 @@ const describe = (reason: unknown) => (reason instanceof Error ? (reason.stack ?
 const sessionEnv = newSessionEnv();
 
 const workerCommand = (version: string | null): [string, string[]] =>
-  version === null ? [process.execPath, [process.argv[1]!]] : ['npx', ['-y', `${SERVER_PACKAGE}@${version}`]];
+  version === null ? [process.execPath, process.argv.slice(1)] : ['npx', ['-y', `${SERVER_PACKAGE}@${version}`]];
 
 function spawnWorker(version: string | null, reason: WorkerStartReason): WorkerProcess {
   const [command, args] = workerCommand(version);
@@ -29,11 +29,12 @@ function spawnWorker(version: string | null, reason: WorkerStartReason): WorkerP
   return { stdin: child.stdin, stdout: child.stdout, exited, kill: () => child.kill() };
 }
 
-export function runLauncher() {
+export function runLauncher({ updatesItself }: { updatesItself: boolean }) {
   const launcher = new Launcher({
     input: process.stdin,
     output: process.stdout,
     version: pkg.version,
+    updatesItself,
     spawnWorker,
     latestVersion: () => latestPublishedVersion(),
     exit: (code) => process.exit(code),
