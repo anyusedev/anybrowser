@@ -252,9 +252,14 @@ chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   }
 });
 
-chrome.action.onClicked.addListener(() => {
+const openWelcomeFromToolbar = () => {
   void openWelcome();
   void analytics.capture('setup_page_opened');
+};
+
+chrome.action.onClicked.addListener(async (tab) => {
+  if (await chatPanel?.openFromToolbar(tab.windowId)) return;
+  openWelcomeFromToolbar();
 });
 
 // The service worker may be stopped while no agent is running; the alarm wakes it

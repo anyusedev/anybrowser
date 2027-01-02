@@ -363,6 +363,7 @@ export const launchChromium = (profile: string, extensionDir: string, options: H
       `--load-extension=${extensionDir}`,
       LOCAL_ONLY,
       '--enable-features=WebMCP',
+      '--enable-unsafe-extension-debugging',
       ...(options.locale ? [`--lang=${options.locale}`] : []),
     ],
   });
