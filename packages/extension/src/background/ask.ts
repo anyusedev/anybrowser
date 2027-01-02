@@ -16,6 +16,7 @@ import {
   type AskWaitParams,
 } from '@anybrowser/protocol';
 import { t, textDirection } from '../i18n/messages.ts';
+import type { DebuggerSend } from './debugger.ts';
 import theme from '../theme.css?raw';
 import { readPopover, removePopover, showPopover, type PopoverAnswer, type PopoverContent } from './popover.ts';
 
@@ -23,8 +24,58 @@ export interface PagePrompt {
   show(tabId: number, content: PopoverContent): Promise<void>;
   read(tabId: number, askId: string): Promise<PopoverAnswer>;
   remove(tabId: number, askId: string): Promise<boolean>;
-  reveal?(askId: string): Promise<void>;
-  tabAskedAbout?(tabId: number): number | undefined;
+}
+
+interface EvaluateResult {
+  result: { value?: unknown };
+  exceptionDetails?: { text: string; exception?: { description?: string } };
+}
+
+const WORLD_NAME = 'anybrowser-ask';
+const isGoneContext = (err: unknown) => err instanceof Error && /context/i.test(err.message);
+const callOf = (fn: (arg: never) => unknown, arg: unknown) => `(${fn.toString()})(${JSON.stringify(arg)})`;
+
+export function debuggerPrompt(send: DebuggerSend): PagePrompt {
+  const worlds = new Map<string, number>();
+
+  const evaluateIn = async (tabId: number, contextId: number, expression: string) => {
+    const { result, exceptionDetails } = await send<EvaluateResult>(tabId, 'Runtime.evaluate', { expression, contextId, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
+
+  return {
+    async show(tabId, content) {
+      const { frameTree } = await send<{ frameTree: { frame: { id: string } } }>(tabId, 'Page.getFrameTree');
+      const { executionContextId } = await send<{ executionContextId: number }>(tabId, 'Page.createIsolatedWorld', {
+        frameId: frameTree.frame.id,
+        worldName: WORLD_NAME,
+      });
+      await evaluateIn(tabId, executionContextId, callOf(showPopover, content));
+      worlds.set(content.askId, executionContextId);
+    },
+    async read(tabId, askId) {
+      const contextId = worlds.get(askId);
+      if (contextId === undefined) return 'gone';
+      try {
+        return (await evaluateIn(tabId, contextId, callOf(readPopover, askId))) as PopoverAnswer;
+      } catch (err) {
+        if (isGoneContext(err)) return 'gone';
+        throw err;
+      }
+    },
+    async remove(tabId, askId) {
+      const contextId = worlds.get(askId);
+      worlds.delete(askId);
+      if (contextId === undefined) return false;
+      try {
+        return (await evaluateIn(tabId, contextId, callOf(removePopover, askId))) === true;
+      } catch (err) {
+        if (isGoneContext(err)) return false;
+        throw err;
+      }
+    },
+  };
 }
 
 export function scriptingPrompt(scripting: typeof chrome.scripting): PagePrompt {
@@ -49,6 +100,7 @@ interface Ask {
   askId: string;
   tabId: number;
   answer: AskAnswer;
+  lastWaitedAt: number;
   finishedAt?: number;
 }
 
@@ -75,6 +127,7 @@ export interface AskManagerOptions {
 
 const POLL_MS = 250;
 const popoverTheme = theme.replaceAll(':root', '.card');
+const ABANDONED_AFTER_MS = 5_000;
 const KEEP_FINISHED_MS = 10 * 60_000;
 const UNSUPPORTED = 'This browser cannot show questions in its pages. Ask the user in the browser chat or in your own window instead.';
 
@@ -112,10 +165,15 @@ export class AskManager {
 
   tabClosed(tabId: number) {
     for (const ask of this.asks.values()) {
-      if (ask.tabId !== tabId || ask.answer !== 'pending') continue;
-      this.finish(ask, 'tabClosed');
-      void this.options.prompt?.remove(tabId, ask.askId).catch(() => undefined);
+      if (ask.tabId === tabId && ask.answer === 'pending') this.finish(ask, 'tabClosed');
     }
+  }
+
+  refuseWhileAsking(method: string, params: unknown) {
+    if (method === 'cdp.detach' || !/^(page|cdp)\./.test(method)) return;
+    const { tabId } = (params ?? {}) as { tabId?: unknown };
+    const asking = [...this.asks.values()].some((ask) => ask.tabId === tabId && ask.answer === 'pending' && this.now() - ask.lastWaitedAt < ABANDONED_AFTER_MS);
+    if (asking) throw new Error(`Tab ${String(tabId)} is showing the user a question. Agents cannot read or operate the page until the user answers it.`);
   }
 
   async reveal(askId: string): Promise<void> {
@@ -123,7 +181,6 @@ export class AskManager {
     if (!ask) return;
     const tab = await this.options.tabs.update(ask.tabId, { active: true }).catch(() => undefined);
     if (tab) await this.options.focusWindow?.(tab.windowId).catch(() => undefined);
-    await this.options.prompt?.reveal?.(askId).catch(() => undefined);
   }
 
   async show(params: AskShowParams, agent: AgentInfo | null): Promise<AskShown> {
@@ -152,7 +209,7 @@ export class AskManager {
       themeCss: popoverTheme,
       ...(params.title !== undefined && { title: params.title }),
     });
-    this.asks.set(askId, { askId, tabId: tab.id!, answer: 'pending' });
+    this.asks.set(askId, { askId, tabId: tab.id!, answer: 'pending', lastWaitedAt: this.now() });
     this.options.notifier?.show(askId, from, { message: params.message, url: tab.url ?? '', ...(params.title !== undefined && { title: params.title }) });
     return { askId, tab: { id: tab.id!, title: tab.title ?? '', url: tab.url ?? '' } };
   }
@@ -162,6 +219,7 @@ export class AskManager {
     if (!ask) return { answer: 'expired' };
     const deadline = this.now() + waitMs;
     for (;;) {
+      ask.lastWaitedAt = this.now();
       if (ask.answer !== 'pending') return { answer: ask.answer };
       await this.check(ask);
       if (ask.answer !== 'pending' || this.now() >= deadline) return { answer: ask.answer };
@@ -205,8 +263,7 @@ export class AskManager {
     if (tabId !== undefined) return this.options.tabs.get(tabId);
     const [active] = await this.options.tabs.query({ active: true, lastFocusedWindow: true });
     if (active?.id === undefined) throw new Error('No tab is active. Pass tabId.');
-    const askedAbout = this.options.prompt?.tabAskedAbout?.(active.id);
-    return askedAbout === undefined ? active : this.options.tabs.get(askedAbout);
+    return active;
   }
 }
 
