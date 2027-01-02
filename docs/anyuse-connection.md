@@ -148,6 +148,20 @@ Everything the connection needs later can be added without breaking either side,
 
 anyuse has to understand them before a release of the extension sends them.
 
+## Telling the web app that the extension is there
+
+`https://app.anyuse.dev` can ask whether this browser has the extension, so that it shows only the setup steps that are left. The page calls `chrome.runtime.sendMessage(<extension id>, { "type": "ANYBROWSER_INSTALLED" })`, and the extension answers:
+
+```json
+{ "version": "0.9.0", "canConnect": true }
+```
+
+`canConnect` says whether this build has the **Connect to anyuse** button. The answer says nothing about the user, the browser's tabs or whether an agent is connected.
+
+`externally_connectable` in the manifest names that one origin, and the extension checks the sender again. Other websites and other extensions get no answer, so they cannot use this to find out who has the extension. The manifest key adds no install warning. Only Chromium browsers have it: Firefox lacks the key, and the web app does not ask Safari.
+
+An extension from before this was added gives no answer either. The web app must then say that it does not know, not that the extension is missing.
+
 ## For tests of released versions
 
 These stay the same from the first release that has them, so that a test can drive any later one. They are on the setup page, `src/welcome/index.html`.
@@ -171,6 +185,7 @@ The code is in `packages/extension/src/background/anyuse/`, and the addresses, l
 | `greeting.ts` | The greeting |
 | `pairing.ts` | The two HTTPS requests |
 | `keyStore.ts` | The key pair, in IndexedDB |
+| `webApp.ts` | Who may ask whether the extension is installed |
 
 After the greeting, `BridgeClient` runs the connection, the same class as for the local server. Calls go through the same handlers and the same activity log, where the agent is shown as "in anyuse".
 
