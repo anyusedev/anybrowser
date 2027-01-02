@@ -47,9 +47,9 @@ export const nextSteps: Record<Outcome, string> = {
 };
 
 const description =
-  `Ask the user to confirm something in the browser, and wait for their answer. The tab is brought to the front with the question on top: in Chrome with extension 0.9.0 or later in a small window of its own, which only the user can operate, and otherwise in a popover inside the page. Chrome and Firefox also show a desktop notification. Use it for a yes or no decision about what you are about to do in the browser, such as submitting a form, sending a message, buying or deleting, when the user is likely looking at the browser rather than your window. ` +
-  `Pass the browser whose tab ids you use; tabId defaults to the active tab. Returns answer: confirmed, cancelled, navigated (the tab went to another address first), tabClosed, expired or timeout. Only go ahead on confirmed. ` +
-  `If a browser chat is open, ask there with ${CHAT_SEND_TOOL} instead. The website can read a question inside its page: never put secrets in it.`;
+  `Ask the user to confirm something in a small popover inside a browser tab, and wait for their answer. The tab is brought to the front, and Chrome and Firefox also show a desktop notification. Use it for a yes or no decision about what you are about to do in the browser, such as submitting a form, sending a message, buying or deleting, when the user is likely looking at the browser rather than your window. ` +
+  `Pass the browser whose tab ids you use; tabId defaults to the active tab. Returns answer: confirmed, cancelled, navigated (the page changed first), tabClosed, expired or timeout. Only go ahead on confirmed. ` +
+  `If a browser chat is open, ask there with ${CHAT_SEND_TOOL} instead. The popover is part of the page, so the website can read its text: never put secrets in it.`;
 
 export class BrowserAsk {
   constructor(

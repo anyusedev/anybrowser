@@ -19,7 +19,7 @@ Which countries can install the extension is a separate setting under Distributi
 ## Release steps
 
 1. Run the repository checks and the Publish Release workflow on the intended main commit. Once it finishes, raise the extension's version on `main`; see [Version numbers](npm-publishing.md#version-numbers).
-2. Download the extension ZIP from that GitHub release and verify its manifest version.
+2. Download the extension ZIP from that GitHub release and [verify it](github-releases.md#verifying-a-download).
 3. Upload the ZIP under Package in the developer dashboard.
 4. Review the description, permission justifications and data disclosures in the [submission copy](../store/chrome/submission.md) against the new package and privacy policy. If the release changes what the extension looks like or does, render the [store assets](store-assets.md) again, commit the English ones and upload them. Save the draft.
    These permissions add install warnings: `history` and `sessions` ("Read and change your browsing history on all your signed-in devices"), `readingList`, `bookmarks`, `downloads`, `topSites` and `notifications`. `search` and `sidePanel` add none. When an update adds warnings like these, Chrome disables the extension for existing users until they accept it, so the bridge stays disconnected for them until then. Mention this in the release notes.

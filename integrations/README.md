@@ -53,4 +53,4 @@ Several other agents have such a command too. They are set up through their file
 1. Create its folder with an `install.ts` that exports an `Agent`. Use `settingsFileAgent` if it keeps its servers in a settings file.
 2. Add it to `agents` in `install/command.ts`. Its `id` is the folder's name.
 3. Cover it in `install/agents.test.ts`, and add it to its group above and in [docs/install-command.md](../docs/install-command.md).
-4. If it runs without an account, add it to `e2e/agents/`, which [installs into the real agent](../docs/testing.md#real-agents).
+4. If it runs without an account, or has a command that checks its MCP servers without one, add it to `e2e/agents/`, which [installs into the real agent](../docs/testing.md#real-agents).

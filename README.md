@@ -12,7 +12,7 @@ Connect your MCP-compatible agent to the browser you already use, with your exis
 - **Act on Chrome pages.** Inspect page structure, take screenshots, click, type, scroll, navigate and call page-provided WebMCP tools.
 - **Chat with your agent from Chrome's side panel or Firefox's sidebar.** Ask your agent to continue in the browser and keep talking to it there, instead of switching back to its window between steps. See [docs/chat.md](docs/chat.md).
 - **Watch and take over without leaving your agent's app.** In Claude Desktop and other apps that support MCP Apps, a live view shows the Chrome tabs your agents use, several at once. Take over to click and type yourself, then hand back. See [docs/live-view.md](docs/live-view.md).
-- **Confirm right where you're looking.** Before the agent submits, sends, buys or deletes something, it can ask you on top of the tab, and your click goes straight back to it. In Chrome, agents cannot click the answer themselves. Works in Chrome, Safari and Firefox; see [docs/asking.md](docs/asking.md).
+- **Confirm in the page you're looking at.** Before the agent submits, sends, buys or deletes something, it can ask you in a small popover in the tab, and your click goes straight back to it. Works in Chrome, Safari and Firefox; see [docs/asking.md](docs/asking.md).
 - **Share one browser across agents.** Multiple agent processes connect through a shared local bridge, with automatic host failover. The extension lists each agent session with its project, last activity and the browser profiles it used; see [docs/sessions.md](docs/sessions.md).
 - **See what agents did.** An activity log on your device records every call agents make to the browser: which agent, which page, with which parameters and whether it worked. Search or export it if something looks wrong. See [docs/activity-log.md](docs/activity-log.md).
 - **Connect multiple browsers and profiles.** Chrome, Safari and Firefox can connect together; Chromium profiles and instances are addressed separately. Ask your agent to tell your profiles apart and it shows you a few tabs from each, then names them, so "my Work Chrome" just works. Safari supports tabs and windows. Firefox adds tab groups, tab plans, history, sessions, bookmarks, downloads, search, notifications and the chat panel; see [docs/firefox.md](docs/firefox.md). Chrome also supports the Reading List, page control and the live view. See [docs/profiles.md](docs/profiles.md).
@@ -92,7 +92,7 @@ Add [anybrowser from the Chrome Web Store](https://chromewebstore.google.com/det
 
 The setup page opens automatically. To reopen it, click the toolbar icon to open the chat, then click the gear button.
 
-To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/anyusedev/anybrowser/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version.
+To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/anyusedev/anybrowser/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version. You can also [check that a file from GitHub Releases is genuine](docs/github-releases.md#verifying-a-download).
 
 ### 2. Connect your agent
 
@@ -232,9 +232,9 @@ Wait for the user's next messages in the browser chat panel, or read the ones al
 
 #### `browser_ask_user`
 
-Makes changes · In Chrome, calls `windows.create`, `windows.remove`, `notifications.create`, `notifications.clear` · In Firefox, calls `scripting.executeScript`, `notifications.create`, `notifications.clear` · In Safari, calls `scripting.executeScript`
+Makes changes · In Chrome, calls `debugger.attach`, `debugger.sendCommand`, `notifications.create`, `notifications.clear` · In Firefox, calls `scripting.executeScript`, `notifications.create`, `notifications.clear` · In Safari, calls `scripting.executeScript`
 
-Ask the user to confirm something in the browser, and wait for their answer. The tab is brought to the front with the question on top: in Chrome with extension 0.9.0 or later in a small window of its own, which only the user can operate, and otherwise in a popover inside the page. Chrome and Firefox also show a desktop notification. Use it for a yes or no decision about what you are about to do in the browser, such as submitting a form, sending a message, buying or deleting, when the user is likely looking at the browser rather than your window. Pass the browser whose tab ids you use; tabId defaults to the active tab. Returns answer: confirmed, cancelled, navigated (the tab went to another address first), tabClosed, expired or timeout. Only go ahead on confirmed. If a browser chat is open, ask there with `browser_chat_send` instead. The website can read a question inside its page: never put secrets in it.
+Ask the user to confirm something in a small popover inside a browser tab, and wait for their answer. The tab is brought to the front, and Chrome and Firefox also show a desktop notification. Use it for a yes or no decision about what you are about to do in the browser, such as submitting a form, sending a message, buying or deleting, when the user is likely looking at the browser rather than your window. Pass the browser whose tab ids you use; tabId defaults to the active tab. Returns answer: confirmed, cancelled, navigated (the page changed first), tabClosed, expired or timeout. Only go ahead on confirmed. If a browser chat is open, ask there with `browser_chat_send` instead. The popover is part of the page, so the website can read its text: never put secrets in it.
 
 | Parameter | Type | Required | Description |
 | --- | --- | --- | --- |

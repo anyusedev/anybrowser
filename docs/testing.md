@@ -63,7 +63,7 @@ The tests are grouped by what a user does with the bridge, one folder each, with
 | | `browserData.test.ts` | The Reading List, bookmarks, downloads, most visited sites, searching with the default search engine and notifications. Playwright saves downloads under random names in its own folder, so the download test finds its file by URL rather than by name. |
 | `chat/` | `chat.test.ts` | The side panel chat: the empty state, the toolbar badge, replies typed in the panel or sent with the send button reaching the agent, the send button staying off for a blank draft, the unread note on other tools, ending the chat, the header action switching from End chat to Remove, the message box growing with the draft, the conversation list opening from its arrow and staying open while agents use the browser, staying on the conversation being shown when another agent writes, and picking and removing conversations. |
 | | `toolbarIcon.test.ts` | Clicking the toolbar icon: the side panel opening and closing, and opening even when Chrome leaves the click to the extension. The click goes through the DevTools command `Extensions.triggerAction`, which needs `--enable-unsafe-extension-debugging`. |
-| `ask/` | `ask.test.ts` | Asking the user: the question's text, confirming and cancelling with real clicks in its window, asking in the active tab, bringing the tab to the front, `navigated` after a navigation, the timeout removing the question, and one question per tab. It also covers an agent trying to answer its own question: page tools, DevTools commands and tab and window tools on the question's window, and opening a copy of it. With a released extension before 0.9.0 it clicks inside the popover's closed shadow root instead. |
+| `ask/` | `ask.test.ts` | Asking the user in a page: the popover's text, confirming and cancelling with real clicks inside its closed shadow root, asking in the active tab, bringing the tab to the front, `navigated` after a navigation, a page script that can neither see the answer nor click for the user, the timeout removing the popover, one question per tab, and page tools and DevTools commands being refused until the user answers. |
 | `live/` | `live.test.ts` | The [live view](live-view.md) in a real MCP Apps host: offered only to apps that can show it, three tabs streaming at once, taking over, clicking, typing and scrolling through the picture, agents pausing meanwhile, handing back from the view and from the side panel, and closed tabs disappearing. |
 | `audit/` | `audit.test.ts` | The activity log page: calls appearing as they arrive, search, export, retention, clearing, and agents being unable to operate the page. |
 | `anyuse/` | `anyuse.test.ts` | The [direct connection to anyuse](anyuse-connection.md), against a stand-in for its server: pairing, working in a page, refusing everything else, turning off, and connecting again after the browser restarts. |
@@ -201,13 +201,46 @@ It uses Playwright's Chromium, not Google Chrome, because Chrome's release build
 2. runs the built `install <agent>`,
 3. starts the real agent with one prompt and waits for the browser's tab list to reach its model.
 
+It also runs [the agent's own check](#the-agents-own-checks) on the entry, where the agent has one.
+
 No account is needed. `e2e/support/modelServer.ts` stands in for the model. It speaks the four formats the agents use (chat completions, responses, messages and Gemini's) and asks for `chrome_tabs_list`. Chromium and the extension are the same as in the other end-to-end tests. Agents start the server with `npx`, which would download the last release, so a stand-in `npx` comes first on the `PATH` and starts this checkout's server. It refuses any other command, so a wrong entry fails the test.
 
-`npm run agents:install` downloads the agents, about 4 GB, and needs Python 3.11 to 3.13 for Hermes Agent. Then run `npm run test:e2e:agents`. Add `-- -t codex` to run one.
+`npm run agents:install` downloads the agents, about 6 GB, and needs Python 3.11 to 3.13 for Hermes Agent. Then run `npm run test:e2e:agents`. Add `-- -t codex` to run one.
 
-The versions are pinned in `e2e/agents/package.json` and `e2e/agents/requirements.txt`, apart from the workspaces so that a normal `npm ci` does not download them. Raise them now and then, because a new version can change how an agent reads its settings or a tool's result.
+The versions are pinned in `e2e/agents/package.json`, `e2e/agents/requirements.txt` and `e2e/agents/downloads.json`, apart from the workspaces so that a normal `npm ci` does not download them. Raise them now and then, because a new version can change how an agent reads its settings or a tool's result. Cursor and Google Antigravity are not on npm, so `downloads.json` holds the addresses and checksums that their install scripts use, for Linux on x64 and macOS on arm64. If a download disappears, take the current ones from `https://cursor.com/install` and `https://antigravity.google/cli/install.sh`.
 
-`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Codex waits one second for MCP servers before its first turn and then goes on without their tools, which a busy machine can exceed, so its entry allows 30 seconds. Three agents are not covered: Claude Desktop is an app without a command line, and Cursor and Google Antigravity only run signed in. `integrations/install/agents.test.ts` checks the files written for them.
+`e2e/agents/agents.ts` lists the agents. Some load tools only when the model asks, so their entry lists those calls first. Codex waits one second for MCP servers before its first turn and then goes on without their tools, which a busy machine can exceed, so its entry allows 30 seconds. Cursor and Google Antigravity only talk to a model when signed in, so only their own checks run. Claude Desktop is an app without a command line, so nothing here starts it. `integrations/install/agents.test.ts` checks the file written for it.
+
+### The agents' own checks
+
+Each check runs in its own home folder after `install <agent>`, and has to fail when it should. Otherwise a check that always passes would prove nothing.
+
+These start the server and report whether it answered. They run again with an `npx` that exits at once, and must then report a problem:
+
+| Agent | Check |
+| --- | --- |
+| Claude Code | `claude mcp list` |
+| Cursor | `cursor-agent mcp list` |
+| Gemini CLI | `gemini mcp list` |
+| Hermes Agent | `hermes mcp test anybrowser` |
+| Kilo Code | `kilo mcp list` |
+| OpenClaw | `openclaw mcp doctor --probe` |
+| OpenCode | `opencode mcp list` |
+| Pi | `pi mcp list` |
+| Qwen Code | `qwen mcp list` |
+
+These only read the settings and never start the server. They also run before `install`, and must not list the server then:
+
+| Agent | Check |
+| --- | --- |
+| Cline | `cline config mcp` |
+| Codex | `codex doctor` |
+| GitHub Copilot CLI, for VS Code | `copilot mcp get anybrowser` |
+| Google Antigravity | `agy mcp list` |
+
+Kimi Code's `kimi doctor` does not look at MCP servers, and Claude Desktop has no check. `claude doctor`, `cline doctor` and `hermes doctor` do not start MCP servers either, so the tests use the commands above instead. Claude Code starts servers only in a folder the user trusts, so the test marks its folder as trusted.
+
+Most of these commands exit with 0 even when the server fails, so the tests read what they print. None of them says whether a browser is connected. The test with the model covers that.
 
 ## Safari
 

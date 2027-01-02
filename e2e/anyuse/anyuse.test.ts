@@ -2,6 +2,7 @@ import type { Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { ANYUSE_APP_ORIGIN, ANYUSE_ASK_INSTALLED } from '../../packages/extension/src/background/anyuse/webApp.ts';
 import { FAKE_MCP_URL, startFakeAnyuse, type BrowserLink, type FakeAnyuse } from '../../packages/extension/src/test/fakeAnyuse.ts';
 import {
   createExtensionForAnyuse,
@@ -55,6 +56,26 @@ describe.skipIf(RELEASED_EXTENSION_VERSION)('the direct connection to anyuse', (
     fixtures?.close();
     if (bridge) removeTestBridge(bridge);
     removeProfile(profile);
+  });
+
+  it('tells the anyuse web app that it is installed, and no other website', async () => {
+    const ask = async (url: string) => {
+      const page = await context.newPage();
+      await page.route(url, (route) => route.fulfill({ contentType: 'text/html', body: '<title>A website</title>' }));
+      await page.goto(url);
+      const answer = await page.evaluate(
+        ([id, type]) => {
+          const { chrome } = globalThis as { chrome?: { runtime?: { sendMessage(id: string, message: unknown): Promise<unknown> } } };
+          return chrome?.runtime?.sendMessage(id!, { type: type! }) ?? 'nobody to ask';
+        },
+        [new URL(setup.url()).host, ANYUSE_ASK_INSTALLED],
+      );
+      await page.close();
+      return answer;
+    };
+    expect(await ask(`${ANYUSE_APP_ORIGIN}/browsers`)).toEqual({ version: expect.stringMatching(/^\d+\.\d+\.\d+/), canConnect: true });
+    expect(await ask('https://anyuse.dev/')).toBe('nobody to ask');
+    expect(await ask('https://example.com/')).toBe('nobody to ask');
   });
 
   it('stays off until the user presses Connect, then shows the code and opens the approval page', async () => {
