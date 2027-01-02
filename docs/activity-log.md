@@ -43,7 +43,7 @@ Entries are kept for 7 days. Choose 1, 7, 30 or 90 days on the page. The extensi
 
 ## Protection from agents
 
-Page tools and DevTools commands refuse to act on the extension's own pages, so an agent cannot use them to read or clear the log. The window with [a question for you](asking.md#only-you-can-answer) is protected in the same way. The DevTools commands `Page.addScriptToEvaluateOnNewDocument` and `Page.addScriptToEvaluateOnLoad` are refused everywhere, because a script added that way would follow a tab to those pages.
+Page tools and DevTools commands refuse to act on the extension's own pages, so an agent cannot use them to read or clear the log. The DevTools commands `Page.addScriptToEvaluateOnNewDocument` and `Page.addScriptToEvaluateOnLoad` are refused everywhere, because a script added that way would follow a tab to those pages.
 
 This is not a tamper-proof record. Programs running on your computer with access to your browser profile can change or delete the log, and a full disk can stop new entries from being saved.
 

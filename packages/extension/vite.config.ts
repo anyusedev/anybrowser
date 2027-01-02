@@ -9,7 +9,6 @@ export default defineConfig(({ mode }) => ({
       input: {
         welcome: resolve(__dirname, 'src/welcome/index.html'),
         audit: resolve(__dirname, 'src/audit/index.html'),
-        ask: resolve(__dirname, 'src/ask/index.html'),
         sidepanel: resolve(__dirname, 'src/sidepanel/index.html'),
       },
       output: {

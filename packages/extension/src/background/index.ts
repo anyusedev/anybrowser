@@ -1,8 +1,7 @@
 import { DEFAULT_PORT, isAskMethod, isChatMethod, isLiveMethod, type AgentInfo } from '@anybrowser/protocol';
 import { Analytics, ANALYTICS_ENABLED_KEY, isPageEvent, type Properties } from './analytics.ts';
 import { sessionTitle } from '../settings/sessionList.ts';
-import { AskManager, chromeAskNotifier, scriptingPrompt, type PagePrompt } from './ask.ts';
-import { AskWindows } from './askWindow.ts';
+import { AskManager, chromeAskNotifier, debuggerPrompt, scriptingPrompt, type PagePrompt } from './ask.ts';
 import { t } from '../i18n/messages.ts';
 import { deviceKeys } from './anyuse/keyStore.ts';
 import { platformName } from './anyuse/pairing.ts';
@@ -104,12 +103,9 @@ if (liveView) {
   chrome.tabs.onRemoved.addListener((tabId) => liveView.tabClosed(tabId));
 }
 
-const agentsCanOperatePages = (chrome as Partial<typeof chrome>).debugger !== undefined;
-const askWindows = agentsCanOperatePages ? new AskWindows(chrome) : undefined;
-
 const pagePrompt = (): PagePrompt | undefined => {
   const extension = chrome as Partial<typeof chrome>;
-  if (askWindows) return askWindows;
+  if (extension.debugger) return debuggerPrompt(send);
   if (extension.scripting) return scriptingPrompt(extension.scripting);
   return undefined;
 };
@@ -133,7 +129,7 @@ const runTool = async (method: string, params: unknown, agent: AgentInfo | null)
   if (isAskMethod(method)) return asks.dispatch(method, params, agent);
   const started = Date.now();
   try {
-    askWindows?.refuse(params);
+    asks.refuseWhileAsking(method, params);
     await refuseOwnPages(method, params, { origin: chrome.runtime.getURL(''), getTab: (tabId) => chrome.tabs.get(tabId) });
     const result = await dispatch(method, params, browser);
     void usage.toolCalled({ method, params, agent, result, durationMs: Date.now() - started });
