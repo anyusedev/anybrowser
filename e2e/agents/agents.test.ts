@@ -1,15 +1,20 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { once } from 'node:events';
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
+import { stripVTControlCharacters } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { launch } from '../../integrations/launch.ts';
 import { BUILT_SERVER_ENTRY, sleep, startHarness, testBridge, type Harness } from '../support/harness.ts';
 import { startModelServer, type ModelServer } from '../support/modelServer.ts';
-import { listTabs, realAgents, type RealAgent } from './agents.ts';
+import { listTabs, realAgents, type OwnCheck, type RealAgent } from './agents.ts';
 
 const AGENT_TIMEOUT_MS = 60_000;
+const CHECK_OPTIONS = { timeout: 2 * AGENT_TIMEOUT_MS + 20_000 };
+
+const talkingAgents = realAgents.flatMap(({ args, ...agent }) => (args ? [{ ...agent, args }] : []));
+const checkedAgents = realAgents.flatMap(({ check, ...agent }) => (check ? [{ ...agent, check, checkCommand: check.args.join(' ') }] : []));
 
 let harness: Harness;
 let model: ModelServer;
@@ -36,13 +41,22 @@ AGENT_BROWSER_BRIDGE_PORT=${port} exec '${process.execPath}' '${BUILT_SERVER_ENT
   chmodSync(npx, 0o755);
 }
 
-function homeFor({ id, command, settings, env }: RealAgent) {
-  const home = join(folder, id);
+function npxThatFails() {
+  const npx = join(folder, 'broken-bin/npx');
+  write(npx, '#!/bin/sh\nexit 1\n');
+  chmodSync(npx, 0o755);
+}
+
+const pathStartingWith = (npxFolder: string, command: string) => [join(folder, npxFolder), dirname(command), process.env.PATH].join(delimiter);
+
+function homeFor({ id, command, settings, env }: RealAgent, name = id) {
+  const home = join(folder, name);
+  const project = join(home, 'project');
   const url = model.urlFor(id);
-  mkdirSync(join(home, 'project'), { recursive: true });
-  for (const [path, content] of Object.entries(settings?.(url) ?? {})) write(join(home, path), content);
-  const path = [join(folder, 'bin'), dirname(command), process.env.PATH].join(delimiter);
-  return { home, env: { HOME: home, PATH: path, LANG: 'C.UTF-8', TERM: 'dumb', CI: '1', ...env?.(url) } };
+  mkdirSync(project, { recursive: true });
+  for (const [path, content] of Object.entries(settings?.(url, project) ?? {})) write(join(home, path), content);
+  const path = pathStartingWith('bin', command);
+  return { project, env: { HOME: home, PATH: path, LANG: 'C.UTF-8', TERM: 'dumb', CI: '1', ...env?.(url) } };
 }
 
 function withDescendants(pid: number): number[] {
@@ -61,13 +75,19 @@ function stop(pid: number) {
   }
 }
 
-async function runUntil(goal: Promise<void>, { command, args }: RealAgent, cwd: string, env: NodeJS.ProcessEnv): Promise<string | undefined> {
-  const agent = spawn(command, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
-  let output = '';
-  agent.stdout.on('data', (data) => (output += data));
-  agent.stderr.on('data', (data) => (output += data));
-  const exited = once(agent, 'exit').then(([code]) => `${output}\nIt exited with ${code}.`);
-  const tooSlow = sleep(AGENT_TIMEOUT_MS).then(() => `${output}\nIt was still running after ${AGENT_TIMEOUT_MS} ms.`);
+function install(id: string, env: NodeJS.ProcessEnv) {
+  const installed = spawnSync(process.execPath, [BUILT_SERVER_ENTRY, 'install', id], { encoding: 'utf8', env });
+  expect(installed.stdout + installed.stderr).toContain('added to');
+}
+
+async function runUntil(goal: Promise<void>, command: string, args: string[], cwd: string, env: NodeJS.ProcessEnv): Promise<string | undefined> {
+  const log = join(cwd, '../output.txt');
+  const output = openSync(log, 'w');
+  const agent = spawn(command, args, { cwd, env, stdio: ['ignore', output, output] });
+  closeSync(output);
+  const printed = () => readFileSync(log, 'utf8');
+  const exited = once(agent, 'exit').then(([code]) => `${printed()}\nIt exited with ${code}.`);
+  const tooSlow = sleep(AGENT_TIMEOUT_MS).then(() => `${printed()}\nIt was still running after ${AGENT_TIMEOUT_MS} ms.`);
   try {
     return await Promise.race([goal.then(() => undefined), exited, tooSlow]);
   } finally {
@@ -76,11 +96,21 @@ async function runUntil(goal: Promise<void>, { command, args }: RealAgent, cwd: 
   }
 }
 
+const NEVER = new Promise<void>(() => {});
+
+function ownCheckOf(agent: RealAgent & { check: OwnCheck }) {
+  const { project, env } = homeFor(agent, `${agent.id}-check`);
+  const run = async (changes: NodeJS.ProcessEnv = {}) =>
+    stripVTControlCharacters((await runUntil(NEVER, agent.command, agent.check.args, project, { ...env, ...changes })) ?? '');
+  return { run, env };
+}
+
 beforeAll(async () => {
-  folder = mkdtempSync(join(tmpdir(), 'anybrowser-e2e-agents-'));
+  folder = realpathSync(mkdtempSync(join(tmpdir(), 'anybrowser-e2e-agents-')));
   harness = await startHarness();
   model = await startModelServer();
   npxThatStartsThisCheckout((await testBridge()).port);
+  npxThatFails();
   tabUrl = (await harness.openFixture('second.html')).url;
 });
 
@@ -91,14 +121,26 @@ afterAll(async () => {
 });
 
 describe('after the install command', () => {
-  it.concurrent.each(realAgents)('$id lists the tabs of a real browser', { timeout: AGENT_TIMEOUT_MS + 20_000 }, async (agent) => {
-    const { home, env } = homeFor(agent);
+  it.concurrent.each(talkingAgents)('$id lists the tabs of a real browser', { timeout: AGENT_TIMEOUT_MS + 20_000 }, async (agent) => {
+    const { project, env } = homeFor(agent);
     model.expectCalls(agent.id, agent.calls ?? listTabs);
+    install(agent.id, env);
 
-    const installed = spawnSync(process.execPath, [BUILT_SERVER_ENTRY, 'install', agent.id], { encoding: 'utf8', env });
-    expect(installed.stdout + installed.stderr).toContain('added to');
-
-    const gaveUp = await runUntil(model.received(agent.id, tabUrl), agent, join(home, 'project'), env);
+    const gaveUp = await runUntil(model.received(agent.id, tabUrl), agent.command, agent.args, project, env);
     expect(gaveUp, `${agent.id} did not pass the tab list to its model`).toBeUndefined();
+  });
+
+  it.concurrent.each(checkedAgents.filter(({ check }) => check.startsServer))('$id starts the server in its own $checkCommand', CHECK_OPTIONS, async (agent) => {
+    const { run, env } = ownCheckOf(agent);
+    install(agent.id, env);
+    expect(await run()).toMatch(agent.check.success);
+    expect(await run({ PATH: pathStartingWith('broken-bin', agent.command) }), 'with a server that does not start').not.toMatch(agent.check.success);
+  });
+
+  it.concurrent.each(checkedAgents.filter(({ check }) => !check.startsServer))('$id finds the server in its own $checkCommand', CHECK_OPTIONS, async (agent) => {
+    const { run, env } = ownCheckOf(agent);
+    expect(await run(), 'before the install command').not.toMatch(agent.check.success);
+    install(agent.id, env);
+    expect(await run()).toMatch(agent.check.success);
   });
 });
