@@ -21,4 +21,6 @@ The bundle runs the server directly, without the self-updating launcher describe
 
 The Publish Release workflow attaches `agent-browser-bridge.mcpb` to each GitHub release next to the extension ZIP. The file name has no version, so the setup page and README can link to `releases/latest/download/agent-browser-bridge.mcpb`.
 
+The bundle has the server's version, so the workflow stops before building anything if the server and the extension have different versions on `main`. See [Version numbers](npm-publishing.md#version-numbers).
+
 The bundle is built from the server code at the release commit, so publish the matching npm version from the same commit to keep both install routes on the same server version.
