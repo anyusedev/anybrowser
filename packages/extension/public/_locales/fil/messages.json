@@ -117,7 +117,7 @@
     "message": "Sa Safari, kayang buksan, ayusin at isara ng iyong agent ang mga window, at kayang magbukas, mag-navigate, lumipat, mag-pin, mag-mute, mag-duplicate, maglipat at magsara ng mga tab. Available sa Chrome ang mga grupo ng tab, history, bookmark at kontrol sa page. Kung walang lumalabas na pamagat at address ng tab, bigyan ang extension ng access sa website sa Safari sa ilalim ng Settings > Extensions."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Sa Firefox, kayang ayusin ng iyong agent ang mga tab, grupo ng tab at window, buksan ulit ang mga kamakailang isinarang tab, at maghanap sa iyong history, mga bookmark at mga download. Available sa Chrome ang kontrol sa page at ang chat panel."
+    "message": "Sa Firefox, kayang ayusin ng iyong agent ang mga tab, grupo ng tab at window, buksan ulit ang mga kamakailang isinarang tab, at maghanap sa iyong history, mga bookmark at mga download. Puwede rin itong makipag-chat sa iyo sa sidebar. Available sa Chrome ang kontrol sa page."
   },
   "welcomeAnalyticsHint": {
     "message": "Kung aling mga feature ang ginagamit at ang bersyon ng extension, para makatulong na mapahusay ang extension."

@@ -123,7 +123,7 @@
     "message": "V Safari môže agent otvárať, usporiadať a zatvárať okná a tiež otvárať, prepínať, pripínať, stlmovať, duplikovať, presúvať a zatvárať karty a otvárať v nich adresy. Skupiny kariet, história, záložky a ovládanie stránok sú k dispozícii v Chrome. Ak chýbajú názvy a adresy kariet, udeľte rozšíreniu prístup k webom v Safari v časti Nastavenia > Rozšírenia."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Vo Firefoxe môže agent usporiadať karty, skupiny kariet a okná, znova otvárať nedávno zatvorené karty a vyhľadávať v histórii, záložkách a stiahnutých súboroch. Ovládanie stránok a panel četu sú k dispozícii v Chrome."
+    "message": "Vo Firefoxe môže agent usporiadať karty, skupiny kariet a okná, znova otvárať nedávno zatvorené karty a vyhľadávať v histórii, záložkách a stiahnutých súboroch. Môže s vami aj četovať na bočnom paneli. Ovládanie stránok je k dispozícii v Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Ktoré funkcie sa používajú a verzia rozšírenia – pomáha to zlepšovať rozšírenie."

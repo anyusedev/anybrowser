@@ -251,24 +251,65 @@ describe('browser chat tools', () => {
     expect(textOf(await client.callTool({ name: 'chrome_tabs_list', arguments: {} }))).toHaveLength(2);
   });
 
-  it('explains that the chat panel needs Chrome when only Safari is connected', async () => {
+  it('explains that Safari has no chat panel', async () => {
     const { client } = await connect(async () => null, [hello('safari', 'bbbb2222')]);
     const result = await client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
     expect(result.isError).toBe(true);
-    expect(textOf(result)[0]).toMatch(/only available in Chrome for now, and only Safari is connected/);
+    expect(textOf(result)[0]).toMatch(/only available in Chrome and Firefox for now, and only Safari is connected/);
   });
 
-  it('names every connected browser that has no chat panel', async () => {
-    const firefoxOnly = await connect(async () => null, [hello('firefox', 'cccc3333')]);
-    const one = await firefoxOnly.client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
-    expect(textOf(one)[0]).toMatch(/only available in Chrome for now, and only Firefox is connected/);
+  describe('choosing the browser', () => {
+    const HELLO = { ...ME, text: 'Hello', waitForReply: false };
 
-    const both = await connect(async () => null, [hello('safari', 'bbbb2222'), hello('firefox', 'cccc3333')]);
-    const two = await both.client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...ME, text: 'Hello' } });
-    expect(two.isError).toBe(true);
-    expect(textOf(two)[0]).toMatch(/only available in Chrome for now, and only Safari and Firefox are connected/);
+    async function connectBrowsers(...browsers: HelloMessage[]) {
+      const extension = fakeExtension([]);
+      const { client, bridge } = await connect(extension.request, browsers);
+      const send = (args: Record<string, unknown> = {}) => client.callTool({ name: CHAT_SEND_TOOL, arguments: { ...HELLO, ...args } });
+      const reached = () =>
+        bridge.request.mock.calls.flatMap(([browser, method, , , instance]) => (method === CHAT_SEND_METHOD || method === CHAT_RECEIVE_METHOD ? [`${browser} ${instance}`] : []));
+      return { client, send, reached };
+    }
+
+    it('chats in Firefox when Chrome is not connected', async () => {
+      const { client, send, reached } = await connectBrowsers(hello('safari', 'bbbb2222'), hello('firefox', 'cccc3333'));
+      await send();
+      await client.callTool({ name: CHAT_RECEIVE_TOOL, arguments: { ...ME, timeoutSeconds: 0 } });
+      expect(reached()).toEqual(['firefox cccc3333', 'firefox cccc3333']);
+    });
+
+    it('asks which browser to use when both are connected, and stays on it', async () => {
+      const { client, send, reached } = await connectBrowsers(hello('chrome', 'aaaa1111'), hello('firefox', 'cccc3333'));
+      const undecided = await send();
+      expect(undecided.isError).toBe(true);
+      expect(textOf(undecided)[0]).toMatch(/Chrome and Firefox can both show the browser chat/);
+      await send({ browser: 'firefox' });
+      await client.callTool({ name: 'chrome_tabs_list', arguments: {} });
+      await send();
+      await send({ browser: 'chrome' });
+      expect(reached()).toEqual(['firefox cccc3333', 'firefox cccc3333', 'chrome aaaa1111']);
+    });
+
+    it('chats in the browser the agent last worked in', async () => {
+      const { client, send, reached } = await connectBrowsers(hello('chrome', 'aaaa1111'), hello('firefox', 'cccc3333'));
+      await client.callTool({ name: 'firefox_tabs_list', arguments: {} });
+      await send();
+      expect(reached()).toEqual(['firefox cccc3333']);
+    });
+
+    it('finds the browser from the name of an instance', async () => {
+      const { send, reached } = await connectBrowsers({ ...hello('chrome', 'aaaa1111'), name: 'Work' }, { ...hello('firefox', 'cccc3333'), name: 'Personal' });
+      await send({ instance: 'personal' });
+      expect(reached()).toEqual(['firefox cccc3333']);
+      expect(textOf(await send({ instance: 'nobody' }))[0]).toContain('nobody');
+    });
+
+    it('prefers a browser whose extension has the chat', async () => {
+      const old = { ...hello('firefox', 'cccc3333'), services: ['anybrowser.browser.v1.TabsService'] };
+      const { send, reached } = await connectBrowsers(old, hello('chrome', 'aaaa1111'));
+      await send();
+      expect(reached()).toEqual(['chrome aaaa1111']);
+    });
   });
-
 
   it('waits under a minute by default, so clients that stop calls after 60 seconds do not time out', async () => {
     const { client } = await connect(async () => null);

@@ -17,7 +17,8 @@ export const chatToolNames: Record<ChatMethod, string> = {
   [CHAT_PEEK_METHOD]: CHAT_RECEIVE_TOOL,
 };
 
-export const chatBrowsers = ['chrome'] as const;
+export const chatBrowsers = ['chrome', 'firefox'] as const;
+export type ChatBrowser = (typeof chatBrowsers)[number];
 
 export const MAX_CHAT_MESSAGE_LENGTH = 20_000;
 export const MAX_CHAT_RECEIVE_WAIT_MS = 20_000;

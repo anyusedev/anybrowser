@@ -117,7 +117,7 @@
     "message": "I Safari kan agenten öppna, ordna och stänga fönster samt öppna flikar, läsa in sidor i dem, växla mellan dem och fästa, stänga av ljudet för, duplicera, flytta och stänga dem. Flikgrupper, historik, bokmärken och sidstyrning finns i Chrome. Om flikarnas titlar och adresser saknas ger du tillägget åtkomst till webbplatser i Safari under Inställningar > Tillägg."
   },
   "welcomeFirefoxFootnote": {
-    "message": "I Firefox kan agenten ordna flikar, flikgrupper och fönster, öppna nyligen stängda flikar igen samt söka i historik, bokmärken och nedladdningar. Sidstyrning och chattpanelen finns i Chrome."
+    "message": "I Firefox kan agenten ordna flikar, flikgrupper och fönster, öppna nyligen stängda flikar igen samt söka i historik, bokmärken och nedladdningar. Den kan också chatta med dig i sidofältet. Sidstyrning finns i Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Vilka funktioner som används och tilläggets version, för att hjälpa till att förbättra tillägget."

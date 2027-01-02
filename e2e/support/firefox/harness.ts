@@ -14,6 +14,7 @@ export interface FirefoxHarness {
   origin: string;
   extensionDir: string;
   downloads: string;
+  window: FirefoxProfile['window'];
   fixture(name: string): string;
   openFixture(name: string): Promise<Tab>;
   pageOf(tab: Tab): Promise<Page>;
@@ -48,7 +49,7 @@ export async function startFirefoxHarness(options: FirefoxHarnessOptions = {}): 
     agent = await launchAgent();
     profile = await launchFirefoxWithExtension(extensionDir, options);
     await agent.waitUntilConnected();
-    const { context, origin, downloads, evaluateInExtensionPage } = profile;
+    const { context, origin, downloads, evaluateInExtensionPage, window } = profile;
     const fixture = (name: string) => `http://127.0.0.1:${fixturePort}/${name}`;
     let current = agent;
     agent = undefined;
@@ -61,6 +62,7 @@ export async function startFirefoxHarness(options: FirefoxHarnessOptions = {}): 
       origin,
       extensionDir,
       downloads,
+      window,
       fixture,
       openFixture: (name) => current.call<Tab>('firefox_tabs_create', { url: fixture(name) }),
       async pageOf(tab) {

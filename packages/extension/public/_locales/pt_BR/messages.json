@@ -120,7 +120,7 @@
     "message": "No Safari, seu agente pode abrir, organizar e fechar janelas, além de abrir guias, navegar nelas, alternar entre elas, fixá-las, silenciá-las, duplicá-las, movê-las e fechá-las. Grupos de guias, histórico, favoritos e controle de páginas estão disponíveis no Chrome. Se os títulos e endereços das guias não aparecerem, dê à extensão acesso aos sites no Safari, em Ajustes > Extensões."
   },
   "welcomeFirefoxFootnote": {
-    "message": "No Firefox, seu agente pode organizar guias, grupos de guias e janelas, reabrir guias fechadas recentemente e pesquisar no seu histórico, nos favoritos e nos downloads. O controle de páginas e o painel de chat estão disponíveis no Chrome."
+    "message": "No Firefox, seu agente pode organizar guias, grupos de guias e janelas, reabrir guias fechadas recentemente e pesquisar no seu histórico, nos favoritos e nos downloads. Ele também pode conversar com você na barra lateral. O controle de páginas está disponível no Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Quais recursos são usados e a versão da extensão, para ajudar a melhorar a extensão."

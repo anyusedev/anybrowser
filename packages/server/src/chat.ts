@@ -14,6 +14,7 @@ import {
   chatInbox,
   chatPeek,
   chatSent,
+  gapsOf,
   MAX_CHAT_AGENT_SESSION_ID_LENGTH,
   MAX_CHAT_AGENT_SESSION_NAME_LENGTH,
   MAX_CHAT_BUTTONS,
@@ -21,24 +22,28 @@ import {
   MAX_CHAT_RECEIVE_WAIT_MS,
   strictInput,
   type ChatAgentSession,
+  type ChatBrowser,
   type ChatButton,
   type ChatInbox,
   type HelloMessage,
 } from '@anybrowser/protocol';
 import type { ExtensionBridge } from './bridge.ts';
-import type { InstanceSelector } from './instances.ts';
+import { findInstance, type InstanceSelector } from './instances.ts';
 import { titled } from './titled.ts';
 
 export const DEFAULT_CHAT_WAIT_SECONDS = 50;
 export const MAX_CHAT_WAIT_SECONDS = 600;
 const PEEK_TIMEOUT_MS = 2_000;
 
-const CHAT_BROWSER = chatBrowsers[0];
+const labelsOf = (browsers: readonly ChatBrowser[]) => listOf(browsers.map((browser) => browserLabels[browser]));
+const hasChat = (hello: HelloMessage) => !gapsOf(hello).missingTools.includes(CHAT_SEND_TOOL);
 
 interface ChatTarget {
-  browser: string;
+  browser: ChatBrowser;
   instance?: string;
 }
+
+type ChatPlace = Partial<ChatTarget>;
 
 interface ChatState {
   agentSession?: ChatAgentSession;
@@ -75,7 +80,7 @@ const sendDescription =
   `When you ask for a decision or a go-ahead, pass the likely answers as buttons, so the user can click instead of typing. ` +
   `A click comes back as a message whose text is the button's label, with clickedButtonIn holding the start of the message the button was in. The user can still type something else. ` +
   `If no reply arrives within timeoutSeconds, call ${CHAT_RECEIVE_TOOL} to keep waiting. Keep replying there until the user ends the chat. ` +
-  `Only Chrome has the chat panel for now.`;
+  `Chrome shows the chat in its side panel and Firefox in its sidebar. Safari has no chat panel yet.`;
 
 const receiveDescription =
   `Wait for the user's next messages in the browser chat panel, or read the ones already waiting. ` +
@@ -128,19 +133,15 @@ export class BrowserChat {
     return [...this.states.values()].some((state) => state.target !== undefined);
   }
 
-  async send(text: string, instance: string | undefined, agentSession?: ChatAgentSession, buttons?: ChatButton[]): Promise<void> {
-    await this.bridge.ready(CHAT_BROWSER);
-    const state = this.stateOf(agentSession);
-    const target = this.resolve(state, instance);
+  async send(text: string, place: ChatPlace, agentSession?: ChatAgentSession, buttons?: ChatButton[]): Promise<void> {
+    const { state, target } = await this.open(place, agentSession);
     const sent = chatSent.parse(await this.call(target, CHAT_SEND_METHOD, { text, ...(buttons && { buttons }), ...this.cursor(state), ...this.agentSessionParam(state) }));
     this.follow(state, sent.conversation);
     state.target = target;
   }
 
-  async receive(instance: string | undefined, timeoutMs: number, progress?: Progress, agentSession?: ChatAgentSession): Promise<ChatInbox> {
-    await this.bridge.ready(CHAT_BROWSER);
-    const state = this.stateOf(agentSession);
-    const target = this.resolve(state, instance);
+  async receive(place: ChatPlace, timeoutMs: number, progress?: Progress, agentSession?: ChatAgentSession): Promise<ChatInbox> {
+    const { state, target } = await this.open(place, agentSession);
     const deadline = Date.now() + timeoutMs;
     for (let round = 0; ; round++) {
       const waitMs = Math.max(0, Math.min(MAX_CHAT_RECEIVE_WAIT_MS, deadline - Date.now()));
@@ -178,6 +179,13 @@ export class BrowserChat {
     }
   }
 
+  private async open(place: ChatPlace, agentSession: ChatAgentSession | undefined): Promise<{ state: ChatState; target: ChatTarget }> {
+    const state = this.stateOf(agentSession);
+    const browser = place.browser ?? (place.instance === undefined ? state.target?.browser : undefined);
+    await Promise.all((browser ? [browser] : chatBrowsers).map((candidate) => this.bridge.ready(candidate)));
+    return { state, target: this.resolve(state, place) };
+  }
+
   private stateOf(agentSession: ChatAgentSession | undefined): ChatState {
     const key = stateKey(agentSession);
     const state = this.states.get(key) ?? {};
@@ -209,20 +217,32 @@ export class BrowserChat {
     if (last) state.seen = Math.max(state.seen ?? 0, last.seq);
   }
 
-  private resolve(state: ChatState, instance: string | undefined): ChatTarget {
-    if (instance === undefined && state.target) return state.target;
-    const chatCapable = this.connected().filter((hello) => hello.browser === CHAT_BROWSER);
-    const others = this.connected().filter((hello) => hello.browser !== CHAT_BROWSER);
-    if (!chatCapable.length && others.length) {
-      const labels = [...new Set(others.map((hello) => browserLabels[hello.browser as keyof typeof browserLabels] ?? hello.browser))];
-      throw new Error(`The browser chat panel is only available in Chrome for now, and only ${listOf(labels)} ${labels.length > 1 ? 'are' : 'is'} connected. Continue in your own window.`);
-    }
-    const selected = this.selector.select(CHAT_BROWSER, instance);
-    if (selected.instance !== state.target?.instance) {
+  private resolve(state: ChatState, { browser, instance }: ChatPlace): ChatTarget {
+    const current = state.target;
+    if (current && instance === undefined && (browser ?? current.browser) === current.browser) return current;
+    const chosen = browser ?? this.chooseBrowser(instance);
+    const selected = this.selector.select(chosen, instance);
+    if (selected.instance !== current?.instance || (current && chosen !== current.browser)) {
       state.seen = undefined;
       state.conversation = undefined;
     }
-    return { browser: CHAT_BROWSER, ...(selected.instance !== undefined && { instance: selected.instance }) };
+    return { browser: chosen, ...(selected.instance !== undefined && { instance: selected.instance }) };
+  }
+
+  private chooseBrowser(instance: string | undefined): ChatBrowser {
+    const connected = this.connected();
+    const able = connected.filter(hasChat);
+    const among = (hellos: HelloMessage[]) => chatBrowsers.filter((browser) => hellos.some((hello) => hello.browser === browser));
+    const supported = among(connected);
+    if (!supported.length && connected.length) {
+      const labels = [...new Set(connected.map((hello) => browserLabels[hello.browser as keyof typeof browserLabels] ?? hello.browser))];
+      throw new Error(`The browser chat panel is only available in ${labelsOf(chatBrowsers)} for now, and only ${listOf(labels)} ${labels.length > 1 ? 'are' : 'is'} connected. Continue in your own window.`);
+    }
+    const named = instance === undefined ? [] : supported.filter((browser) => findInstance(connected, browser, instance));
+    const candidates = [named, among(able), supported].find((browsers) => browsers.length) ?? [chatBrowsers[0]];
+    const choice = candidates.length === 1 ? candidates[0] : candidates.find((browser) => browser === this.selector.lastBrowser);
+    if (choice) return choice;
+    throw new Error(`${labelsOf(candidates)} can both show the browser chat. Call this tool again with browser set to the one the user means or is looking at. Later calls stay on the same one.`);
   }
 
   private call(target: ChatTarget, method: string, params: unknown): Promise<unknown> {
@@ -230,10 +250,15 @@ export class BrowserChat {
   }
 }
 
+const browserParam = z
+  .enum(chatBrowsers)
+  .optional()
+  .describe(`Which browser shows the chat. Only needed when ${labelsOf(chatBrowsers)} are both connected; later calls stay on the same one.`);
+
 const instanceParam = z
   .string()
   .optional()
-  .describe('Which Chrome instance shows the chat, by instanceId or name. Only needed when several are connected; later calls stay on the same one.');
+  .describe('Which instance of that browser shows the chat, by instanceId or name. Only needed when several are connected; later calls stay on the same one.');
 
 const agentSessionIdParam = z
   .string()
@@ -293,16 +318,17 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
         agentSessionId: agentSessionIdParam,
         agentSessionName: agentSessionNameParam,
         timeoutSeconds: timeoutParam,
+        browser: browserParam,
         instance: instanceParam,
       }),
       ...titled('Send a browser chat message', { readOnlyHint: false, destructiveHint: false, openWorldHint: false }),
     },
-    async ({ text, buttons, agentSessionId, agentSessionName, waitForReply, timeoutSeconds, instance }, extra) => {
+    async ({ text, buttons, agentSessionId, agentSessionName, waitForReply, timeoutSeconds, browser, instance }, extra) => {
       try {
         const agentSession = { id: agentSessionId, name: agentSessionName };
-        await chat.send(text, instance, agentSession, buttons);
+        await chat.send(text, { browser, instance }, agentSession, buttons);
         if (!waitForReply) return json({ sent: true, next: NEXT_AFTER_SEND });
-        return json({ sent: true, ...formatInbox(await chat.receive(undefined, timeoutSeconds * 1000, progressOf(extra as Extra), agentSession)) });
+        return json({ sent: true, ...formatInbox(await chat.receive({}, timeoutSeconds * 1000, progressOf(extra as Extra), agentSession)) });
       } catch (err) {
         return failure(err);
       }
@@ -313,12 +339,12 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     CHAT_RECEIVE_TOOL,
     {
       description: receiveDescription,
-      inputSchema: strictInput({ agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, instance: instanceParam }),
+      inputSchema: strictInput({ agentSessionId: agentSessionIdParam, agentSessionName: agentSessionNameParam, timeoutSeconds: timeoutParam, browser: browserParam, instance: instanceParam }),
       ...titled('Wait for a browser chat message', { readOnlyHint: true, openWorldHint: false }),
     },
-    async ({ agentSessionId, agentSessionName, timeoutSeconds, instance }, extra) => {
+    async ({ agentSessionId, agentSessionName, timeoutSeconds, browser, instance }, extra) => {
       try {
-        return json(formatInbox(await chat.receive(instance, timeoutSeconds * 1000, progressOf(extra as Extra), { id: agentSessionId, name: agentSessionName })));
+        return json(formatInbox(await chat.receive({ browser, instance }, timeoutSeconds * 1000, progressOf(extra as Extra), { id: agentSessionId, name: agentSessionName })));
       } catch (err) {
         return failure(err);
       }
@@ -329,7 +355,7 @@ export function registerChatTools(server: McpServer, chat: BrowserChat) {
     CHAT_PROMPT,
     {
       title: 'Continue in the browser',
-      description: 'Move this conversation to the chat panel in Chrome, so you can keep talking to the agent without switching back to it.',
+      description: 'Move this conversation to the chat panel in Chrome or Firefox, so you can keep talking to the agent without switching back to it.',
       argsSchema: { topic: z.string().optional().describe('What you want the agent to do next, if you already know.') },
     },
     ({ topic }) => ({ messages: [{ role: 'user', content: { type: 'text', text: promptText(topic) } }] }),

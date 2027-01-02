@@ -6,6 +6,7 @@ import { firefox, type BrowserContext } from 'playwright';
 import { extensionOrigin } from '../../../packages/protocol/src/browsers.ts';
 import { FIREFOX_ADDON_ID } from '../../../packages/extension/src/firefoxManifest.ts';
 import { freePort, removeProfile } from '../harness.ts';
+import { firefoxWindow, type FirefoxWindow } from './browserWindow.ts';
 import { evaluateInExtensionPage } from './extensionPages.ts';
 import { installTemporaryAddon } from './remoteDebugging.ts';
 
@@ -15,6 +16,7 @@ export interface FirefoxProfile {
   context: BrowserContext;
   origin: string;
   downloads: string;
+  window: FirefoxWindow;
   evaluateInExtensionPage<T>(path: string, expression: string): Promise<T>;
   close(): Promise<void>;
 }
@@ -60,6 +62,7 @@ export async function launchFirefoxWithExtension(extensionDir: string, options: 
       context,
       origin,
       downloads: join(profile, 'downloads'),
+      window: firefoxWindow(debuggerPort),
       evaluateInExtensionPage: (path, expression) => evaluateInExtensionPage(debuggerPort, FIREFOX_ADDON_ID, `${origin}/${path}`, expression),
       close,
     };

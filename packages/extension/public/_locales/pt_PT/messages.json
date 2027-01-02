@@ -120,7 +120,7 @@
     "message": "No Safari, o seu agente pode abrir, organizar e fechar janelas, bem como abrir separadores, navegar neles, alternar entre eles, fixá-los, silenciá-los, duplicá-los, movê-los e fechá-los. Os grupos de separadores, o histórico, os marcadores e o controlo de páginas estão disponíveis no Chrome. Se faltarem os títulos e os endereços dos separadores, dê à extensão acesso a sites no Safari, em Definições > Extensões."
   },
   "welcomeFirefoxFootnote": {
-    "message": "No Firefox, o seu agente pode organizar separadores, grupos de separadores e janelas, reabrir separadores fechados recentemente e pesquisar no histórico, nos marcadores e nas transferências. O controlo de páginas e o painel de chat estão disponíveis no Chrome."
+    "message": "No Firefox, o seu agente pode organizar separadores, grupos de separadores e janelas, reabrir separadores fechados recentemente e pesquisar no histórico, nos marcadores e nas transferências. Também pode conversar consigo na barra lateral. O controlo de páginas está disponível no Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Que funcionalidades são utilizadas e a versão da extensão, para ajudar a melhorar a extensão."

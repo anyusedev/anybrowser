@@ -120,7 +120,7 @@
     "message": "Dans Safari, votre agent peut ouvrir, organiser et fermer des fenêtres. Il peut aussi ouvrir des onglets, y charger des pages, passer de l'un à l'autre, les épingler, couper leur son, les dupliquer, les déplacer et les fermer. Les groupes d'onglets, l'historique, les favoris et le contrôle des pages sont disponibles dans Chrome. Si les titres et adresses des onglets n'apparaissent pas, autorisez l'extension à accéder aux sites web dans Safari, sous Réglages > Extensions."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Dans Firefox, votre agent peut organiser les onglets, les groupes d'onglets et les fenêtres, rouvrir les onglets récemment fermés et rechercher dans votre historique, vos favoris et vos téléchargements. Le contrôle des pages et le panneau de chat sont disponibles dans Chrome."
+    "message": "Dans Firefox, votre agent peut organiser les onglets, les groupes d'onglets et les fenêtres, rouvrir les onglets récemment fermés et rechercher dans votre historique, vos favoris et vos téléchargements. Il peut aussi discuter avec vous dans le panneau latéral. Le contrôle des pages est disponible dans Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Fonctionnalités utilisées et version de l'extension, pour aider à améliorer l'extension."

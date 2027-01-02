@@ -117,7 +117,7 @@
     "message": "Trong Safari, tác nhân của bạn có thể mở, sắp xếp và đóng cửa sổ, cũng như mở, điều hướng, chuyển đổi, ghim, tắt tiếng, nhân bản, di chuyển và đóng thẻ. Nhóm thẻ, lịch sử, dấu trang và điều khiển trang có trong Chrome. Nếu thiếu tiêu đề và địa chỉ của thẻ, hãy cấp cho tiện ích quyền truy cập trang web trong Safari tại Cài đặt > Tiện ích mở rộng."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Trong Firefox, tác nhân của bạn có thể sắp xếp thẻ, nhóm thẻ và cửa sổ, mở lại các thẻ vừa đóng gần đây, cũng như tìm kiếm trong lịch sử, dấu trang và tệp tải xuống. Điều khiển trang và bảng trò chuyện có trong Chrome."
+    "message": "Trong Firefox, tác nhân của bạn có thể sắp xếp thẻ, nhóm thẻ và cửa sổ, mở lại các thẻ vừa đóng gần đây, cũng như tìm kiếm trong lịch sử, dấu trang và tệp tải xuống. Tác nhân cũng có thể trò chuyện với bạn trong thanh bên. Điều khiển trang có trong Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Tính năng nào được dùng và phiên bản tiện ích, để giúp cải thiện tiện ích."

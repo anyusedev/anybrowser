@@ -105,6 +105,16 @@ describe('firefoxManifest', () => {
     expect(permissions).toEqual(expect.arrayContaining(namespaces.filter((namespace) => !withoutPermission.includes(namespace))));
   });
 
+  it('shows the chat in the Firefox sidebar, which stays closed until the user opens it', () => {
+    const firefox = firefoxManifest(chromeManifest());
+
+    expect(firefox.sidebar_action).toEqual({ default_panel: chromeManifest().side_panel.default_path, open_at_install: false });
+    for (const key of Object.keys(firefox.sidebar_action!)) {
+      expect(firefoxVersionAdded(['sidebar_action', key]) ?? firefoxVersionAdded(['sidebar_action'])).toBeLessThanOrEqual(minimumVersion);
+    }
+    expect(firefoxManifest({ background: { service_worker: 'background.js' } })).not.toHaveProperty('sidebar_action');
+  });
+
   it('drops the keys only Chrome understands and keeps everything else', () => {
     const chrome = chromeManifest();
 
@@ -114,7 +124,7 @@ describe('firefoxManifest', () => {
       expect(chrome).toHaveProperty(key);
       expect(firefox).not.toHaveProperty(key);
     }
-    const { background, description, permissions, host_permissions, content_security_policy, browser_specific_settings, ...shared } = firefox;
+    const { background, description, permissions, host_permissions, content_security_policy, browser_specific_settings, sidebar_action, ...shared } = firefox;
     const expected = Object.fromEntries(
       Object.entries(chrome).filter(([key]) => !['background', 'description', 'permissions', ...CHROME_ONLY_MANIFEST_KEYS].includes(key)),
     );

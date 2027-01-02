@@ -14,7 +14,7 @@ The code is in `packages/extension/src/background/update.ts`. `BridgeClient.when
 
 The extension keeps per-browser-session state in `chrome.storage.session`, which Chrome clears whenever the extension reloads, as well as when the browser quits. Four parts of it are carried over an update, so an agent can carry on where it was:
 
-- the browser chat conversations (`chat.conversations`), so the side panel still shows them and the chat cursor the MCP server holds still points at the right messages;
+- the browser chat conversations (`chat.conversations`), so the chat panel still shows them and the chat cursor the MCP server holds still points at the right messages;
 - the undo snapshot of the last `plan.apply` (`lastPlanSnapshot`), so `chrome_plan_undo` still works;
 - who has control of the browser (`live.controller`), so agents stay paused while you operate it from the [live view](live-view.md);
 - the tabs the live view shows (`live.tabs`).

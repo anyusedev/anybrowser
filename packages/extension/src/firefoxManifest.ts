@@ -11,6 +11,17 @@ export interface GeckoSettings {
   data_collection_permissions: { required: string[]; optional?: string[] };
 }
 
+export interface FirefoxSidebar {
+  default_panel: string;
+  open_at_install: boolean;
+}
+
+interface ChromeManifest {
+  background: ChromeBackground;
+  permissions?: string[];
+  side_panel?: { default_path: string };
+}
+
 export const FIREFOX_ADDON_ID = 'anybrowser@anyuse.dev';
 export const FIREFOX_DESCRIPTION = '__MSG_welcomeLedeFirefox__';
 export const FIREFOX_MIN_VERSION = '140.0';
@@ -28,9 +39,10 @@ type FirefoxManifest<M> = Omit<M, 'background' | 'externally_connectable' | 'min
   host_permissions: string[];
   content_security_policy: { extension_pages: string };
   browser_specific_settings: { gecko: GeckoSettings };
+  sidebar_action?: FirefoxSidebar;
 };
 
-export function firefoxManifest<M extends { background: ChromeBackground; permissions?: string[] }>(manifest: M): FirefoxManifest<M> {
+export function firefoxManifest<M extends ChromeManifest>(manifest: M): FirefoxManifest<M> {
   const { background, ...rest } = manifest;
   const kept = Object.fromEntries(Object.entries(rest).filter(([key]) => !CHROME_ONLY_MANIFEST_KEYS.includes(key))) as Omit<
     M,
@@ -51,5 +63,6 @@ export function firefoxManifest<M extends { background: ChromeBackground; permis
         data_collection_permissions: { required: FIREFOX_REQUIRED_DATA_COLLECTION },
       },
     },
+    ...(manifest.side_panel && { sidebar_action: { default_panel: manifest.side_panel.default_path, open_at_install: false } }),
   };
 }

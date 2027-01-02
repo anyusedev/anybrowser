@@ -48,7 +48,7 @@ describe('site build', () => {
     expect(html).toContain('href="docs/chat/"');
     expect(html).toContain('href="privacy/"');
     expect(html).toContain(`href="${REPO_URL}/blob/main/docs/safari-app-store.md"`);
-    expect(html).toContain('<a href="docs/chat/">Chat from the side panel</a>');
+    expect(html).toContain('<a href="docs/chat/">Chat from the browser</a>');
     expect(html).toContain('<a href="privacy/">privacy policy</a>');
     const chat = await read('docs/chat/index.html');
     expect(chat).toContain('href="../updates/#what-survives-an-update"');
@@ -240,7 +240,7 @@ describe('links', () => {
   it('names links to pages by the page when their text is just the path', () => {
     const sessions = PAGES.find((page) => page.source === 'docs/sessions.md')!;
     expect(htmlLink({ href: 'profiles.md', text: 'profiles.md' }, sessions)).toEqual({ href: '../profiles/', text: 'Browsers and profiles' });
-    expect(htmlLink({ href: 'chat.md#x', text: 'chat.md' }, sessions)).toEqual({ href: '../chat/#x', text: 'Chat from the side panel' });
+    expect(htmlLink({ href: 'chat.md#x', text: 'chat.md' }, sessions)).toEqual({ href: '../chat/#x', text: 'Chat from the browser' });
     expect(htmlLink({ href: 'updates.md', text: 'updates' }, sessions)).toEqual({ href: '../updates/', text: 'updates' });
     expect(htmlLink({ href: '../store/x.md', text: 'store/x.md' }, sessions)).toEqual({
       href: `${REPO_URL}/blob/main/store/x.md`,

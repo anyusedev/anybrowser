@@ -117,7 +117,7 @@
     "message": "I Safari kan agenten din åpne, ordne og lukke vinduer, og åpne faner, laste inn sider i dem, bytte mellom dem og feste, dempe, duplisere, flytte og lukke dem. Fanegrupper, logg, bokmerker og sidestyring er tilgjengelig i Chrome. Hvis fanetitler og adresser mangler, gir du utvidelsen tilgang til nettsteder i Safari under Innstillinger > Utvidelser."
   },
   "welcomeFirefoxFootnote": {
-    "message": "I Firefox kan agenten din organisere faner, fanegrupper og vinduer, åpne nylig lukkede faner på nytt og søke i loggen, bokmerkene og nedlastingene dine. Sidestyring og chatpanelet er tilgjengelig i Chrome."
+    "message": "I Firefox kan agenten din organisere faner, fanegrupper og vinduer, åpne nylig lukkede faner på nytt og søke i loggen, bokmerkene og nedlastingene dine. Den kan også chatte med deg i sidepanelet. Sidestyring er tilgjengelig i Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Hvilke funksjoner som brukes, og utvidelsesversjon, for å bidra til å forbedre utvidelsen."

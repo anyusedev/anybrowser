@@ -117,7 +117,7 @@
     "message": "Safarissa agenttisi voi avata, järjestää ja sulkea ikkunoita sekä avata välilehtiä, siirtyä niissä sivulta toiselle, vaihtaa niiden välillä, kiinnittää, mykistää, monistaa, siirtää ja sulkea niitä. Välilehtiryhmät, historia, kirjanmerkit ja sivujen ohjaus ovat käytettävissä Chromessa. Jos välilehtien otsikot ja osoitteet puuttuvat, anna laajennukselle verkkosivustojen käyttöoikeus Safarissa kohdassa Asetukset > Laajennukset."
   },
   "welcomeFirefoxFootnote": {
-    "message": "Firefoxissa agenttisi voi järjestää välilehtiä, välilehtiryhmiä ja ikkunoita, avata äskettäin suljettuja välilehtiä uudelleen sekä hakea historiastasi, kirjanmerkeistäsi ja latauksistasi. Sivujen ohjaus ja keskustelupaneeli ovat käytettävissä Chromessa."
+    "message": "Firefoxissa agenttisi voi järjestää välilehtiä, välilehtiryhmiä ja ikkunoita, avata äskettäin suljettuja välilehtiä uudelleen sekä hakea historiastasi, kirjanmerkeistäsi ja latauksistasi. Se voi myös keskustella kanssasi sivupaneelissa. Sivujen ohjaus on käytettävissä Chromessa."
   },
   "welcomeAnalyticsHint": {
     "message": "Käytetyt ominaisuudet ja laajennuksen versio laajennuksen kehittämiseksi."

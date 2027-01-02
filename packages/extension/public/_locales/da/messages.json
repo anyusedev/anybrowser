@@ -117,7 +117,7 @@
     "message": "I Safari kan din agent åbne, arrangere og lukke vinduer samt åbne faner, indlæse sider i dem, skifte mellem dem og fastgøre, slå lyden fra, duplikere, flytte og lukke dem. Fanegrupper, historik, bogmærker og sidestyring er tilgængelige i Chrome. Hvis fanernes titler og adresser mangler, skal du give udvidelsen adgang til websteder i Safari under Indstillinger > Udvidelser."
   },
   "welcomeFirefoxFootnote": {
-    "message": "I Firefox kan din agent organisere faner, fanegrupper og vinduer, genåbne nyligt lukkede faner og søge i din historik, dine bogmærker og dine downloads. Sidestyring og chatpanelet er tilgængelige i Chrome."
+    "message": "I Firefox kan din agent organisere faner, fanegrupper og vinduer, genåbne nyligt lukkede faner og søge i din historik, dine bogmærker og dine downloads. Den kan også chatte med dig i sidepanelet. Sidestyring er tilgængelig i Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Hvilke funktioner der bruges, og udvidelsens version, for at hjælpe med at forbedre udvidelsen."

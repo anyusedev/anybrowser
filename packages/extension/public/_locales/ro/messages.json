@@ -120,7 +120,7 @@
     "message": "În Safari, agentul poate deschide, aranja și închide ferestre și poate deschide, naviga, comuta, fixa, duplica, muta și închide file sau le poate dezactiva sunetul. Grupurile de file, istoricul, marcajele și controlul paginilor sunt disponibile în Chrome. Dacă lipsesc titlurile și adresele filelor, acordați extensiei acces la site-uri în Safari, din Configurări > Extensii."
   },
   "welcomeFirefoxFootnote": {
-    "message": "În Firefox, agentul poate organiza file, grupuri de file și ferestre, poate redeschide filele închise recent și poate căuta în istoric, în marcaje și în descărcări. Controlul paginilor și panoul de chat sunt disponibile în Chrome."
+    "message": "În Firefox, agentul poate organiza file, grupuri de file și ferestre, poate redeschide filele închise recent și poate căuta în istoric, în marcaje și în descărcări. De asemenea, poate discuta cu dvs. în bara laterală. Controlul paginilor este disponibil în Chrome."
   },
   "welcomeAnalyticsHint": {
     "message": "Ce funcții se folosesc și versiunea extensiei, pentru a ajuta la îmbunătățirea extensiei."

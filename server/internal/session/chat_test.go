@@ -1,6 +1,7 @@
 package session
 
 import (
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -8,6 +9,7 @@ import (
 	"time"
 
 	"github.com/anyusedev/anybrowser/server/internal/bridge"
+	"github.com/anyusedev/anybrowser/server/internal/wire"
 )
 
 const listTabs = "chrome_tabs_list"
@@ -256,11 +258,82 @@ func TestMentionsUnreadMessagesOnBrowserTools(t *testing.T) {
 	}
 }
 
-func TestExplainsThatTheChatNeedsChrome(t *testing.T) {
-	safari, firefox := other("safari", "Safari", "bbbb2222"), other("firefox", "Firefox", "cccc3333")
-	hello := me(object{"text": "Hello"})
-	wantText(t, connect(t, newBridge(nil, safari)).fail(chatSendTool, hello), "only available in Chrome for now, and only Safari is connected")
-	wantText(t, connect(t, newBridge(nil, safari, firefox, safari)).fail(chatSendTool, hello), "and only Safari and Firefox are connected")
+func TestExplainsThatSafariHasNoChat(t *testing.T) {
+	safari := other("safari", "Safari", "bbbb2222")
+	wantText(t, connect(t, newBridge(nil, safari)).fail(chatSendTool, me(object{"text": "Hello"})), "only available in Chrome and Firefox for now, and only Safari is connected")
+}
+
+var (
+	firefox = other("firefox", "Firefox", "cccc3333")
+	hello   = me(object{"text": "Hello", "waitForReply": false})
+)
+
+func connectBrowsers(t *testing.T, browsers ...wire.Hello) (*agent, func() []string) {
+	t.Helper()
+	var mu sync.Mutex
+	var reached []string
+	panel := &panel{}
+	agent := connect(t, newBridge(func(call bridge.Call, params object) (any, error) {
+		if call.Method == chatSendMethod || call.Method == chatReceiveMethod {
+			mu.Lock()
+			reached = append(reached, call.Browser+" "+call.Instance)
+			mu.Unlock()
+		}
+		return panel.answer(call, params)
+	}, browsers...))
+	return agent, func() []string {
+		mu.Lock()
+		defer mu.Unlock()
+		return slices.Clone(reached)
+	}
+}
+
+func wantReached(t *testing.T, got func() []string, want ...string) {
+	t.Helper()
+	if !slices.Equal(got(), want) {
+		t.Errorf("reached %q, want %q", got(), want)
+	}
+}
+
+func TestChatsInFirefoxWhenChromeIsNotConnected(t *testing.T) {
+	agent, reached := connectBrowsers(t, other("safari", "Safari", "bbbb2222"), firefox)
+	agent.succeed(chatSendTool, hello)
+	agent.succeed(chatReceiveTool, me(object{"timeoutSeconds": 0}))
+	wantReached(t, reached, "firefox cccc3333", "firefox cccc3333")
+}
+
+func TestAsksWhichBrowserShowsTheChatAndStaysOnIt(t *testing.T) {
+	agent, reached := connectBrowsers(t, chrome("aaaa1111", ""), firefox)
+	wantText(t, agent.fail(chatSendTool, hello), "Chrome and Firefox can both show the browser chat")
+	agent.succeed(chatSendTool, me(object{"text": "Hello", "waitForReply": false, "browser": "firefox"}))
+	agent.succeed(listTabs, nil)
+	agent.succeed(chatSendTool, hello)
+	agent.succeed(chatSendTool, me(object{"text": "Hello", "waitForReply": false, "browser": "chrome"}))
+	wantReached(t, reached, "firefox cccc3333", "firefox cccc3333", "chrome aaaa1111")
+}
+
+func TestChatsInTheBrowserTheAgentWorksIn(t *testing.T) {
+	agent, reached := connectBrowsers(t, chrome("aaaa1111", ""), firefox)
+	agent.succeed("firefox_tabs_list", nil)
+	agent.succeed(chatSendTool, hello)
+	wantReached(t, reached, "firefox cccc3333")
+}
+
+func TestFindsTheChatBrowserByInstance(t *testing.T) {
+	personal := firefox
+	personal.Name = "Personal"
+	agent, reached := connectBrowsers(t, chrome("aaaa1111", "Work"), personal)
+	agent.succeed(chatSendTool, me(object{"text": "Hello", "waitForReply": false, "instance": "personal"}))
+	wantReached(t, reached, "firefox cccc3333")
+	wantText(t, agent.fail(chatSendTool, me(object{"text": "Hello", "instance": "nobody"})), "nobody")
+}
+
+func TestPrefersABrowserWhoseExtensionHasTheChat(t *testing.T) {
+	old := firefox
+	old.Services = []string{"anybrowser.browser.v1.TabsService"}
+	agent, reached := connectBrowsers(t, old, chrome("aaaa1111", ""))
+	agent.succeed(chatSendTool, hello)
+	wantReached(t, reached, "chrome aaaa1111")
 }
 
 func TestChatFailures(t *testing.T) {

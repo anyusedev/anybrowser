@@ -12,11 +12,12 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/anyusedev/anybrowser/server/internal/availability"
 	"github.com/anyusedev/anybrowser/server/internal/instances"
+	"github.com/anyusedev/anybrowser/server/internal/wire"
 )
 
 const (
-	chatBrowser       = "chrome"
 	chatSendMethod    = "chat.send"
 	chatReceiveMethod = "chat.receive"
 	chatPeekMethod    = "chat.peek"
@@ -30,6 +31,8 @@ const (
 	nextAfterSend     = "Call " + chatReceiveTool + " when you are ready for the user's reply."
 	endedNote         = "The user ended the browser chat. Finish this task and report back in your own window, not with " + chatSendTool + "."
 )
+
+var chatBrowsers = []string{"chrome", "firefox"}
 
 type agentSession struct {
 	ID   string `json:"id"`
@@ -48,12 +51,15 @@ type chatArguments struct {
 	AgentSessionID   string       `json:"agentSessionId"`
 	AgentSessionName string       `json:"agentSessionName"`
 	TimeoutSeconds   float64      `json:"timeoutSeconds"`
+	Browser          string       `json:"browser"`
 	Instance         string       `json:"instance"`
 }
 
 func (a chatArguments) agent() agentSession {
 	return agentSession{a.AgentSessionID, a.AgentSessionName}
 }
+
+func (a chatArguments) target() chatTarget { return chatTarget{a.Browser, a.Instance} }
 
 func (a chatArguments) checkButtons() error {
 	labels := make(map[string]bool)
@@ -96,7 +102,7 @@ type chatCursor struct {
 	AgentSession agentSession `json:"agentSession"`
 }
 
-type chatTarget struct{ instance string }
+type chatTarget struct{ browser, instance string }
 
 type chatState struct {
 	agent        agentSession
@@ -138,10 +144,20 @@ func (s *chatState) acknowledge(inbox chatInbox) {
 	}
 }
 
-func (c *chat) open(ctx context.Context, agent agentSession, instance string) (*chatState, chatTarget, error) {
-	if err := c.session.server.options.Bridge.Ready(ctx, chatBrowser); err != nil {
-		return nil, chatTarget{}, err
+func (c *chat) open(ctx context.Context, agent agentSession, wanted chatTarget) (*chatState, chatTarget, error) {
+	state, browsers := c.enter(agent, wanted)
+	for _, browser := range browsers {
+		if err := c.session.server.options.Bridge.Ready(ctx, browser); err != nil {
+			return nil, chatTarget{}, err
+		}
 	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	target, err := c.resolve(state, wanted)
+	return state, target, err
+}
+
+func (c *chat) enter(agent agentSession, wanted chatTarget) (*chatState, []string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	state, ok := c.states[agent.ID]
@@ -151,46 +167,114 @@ func (c *chat) open(ctx context.Context, agent agentSession, instance string) (*
 	}
 	state.agent = agent
 	c.latest = state
-	target, err := c.resolve(state, instance)
-	return state, target, err
+	switch {
+	case wanted.browser != "":
+		return state, []string{wanted.browser}
+	case wanted.instance == "" && state.target != nil:
+		return state, []string{state.target.browser}
+	}
+	return state, chatBrowsers
 }
 
-func (c *chat) resolve(state *chatState, instance string) (chatTarget, error) {
-	if instance == "" && state.target != nil {
-		return *state.target, nil
+func (c *chat) resolve(state *chatState, wanted chatTarget) (chatTarget, error) {
+	current := state.target
+	if current != nil && wanted.instance == "" && (wanted.browser == "" || wanted.browser == current.browser) {
+		return *current, nil
 	}
-	var others []string
-	hasChat := false
-	for _, hello := range c.session.server.connected() {
-		if hello.Browser == chatBrowser {
-			hasChat = true
-			continue
+	browser := wanted.browser
+	if browser == "" {
+		chosen, err := c.chooseBrowser(wanted.instance)
+		if err != nil {
+			return chatTarget{}, err
 		}
-		hello.Label = ""
-		if label := instances.Label(hello); !slices.Contains(others, label) {
-			others = append(others, label)
-		}
+		browser = chosen
 	}
-	if !hasChat && len(others) > 0 {
-		verb := "is"
-		if len(others) > 1 {
-			verb = "are"
-		}
-		return chatTarget{}, fmt.Errorf("The browser chat panel is only available in Chrome for now, and only %s %s connected. Continue in your own window.", instances.ListOf(others), verb)
-	}
-	selected, err := c.session.selector.Select(chatBrowser, instance)
+	selected, err := c.session.selector.Select(browser, wanted.instance)
 	if err != nil {
 		return chatTarget{}, err
 	}
-	previous := ""
-	if state.target != nil {
-		previous = state.target.instance
-	}
-	if selected.Instance != previous {
+	target := chatTarget{browser, selected.Instance}
+	if current == nil && target.instance != "" || current != nil && target != *current {
 		state.seen = nil
 		state.conversation = ""
 	}
-	return chatTarget{selected.Instance}, nil
+	return target, nil
+}
+
+func (c *chat) chooseBrowser(instance string) (string, error) {
+	connected := c.session.server.connected()
+	supported := chatBrowsersAmong(connected)
+	if len(supported) == 0 && len(connected) > 0 {
+		return "", chatUnavailable(connected)
+	}
+	named, err := chatBrowsersNaming(connected, supported, instance)
+	if err != nil {
+		return "", err
+	}
+	able := chatBrowsersAmong(slices.DeleteFunc(slices.Clone(connected), lacksChat))
+	candidates := chatBrowsers[:1]
+	for _, browsers := range [][]string{named, able, supported} {
+		if len(browsers) > 0 {
+			candidates = browsers
+			break
+		}
+	}
+	if len(candidates) == 1 {
+		return candidates[0], nil
+	}
+	if last := c.session.selector.LastBrowser(); slices.Contains(candidates, last) {
+		return last, nil
+	}
+	return "", fmt.Errorf("%s can both show the browser chat. Call this tool again with browser set to the one the user means or is looking at. Later calls stay on the same one.", labelsOf(candidates))
+}
+
+func chatBrowsersNaming(connected []wire.Hello, browsers []string, instance string) ([]string, error) {
+	if instance == "" {
+		return nil, nil
+	}
+	var named []string
+	for _, browser := range browsers {
+		found, err := instances.Find(connected, browser, instance)
+		if err != nil {
+			return nil, err
+		}
+		if found != nil {
+			named = append(named, browser)
+		}
+	}
+	return named, nil
+}
+
+func lacksChat(hello wire.Hello) bool {
+	return slices.Contains(availability.GapsOf(hello).Tools, chatSendTool)
+}
+
+func chatBrowsersAmong(connected []wire.Hello) []string {
+	return slices.DeleteFunc(slices.Clone(chatBrowsers), func(browser string) bool {
+		return !slices.ContainsFunc(connected, func(hello wire.Hello) bool { return hello.Browser == browser })
+	})
+}
+
+func labelsOf(browsers []string) string {
+	labels := make([]string, len(browsers))
+	for i, browser := range browsers {
+		labels[i] = instances.Label(wire.Hello{Browser: browser})
+	}
+	return instances.ListOf(labels)
+}
+
+func chatUnavailable(connected []wire.Hello) error {
+	var others []string
+	for _, hello := range connected {
+		if !slices.Contains(others, hello.Browser) {
+			others = append(others, hello.Browser)
+		}
+	}
+	verb := "is"
+	if len(others) > 1 {
+		verb = "are"
+	}
+	return fmt.Errorf("The browser chat panel is only available in %s for now, and only %s %s connected. Continue in your own window.", labelsOf(chatBrowsers), labelsOf(others), verb)
 }
 
 func (c *chat) cursor(state *chatState) chatCursor {
@@ -200,7 +284,7 @@ func (c *chat) cursor(state *chatState) chatCursor {
 }
 
 func (c *chat) call(ctx context.Context, target chatTarget, method string, params, answer any) error {
-	source, err := c.session.request(ctx, chatBrowser, target.instance, method, params)
+	source, err := c.session.request(ctx, target.browser, target.instance, method, params)
 	if err != nil {
 		return err
 	}
@@ -211,7 +295,7 @@ func (c *chat) call(ctx context.Context, target chatTarget, method string, param
 }
 
 func (c *chat) send(ctx context.Context, arguments chatArguments) error {
-	state, target, err := c.open(ctx, arguments.agent(), arguments.Instance)
+	state, target, err := c.open(ctx, arguments.agent(), arguments.target())
 	if err != nil {
 		return err
 	}
@@ -233,8 +317,8 @@ func (c *chat) send(ctx context.Context, arguments chatArguments) error {
 	return nil
 }
 
-func (c *chat) receive(ctx context.Context, arguments chatArguments, instance string, report func(round int)) (chatInbox, error) {
-	state, target, err := c.open(ctx, arguments.agent(), instance)
+func (c *chat) receive(ctx context.Context, arguments chatArguments, wanted chatTarget, report func(round int)) (chatInbox, error) {
+	state, target, err := c.open(ctx, arguments.agent(), wanted)
 	if err != nil {
 		return chatInbox{}, err
 	}
@@ -360,7 +444,7 @@ func sendChat(ctx context.Context, call toolCall) (*mcp.CallToolResult, error) {
 	if !arguments.WaitForReply {
 		return jsonResult(chatReply{Sent: true, Next: nextAfterSend})
 	}
-	inbox, err := call.chat.receive(ctx, arguments, "", call.reportWaitingForReply(ctx))
+	inbox, err := call.chat.receive(ctx, arguments, chatTarget{}, call.reportWaitingForReply(ctx))
 	if err != nil {
 		return nil, err
 	}
@@ -372,7 +456,7 @@ func receiveChat(ctx context.Context, call toolCall) (*mcp.CallToolResult, error
 	if err != nil {
 		return nil, err
 	}
-	inbox, err := call.chat.receive(ctx, arguments, arguments.Instance, call.reportWaitingForReply(ctx))
+	inbox, err := call.chat.receive(ctx, arguments, arguments.target(), call.reportWaitingForReply(ctx))
 	if err != nil {
 		return nil, err
 	}

@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { chatTab, type AgentSession } from '@anybrowser/protocol';
 import { t } from '../i18n/messages.ts';
 import { ChatStore, totalUnseen, type ChatMessage, type Conversation, type Conversations } from './chat.ts';
+import type { PanelHost } from './panelHost.ts';
 import { ToolbarBadge } from './toolbarBadge.ts';
 
 export const CHAT_PANEL_PORT = 'chat-panel';
@@ -21,14 +22,26 @@ export const chatPanelMessage = z.discriminatedUnion('type', [
 
 export type ChatPanelMessage = z.infer<typeof chatPanelMessage>;
 
-const sidePanel = () => (chrome as Partial<typeof chrome>).sidePanel;
 const notifications = () => (chrome as Partial<typeof chrome>).notifications;
+
+export interface ChatPanelOptions {
+  host: PanelHost;
+  ready?: Promise<void>;
+  badge?: ToolbarBadge;
+  notificationOptions?: <T extends object>(options: T) => T;
+}
 
 export class ChatPanel {
   readonly store: ChatStore;
+  private readonly host: PanelHost;
+  private readonly badge: ToolbarBadge;
+  private readonly notificationOptions: <T extends object>(options: T) => T;
   private openPanels = 0;
 
-  constructor(ready?: Promise<void>, private readonly badge = new ToolbarBadge()) {
+  constructor({ host, ready, badge = new ToolbarBadge(), notificationOptions = (options) => options }: ChatPanelOptions) {
+    this.host = host;
+    this.badge = badge;
+    this.notificationOptions = notificationOptions;
     this.store = new ChatStore(chrome.storage.session, {
       ready,
       onChange: (all) => this.reflect(all),
@@ -45,13 +58,12 @@ export class ChatPanel {
       void this.reveal();
       notifications()?.clear(id).catch(() => undefined);
     });
-    void sidePanel()?.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => undefined);
     void this.store.conversations().then((all) => this.reflect(all));
   }
 
   async openFromToolbar(windowId: number): Promise<boolean> {
     try {
-      await sidePanel()!.open({ windowId });
+      await this.host.openFromToolbar(windowId);
       return true;
     } catch {
       return false;
@@ -90,22 +102,23 @@ export class ChatPanel {
     const api = notifications();
     if (!api || this.openPanels > 0) return;
     const preview = message.text.length > NOTIFICATION_PREVIEW_LENGTH ? `${message.text.slice(0, NOTIFICATION_PREVIEW_LENGTH - 1)}…` : message.text;
-    void api
-      .create(NOTIFICATION_ID, {
-        type: 'basic',
-        iconUrl: chrome.runtime.getURL(NOTIFICATION_ICON),
-        title: conversation.title,
-        message: preview,
-        contextMessage: t('notificationReply'),
-      })
-      .catch(() => undefined);
+    const hint = t('notificationReply');
+    const options = this.notificationOptions<chrome.notifications.NotificationCreateOptions>({
+      type: 'basic',
+      iconUrl: chrome.runtime.getURL(NOTIFICATION_ICON),
+      title: conversation.title,
+      message: preview,
+      contextMessage: hint,
+    });
+    const shown = 'contextMessage' in options ? options : { ...options, message: `${preview}\n\n${hint}` };
+    void api.create(NOTIFICATION_ID, shown).catch(() => undefined);
   }
 
   private async reveal() {
     const window = await chrome.windows.getLastFocused().catch(() => undefined);
     if (window?.id === undefined) return;
     try {
-      await sidePanel()?.open({ windowId: window.id });
+      await this.host.open(window.id);
     } catch {
       await chrome.windows.update(window.id, { focused: true }).catch(() => undefined);
     }

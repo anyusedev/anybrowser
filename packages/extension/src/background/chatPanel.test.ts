@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CHAT_SEND_METHOD, type AgentInfo, type AgentSession } from '@anybrowser/protocol';
 import { CHAT_PANEL_PORT, ChatPanel } from './chatPanel.ts';
+import { panelHost } from './panelHost.ts';
+import { notificationOptions } from './traits.ts';
 import { englishI18n } from '../test/englishI18n.ts';
 
 type Listener<T extends unknown[]> = (...args: T) => void;
@@ -64,6 +66,8 @@ const agent = (sessionId: string): AgentInfo => ({ serverVersion: '1.0.0', clien
 const session = (sessionId: string): AgentSession => agent(sessionId);
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
 
+const chatPanel = () => new ChatPanel({ host: panelHost(globalThis.chrome)! });
+
 describe('ChatPanel', () => {
   let chrome: ReturnType<typeof installChrome>;
 
@@ -76,7 +80,7 @@ describe('ChatPanel', () => {
   });
 
   it('badges unseen agent messages and clears the badge once seen', async () => {
-    const panel = new ChatPanel();
+    const panel = chatPanel();
     await panel.store.agentSays(agent('a'), 'What next?');
     expect(chrome.fake.action.setBadgeText).toHaveBeenLastCalledWith({ text: '1' });
     await panel.handle({ type: 'CHAT_SEEN', key: 'a' });
@@ -84,7 +88,7 @@ describe('ChatPanel', () => {
   });
 
   it('always opens the panel from the toolbar', async () => {
-    const panel = new ChatPanel();
+    const panel = chatPanel();
     expect(chrome.fake.sidePanel.setPanelBehavior).toHaveBeenCalledWith({ openPanelOnActionClick: true });
     await panel.store.agentSays(agent('a'), 'What next?');
     panel.agentsChanged([session('a')]);
@@ -93,7 +97,7 @@ describe('ChatPanel', () => {
   });
 
   it('opens the panel in the clicked window when Chrome leaves the click to the extension, and says when Chrome refuses', async () => {
-    const panel = new ChatPanel();
+    const panel = chatPanel();
     const opening = panel.openFromToolbar(3);
     expect(chrome.fake.sidePanel.open).toHaveBeenCalledWith({ windowId: 3 });
     expect(await opening).toBe(true);
@@ -102,7 +106,7 @@ describe('ChatPanel', () => {
   });
 
   it('notifies about agent messages only while no chat panel is open', async () => {
-    const panel = new ChatPanel();
+    const panel = chatPanel();
     await panel.store.agentSays(agent('a'), 'x'.repeat(300));
     expect(chrome.fake.notifications.create).toHaveBeenCalledTimes(1);
     expect(chrome.fake.notifications.create).toHaveBeenCalledWith(
@@ -118,7 +122,7 @@ describe('ChatPanel', () => {
   });
 
   it('opens the side panel when the notification is clicked, or focuses the window if Chrome refuses', async () => {
-    new ChatPanel();
+    chatPanel();
     chrome.clickNotification('anybrowser-chat');
     await settle();
     expect(chrome.fake.sidePanel.open).toHaveBeenCalledWith({ windowId: 7 });
@@ -131,8 +135,22 @@ describe('ChatPanel', () => {
     expect(chrome.fake.sidePanel.open).toHaveBeenCalledTimes(2);
   });
 
+  it('says how to reply in the message itself when the browser has no second line in notifications', async () => {
+    const panel = new ChatPanel({
+      host: panelHost(globalThis.chrome)!,
+      notificationOptions: (options) => notificationOptions('firefox', options),
+    });
+    await panel.store.agentSays(agent('a'), 'What next?');
+    expect(chrome.fake.notifications.create).toHaveBeenCalledWith('anybrowser-chat', {
+      type: 'basic',
+      iconUrl: 'chrome-extension://test/icons/icon-128.png',
+      title: 'claude-code 2.0.0',
+      message: 'What next?\n\nClick the anybrowser toolbar button to reply',
+    });
+  });
+
   it('accepts only well-formed panel messages', async () => {
-    const panel = new ChatPanel();
+    const panel = chatPanel();
     expect(panel.handles({ type: 'CHAT_POST', key: 'a', text: 'hi' })).toBe(true);
     expect(panel.handles({ type: 'CHAT_POST', key: '', text: 'hi' })).toBe(false);
     expect(panel.handles({ type: 'CHAT_CLICK', key: 'a', seq: 1, label: 'Submit' })).toBe(true);
