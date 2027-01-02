@@ -2,6 +2,7 @@
   "name": "anybrowser-e2e-agents",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "description": "The agents the install tests start, pinned. Kept out of the workspaces so that npm ci in the root does not download them.",
   "dependencies": {
     "@anthropic-ai/claude-code": "2.1.358",
