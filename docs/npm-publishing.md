@@ -82,7 +82,7 @@ The extension and the npm package are released separately, so each version is ra
 
 Do not raise the server's version before the npm package is published. Publish npm package always publishes `main`, so it would skip a version.
 
-Do not raise it before Publish Release has run either. The [Claude Desktop extension](claude-desktop-extension.md#how-it-is-released) in each GitHub release takes its version from the server, so release 0.8.0 first went out with one marked 0.9.0. Publish Release now starts by comparing the two versions, and stops if they differ.
+Do not raise it before Publish Release has run either. The [Claude Desktop extension](claude-desktop-extension.md#how-it-is-released) in each GitHub release takes its version from the server, so release 0.8.0 first went out with one marked 0.9.0. Publish Release now starts by comparing the two versions, and stops if they differ. Files on a [locked release](github-releases.md#locking-releases) cannot be replaced, so the same mistake would need a new version.
 
 A fix for the npm package alone can have a version of its own, such as 0.9.1 while the extension on `main` is at 0.10.0. Raise the server to 0.10.0 before running Publish Release.
 

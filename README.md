@@ -91,7 +91,7 @@ Add [anybrowser from the Chrome Web Store](https://chromewebstore.google.com/det
 
 The setup page opens automatically. To reopen it, click the toolbar icon to open the side panel, then click the gear button.
 
-To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/anyusedev/anybrowser/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version.
+To try a release before it reaches the store, download the extension ZIP from [GitHub Releases](https://github.com/anyusedev/anybrowser/releases) and unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select the unzipped folder. An unpacked copy does not update itself, so remove it when you switch to the store version. You can also [check that a file from GitHub Releases is genuine](docs/github-releases.md#verifying-a-download).
 
 ### 2. Connect your agent
 

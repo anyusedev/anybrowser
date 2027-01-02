@@ -125,7 +125,7 @@ The listing text and reviewer notes are in [store/firefox/submission.md](../stor
 - **The data declaration.** `data_collection_permissions.required` lists `browsingActivity` and `bookmarksInfo`, because tab titles, URLs, history and bookmarks go to the local MCP server and from there to the agent the user chose. Check this against Mozilla's current definitions when submitting.
 - **Source code.** addons.mozilla.org asks for the source of a bundled extension. The repository at the release commit, with `npm ci` and `npm run build:firefox -w anybrowser-extension`, reproduces the package.
 
-The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to each GitHub release. That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
+The **Publish Release** workflow attaches `anybrowser-firefox-<version>.zip` to each [GitHub release](github-releases.md). That zip is what to upload. It is built with the same analytics key as the Chrome zip, which the Firefox build does not use.
 
 The screenshots and video for the listing are in [`store/listing/firefox/`](../store/listing/firefox); see [Store assets](store-assets.md).
 

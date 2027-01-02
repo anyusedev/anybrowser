@@ -7,11 +7,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   version:
     name: Server and extension versions match
+    if: github.ref == 'refs/heads/main'
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -48,6 +49,10 @@ jobs:
 
   release:
     needs: compatibility
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -88,12 +93,45 @@ jobs:
       - name: Zip Firefox extension
         run: node packages/extension/scripts/build-firefox.mjs && cd packages/extension/dist-firefox && zip -r "$GITHUB_WORKSPACE/anybrowser-firefox-${{ steps.version.outputs.extension }}.zip" .
 
-      - uses: softprops/action-gh-release@v2
+      - name: Check the version inside each file
+        run: |
+          for file in anybrowser-*.zip agent-browser-bridge.mcpb; do
+            packed=$(unzip -p "$file" manifest.json | jq -r .version)
+            if [ "$packed" != "$VERSION" ]; then
+              echo "::error::$file contains version $packed, not $VERSION."
+              exit 1
+            fi
+          done
+        env:
+          VERSION: ${{ steps.version.outputs.extension }}
+
+      - name: Record the commit and workflow that built each file
+        uses: actions/attest@v4
         with:
-          tag_name: v${{ steps.version.outputs.extension }}
-          name: Release v${{ steps.version.outputs.extension }}
-          files: |
+          subject-path: |
             anybrowser-${{ steps.version.outputs.extension }}.zip
             anybrowser-firefox-${{ steps.version.outputs.extension }}.zip
             agent-browser-bridge.mcpb
-          generate_release_notes: true
+
+      - name: Verify each file as a user would
+        run: |
+          for file in anybrowser-*.zip agent-browser-bridge.mcpb; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/publish.yml" \
+              --source-digest "$GITHUB_SHA"
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Upload the files to a draft, then publish it
+        run: |
+          gh release create "v$VERSION" \
+            "anybrowser-$VERSION.zip" \
+            "anybrowser-firefox-$VERSION.zip" \
+            agent-browser-bridge.mcpb \
+            --target "$GITHUB_SHA" \
+            --title "Release v$VERSION" \
+            --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.extension }}
