@@ -78,13 +78,17 @@ On `main`, `packages/extension/package.json` and `packages/server/package.json` 
 The extension and the npm package are released separately, so each version is raised separately, together with its entry in `package-lock.json`:
 
 - **Extension:** run Publish Release, which tags the commit, such as `v0.8.0`. Then raise the extension's version on `main` to the following release. Build that release for every store from the tag.
-- **npm package:** run Publish npm package. Then raise the server's version on `main`.
+- **npm package:** run Publish npm package. Then raise the server's version on `main`, but only once Publish Release has also run for that version.
 
 Do not raise the server's version before the npm package is published. Publish npm package always publishes `main`, so it would skip a version.
 
+Do not raise it before Publish Release has run either. The [Claude Desktop extension](claude-desktop-extension.md#how-it-is-released) in each GitHub release takes its version from the server, so release 0.8.0 first went out with one marked 0.9.0. Publish Release now starts by comparing the two versions, and stops if they differ.
+
+A fix for the npm package alone can have a version of its own, such as 0.9.1 while the extension on `main` is at 0.10.0. Raise the server to 0.10.0 before running Publish Release.
+
 Presubmit's Version is unreleased check compares the extension's version with the latest GitHub release. After a release it fails on `main` and on every pull request until the pull request that raises the version is merged. Pull requests that already failed need a new push to run it against the new `main`. It does not check the server's version.
 
-The publish workflows only refuse a version that is already published. An unreleased version is always on `main`, so running one by mistake publishes it.
+Apart from that comparison, the publish workflows only refuse a version that is already published. An unreleased version is always on `main`, so running one by mistake publishes it.
 
 ## Trusted publisher settings
 
