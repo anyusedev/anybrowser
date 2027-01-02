@@ -33,7 +33,7 @@ The server offers every agent the same tools, whichever extensions are connected
 | --- | --- |
 | The extension lacks some tools or arguments | `browser_status` lists them in that browser's `missingTools` and `missingArguments`, with a `notice` on how to update. The first result from that browser names them once, for agents that never ask for the status. Nothing is added when nothing is missing. |
 | A tool the extension does not have yet | An error with both versions and the tool's name. It asks the user to restart the browser, or to use the Mac App Store for Safari. |
-| A tool the extension no longer has | The same, but it says that the extension is newer and asks the user to restart the agent session, which updates the server. |
+| A tool the extension no longer has | The same, but it says that the extension is newer and asks the user to restart the agent session, which updates the server, after updating the plugin if the server came from one. |
 | An argument, or a value such as a colour, that the extension does not have | The server sends nothing and names the argument or value, so the agent can call again without it. |
 | An argument that only the extension knows is gone | The extension does nothing and answers that it does not know every argument. |
 | An argument the server does not know, from an agent with an outdated tool list | The server names it and lists the arguments the tool takes. |

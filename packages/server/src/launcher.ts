@@ -15,6 +15,7 @@ export interface LauncherOptions {
   input: Readable;
   output: Writable;
   version: string;
+  updatesItself?: boolean;
   spawnWorker: (version: string | null, reason: WorkerStartReason) => WorkerProcess;
   latestVersion: () => Promise<string | undefined>;
   exit: (code: number) => void;
@@ -102,6 +103,7 @@ export class Launcher {
   }
 
   scheduleUpdateChecks() {
+    if (this.opts.updatesItself === false) return;
     const first = setTimeout(() => void this.checkForUpdate(), this.opts.firstCheckMs ?? 60_000);
     const repeat = setInterval(() => void this.checkForUpdate(), this.opts.checkIntervalMs ?? 60 * 60_000);
     first.unref?.();

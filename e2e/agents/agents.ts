@@ -12,6 +12,7 @@ export interface RealAgent {
   command: string;
   args?: string[];
   check?: OwnCheck;
+  installPlugin?: string[];
   settings?(url: string, project: string): Record<string, string>;
   env?(url: string): Record<string, string>;
   calls?: ToolCall[];
@@ -24,6 +25,8 @@ export const listTabs: ToolCall[] = [{ tool: LIST_TABS, arguments: {} }];
 const NPM_COMMANDS = join(import.meta.dirname, 'node_modules/.bin');
 const PYTHON_COMMANDS = join(import.meta.dirname, '.venv/bin');
 const DOWNLOADS = join(import.meta.dirname, '.downloads');
+
+const SHARED_PLUGIN = join(import.meta.dirname, '../../integrations/agent-plugin/anybrowser');
 
 const json = (value: unknown) => JSON.stringify(value, null, 2);
 
@@ -64,6 +67,7 @@ export const realAgents: RealAgent[] = [
     command: join(NPM_COMMANDS, 'copilot'),
     args: ['-p', PROMPT, '--allow-all-tools'],
     check: { args: ['mcp', 'get', 'anybrowser'], success: /^ *Status: Enabled$/m, startsServer: false },
+    installPlugin: ['plugin', 'install', SHARED_PLUGIN],
     env: (url) => ({ COPILOT_PROVIDER_BASE_URL: `${url}/v1`, COPILOT_PROVIDER_API_KEY: 'none', COPILOT_MODEL: 'mock', COPILOT_OFFLINE: 'true' }),
   },
   {
@@ -95,6 +99,7 @@ export const realAgents: RealAgent[] = [
     command: join(NPM_COMMANDS, 'openclaw'),
     args: ['agent', '--local', '--agent', 'main', '--message', PROMPT],
     check: { args: ['mcp', 'doctor', '--probe'], success: /^- anybrowser: ok$/m, startsServer: true },
+    installPlugin: ['plugins', 'install', '--force', '--accept-capabilities', SHARED_PLUGIN],
     settings: (url) => ({
       '.openclaw/openclaw.json': json({
         agents: { defaults: { model: { primary: 'mock/mock' } } },
@@ -138,6 +143,7 @@ export const realAgents: RealAgent[] = [
     id: 'qwen',
     command: join(NPM_COMMANDS, 'qwen'),
     args: ['--auth-type', 'openai', '-y', '-p', PROMPT],
+    installPlugin: ['extensions', 'install', SHARED_PLUGIN, '--consent'],
     check: { args: ['mcp', 'list'], success: /^✓ anybrowser: .*Connected$/m, startsServer: true },
     env: (url) => ({ OPENAI_BASE_URL: `${url}/v1`, OPENAI_API_KEY: 'none', OPENAI_MODEL: 'mock' }),
     calls: [

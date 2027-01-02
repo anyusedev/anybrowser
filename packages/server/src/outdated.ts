@@ -37,7 +37,7 @@ function compareVersions(hello: HelloMessage, serverVersion: string | undefined)
     return {
       isNewer: true,
       versions: `${version}, newer than this server (${serverVersion}),`,
-      update: ' Ask the user to restart this agent session, which starts the latest server, then list the tools again.',
+      update: ' Ask the user to restart this agent session, which starts the latest server (if anybrowser is installed as a plugin, update the plugin first), then list the tools again.',
     };
   }
   if (isNewerVersion(serverVersion, hello.extensionVersion)) {

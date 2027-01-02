@@ -4,6 +4,8 @@ export const SERVER_PACKAGE = '@anyusedev/anybrowser';
 /** Name agents register the MCP server under. */
 export const SERVER_NAME = 'anybrowser';
 
+export const NO_UPDATE_ARGUMENT = '--no-update';
+
 export const EXTENSION_LABEL = 'anybrowser extension (called Agent Browser Bridge before 0.8.0)';
 
 export const CHROME_WEB_STORE_URL = 'https://chromewebstore.google.com/detail/anybrowser/kmhcfgambmbglmgdjmdlkhcfkfpkddgb';

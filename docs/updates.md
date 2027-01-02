@@ -57,7 +57,17 @@ A minute after start and then every hour, the launcher asks the npm registry (th
 
 If the new version fails to start or initialize, the launcher keeps the current worker and tries again at the next check. A request the old worker never answers gets an error response asking the agent to retry. The launcher itself does not change until the agent session restarts, so it is kept small and generic.
 
-The launcher is always on for the npm package. It costs one small extra Node process and one registry request an hour. Workers are started with `AGENT_BROWSER_BRIDGE_WORKER=1`, which makes the entry point run the server directly; this is internal to the launcher. The launcher also passes `AGENT_BROWSER_BRIDGE_SESSION_ID` and `AGENT_BROWSER_BRIDGE_SESSION_STARTED_AT`, created once when it starts, so the agent session keeps the same identity in the extension after the worker is replaced (see [sessions.md](sessions.md)). The Claude Desktop extension bundle runs the server directly instead, as `docs/claude-desktop-extension.md` explains.
+The launcher is always on for the npm package, also when [updates are off](#turning-updates-off). It costs one small extra Node process and one registry request an hour. Workers are started with `AGENT_BROWSER_BRIDGE_WORKER=1`, which makes the entry point run the server directly; this is internal to the launcher. The launcher also passes `AGENT_BROWSER_BRIDGE_SESSION_ID` and `AGENT_BROWSER_BRIDGE_SESSION_STARTED_AT`, created once when it starts, so the agent session keeps the same identity in the extension after the worker is replaced (see [sessions.md](sessions.md)). The Claude Desktop extension bundle runs the server directly instead, as `docs/claude-desktop-extension.md` explains.
+
+### Turning updates off
+
+`npx -y @anyusedev/anybrowser@0.9.0 --no-update` starts exactly that version and stays on it. The server then never asks the registry for a newer one. Copies from an agent's plugin store use this, because the store reviewed one version and delivers the next one itself. See [agent-plugin.md](agent-plugin.md).
+
+- The launcher still restarts a worker that stops, with the same version.
+- `AGENT_BROWSER_BRIDGE_SHARED=1` has no effect, because the [shared Go server](go-server.md) updates itself for every agent that uses it.
+- The server still joins the other servers on the computer, and a newer one among them hosts the bridge as described below. Nothing is downloaded for that.
+
+Use it with an exact version. With `@latest`, `npx` still gets the newest version at each start. Versions before 0.9.0 ignore the argument.
 
 ### Handing the bridge over to a newer server
 

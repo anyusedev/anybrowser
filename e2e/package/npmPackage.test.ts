@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { FORMER_PACKAGE, MAIN_PACKAGE, programPackage, stageRelease, TARGETS, type StagedPackage } from '../../packages/server/npm/packages.ts';
+import { NO_UPDATE_ARGUMENT } from '../../packages/protocol/src/constants.ts';
 import { createSharedServerDir, sharedServerPid, startAgent, type Agent, type BridgeStatus } from '../support/harness.ts';
 
 const SHARED = { AGENT_BROWSER_BRIDGE_SHARED: '1', AGENT_BROWSER_BRIDGE_IDLE_SECONDS: '1' };
@@ -17,10 +18,12 @@ const pack = ({ directory: source }: StagedPackage) =>
   join(directory, execFileSync('npm', ['pack', source, '--pack-destination', directory, '--silent'], { encoding: 'utf-8' }).trim());
 
 const installed = (name: string) => join(directory, 'node_modules', name);
-const isGoProgram = (agent: Agent) => readFileSync(`/proc/${agent.serverPid()}/exe`).includes('Go build');
+const isGoProcess = (pid: number | string) => readFileSync(`/proc/${pid}/exe`).includes('Go build');
+const isGoProgram = (agent: Agent) => isGoProcess(agent.serverPid()!);
+const workersOf = (agent: Agent) => readFileSync(`/proc/${agent.serverPid()}/task/${agent.serverPid()}/children`, 'utf-8').trim().split(' ');
 
-async function start(env: Record<string, string>, name = MAIN_PACKAGE): Promise<Agent> {
-  const agent = await startAgent('e2e-package', '0.0.0', { entry: join(installed(name), 'dist/index.js'), env: { AGENT_BROWSER_BRIDGE_DIR: sharedServerDir, ...env } });
+async function start(env: Record<string, string>, name = MAIN_PACKAGE, args: string[] = []): Promise<Agent> {
+  const agent = await startAgent('e2e-package', '0.0.0', { entry: join(installed(name), 'dist/index.js'), args, env: { AGENT_BROWSER_BRIDGE_DIR: sharedServerDir, ...env } });
   agents.push(agent);
   return agent;
 }
@@ -62,6 +65,12 @@ describe('the packages a release puts on npm', () => {
     const agent = await start({});
     expect(isGoProgram(agent)).toBe(false);
     expect((await agent.call<BridgeStatus>('browser_status')).state).toBeDefined();
+  });
+
+  it('start the Node.js server when updates are off, because the shared server updates itself', async () => {
+    const agent = await start(SHARED, MAIN_PACKAGE, [NO_UPDATE_ARGUMENT]);
+    expect((await agent.call<BridgeStatus>('browser_status')).state).toBeDefined();
+    expect([agent.serverPid()!, ...workersOf(agent)].map(isGoProcess)).toEqual([false, false]);
   });
 
   it('run the install command when sharing is on', () => {

@@ -73,7 +73,7 @@ On Linux with no browser connected, one session uses 19 MB, three use 25 MB and 
 
 ## Starting from npm
 
-Agents keep running `npx -y @anyusedev/anybrowser@latest`. The package has a small Node.js entry point, `packages/server/src/index.ts`. With `AGENT_BROWSER_BRIDGE_SHARED=1` in the agent's MCP configuration, it starts the Go program. Without it, it starts the Node.js server as before.
+Agents keep running `npx -y @anyusedev/anybrowser@latest`. The package has a small Node.js entry point, `packages/server/src/index.ts`. With `AGENT_BROWSER_BRIDGE_SHARED=1` in the agent's MCP configuration, it starts the Go program. Without it, or with [`--no-update`](updates.md#turning-updates-off), it starts the Node.js server as before.
 
 ```json
 {
